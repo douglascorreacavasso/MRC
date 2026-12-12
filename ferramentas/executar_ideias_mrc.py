@@ -1,0 +1,111 @@
+"""Executa combinações compatíveis da lista sobre a bancada histórica Mega."""
+import argparse
+import json
+import sqlite3
+from itertools import product
+from pathlib import Path
+
+import numpy as np
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("historico", type=Path)
+    parser.add_argument("saida", type=Path)
+    parser.add_argument("--fila", type=Path, help="Arquivo SQLite persistente das 500 mil ideias")
+    args = parser.parse_args()
+    rows = sorted(json.loads(args.historico.read_bytes()), key=lambda r: r["concurso"])
+    ids = np.array([r["concurso"] for r in rows])
+    eye = np.eye(60, dtype=bool)
+    truth = eye[np.array([r["resultado"] for r in rows]) - 1].any(axis=1)
+    engines = ["voto_ponderado", "nucleo", "ponte", "contraste", "consenso"]
+    coverage = eye[np.array([[r["fusoes"][f"36_{e}"]["numeros"] for e in engines]
+                             for r in rows]) - 1].any(axis=2)
+    i = np.arange(len(rows))
+    base = coverage[:, 0]
+    prefix = np.vstack((np.zeros(60, dtype=int), truth.cumsum(axis=0)))
+    freq = (prefix[i] - prefix[np.maximum(i - 60, 0)]) / 60
+    tie = (np.arange(60) - ids[:, None]) % 60
+    blocks = [ids // 200 == b for b in sorted(set(ids[240:] // 200))]
+    valid = i >= 240
+    rng = np.random.default_rng(3097)
+    reports = {}
+    for stress in (0, 1, 4):
+        fontes = coverage[:, :-1] if stress == 0 else coverage
+        last = np.full(fontes.shape[1:], -1)
+        ages = np.empty(fontes.shape, dtype=int)
+        for t in i:
+            past = t - (2 if stress == 1 else 1)
+            if past >= 0:
+                last = np.where(fontes[past], past, last)
+            ages[t] = t - 1 - last
+        raw = ages.mean(axis=1)
+        transformed = {}
+        for treatment in (2, 3, 5):
+            score = np.zeros_like(raw)
+            for t in i[240:]:
+                past = raw[max(0, t - (120 if stress == 4 else 240)):t]
+                if treatment == 2:
+                    score[t] = past[-30:].mean(axis=0) - past.mean(axis=0)
+                elif treatment == 3:
+                    x = freq[t - len(past):t]
+                    centered = x - x.mean(axis=0)
+                    slope = (centered * (past - past.mean(axis=0))).sum(axis=0)
+                    slope /= (centered ** 2).sum(axis=0) + 1e-6
+                    score[t] = raw[t] - past.mean(axis=0) - slope * (freq[t] - x.mean(axis=0))
+                else:
+                    low, high = np.quantile(past, [.05, .95], axis=0)
+                    score[t] = np.clip(raw[t], low, high)
+            transformed[treatment] = score
+        for treatment, application, control in product(transformed, (0, 2, 7), (0, 2, 5)):
+            size = {0: 6, 2: 20, 7: 40}[application]
+            score = transformed[treatment]
+            random_score = rng.random(score.shape)
+            reference = {0: random_score, 2: freq, 5: raw}[control]
+
+            def group(values, extend):
+                if extend:
+                    values = values + base * (np.ptp(values) + 1)
+                order = np.lexsort((tie, -values), axis=1)[:, :size]
+                return eye[order].any(axis=1)
+
+            chosen = group(score, application == 7)
+            comparison = group(reference, application == 7 and control != 0)
+            hits = (chosen & truth).sum(axis=1)
+            ref_hits = (comparison & truth).sum(axis=1)
+            close = hits == 6
+            ref_close = ref_hits == 6
+            inserted = int((chosen & ~comparison & truth)[valid].sum())
+            expelled = int((comparison & ~chosen & truth)[valid].sum())
+            for metric, result in {
+                0: {"ganhos": int((valid & close & ~ref_close).sum()),
+                    "perdas": int((valid & ~close & ref_close).sum())},
+                1: {"vagas_alteradas": int((chosen & ~comparison)[valid].sum()),
+                    "acertos_inseridos": inserted, "acertos_expulsos": expelled},
+                2: [int((hits - ref_hits)[block & valid].sum()) for block in blocks],
+            }.items():
+                idea = 1 + (((((control * 10 + stress) * 5 + metric) * 10 + treatment)
+                             * 10 + 0) * 10 + application)
+                reports[str(idea)] = {"medicao": result, "fechamentos": int(close[valid].sum()),
+                                      "fechamentos_controle": int(ref_close[valid].sum())}
+    document = {
+        "origem": str(args.historico), "concursos_avaliados": int(valid.sum()),
+        "executadas": len(reports), "pendentes": 500_000 - len(reports), "resultados": reports,
+        "limites": "Bancada externa ao núcleo. Os grupos de origem são históricos. "
+                   "As variantes que exigem proveniência, versões ou séries adicionais seguem pendentes.",
+    }
+    args.saida.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.fila:
+        with sqlite3.connect(args.fila) as db:
+            db.execute("CREATE TABLE IF NOT EXISTS ideias (id INTEGER PRIMARY KEY, resultado TEXT)")
+            db.executemany("INSERT OR IGNORE INTO ideias(id) VALUES (?)",
+                           ((idea,) for idea in range(1, 500_001)))
+            db.executemany("UPDATE ideias SET resultado = ? WHERE id = ?",
+                           ((json.dumps(result, ensure_ascii=False), int(idea))
+                            for idea, result in reports.items()))
+            print(db.execute("SELECT count(*), count(resultado) FROM ideias").fetchone())
+    print(f"{len(reports)} ideias executadas em {valid.sum()} concursos.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,3087 @@
+{
+  "origem": "SIGNO_SORTE_HOLDOUT10_06DEZ\\FUSAO_HISTORICA_20_36\\CONCURSO_A_CONCURSO.json",
+  "concursos_avaliados": 2844,
+  "executadas": 243,
+  "pendentes": 499757,
+  "resultados": {
+    "201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "1201": {
+      "medicao": {
+        "vagas_alteradas": 15399,
+        "acertos_inseridos": 1525,
+        "acertos_expulsos": 1621
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "2201": {
+      "medicao": [
+        -18,
+        -33,
+        -21,
+        -4,
+        25,
+        -15,
+        0,
+        -9,
+        -12,
+        -6,
+        1,
+        -20,
+        26,
+        -7,
+        -3
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "100201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "101201": {
+      "medicao": {
+        "vagas_alteradas": 16952,
+        "acertos_inseridos": 1685,
+        "acertos_expulsos": 1763
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "102201": {
+      "medicao": [
+        -27,
+        -24,
+        -16,
+        -5,
+        19,
+        14,
+        -7,
+        -15,
+        5,
+        -16,
+        -1,
+        -20,
+        1,
+        5,
+        9
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "250201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "251201": {
+      "medicao": {
+        "vagas_alteradas": 10933,
+        "acertos_inseridos": 1057,
+        "acertos_expulsos": 1106
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "252201": {
+      "medicao": [
+        -24,
+        -21,
+        11,
+        3,
+        16,
+        4,
+        -3,
+        0,
+        -8,
+        -20,
+        -2,
+        -16,
+        28,
+        -16,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "203": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 2
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "1203": {
+      "medicao": {
+        "vagas_alteradas": 37905,
+        "acertos_inseridos": 3798,
+        "acertos_expulsos": 3861
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "2203": {
+      "medicao": [
+        4,
+        -15,
+        6,
+        -3,
+        -24,
+        13,
+        3,
+        9,
+        19,
+        -54,
+        21,
+        -15,
+        11,
+        -17,
+        -21
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "100203": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 3
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "101203": {
+      "medicao": {
+        "vagas_alteradas": 48842,
+        "acertos_inseridos": 4876,
+        "acertos_expulsos": 4965
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "102203": {
+      "medicao": [
+        -27,
+        -17,
+        30,
+        5,
+        9,
+        21,
+        -5,
+        -14,
+        -19,
+        -65,
+        -1,
+        -5,
+        26,
+        -15,
+        -12
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "250203": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 2
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "251203": {
+      "medicao": {
+        "vagas_alteradas": 28557,
+        "acertos_inseridos": 2867,
+        "acertos_expulsos": 2839
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "252203": {
+      "medicao": [
+        6,
+        0,
+        13,
+        -8,
+        8,
+        14,
+        -3,
+        7,
+        -4,
+        -27,
+        34,
+        -7,
+        22,
+        -30,
+        3
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "208": {
+      "medicao": {
+        "ganhos": 190,
+        "perdas": 211
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 227
+    },
+    "1208": {
+      "medicao": {
+        "vagas_alteradas": 37860,
+        "acertos_inseridos": 3717,
+        "acertos_expulsos": 3782
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 227
+    },
+    "2208": {
+      "medicao": [
+        -4,
+        -23,
+        -36,
+        8,
+        -13,
+        -2,
+        4,
+        15,
+        4,
+        -11,
+        33,
+        30,
+        -20,
+        -51,
+        1
+      ],
+      "fechamentos": 206,
+      "fechamentos_controle": 227
+    },
+    "100208": {
+      "medicao": {
+        "ganhos": 99,
+        "perdas": 112
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 219
+    },
+    "101208": {
+      "medicao": {
+        "vagas_alteradas": 10663,
+        "acertos_inseridos": 1086,
+        "acertos_expulsos": 1120
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 219
+    },
+    "102208": {
+      "medicao": [
+        -14,
+        -14,
+        -31,
+        17,
+        14,
+        -11,
+        11,
+        -12,
+        10,
+        -11,
+        4,
+        4,
+        5,
+        -5,
+        -1
+      ],
+      "fechamentos": 206,
+      "fechamentos_controle": 219
+    },
+    "250208": {
+      "medicao": {
+        "ganhos": 70,
+        "perdas": 78
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 214
+    },
+    "251208": {
+      "medicao": {
+        "vagas_alteradas": 6991,
+        "acertos_inseridos": 685,
+        "acertos_expulsos": 722
+      },
+      "fechamentos": 206,
+      "fechamentos_controle": 214
+    },
+    "252208": {
+      "medicao": [
+        -10,
+        -28,
+        1,
+        -2,
+        14,
+        1,
+        0,
+        -1,
+        -1,
+        -3,
+        0,
+        -6,
+        7,
+        -8,
+        -1
+      ],
+      "fechamentos": 206,
+      "fechamentos_controle": 214
+    },
+    "301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "1301": {
+      "medicao": {
+        "vagas_alteradas": 15372,
+        "acertos_inseridos": 1591,
+        "acertos_expulsos": 1503
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "2301": {
+      "medicao": [
+        11,
+        7,
+        -4,
+        23,
+        9,
+        8,
+        9,
+        -14,
+        22,
+        24,
+        9,
+        3,
+        -19,
+        1,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "100301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "101301": {
+      "medicao": {
+        "vagas_alteradas": 16623,
+        "acertos_inseridos": 1704,
+        "acertos_expulsos": 1724
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "102301": {
+      "medicao": [
+        -10,
+        -10,
+        -16,
+        0,
+        -4,
+        22,
+        2,
+        -19,
+        21,
+        4,
+        -1,
+        -2,
+        -31,
+        20,
+        4
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "250301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "251301": {
+      "medicao": {
+        "vagas_alteradas": 3708,
+        "acertos_inseridos": 397,
+        "acertos_expulsos": 388
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "252301": {
+      "medicao": [
+        -7,
+        -7,
+        11,
+        8,
+        -7,
+        12,
+        6,
+        -4,
+        8,
+        0,
+        -2,
+        2,
+        -4,
+        -1,
+        -6
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 2
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "1303": {
+      "medicao": {
+        "vagas_alteradas": 37831,
+        "acertos_inseridos": 3864,
+        "acertos_expulsos": 3771
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "2303": {
+      "medicao": [
+        -16,
+        -6,
+        -3,
+        18,
+        1,
+        25,
+        46,
+        -19,
+        52,
+        -12,
+        32,
+        -3,
+        -12,
+        -2,
+        -8
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "100303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 3
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "101303": {
+      "medicao": {
+        "vagas_alteradas": 38271,
+        "acertos_inseridos": 3875,
+        "acertos_expulsos": 3853
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "102303": {
+      "medicao": [
+        -25,
+        -5,
+        14,
+        2,
+        -12,
+        30,
+        -11,
+        -5,
+        28,
+        -25,
+        10,
+        23,
+        3,
+        9,
+        -14
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "250303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 2
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "251303": {
+      "medicao": {
+        "vagas_alteradas": 16754,
+        "acertos_inseridos": 1799,
+        "acertos_expulsos": 1660
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "252303": {
+      "medicao": [
+        8,
+        12,
+        -3,
+        -11,
+        -13,
+        23,
+        -9,
+        16,
+        43,
+        13,
+        45,
+        21,
+        -1,
+        -6,
+        1
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 2
+    },
+    "308": {
+      "medicao": {
+        "ganhos": 183,
+        "perdas": 215
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 236
+    },
+    "1308": {
+      "medicao": {
+        "vagas_alteradas": 37981,
+        "acertos_inseridos": 3734,
+        "acertos_expulsos": 3807
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 236
+    },
+    "2308": {
+      "medicao": [
+        27,
+        -11,
+        -34,
+        6,
+        -37,
+        -31,
+        8,
+        1,
+        3,
+        6,
+        -1,
+        24,
+        -59,
+        3,
+        22
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 236
+    },
+    "100308": {
+      "medicao": {
+        "ganhos": 98,
+        "perdas": 113
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "101308": {
+      "medicao": {
+        "vagas_alteradas": 10326,
+        "acertos_inseridos": 1062,
+        "acertos_expulsos": 1083
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "102308": {
+      "medicao": [
+        -7,
+        -1,
+        -26,
+        25,
+        -10,
+        -8,
+        6,
+        -8,
+        7,
+        -5,
+        0,
+        13,
+        -13,
+        7,
+        -1
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "250308": {
+      "medicao": {
+        "ganhos": 17,
+        "perdas": 27
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 214
+    },
+    "251308": {
+      "medicao": {
+        "vagas_alteradas": 2359,
+        "acertos_inseridos": 229,
+        "acertos_expulsos": 253
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 214
+    },
+    "252308": {
+      "medicao": [
+        -3,
+        -15,
+        6,
+        6,
+        -10,
+        4,
+        -5,
+        3,
+        -4,
+        3,
+        -4,
+        3,
+        -11,
+        4,
+        -1
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 214
+    },
+    "501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "1501": {
+      "medicao": {
+        "vagas_alteradas": 15362,
+        "acertos_inseridos": 1591,
+        "acertos_expulsos": 1498
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "2501": {
+      "medicao": [
+        12,
+        24,
+        -2,
+        27,
+        -1,
+        11,
+        21,
+        -15,
+        8,
+        11,
+        -4,
+        12,
+        0,
+        -11,
+        0
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "100501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "101501": {
+      "medicao": {
+        "vagas_alteradas": 16995,
+        "acertos_inseridos": 1752,
+        "acertos_expulsos": 1760
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "102501": {
+      "medicao": [
+        -3,
+        2,
+        -20,
+        -5,
+        1,
+        16,
+        -4,
+        -13,
+        14,
+        1,
+        0,
+        -1,
+        -21,
+        16,
+        9
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "250501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "251501": {
+      "medicao": {
+        "vagas_alteradas": 1647,
+        "acertos_inseridos": 171,
+        "acertos_expulsos": 150
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "252501": {
+      "medicao": [
+        0,
+        5,
+        7,
+        3,
+        -2,
+        6,
+        0,
+        2,
+        1,
+        -3,
+        -1,
+        3,
+        6,
+        -5,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "503": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 1
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "1503": {
+      "medicao": {
+        "vagas_alteradas": 38043,
+        "acertos_inseridos": 3813,
+        "acertos_expulsos": 3870
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "2503": {
+      "medicao": [
+        1,
+        -28,
+        28,
+        0,
+        28,
+        6,
+        -33,
+        7,
+        -14,
+        0,
+        -19,
+        -1,
+        -8,
+        22,
+        -46
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "100503": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 3
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "101503": {
+      "medicao": {
+        "vagas_alteradas": 47586,
+        "acertos_inseridos": 4710,
+        "acertos_expulsos": 4825
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "102503": {
+      "medicao": [
+        -32,
+        -18,
+        19,
+        15,
+        2,
+        9,
+        -3,
+        -22,
+        -15,
+        -37,
+        -31,
+        -3,
+        6,
+        11,
+        -16
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "250503": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "251503": {
+      "medicao": {
+        "vagas_alteradas": 622,
+        "acertos_inseridos": 66,
+        "acertos_expulsos": 64
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "252503": {
+      "medicao": [
+        1,
+        -1,
+        2,
+        2,
+        1,
+        2,
+        -1,
+        -1,
+        0,
+        1,
+        4,
+        -5,
+        2,
+        -4,
+        -1
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "508": {
+      "medicao": {
+        "ganhos": 204,
+        "perdas": 204
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 213
+    },
+    "1508": {
+      "medicao": {
+        "vagas_alteradas": 37889,
+        "acertos_inseridos": 3744,
+        "acertos_expulsos": 3789
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 213
+    },
+    "2508": {
+      "medicao": [
+        22,
+        13,
+        -16,
+        -25,
+        -27,
+        -7,
+        -19,
+        12,
+        20,
+        4,
+        4,
+        17,
+        -24,
+        -33,
+        14
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 213
+    },
+    "100508": {
+      "medicao": {
+        "ganhos": 106,
+        "perdas": 112
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "101508": {
+      "medicao": {
+        "vagas_alteradas": 10554,
+        "acertos_inseridos": 1110,
+        "acertos_expulsos": 1105
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "102508": {
+      "medicao": [
+        -3,
+        10,
+        -28,
+        23,
+        3,
+        -13,
+        15,
+        -13,
+        16,
+        -11,
+        5,
+        10,
+        -2,
+        -7,
+        0
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "250508": {
+      "medicao": {
+        "ganhos": 14,
+        "perdas": 15
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 214
+    },
+    "251508": {
+      "medicao": {
+        "vagas_alteradas": 1241,
+        "acertos_inseridos": 129,
+        "acertos_expulsos": 127
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 214
+    },
+    "252508": {
+      "medicao": [
+        1,
+        -4,
+        4,
+        4,
+        3,
+        -1,
+        4,
+        -2,
+        5,
+        -3,
+        1,
+        0,
+        0,
+        -10,
+        0
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 214
+    },
+    "5201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "6201": {
+      "medicao": {
+        "vagas_alteradas": 15346,
+        "acertos_inseridos": 1519,
+        "acertos_expulsos": 1539
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "7201": {
+      "medicao": [
+        -25,
+        -11,
+        -5,
+        -5,
+        28,
+        -1,
+        9,
+        -16,
+        8,
+        -2,
+        -2,
+        -12,
+        30,
+        -13,
+        -3
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "105201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "106201": {
+      "medicao": {
+        "vagas_alteradas": 16938,
+        "acertos_inseridos": 1667,
+        "acertos_expulsos": 1763
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "107201": {
+      "medicao": [
+        -29,
+        -27,
+        -13,
+        -4,
+        22,
+        13,
+        -12,
+        -19,
+        3,
+        -15,
+        1,
+        -22,
+        -2,
+        4,
+        4
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "255201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "256201": {
+      "medicao": {
+        "vagas_alteradas": 10954,
+        "acertos_inseridos": 1043,
+        "acertos_expulsos": 1108
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "257201": {
+      "medicao": [
+        -21,
+        -25,
+        12,
+        -5,
+        21,
+        0,
+        -12,
+        -4,
+        -8,
+        -11,
+        10,
+        -17,
+        21,
+        -21,
+        -5
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "5203": {
+      "medicao": {
+        "ganhos": 4,
+        "perdas": 2
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 2
+    },
+    "6203": {
+      "medicao": {
+        "vagas_alteradas": 37850,
+        "acertos_inseridos": 3783,
+        "acertos_expulsos": 3838
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 2
+    },
+    "7203": {
+      "medicao": [
+        -21,
+        -21,
+        29,
+        -11,
+        26,
+        20,
+        4,
+        -22,
+        -31,
+        -36,
+        5,
+        -29,
+        39,
+        8,
+        -15
+      ],
+      "fechamentos": 4,
+      "fechamentos_controle": 2
+    },
+    "105203": {
+      "medicao": {
+        "ganhos": 4,
+        "perdas": 3
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 3
+    },
+    "106203": {
+      "medicao": {
+        "vagas_alteradas": 48624,
+        "acertos_inseridos": 4846,
+        "acertos_expulsos": 4948
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 3
+    },
+    "107203": {
+      "medicao": [
+        -23,
+        -21,
+        22,
+        6,
+        15,
+        24,
+        -4,
+        -19,
+        -21,
+        -71,
+        3,
+        -7,
+        22,
+        -17,
+        -11
+      ],
+      "fechamentos": 4,
+      "fechamentos_controle": 3
+    },
+    "255203": {
+      "medicao": {
+        "ganhos": 4,
+        "perdas": 0
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 0
+    },
+    "256203": {
+      "medicao": {
+        "vagas_alteradas": 28592,
+        "acertos_inseridos": 2817,
+        "acertos_expulsos": 2820
+      },
+      "fechamentos": 4,
+      "fechamentos_controle": 0
+    },
+    "257203": {
+      "medicao": [
+        -5,
+        1,
+        9,
+        2,
+        6,
+        18,
+        -18,
+        -5,
+        -7,
+        -44,
+        14,
+        13,
+        18,
+        -6,
+        1
+      ],
+      "fechamentos": 4,
+      "fechamentos_controle": 0
+    },
+    "5208": {
+      "medicao": {
+        "ganhos": 187,
+        "perdas": 203
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 220
+    },
+    "6208": {
+      "medicao": {
+        "vagas_alteradas": 37764,
+        "acertos_inseridos": 3765,
+        "acertos_expulsos": 3765
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 220
+    },
+    "7208": {
+      "medicao": [
+        -10,
+        -45,
+        -21,
+        -22,
+        -4,
+        1,
+        21,
+        9,
+        19,
+        -22,
+        4,
+        44,
+        10,
+        11,
+        5
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 220
+    },
+    "105208": {
+      "medicao": {
+        "ganhos": 96,
+        "perdas": 111
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "106208": {
+      "medicao": {
+        "vagas_alteradas": 10635,
+        "acertos_inseridos": 1090,
+        "acertos_expulsos": 1118
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "107208": {
+      "medicao": [
+        -15,
+        -17,
+        -30,
+        17,
+        14,
+        -8,
+        12,
+        -13,
+        6,
+        -10,
+        4,
+        4,
+        8,
+        -2,
+        2
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 219
+    },
+    "255208": {
+      "medicao": {
+        "ganhos": 69,
+        "perdas": 71
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 206
+    },
+    "256208": {
+      "medicao": {
+        "vagas_alteradas": 6968,
+        "acertos_inseridos": 693,
+        "acertos_expulsos": 707
+      },
+      "fechamentos": 204,
+      "fechamentos_controle": 206
+    },
+    "257208": {
+      "medicao": [
+        -5,
+        -30,
+        -2,
+        -9,
+        18,
+        7,
+        2,
+        -1,
+        -4,
+        -1,
+        7,
+        -9,
+        14,
+        -3,
+        2
+      ],
+      "fechamentos": 204,
+      "fechamentos_controle": 206
+    },
+    "5301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "6301": {
+      "medicao": {
+        "vagas_alteradas": 15380,
+        "acertos_inseridos": 1568,
+        "acertos_expulsos": 1474
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "7301": {
+      "medicao": [
+        19,
+        -4,
+        -3,
+        15,
+        -2,
+        23,
+        6,
+        3,
+        16,
+        10,
+        3,
+        11,
+        1,
+        -11,
+        7
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "105301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "106301": {
+      "medicao": {
+        "vagas_alteradas": 16615,
+        "acertos_inseridos": 1683,
+        "acertos_expulsos": 1721
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "107301": {
+      "medicao": [
+        -8,
+        -8,
+        -26,
+        0,
+        -10,
+        31,
+        1,
+        -15,
+        9,
+        10,
+        -11,
+        -10,
+        -24,
+        16,
+        7
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "255301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "256301": {
+      "medicao": {
+        "vagas_alteradas": 3662,
+        "acertos_inseridos": 377,
+        "acertos_expulsos": 384
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "257301": {
+      "medicao": [
+        0,
+        -6,
+        -1,
+        -1,
+        -11,
+        18,
+        1,
+        0,
+        -2,
+        14,
+        -2,
+        -5,
+        -1,
+        -9,
+        -2
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "5303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 4
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 4
+    },
+    "6303": {
+      "medicao": {
+        "vagas_alteradas": 38059,
+        "acertos_inseridos": 3874,
+        "acertos_expulsos": 3796
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 4
+    },
+    "7303": {
+      "medicao": [
+        -31,
+        -21,
+        -13,
+        28,
+        -5,
+        19,
+        -12,
+        30,
+        -1,
+        41,
+        -24,
+        22,
+        7,
+        44,
+        -6
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 4
+    },
+    "105303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 3
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "106303": {
+      "medicao": {
+        "vagas_alteradas": 38362,
+        "acertos_inseridos": 3835,
+        "acertos_expulsos": 3852
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "107303": {
+      "medicao": [
+        -18,
+        -21,
+        11,
+        17,
+        -14,
+        31,
+        6,
+        2,
+        0,
+        -25,
+        -17,
+        11,
+        0,
+        10,
+        -10
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 3
+    },
+    "255303": {
+      "medicao": {
+        "ganhos": 5,
+        "perdas": 0
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 0
+    },
+    "256303": {
+      "medicao": {
+        "vagas_alteradas": 16707,
+        "acertos_inseridos": 1720,
+        "acertos_expulsos": 1638
+      },
+      "fechamentos": 5,
+      "fechamentos_controle": 0
+    },
+    "257303": {
+      "medicao": [
+        0,
+        1,
+        -2,
+        13,
+        -23,
+        25,
+        -8,
+        16,
+        14,
+        2,
+        -6,
+        31,
+        -4,
+        21,
+        2
+      ],
+      "fechamentos": 5,
+      "fechamentos_controle": 0
+    },
+    "5308": {
+      "medicao": {
+        "ganhos": 187,
+        "perdas": 192
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 208
+    },
+    "6308": {
+      "medicao": {
+        "vagas_alteradas": 37745,
+        "acertos_inseridos": 3819,
+        "acertos_expulsos": 3754
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 208
+    },
+    "7308": {
+      "medicao": [
+        9,
+        6,
+        -18,
+        27,
+        -29,
+        7,
+        -6,
+        14,
+        18,
+        -5,
+        -10,
+        45,
+        -6,
+        9,
+        4
+      ],
+      "fechamentos": 203,
+      "fechamentos_controle": 208
+    },
+    "105308": {
+      "medicao": {
+        "ganhos": 98,
+        "perdas": 114
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 219
+    },
+    "106308": {
+      "medicao": {
+        "vagas_alteradas": 10286,
+        "acertos_inseridos": 1063,
+        "acertos_expulsos": 1092
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 219
+    },
+    "107308": {
+      "medicao": [
+        -8,
+        2,
+        -31,
+        28,
+        -11,
+        -3,
+        6,
+        -13,
+        6,
+        -4,
+        -5,
+        10,
+        -11,
+        7,
+        -2
+      ],
+      "fechamentos": 203,
+      "fechamentos_controle": 219
+    },
+    "255308": {
+      "medicao": {
+        "ganhos": 23,
+        "perdas": 26
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 206
+    },
+    "256308": {
+      "medicao": {
+        "vagas_alteradas": 2369,
+        "acertos_inseridos": 232,
+        "acertos_expulsos": 247
+      },
+      "fechamentos": 203,
+      "fechamentos_controle": 206
+    },
+    "257308": {
+      "medicao": [
+        2,
+        -11,
+        -3,
+        2,
+        -7,
+        12,
+        -4,
+        -1,
+        -4,
+        5,
+        -2,
+        -3,
+        -5,
+        6,
+        -2
+      ],
+      "fechamentos": 203,
+      "fechamentos_controle": 206
+    },
+    "5501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "6501": {
+      "medicao": {
+        "vagas_alteradas": 15420,
+        "acertos_inseridos": 1579,
+        "acertos_expulsos": 1550
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "7501": {
+      "medicao": [
+        -8,
+        3,
+        -1,
+        32,
+        -13,
+        1,
+        1,
+        -3,
+        10,
+        17,
+        6,
+        -1,
+        3,
+        -17,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "105501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "106501": {
+      "medicao": {
+        "vagas_alteradas": 16973,
+        "acertos_inseridos": 1731,
+        "acertos_expulsos": 1758
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "107501": {
+      "medicao": [
+        -9,
+        -1,
+        -20,
+        4,
+        6,
+        19,
+        -4,
+        -15,
+        12,
+        -8,
+        -8,
+        -6,
+        -22,
+        17,
+        8
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "255501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "256501": {
+      "medicao": {
+        "vagas_alteradas": 1643,
+        "acertos_inseridos": 163,
+        "acertos_expulsos": 159
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "257501": {
+      "medicao": [
+        -1,
+        1,
+        5,
+        3,
+        5,
+        6,
+        -4,
+        0,
+        1,
+        -4,
+        1,
+        -1,
+        1,
+        -8,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "5503": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 2
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 2
+    },
+    "6503": {
+      "medicao": {
+        "vagas_alteradas": 37964,
+        "acertos_inseridos": 3796,
+        "acertos_expulsos": 3870
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 2
+    },
+    "7503": {
+      "medicao": [
+        -15,
+        26,
+        13,
+        -20,
+        -22,
+        -9,
+        3,
+        29,
+        -15,
+        -17,
+        -6,
+        -14,
+        2,
+        -2,
+        -27
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 2
+    },
+    "105503": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 3
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "106503": {
+      "medicao": {
+        "vagas_alteradas": 47460,
+        "acertos_inseridos": 4698,
+        "acertos_expulsos": 4815
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "107503": {
+      "medicao": [
+        -22,
+        -22,
+        15,
+        4,
+        5,
+        5,
+        11,
+        -13,
+        -10,
+        -30,
+        -13,
+        -23,
+        3,
+        -15,
+        -12
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "255503": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "256503": {
+      "medicao": {
+        "vagas_alteradas": 625,
+        "acertos_inseridos": 53,
+        "acertos_expulsos": 71
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "257503": {
+      "medicao": [
+        -4,
+        0,
+        2,
+        0,
+        -4,
+        -1,
+        -3,
+        1,
+        4,
+        -3,
+        -2,
+        -3,
+        -1,
+        -4,
+        0
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "5508": {
+      "medicao": {
+        "ganhos": 196,
+        "perdas": 219
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 236
+    },
+    "6508": {
+      "medicao": {
+        "vagas_alteradas": 37912,
+        "acertos_inseridos": 3789,
+        "acertos_expulsos": 3792
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 236
+    },
+    "7508": {
+      "medicao": [
+        6,
+        3,
+        -3,
+        -3,
+        -24,
+        -43,
+        -1,
+        -3,
+        15,
+        39,
+        -2,
+        47,
+        -22,
+        -25,
+        13
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 236
+    },
+    "105508": {
+      "medicao": {
+        "ganhos": 108,
+        "perdas": 114
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "106508": {
+      "medicao": {
+        "vagas_alteradas": 10507,
+        "acertos_inseridos": 1093,
+        "acertos_expulsos": 1108
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "107508": {
+      "medicao": [
+        -10,
+        12,
+        -22,
+        23,
+        2,
+        -15,
+        11,
+        -15,
+        12,
+        -15,
+        -4,
+        13,
+        -2,
+        -3,
+        -2
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 219
+    },
+    "255508": {
+      "medicao": {
+        "ganhos": 19,
+        "perdas": 12
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 206
+    },
+    "256508": {
+      "medicao": {
+        "vagas_alteradas": 1114,
+        "acertos_inseridos": 125,
+        "acertos_expulsos": 126
+      },
+      "fechamentos": 213,
+      "fechamentos_controle": 206
+    },
+    "257508": {
+      "medicao": [
+        0,
+        -1,
+        6,
+        -3,
+        6,
+        0,
+        1,
+        -3,
+        2,
+        -6,
+        -1,
+        0,
+        4,
+        -4,
+        -2
+      ],
+      "fechamentos": 213,
+      "fechamentos_controle": 206
+    },
+    "20201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "21201": {
+      "medicao": {
+        "vagas_alteradas": 15375,
+        "acertos_inseridos": 1515,
+        "acertos_expulsos": 1531
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "22201": {
+      "medicao": [
+        -12,
+        -29,
+        -16,
+        -4,
+        19,
+        0,
+        0,
+        -13,
+        17,
+        12,
+        4,
+        -5,
+        25,
+        -16,
+        2
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "120201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "121201": {
+      "medicao": {
+        "vagas_alteradas": 16965,
+        "acertos_inseridos": 1672,
+        "acertos_expulsos": 1766
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "122201": {
+      "medicao": [
+        -25,
+        -29,
+        -24,
+        -14,
+        12,
+        21,
+        -10,
+        -24,
+        11,
+        -8,
+        3,
+        -19,
+        -5,
+        8,
+        9
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "270201": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "271201": {
+      "medicao": {
+        "vagas_alteradas": 10783,
+        "acertos_inseridos": 1024,
+        "acertos_expulsos": 1089
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "272201": {
+      "medicao": [
+        -23,
+        -24,
+        0,
+        -5,
+        9,
+        11,
+        -8,
+        -8,
+        0,
+        -13,
+        1,
+        -15,
+        23,
+        -13,
+        0
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "20203": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 3
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "21203": {
+      "medicao": {
+        "vagas_alteradas": 37934,
+        "acertos_inseridos": 3807,
+        "acertos_expulsos": 3830
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "22203": {
+      "medicao": [
+        -40,
+        6,
+        16,
+        -11,
+        -6,
+        29,
+        -10,
+        -20,
+        -7,
+        -15,
+        15,
+        -10,
+        14,
+        11,
+        5
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "120203": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 3
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "121203": {
+      "medicao": {
+        "vagas_alteradas": 48758,
+        "acertos_inseridos": 4844,
+        "acertos_expulsos": 4975
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "122203": {
+      "medicao": [
+        -35,
+        -25,
+        13,
+        6,
+        17,
+        28,
+        1,
+        -23,
+        -31,
+        -59,
+        -13,
+        -11,
+        18,
+        -16,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 3
+    },
+    "270203": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 1
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 1
+    },
+    "271203": {
+      "medicao": {
+        "vagas_alteradas": 28455,
+        "acertos_inseridos": 2809,
+        "acertos_expulsos": 2823
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 1
+    },
+    "272203": {
+      "medicao": [
+        -1,
+        -7,
+        -4,
+        -8,
+        15,
+        23,
+        6,
+        -4,
+        -16,
+        -23,
+        17,
+        -13,
+        16,
+        -29,
+        14
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 1
+    },
+    "20208": {
+      "medicao": {
+        "ganhos": 197,
+        "perdas": 192
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "21208": {
+      "medicao": {
+        "vagas_alteradas": 37918,
+        "acertos_inseridos": 3781,
+        "acertos_expulsos": 3759
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "22208": {
+      "medicao": [
+        -11,
+        33,
+        -2,
+        -14,
+        -5,
+        -2,
+        -10,
+        11,
+        3,
+        3,
+        14,
+        30,
+        -9,
+        -13,
+        -6
+      ],
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "120208": {
+      "medicao": {
+        "ganhos": 105,
+        "perdas": 107
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 219
+    },
+    "121208": {
+      "medicao": {
+        "vagas_alteradas": 10657,
+        "acertos_inseridos": 1107,
+        "acertos_expulsos": 1122
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 219
+    },
+    "122208": {
+      "medicao": [
+        -11,
+        -8,
+        -28,
+        19,
+        11,
+        -8,
+        10,
+        -7,
+        9,
+        -8,
+        10,
+        -1,
+        9,
+        -14,
+        2
+      ],
+      "fechamentos": 217,
+      "fechamentos_controle": 219
+    },
+    "270208": {
+      "medicao": {
+        "ganhos": 81,
+        "perdas": 76
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "271208": {
+      "medicao": {
+        "vagas_alteradas": 6954,
+        "acertos_inseridos": 701,
+        "acertos_expulsos": 725
+      },
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "272208": {
+      "medicao": [
+        -6,
+        -22,
+        2,
+        -1,
+        11,
+        5,
+        -2,
+        6,
+        -4,
+        -2,
+        3,
+        -9,
+        10,
+        -17,
+        2
+      ],
+      "fechamentos": 217,
+      "fechamentos_controle": 212
+    },
+    "20301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "21301": {
+      "medicao": {
+        "vagas_alteradas": 15358,
+        "acertos_inseridos": 1571,
+        "acertos_expulsos": 1569
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "22301": {
+      "medicao": [
+        -6,
+        13,
+        -27,
+        13,
+        -17,
+        10,
+        -4,
+        -26,
+        33,
+        4,
+        8,
+        3,
+        -20,
+        -3,
+        21
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "120301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "121301": {
+      "medicao": {
+        "vagas_alteradas": 16603,
+        "acertos_inseridos": 1703,
+        "acertos_expulsos": 1729
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "122301": {
+      "medicao": [
+        -13,
+        -15,
+        -21,
+        2,
+        -2,
+        27,
+        -7,
+        -13,
+        13,
+        8,
+        1,
+        -2,
+        -27,
+        16,
+        7
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "270301": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "271301": {
+      "medicao": {
+        "vagas_alteradas": 3945,
+        "acertos_inseridos": 385,
+        "acertos_expulsos": 382
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "272301": {
+      "medicao": [
+        -11,
+        -10,
+        3,
+        11,
+        -5,
+        17,
+        -5,
+        3,
+        2,
+        3,
+        -1,
+        2,
+        1,
+        -5,
+        -2
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "20303": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 2
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "21303": {
+      "medicao": {
+        "vagas_alteradas": 37957,
+        "acertos_inseridos": 3825,
+        "acertos_expulsos": 3782
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "22303": {
+      "medicao": [
+        -2,
+        38,
+        8,
+        0,
+        -15,
+        -11,
+        -63,
+        19,
+        19,
+        -13,
+        20,
+        13,
+        10,
+        22,
+        -2
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 2
+    },
+    "120303": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 3
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "121303": {
+      "medicao": {
+        "vagas_alteradas": 38390,
+        "acertos_inseridos": 3880,
+        "acertos_expulsos": 3872
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "122303": {
+      "medicao": [
+        -10,
+        33,
+        16,
+        11,
+        10,
+        3,
+        -30,
+        -10,
+        6,
+        -38,
+        -1,
+        7,
+        9,
+        11,
+        -9
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "270303": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 1
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "271303": {
+      "medicao": {
+        "vagas_alteradas": 16817,
+        "acertos_inseridos": 1778,
+        "acertos_expulsos": 1653
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "272303": {
+      "medicao": [
+        24,
+        51,
+        -1,
+        -3,
+        8,
+        -2,
+        -25,
+        9,
+        21,
+        -2,
+        29,
+        5,
+        7,
+        -2,
+        6
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "20308": {
+      "medicao": {
+        "ganhos": 187,
+        "perdas": 188
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 199
+    },
+    "21308": {
+      "medicao": {
+        "vagas_alteradas": 37970,
+        "acertos_inseridos": 3866,
+        "acertos_expulsos": 3731
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 199
+    },
+    "22308": {
+      "medicao": [
+        27,
+        3,
+        4,
+        16,
+        -4,
+        10,
+        28,
+        0,
+        3,
+        28,
+        5,
+        26,
+        -19,
+        -1,
+        9
+      ],
+      "fechamentos": 198,
+      "fechamentos_controle": 199
+    },
+    "120308": {
+      "medicao": {
+        "ganhos": 92,
+        "perdas": 113
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 219
+    },
+    "121308": {
+      "medicao": {
+        "vagas_alteradas": 10224,
+        "acertos_inseridos": 1047,
+        "acertos_expulsos": 1070
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 219
+    },
+    "122308": {
+      "medicao": [
+        -9,
+        2,
+        -23,
+        28,
+        -1,
+        -6,
+        5,
+        -17,
+        1,
+        -1,
+        1,
+        13,
+        -13,
+        1,
+        -4
+      ],
+      "fechamentos": 198,
+      "fechamentos_controle": 219
+    },
+    "270308": {
+      "medicao": {
+        "ganhos": 17,
+        "perdas": 31
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 212
+    },
+    "271308": {
+      "medicao": {
+        "vagas_alteradas": 2523,
+        "acertos_inseridos": 245,
+        "acertos_expulsos": 277
+      },
+      "fechamentos": 198,
+      "fechamentos_controle": 212
+    },
+    "272308": {
+      "medicao": [
+        -4,
+        -12,
+        7,
+        8,
+        -1,
+        7,
+        -7,
+        -4,
+        -12,
+        5,
+        -6,
+        5,
+        -12,
+        -2,
+        -4
+      ],
+      "fechamentos": 198,
+      "fechamentos_controle": 212
+    },
+    "20501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "21501": {
+      "medicao": {
+        "vagas_alteradas": 15369,
+        "acertos_inseridos": 1587,
+        "acertos_expulsos": 1578
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "22501": {
+      "medicao": [
+        5,
+        13,
+        -16,
+        -4,
+        -5,
+        1,
+        -6,
+        -21,
+        20,
+        19,
+        7,
+        -1,
+        -6,
+        4,
+        -1
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "120501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "121501": {
+      "medicao": {
+        "vagas_alteradas": 16989,
+        "acertos_inseridos": 1744,
+        "acertos_expulsos": 1757
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "122501": {
+      "medicao": [
+        -5,
+        1,
+        -16,
+        -5,
+        4,
+        14,
+        -2,
+        -19,
+        19,
+        4,
+        -2,
+        -4,
+        -30,
+        22,
+        6
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "270501": {
+      "medicao": {
+        "ganhos": 0,
+        "perdas": 0
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "271501": {
+      "medicao": {
+        "vagas_alteradas": 1616,
+        "acertos_inseridos": 173,
+        "acertos_expulsos": 157
+      },
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "272501": {
+      "medicao": [
+        -3,
+        6,
+        8,
+        4,
+        1,
+        4,
+        0,
+        -3,
+        8,
+        -1,
+        -4,
+        0,
+        -2,
+        1,
+        -3
+      ],
+      "fechamentos": 0,
+      "fechamentos_controle": 0
+    },
+    "20503": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 4
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 4
+    },
+    "21503": {
+      "medicao": {
+        "vagas_alteradas": 37932,
+        "acertos_inseridos": 3774,
+        "acertos_expulsos": 3769
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 4
+    },
+    "22503": {
+      "medicao": [
+        -22,
+        -25,
+        14,
+        22,
+        6,
+        -10,
+        -5,
+        -12,
+        15,
+        -21,
+        2,
+        5,
+        -4,
+        52,
+        -12
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 4
+    },
+    "120503": {
+      "medicao": {
+        "ganhos": 2,
+        "perdas": 3
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "121503": {
+      "medicao": {
+        "vagas_alteradas": 47542,
+        "acertos_inseridos": 4695,
+        "acertos_expulsos": 4820
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "122503": {
+      "medicao": [
+        -33,
+        -21,
+        17,
+        19,
+        -1,
+        3,
+        -7,
+        -21,
+        -17,
+        -40,
+        -29,
+        -3,
+        8,
+        14,
+        -14
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 3
+    },
+    "270503": {
+      "medicao": {
+        "ganhos": 1,
+        "perdas": 0
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "271503": {
+      "medicao": {
+        "vagas_alteradas": 969,
+        "acertos_inseridos": 96,
+        "acertos_expulsos": 104
+      },
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "272503": {
+      "medicao": [
+        1,
+        -3,
+        0,
+        5,
+        -3,
+        -2,
+        -2,
+        -2,
+        -2,
+        -4,
+        1,
+        -5,
+        6,
+        1,
+        1
+      ],
+      "fechamentos": 2,
+      "fechamentos_controle": 1
+    },
+    "20508": {
+      "medicao": {
+        "ganhos": 204,
+        "perdas": 213
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 225
+    },
+    "21508": {
+      "medicao": {
+        "vagas_alteradas": 37902,
+        "acertos_inseridos": 3824,
+        "acertos_expulsos": 3792
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 225
+    },
+    "22508": {
+      "medicao": [
+        30,
+        -12,
+        -10,
+        -1,
+        -12,
+        -4,
+        2,
+        -5,
+        13,
+        -3,
+        -7,
+        20,
+        14,
+        -10,
+        17
+      ],
+      "fechamentos": 216,
+      "fechamentos_controle": 225
+    },
+    "120508": {
+      "medicao": {
+        "ganhos": 110,
+        "perdas": 113
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 219
+    },
+    "121508": {
+      "medicao": {
+        "vagas_alteradas": 10592,
+        "acertos_inseridos": 1128,
+        "acertos_expulsos": 1110
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 219
+    },
+    "122508": {
+      "medicao": [
+        2,
+        10,
+        -21,
+        23,
+        5,
+        -16,
+        15,
+        -13,
+        14,
+        -5,
+        -1,
+        6,
+        -2,
+        1,
+        0
+      ],
+      "fechamentos": 216,
+      "fechamentos_controle": 219
+    },
+    "270508": {
+      "medicao": {
+        "ganhos": 14,
+        "perdas": 10
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 212
+    },
+    "271508": {
+      "medicao": {
+        "vagas_alteradas": 1231,
+        "acertos_inseridos": 130,
+        "acertos_expulsos": 121
+      },
+      "fechamentos": 216,
+      "fechamentos_controle": 212
+    },
+    "272508": {
+      "medicao": [
+        7,
+        -4,
+        9,
+        3,
+        5,
+        -3,
+        3,
+        0,
+        1,
+        1,
+        -8,
+        -2,
+        -1,
+        -2,
+        0
+      ],
+      "fechamentos": 216,
+      "fechamentos_controle": 212
+    }
+  },
+  "limites": "Bancada externa ao núcleo. Os grupos de origem são históricos. As variantes que exigem proveniência, versões ou séries adicionais seguem pendentes."
+}

@@ -15,3 +15,7 @@ python ferramentas/mcr_sexta_dezena.py SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORI
 O primeiro comando de análise cruza frequência recente e transições entre sorteios anteriores, com grupos de 6, 20, 36 e 40. A base empacotada inclui o [concurso 3097 da Caixa](https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena/3097). O segundo comando reproduz a auditoria de cobertura com os grupos históricos gravados até o concurso 3094.
 
 Rotinas legadas e geradores do painel em `APP_V3` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
+
+## Fila de ideias do projeto Mega
+
+Execute `rodar_ideias_mega.bat` no Windows após instalar NumPy. O comando cria a fila SQLite local de 500 mil IDs, executa as combinações implementadas e grava os resultados por ID. Execute novamente após atualizar as rotinas ou os dados. IDs sem resultado aguardam implementação. `python ferramentas/listar_ideias_mrc.py MRC_500000_IDEIAS.txt` gera o texto correspondente aos IDs.
