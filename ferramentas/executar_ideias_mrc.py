@@ -57,11 +57,14 @@ def main():
                     low, high = np.quantile(past, [.05, .95], axis=0)
                     score[t] = np.clip(raw[t], low, high)
             transformed[treatment] = score
-        for treatment, application, control in product(transformed, (0, 2, 7), (0, 2, 5)):
+        for treatment, application, control in product(transformed, (0, 2, 7), (0, 2, 5, 4)):
             size = {0: 6, 2: 20, 7: 40}[application]
             score = transformed[treatment]
-            random_score = rng.random(score.shape)
-            reference = {0: random_score, 2: freq, 5: raw}[control]
+            # O controle restrito sorteia apenas as vagas que a receita pode
+            # alterar. Na extensão, são quatro dezenas fora do grupo base.
+            random_score = (np.random.default_rng(3097 + application).random(score.shape)
+                            if control == 4 else rng.random(score.shape))
+            reference = {0: random_score, 2: freq, 4: random_score, 5: raw}[control]
 
             def group(values, extend):
                 if extend:

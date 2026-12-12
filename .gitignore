@@ -1,3 +1,5 @@
 __pycache__/
 MEGA_REAL/fila_ideias.sqlite*
+MEGA_REAL/fila_ideias.log
+MEGA_REAL/EXECUCAO_IDEIAS_LOCAL.json
 MRC_500000_IDEIAS.txt
