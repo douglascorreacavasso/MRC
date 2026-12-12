@@ -18,4 +18,6 @@ Rotinas legadas e geradores do painel em `APP_V3` ainda têm dependências e cam
 
 ## Fila de ideias do projeto Mega
 
+A estratégia permanente de perfis e seu contrato para outros projetos estão em [Perfis recorrentes](MCR_V4/PERFIS_RECORRENTES.md). O orquestrador local é `python ferramentas/mrc_duas_levas.py`.
+
 Execute `rodar_ideias_mega.bat` no Windows após instalar NumPy. O comando cria a fila SQLite local de 500 mil IDs, executa as combinações implementadas e grava os resultados por ID. Execute novamente após atualizar as rotinas ou os dados. IDs sem resultado aguardam implementação. `python ferramentas/listar_ideias_mrc.py MRC_500000_IDEIAS.txt` gera o texto correspondente aos IDs.

@@ -2,10 +2,14 @@
 import argparse
 import json
 import sqlite3
+import sys
 from itertools import product
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from MCR_V4.perfis_recorrentes import auditar_recorrencia
 
 
 def main():
@@ -38,6 +42,10 @@ def main():
     tie = (np.arange(60) - ids[:, None]) % 60
     blocks = [ids // 200 == b for b in sorted(set(ids[240:] // 200))]
     valid = i >= 240
+    apoio = coverage.sum(axis=1)
+    variacao = (coverage[:, 0] != coverage[:, 1]).sum(axis=1)
+    perfis = [(int(v > 2), int((a == 5).sum() >= 32))
+              for v, a in zip(variacao[valid], apoio[valid])]
     rng = np.random.default_rng(3097)
     for stress in (0, 1, 4):
         fontes = coverage[:, :-1] if stress == 0 else coverage
@@ -84,7 +92,7 @@ def main():
                                 * 10) * 10 + application))
                 for metric in (0, 1, 2)
             }
-            if all(idea in reports for idea in ids_receita.values()):
+            if all(idea in reports and "perfis" in reports[idea] for idea in ids_receita.values()):
                 continue
 
             def group(values, extend):
@@ -102,6 +110,7 @@ def main():
             inserted = int((chosen & ~comparison & truth)[valid].sum())
             expelled = int((comparison & ~chosen & truth)[valid].sum())
             novos = {}
+            perfil = auditar_recorrencia(perfis, close[valid], ref_close[valid])
             for metric, result in {
                 0: {"ganhos": int((valid & close & ~ref_close).sum()),
                     "perdas": int((valid & ~close & ref_close).sum())},
@@ -112,10 +121,15 @@ def main():
                 idea = ids_receita[metric]
                 if idea not in reports:
                     novos[idea] = {"medicao": result, "fechamentos": int(close[valid].sum()),
-                                   "fechamentos_controle": int(ref_close[valid].sum())}
+                                   "fechamentos_controle": int(ref_close[valid].sum()),
+                                   "perfis": perfil}
+                elif "perfis" not in reports[idea]:
+                    novos[idea] = {**reports[idea], "perfis": perfil,
+                                   "perfis_recalculados": True}
             if db is not None:
                 with db:
-                    db.executemany("UPDATE ideias SET resultado = ? WHERE id = ? AND resultado IS NULL",
+                    db.executemany("UPDATE ideias SET resultado = ? WHERE id = ? AND "
+                                   "(resultado IS NULL OR json_type(resultado, '$.perfis') IS NULL)",
                                    ((json.dumps(result, ensure_ascii=False), int(idea))
                                     for idea, result in novos.items()))
             reports.update(novos)
