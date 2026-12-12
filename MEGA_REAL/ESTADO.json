@@ -1,0 +1,32 @@
+{
+ "inicio": "2026-11-20 00:53:17",
+ "total": 22,
+ "prontas": [
+  "real",
+  "real_embaralhado",
+  "sim_01",
+  "sim_02",
+  "sim_03",
+  "sim_04",
+  "sim_05",
+  "sim_06",
+  "sim_07",
+  "sim_08",
+  "sim_09",
+  "sim_10",
+  "sim_11",
+  "sim_12",
+  "sim_13",
+  "sim_14",
+  "sim_15",
+  "sim_16",
+  "sim_17",
+  "sim_18",
+  "sim_19",
+  "sim_20"
+ ],
+ "erros": [],
+ "rodando": null,
+ "desde": "01:42:39",
+ "fim": "2026-11-20 01:44:58"
+}

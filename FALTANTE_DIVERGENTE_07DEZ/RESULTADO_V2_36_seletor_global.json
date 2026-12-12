@@ -1,0 +1,263 @@
+{
+ "grupo": "36_seletor_global",
+ "casos": 575,
+ "validacao": 154,
+ "holdout": 2,
+ "acaso": {
+  "top1": 6.416666666666667,
+  "top3": 19.25,
+  "top5": 32.083333333333336,
+  "posto_medio": 12.5
+ },
+ "real": {
+  "votos": {
+   "n": 154,
+   "top1": 6,
+   "top3": 16,
+   "top5": 27,
+   "posto_medio": 12.857142857142858,
+   "z_top3": -0.7918883750351244,
+   "z_posto": -0.6402639207379711
+  },
+  "bayes": {
+   "n": 154,
+   "top1": 7,
+   "top3": 12,
+   "top5": 25,
+   "posto_medio": 13.077922077922079,
+   "z_top3": -1.7665202212322006,
+   "z_posto": -1.0360634353759894
+  },
+  "ridge_tecnicas": {
+   "n": 154,
+   "top1": 7,
+   "top3": 19,
+   "top5": 28,
+   "posto_medio": 12.558441558441558,
+   "z_top3": -0.06091449038731726,
+   "z_posto": -0.10477045975712174
+  },
+  "ridge_classes": {
+   "n": 154,
+   "top1": 6,
+   "top3": 11,
+   "top5": 23,
+   "posto_medio": 13.61038961038961,
+   "z_top3": -2.0101781827814698,
+   "z_posto": -1.9906387353853257
+  },
+  "ridge_sorteios": {
+   "n": 154,
+   "top1": 8,
+   "top3": 16,
+   "top5": 24,
+   "posto_medio": 12.487012987012987,
+   "z_top3": -0.7918883750351244,
+   "z_posto": 0.023282324390471853
+  },
+  "ridge_tudo": {
+   "n": 154,
+   "top1": 6,
+   "top3": 19,
+   "top5": 29,
+   "posto_medio": 13.285714285714286,
+   "z_top3": -0.06091449038731726,
+   "z_posto": -1.4085806256235358
+  },
+  "eco_faltante": {
+   "n": 154,
+   "top1": 7,
+   "top3": 16,
+   "top5": 27,
+   "posto_medio": 12.383116883116884,
+   "z_top3": -0.7918883750351244,
+   "z_posto": 0.20954091951424347
+  },
+  "comite": {
+   "n": 154,
+   "top1": 7,
+   "top3": 21,
+   "top5": 30,
+   "posto_medio": 13.14935064935065,
+   "z_top3": 0.4264014327112209,
+   "z_posto": -1.164116219523583
+  },
+  "seletor_adaptativo": {
+   "n": 154,
+   "top1": 6,
+   "top3": 12,
+   "top5": 20,
+   "posto_medio": 12.967532467532468,
+   "z_top3": -1.7665202212322006,
+   "z_posto": -0.8381636780569802
+  },
+  "seletor_regime": {
+   "n": 154,
+   "top1": 9,
+   "top3": 17,
+   "top5": 26,
+   "posto_medio": 13.272727272727273,
+   "z_top3": -0.5482304134858554,
+   "z_posto": -1.385298301233064
+  }
+ },
+ "holdout_casos": [
+  {
+   "concurso": 3092,
+   "faltou": 39,
+   "postos": {
+    "votos": 16,
+    "bayes": 10,
+    "ridge_tecnicas": 7,
+    "ridge_classes": 19,
+    "ridge_sorteios": 14,
+    "ridge_tudo": 9,
+    "eco_faltante": 8
+   },
+   "top3": {
+    "votos": [
+     5,
+     34,
+     17
+    ],
+    "bayes": [
+     5,
+     34,
+     13
+    ],
+    "ridge_tecnicas": [
+     5,
+     13,
+     34
+    ],
+    "ridge_classes": [
+     35,
+     47,
+     5
+    ],
+    "ridge_sorteios": [
+     34,
+     38,
+     53
+    ],
+    "ridge_tudo": [
+     34,
+     5,
+     35
+    ],
+    "eco_faltante": [
+     38,
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "concurso": 3094,
+   "faltou": 17,
+   "postos": {
+    "votos": 1,
+    "bayes": 1,
+    "ridge_tecnicas": 8,
+    "ridge_classes": 15,
+    "ridge_sorteios": 6,
+    "ridge_tudo": 15,
+    "eco_faltante": 4
+   },
+   "top3": {
+    "votos": [
+     17,
+     29,
+     31
+    ],
+    "bayes": [
+     17,
+     23,
+     41
+    ],
+    "ridge_tecnicas": [
+     23,
+     5,
+     34
+    ],
+    "ridge_classes": [
+     47,
+     23,
+     5
+    ],
+    "ridge_sorteios": [
+     46,
+     34,
+     38
+    ],
+    "ridge_tudo": [
+     34,
+     23,
+     5
+    ],
+    "eco_faltante": [
+     38,
+     5,
+     12
+    ]
+   }
+  }
+ ],
+ "nulos_n": 200,
+ "max_entre_metodos": {
+  "z_top3": {
+   "real": 0.4264014327112209,
+   "acaso_media": 1.3705760337146384,
+   "acaso_p95": 2.6193230866546426,
+   "p": 0.9502487562189055
+  },
+  "z_posto": {
+   "real": 0.20954091951424347,
+   "acaso_media": 1.215686568048477,
+   "acaso_p95": 2.3870203081331054,
+   "p": 0.9402985074626866
+  }
+ },
+ "por_metodo_p": {
+  "votos": {
+   "z_top3": 0.7960199004975125,
+   "z_posto": 0.7213930348258707
+  },
+  "bayes": {
+   "z_top3": 0.9502487562189055,
+   "z_posto": 0.8706467661691543
+  },
+  "ridge_tecnicas": {
+   "z_top3": 0.48258706467661694,
+   "z_posto": 0.4975124378109453
+  },
+  "ridge_classes": {
+   "z_top3": 0.9800995024875622,
+   "z_posto": 0.9800995024875622
+  },
+  "ridge_sorteios": {
+   "z_top3": 0.8308457711442786,
+   "z_posto": 0.4577114427860697
+  },
+  "ridge_tudo": {
+   "z_top3": 0.5223880597014925,
+   "z_posto": 0.9303482587064676
+  },
+  "eco_faltante": {
+   "z_top3": 0.7960199004975125,
+   "z_posto": 0.4427860696517413
+  },
+  "comite": {
+   "z_top3": 0.34328358208955223,
+   "z_posto": 0.8855721393034826
+  },
+  "seletor_adaptativo": {
+   "z_top3": 0.9751243781094527,
+   "z_posto": 0.7960199004975125
+  },
+  "seletor_regime": {
+   "z_top3": 0.7213930348258707,
+   "z_posto": 0.9253731343283582
+  }
+ }
+}

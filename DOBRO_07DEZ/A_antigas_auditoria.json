@@ -1,0 +1,21 @@
+{
+ "stat": {
+  "total": 100000,
+  "sem_dezena": 34194,
+  "agregador_sem_equivalente": 5843,
+  "feature_sem_equivalente": 22000,
+  "executadas": 37963
+ },
+ "por_feature": {
+  "freq_dezena": 10807,
+  "atraso_dezena": 11000,
+  "tempo_desde_ultimo": 10999,
+  "coocorrencia": 11000,
+  "coocorrencia_condicional": 11000,
+  "eco_lag": 11000,
+  "soma": 11000,
+  "soma_digitos": 11000,
+  "amplitude": 10999,
+  "saltos": 1195
+ }
+}

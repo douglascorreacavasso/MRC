@@ -1,0 +1,814 @@
+{
+ "sol": {
+  "hipoteses": 600,
+  "formulas": 590,
+  "conjuntos": 10,
+  "concursos": 3094,
+  "maximo": {
+   "z": 3.44,
+   "nulo_media": 3.24,
+   "nulo_p95": 3.8,
+   "chance": 0.254
+  },
+  "andada_positiva": {
+   "z": -0.63,
+   "janelas": 129,
+   "nulo_media": -0.11,
+   "nulo_dp": 1.04,
+   "chance": 0.697,
+   "acertos": 97,
+   "esperado": 103.1
+  },
+  "andada_com_sentido_z": 0.68,
+  "ultimos_10": {
+   "regra": "N_dez1×anc_sol",
+   "z_no_passado": 2.76,
+   "concursos": [
+    3085,
+    3086,
+    3087,
+    3088,
+    3089,
+    3090,
+    3091,
+    3092,
+    3093,
+    3094
+   ],
+   "acertos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "esperado": 1.0,
+   "z": -1.05
+  },
+  "top": [
+   {
+    "nome": "T_idx×T_dsum",
+    "z_total": -3.44,
+    "z_treino": -2.43,
+    "z_teste": -2.45,
+    "media": 0.0814,
+    "esperado": 0.1
+   },
+   {
+    "nome": "P_gr1×anc_mc",
+    "z_total": -3.44,
+    "z_treino": -2.43,
+    "z_teste": -2.45,
+    "media": 0.0633,
+    "esperado": 0.0799
+   },
+   {
+    "nome": "T_gr1+anc_mc",
+    "z_total": -3.14,
+    "z_treino": -2.27,
+    "z_teste": -2.18,
+    "media": 0.0831,
+    "esperado": 0.1
+   },
+   {
+    "nome": "P_dsum×anc_mc",
+    "z_total": -3.04,
+    "z_treino": -2.34,
+    "z_teste": -1.94,
+    "media": 0.0653,
+    "esperado": 0.0799
+   },
+   {
+    "nome": "P_reg+P_dsum",
+    "z_total": 2.8,
+    "z_treino": 2.23,
+    "z_teste": 1.69,
+    "media": 0.0934,
+    "esperado": 0.0799
+   },
+   {
+    "nome": "N_dez1×anc_sol",
+    "z_total": 2.68,
+    "z_treino": 1.36,
+    "z_teste": 2.51,
+    "media": 0.086,
+    "esperado": 0.0736
+   },
+   {
+    "nome": "T_reg+T_gr1",
+    "z_total": 2.67,
+    "z_treino": 1.42,
+    "z_teste": 2.45,
+    "media": 0.1144,
+    "esperado": 0.1
+   },
+   {
+    "nome": "N_gr1×anc_asc",
+    "z_total": -2.49,
+    "z_treino": -1.92,
+    "z_teste": -1.58,
+    "media": 0.0621,
+    "esperado": 0.0736
+   },
+   {
+    "nome": "P_reg+N_dsum",
+    "z_total": -2.49,
+    "z_treino": -2.48,
+    "z_teste": -0.95,
+    "media": 0.0621,
+    "esperado": 0.0736
+   },
+   {
+    "nome": "N_idx×anc_mc",
+    "z_total": -2.42,
+    "z_treino": -1.8,
+    "z_teste": -1.62,
+    "media": 0.0869,
+    "esperado": 0.1
+   },
+   {
+    "nome": "|T_idx−N_gr1|",
+    "z_total": -2.36,
+    "z_treino": -2.07,
+    "z_teste": -1.22,
+    "media": 0.0595,
+    "esperado": 0.0701
+   },
+   {
+    "nome": "N_gr1",
+    "z_total": -2.35,
+    "z_treino": -1.36,
+    "z_teste": -2.0,
+    "media": 0.0627,
+    "esperado": 0.0736
+   }
+  ],
+  "conjuntos_diretos": [
+   {
+    "nome": "T_dezenas",
+    "z_total": 1.62,
+    "z_teste": 0.7,
+    "media": 0.2909,
+    "esperado": 0.2766
+   },
+   {
+    "nome": "T_graus",
+    "z_total": -0.26,
+    "z_teste": 0.14,
+    "media": 0.2327,
+    "esperado": 0.2348
+   },
+   {
+    "nome": "P_dezenas",
+    "z_total": -0.5,
+    "z_teste": -1.07,
+    "media": 0.1897,
+    "esperado": 0.1935
+   },
+   {
+    "nome": "P_graus",
+    "z_total": -1.08,
+    "z_teste": -1.25,
+    "media": 0.1096,
+    "esperado": 0.1158
+   },
+   {
+    "nome": "N_dezenas",
+    "z_total": -0.58,
+    "z_teste": 0.2,
+    "media": 0.1813,
+    "esperado": 0.1856
+   },
+   {
+    "nome": "N_graus",
+    "z_total": -2.16,
+    "z_teste": -1.44,
+    "media": 0.0889,
+    "esperado": 0.1005
+   },
+   {
+    "nome": "PN_dezenas",
+    "z_total": 0.03,
+    "z_teste": -0.07,
+    "media": 0.3478,
+    "esperado": 0.3475
+   },
+   {
+    "nome": "PN_graus",
+    "z_total": -2.24,
+    "z_teste": -1.83,
+    "media": 0.1952,
+    "esperado": 0.2125
+   },
+   {
+    "nome": "TPN_dezenas",
+    "z_total": 0.96,
+    "z_teste": 0.7,
+    "media": 0.5507,
+    "esperado": 0.5392
+   },
+   {
+    "nome": "TPN_graus",
+    "z_total": -1.22,
+    "z_teste": -0.94,
+    "media": 0.4186,
+    "esperado": 0.4318
+   }
+  ],
+  "exemplos": {
+   "2926": {
+    "signo_do_sorteio": "Libra",
+    "positivo": "Gêmeos",
+    "negativo": "Áries",
+    "numeros_P": {
+     "dezenas": [
+      11,
+      15
+     ],
+     "regente": 37,
+     "graus": [
+      1,
+      26
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      1
+     ],
+     "regente": 38,
+     "graus": [
+      1
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [
+      34
+     ],
+     "regente": 30,
+     "graus": [
+      19
+     ]
+    },
+    "sorteadas": [
+     3,
+     4,
+     14,
+     35,
+     45,
+     49
+    ]
+   },
+   "2927": {
+    "signo_do_sorteio": "Libra",
+    "positivo": "Leão",
+    "negativo": "Áries",
+    "numeros_P": {
+     "dezenas": [
+      22
+     ],
+     "regente": 34,
+     "graus": [
+      7
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      1
+     ],
+     "regente": 38,
+     "graus": [
+      1
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [
+      31,
+      34
+     ],
+     "regente": 31,
+     "graus": [
+      2,
+      22
+     ]
+    },
+    "sorteadas": [
+     11,
+     27,
+     34,
+     55,
+     56,
+     58
+    ]
+   },
+   "3094": {
+    "signo_do_sorteio": "Sagitário",
+    "positivo": "Leão",
+    "negativo": "Virgem",
+    "numeros_P": {
+     "dezenas": [
+      25
+     ],
+     "regente": 42,
+     "graus": [
+      27
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      26
+     ],
+     "regente": 40,
+     "graus": [
+      4
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [
+      42
+     ],
+     "regente": 25,
+     "graus": [
+      12
+     ]
+    },
+    "sorteadas": [
+     1,
+     9,
+     17,
+     22,
+     28,
+     53
+    ]
+   },
+   "3095": {
+    "signo_do_sorteio": "Sagitário",
+    "positivo": "Leão",
+    "negativo": "Virgem",
+    "numeros_P": {
+     "dezenas": [
+      25
+     ],
+     "regente": 43,
+     "graus": [
+      27
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      26
+     ],
+     "regente": 41,
+     "graus": [
+      5
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [
+      41,
+      43
+     ],
+     "regente": 25,
+     "graus": [
+      1,
+      15
+     ]
+    },
+    "sorteadas": null
+   }
+  },
+  "congelado_3095": {
+   "regra": "P_reg+P_dsum",
+   "z_no_passado": 2.8,
+   "dezenas": [
+    10
+   ]
+  },
+  "triangulos_mais_comuns": [
+   [
+    "Leão/Capricórnio",
+    92
+   ],
+   [
+    "Gêmeos/Touro",
+    88
+   ],
+   [
+    "Câncer/Gêmeos",
+    87
+   ],
+   [
+    "Áries/Touro",
+    80
+   ],
+   [
+    "Câncer/Aquário",
+    79
+   ]
+  ]
+ },
+ "asc": {
+  "hipoteses": 600,
+  "formulas": 590,
+  "conjuntos": 10,
+  "concursos": 3094,
+  "maximo": {
+   "z": 3.09,
+   "nulo_media": 3.33,
+   "nulo_p95": 4.16,
+   "chance": 0.716
+  },
+  "andada_positiva": {
+   "z": 1.48,
+   "janelas": 129,
+   "nulo_media": 0.02,
+   "nulo_dp": 1.01,
+   "chance": 0.085,
+   "acertos": 142,
+   "esperado": 126.2
+  },
+  "andada_com_sentido_z": 0.57,
+  "ultimos_10": {
+   "regra": "N_idx",
+   "z_no_passado": 3.04,
+   "concursos": [
+    3085,
+    3086,
+    3087,
+    3088,
+    3089,
+    3090,
+    3091,
+    3092,
+    3093,
+    3094
+   ],
+   "acertos": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "esperado": 1.0,
+   "z": 1.05
+  },
+  "top": [
+   {
+    "nome": "N_idx",
+    "z_total": 3.09,
+    "z_treino": 2.13,
+    "z_teste": 2.27,
+    "media": 0.1167,
+    "esperado": 0.1
+   },
+   {
+    "nome": "P_gr1+anc_lua",
+    "z_total": -2.89,
+    "z_treino": -2.82,
+    "z_teste": -1.15,
+    "media": 0.073,
+    "esperado": 0.0876
+   },
+   {
+    "nome": "|T_idx−N_idx|",
+    "z_total": -2.84,
+    "z_treino": -2.11,
+    "z_teste": -1.9,
+    "media": 0.0847,
+    "esperado": 0.1
+   },
+   {
+    "nome": "T_dsum×N_dsum",
+    "z_total": -2.68,
+    "z_treino": -2.05,
+    "z_teste": -1.74,
+    "media": 0.0226,
+    "esperado": 0.0306
+   },
+   {
+    "nome": "N_idx+anc_asc",
+    "z_total": -2.66,
+    "z_treino": -2.04,
+    "z_teste": -1.71,
+    "media": 0.0856,
+    "esperado": 0.1
+   },
+   {
+    "nome": "|N_idx−anc_mc|",
+    "z_total": 2.5,
+    "z_treino": 2.35,
+    "z_teste": 1.09,
+    "media": 0.1125,
+    "esperado": 0.0991
+   },
+   {
+    "nome": "|T_reg−N_dez1|",
+    "z_total": 2.43,
+    "z_treino": 2.51,
+    "z_teste": 0.83,
+    "media": 0.0714,
+    "esperado": 0.0612
+   },
+   {
+    "nome": "P_reg+N_dez1",
+    "z_total": 2.33,
+    "z_treino": 1.32,
+    "z_teste": 2.03,
+    "media": 0.0827,
+    "esperado": 0.0721
+   },
+   {
+    "nome": "N_idx+anc_mc",
+    "z_total": -2.3,
+    "z_treino": -2.59,
+    "z_teste": -0.51,
+    "media": 0.0876,
+    "esperado": 0.1
+   },
+   {
+    "nome": "|T_reg−P_idx|",
+    "z_total": 2.27,
+    "z_treino": 1.8,
+    "z_teste": 1.38,
+    "media": 0.1105,
+    "esperado": 0.0984
+   },
+   {
+    "nome": "|P_gr1−N_dsum|",
+    "z_total": 2.26,
+    "z_treino": 1.02,
+    "z_teste": 2.26,
+    "media": 0.0721,
+    "esperado": 0.0624
+   },
+   {
+    "nome": "T_idx+P_idx",
+    "z_total": 2.25,
+    "z_treino": -0.23,
+    "z_teste": 3.75,
+    "media": 0.1122,
+    "esperado": 0.1
+   }
+  ],
+  "conjuntos_diretos": [
+   {
+    "nome": "T_dezenas",
+    "z_total": 0.7,
+    "z_teste": 0.99,
+    "media": 0.1522,
+    "esperado": 0.1476
+   },
+   {
+    "nome": "T_graus",
+    "z_total": -0.16,
+    "z_teste": -0.87,
+    "media": 0.0517,
+    "esperado": 0.0523
+   },
+   {
+    "nome": "P_dezenas",
+    "z_total": 1.85,
+    "z_teste": 0.86,
+    "media": 0.2298,
+    "esperado": 0.2153
+   },
+   {
+    "nome": "P_graus",
+    "z_total": -0.66,
+    "z_teste": 0.7,
+    "media": 0.1461,
+    "esperado": 0.1504
+   },
+   {
+    "nome": "N_dezenas",
+    "z_total": -1.47,
+    "z_teste": -2.04,
+    "media": 0.18,
+    "esperado": 0.1909
+   },
+   {
+    "nome": "N_graus",
+    "z_total": -0.96,
+    "z_teste": 1.11,
+    "media": 0.106,
+    "esperado": 0.1114
+   },
+   {
+    "nome": "PN_dezenas",
+    "z_total": 0.3,
+    "z_teste": -0.74,
+    "media": 0.3714,
+    "esperado": 0.3683
+   },
+   {
+    "nome": "PN_graus",
+    "z_total": -1.01,
+    "z_teste": 1.27,
+    "media": 0.2476,
+    "esperado": 0.2561
+   },
+   {
+    "nome": "TPN_dezenas",
+    "z_total": 0.4,
+    "z_teste": -0.21,
+    "media": 0.4706,
+    "esperado": 0.4661
+   },
+   {
+    "nome": "TPN_graus",
+    "z_total": -0.96,
+    "z_teste": 0.82,
+    "media": 0.2957,
+    "esperado": 0.3046
+   }
+  ],
+  "exemplos": {
+   "2926": {
+    "signo_do_sorteio": "Touro",
+    "positivo": "Câncer",
+    "negativo": "Escorpião",
+    "numeros_P": {
+     "dezenas": [
+      19
+     ],
+     "regente": 15,
+     "graus": [
+      24
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      37,
+      38
+     ],
+     "regente": 38,
+     "graus": [
+      8,
+      14
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [],
+     "regente": 30,
+     "graus": []
+    },
+    "sorteadas": [
+     3,
+     4,
+     14,
+     35,
+     45,
+     49
+    ]
+   },
+   "2927": {
+    "signo_do_sorteio": "Touro",
+    "positivo": "Câncer",
+    "negativo": "Escorpião",
+    "numeros_P": {
+     "dezenas": [
+      19
+     ],
+     "regente": 22,
+     "graus": [
+      24
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      37,
+      38
+     ],
+     "regente": 38,
+     "graus": [
+      12,
+      16
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [],
+     "regente": 31,
+     "graus": []
+    },
+    "sorteadas": [
+     11,
+     27,
+     34,
+     55,
+     56,
+     58
+    ]
+   },
+   "3094": {
+    "signo_do_sorteio": "Câncer",
+    "positivo": "Leão",
+    "negativo": "Áries",
+    "numeros_P": {
+     "dezenas": [
+      25
+     ],
+     "regente": 42,
+     "graus": [
+      27
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      1,
+      2
+     ],
+     "regente": 26,
+     "graus": [
+      2,
+      8
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [],
+     "regente": 33,
+     "graus": []
+    },
+    "sorteadas": [
+     1,
+     9,
+     17,
+     22,
+     28,
+     53
+    ]
+   },
+   "3095": {
+    "signo_do_sorteio": "Câncer",
+    "positivo": "Escorpião",
+    "negativo": "Áries",
+    "numeros_P": {
+     "dezenas": [
+      36,
+      39
+     ],
+     "regente": 26,
+     "graus": [
+      2,
+      22
+     ]
+    },
+    "numeros_N": {
+     "dezenas": [
+      1,
+      2
+     ],
+     "regente": 26,
+     "graus": [
+      2,
+      8
+     ]
+    },
+    "numeros_T": {
+     "dezenas": [],
+     "regente": 39,
+     "graus": []
+    },
+    "sorteadas": null
+   }
+  },
+  "congelado_3095": {
+   "regra": "N_idx",
+   "z_no_passado": 3.09,
+   "dezenas": [
+    1
+   ]
+  },
+  "triangulos_mais_comuns": [
+   [
+    "Câncer/Gêmeos",
+    89
+   ],
+   [
+    "Áries/Touro",
+    87
+   ],
+   [
+    "Gêmeos/Touro",
+    85
+   ],
+   [
+    "Escorpião/Áries",
+    78
+   ],
+   [
+    "Touro/Áries",
+    78
+   ]
+  ]
+ }
+}

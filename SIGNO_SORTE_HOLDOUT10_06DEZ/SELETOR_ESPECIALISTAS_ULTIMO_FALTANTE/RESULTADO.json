@@ -1,0 +1,4995 @@
+{
+  "regra": "se pares/trios/negativas/grafo concordarem no top1 acima do limiar, usa associação; senão usa kNN",
+  "validacoes": [
+    {
+      "limiar": 2,
+      "n": 154,
+      "top1": 4,
+      "top3": 24,
+      "top5": 37,
+      "detalhes": [
+        {
+          "concurso": 2299,
+          "missing": 44,
+          "numero": 36,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2300,
+          "missing": 54,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2302,
+          "missing": 44,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 7
+        },
+        {
+          "concurso": 2305,
+          "missing": 16,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 19
+        },
+        {
+          "concurso": 2307,
+          "missing": 16,
+          "numero": 6,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2313,
+          "missing": 49,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2314,
+          "missing": 42,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2316,
+          "missing": 56,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2322,
+          "missing": 2,
+          "numero": 32,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2326,
+          "missing": 36,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2348,
+          "missing": 54,
+          "numero": 49,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 22
+        },
+        {
+          "concurso": 2349,
+          "missing": 32,
+          "numero": 60,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2350,
+          "missing": 45,
+          "numero": 4,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2352,
+          "missing": 17,
+          "numero": 57,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2353,
+          "missing": 48,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 17
+        },
+        {
+          "concurso": 2356,
+          "missing": 10,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2357,
+          "missing": 19,
+          "numero": 27,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2359,
+          "missing": 39,
+          "numero": 26,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2364,
+          "missing": 56,
+          "numero": 30,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2365,
+          "missing": 17,
+          "numero": 51,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2377,
+          "missing": 43,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 16
+        },
+        {
+          "concurso": 2384,
+          "missing": 22,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2385,
+          "missing": 43,
+          "numero": 31,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 2391,
+          "missing": 27,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2394,
+          "missing": 5,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2396,
+          "missing": 39,
+          "numero": 31,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 17
+        },
+        {
+          "concurso": 2399,
+          "missing": 51,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2400,
+          "missing": 21,
+          "numero": 13,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2402,
+          "missing": 60,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 4
+        },
+        {
+          "concurso": 2419,
+          "missing": 43,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2425,
+          "missing": 46,
+          "numero": 47,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 23
+        },
+        {
+          "concurso": 2426,
+          "missing": 57,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 14
+        },
+        {
+          "concurso": 2430,
+          "missing": 56,
+          "numero": 11,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2438,
+          "missing": 4,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2443,
+          "missing": 17,
+          "numero": 2,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2445,
+          "missing": 56,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2446,
+          "missing": 51,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2448,
+          "missing": 35,
+          "numero": 9,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2449,
+          "missing": 20,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2455,
+          "missing": 56,
+          "numero": 9,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2461,
+          "missing": 21,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2470,
+          "missing": 42,
+          "numero": 14,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2480,
+          "missing": 56,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 3
+        },
+        {
+          "concurso": 2489,
+          "missing": 13,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2494,
+          "missing": 22,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2495,
+          "missing": 14,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2498,
+          "missing": 47,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2513,
+          "missing": 19,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 19
+        },
+        {
+          "concurso": 2514,
+          "missing": 52,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2515,
+          "missing": 54,
+          "numero": 7,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2516,
+          "missing": 52,
+          "numero": 43,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 19
+        },
+        {
+          "concurso": 2522,
+          "missing": 25,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2535,
+          "missing": 24,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2543,
+          "missing": 30,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2544,
+          "missing": 55,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2545,
+          "missing": 20,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2547,
+          "missing": 57,
+          "numero": 39,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2549,
+          "missing": 6,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2552,
+          "missing": 33,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2556,
+          "missing": 6,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2557,
+          "missing": 16,
+          "numero": 45,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2558,
+          "missing": 18,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2561,
+          "missing": 22,
+          "numero": 1,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2563,
+          "missing": 14,
+          "numero": 20,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2567,
+          "missing": 60,
+          "numero": 45,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2571,
+          "missing": 18,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2573,
+          "missing": 37,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2579,
+          "missing": 5,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2582,
+          "missing": 17,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2586,
+          "missing": 49,
+          "numero": 33,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2589,
+          "missing": 1,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2591,
+          "missing": 21,
+          "numero": 22,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2599,
+          "missing": 60,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2602,
+          "missing": 46,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        },
+        {
+          "concurso": 2608,
+          "missing": 7,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2621,
+          "missing": 47,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2623,
+          "missing": 20,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2624,
+          "missing": 58,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 11
+        },
+        {
+          "concurso": 2633,
+          "missing": 54,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 2640,
+          "missing": 28,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2642,
+          "missing": 49,
+          "numero": 2,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2643,
+          "missing": 59,
+          "numero": 13,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2664,
+          "missing": 52,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2681,
+          "missing": 42,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2687,
+          "missing": 24,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2696,
+          "missing": 39,
+          "numero": 30,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2712,
+          "missing": 42,
+          "numero": 45,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2715,
+          "missing": 50,
+          "numero": 20,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        },
+        {
+          "concurso": 2720,
+          "missing": 23,
+          "numero": 55,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2724,
+          "missing": 21,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2730,
+          "missing": 7,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2732,
+          "missing": 49,
+          "numero": 48,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2736,
+          "missing": 26,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 2737,
+          "missing": 30,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2739,
+          "missing": 37,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2744,
+          "missing": 38,
+          "numero": 13,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2745,
+          "missing": 7,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2753,
+          "missing": 55,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 16
+        },
+        {
+          "concurso": 2755,
+          "missing": 41,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2756,
+          "missing": 18,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2768,
+          "missing": 12,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2773,
+          "missing": 57,
+          "numero": 43,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2778,
+          "missing": 40,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 10
+        },
+        {
+          "concurso": 2780,
+          "missing": 14,
+          "numero": 15,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2786,
+          "missing": 6,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2787,
+          "missing": 23,
+          "numero": 16,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2810,
+          "missing": 57,
+          "numero": 34,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 2812,
+          "missing": 42,
+          "numero": 43,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2818,
+          "missing": 47,
+          "numero": 20,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2828,
+          "missing": 58,
+          "numero": 33,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 14
+        },
+        {
+          "concurso": 2830,
+          "missing": 28,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2842,
+          "missing": 55,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2845,
+          "missing": 56,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 22
+        },
+        {
+          "concurso": 2846,
+          "missing": 17,
+          "numero": 11,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2847,
+          "missing": 53,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2848,
+          "missing": 5,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2849,
+          "missing": 19,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 1
+        },
+        {
+          "concurso": 2851,
+          "missing": 17,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2852,
+          "missing": 22,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 12
+        },
+        {
+          "concurso": 2855,
+          "missing": 12,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2868,
+          "missing": 22,
+          "numero": 46,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2881,
+          "missing": 39,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2884,
+          "missing": 37,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2895,
+          "missing": 44,
+          "numero": 40,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2904,
+          "missing": 38,
+          "numero": 41,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2905,
+          "missing": 26,
+          "numero": 50,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2908,
+          "missing": 38,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 3
+        },
+        {
+          "concurso": 2910,
+          "missing": 29,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2928,
+          "missing": 29,
+          "numero": 34,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2929,
+          "missing": 7,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2937,
+          "missing": 12,
+          "numero": 4,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 2943,
+          "missing": 8,
+          "numero": 40,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2946,
+          "missing": 49,
+          "numero": 40,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2951,
+          "missing": 45,
+          "numero": 1,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 6
+        },
+        {
+          "concurso": 2957,
+          "missing": 19,
+          "numero": 1,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2964,
+          "missing": 17,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2967,
+          "missing": 6,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2969,
+          "missing": 5,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2971,
+          "missing": 39,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2972,
+          "missing": 49,
+          "numero": 4,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 2973,
+          "missing": 46,
+          "numero": 46,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2977,
+          "missing": 38,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2984,
+          "missing": 42,
+          "numero": 29,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2986,
+          "missing": 1,
+          "numero": 60,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 3014,
+          "missing": 35,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 3015,
+          "missing": 58,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 3027,
+          "missing": 24,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 13
+        },
+        {
+          "concurso": 3035,
+          "missing": 56,
+          "numero": 32,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 3037,
+          "missing": 54,
+          "numero": 12,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 3048,
+          "missing": 44,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 19
+        },
+        {
+          "concurso": 3062,
+          "missing": 38,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 3063,
+          "missing": 35,
+          "numero": 30,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 3066,
+          "missing": 4,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 3072,
+          "missing": 40,
+          "numero": 11,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "limiar": 3,
+      "n": 154,
+      "top1": 6,
+      "top3": 25,
+      "top5": 40,
+      "detalhes": [
+        {
+          "concurso": 2299,
+          "missing": 44,
+          "numero": 36,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2300,
+          "missing": 54,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2302,
+          "missing": 44,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 7
+        },
+        {
+          "concurso": 2305,
+          "missing": 16,
+          "numero": 25,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2307,
+          "missing": 16,
+          "numero": 13,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2313,
+          "missing": 49,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2314,
+          "missing": 42,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2316,
+          "missing": 56,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2322,
+          "missing": 2,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2326,
+          "missing": 36,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2348,
+          "missing": 54,
+          "numero": 49,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 22
+        },
+        {
+          "concurso": 2349,
+          "missing": 32,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2350,
+          "missing": 45,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2352,
+          "missing": 17,
+          "numero": 57,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2353,
+          "missing": 48,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 17
+        },
+        {
+          "concurso": 2356,
+          "missing": 10,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2357,
+          "missing": 19,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2359,
+          "missing": 39,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2364,
+          "missing": 56,
+          "numero": 46,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2365,
+          "missing": 17,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2377,
+          "missing": 43,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 16
+        },
+        {
+          "concurso": 2384,
+          "missing": 22,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2385,
+          "missing": 43,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2391,
+          "missing": 27,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2394,
+          "missing": 5,
+          "numero": 18,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2396,
+          "missing": 39,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2399,
+          "missing": 51,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2400,
+          "missing": 21,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2402,
+          "missing": 60,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 4
+        },
+        {
+          "concurso": 2419,
+          "missing": 43,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2425,
+          "missing": 46,
+          "numero": 47,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 23
+        },
+        {
+          "concurso": 2426,
+          "missing": 57,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2430,
+          "missing": 56,
+          "numero": 11,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2438,
+          "missing": 4,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2443,
+          "missing": 17,
+          "numero": 2,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2445,
+          "missing": 56,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2446,
+          "missing": 51,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2448,
+          "missing": 35,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2449,
+          "missing": 20,
+          "numero": 47,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2455,
+          "missing": 56,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2461,
+          "missing": 21,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2470,
+          "missing": 42,
+          "numero": 14,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2480,
+          "missing": 56,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 3
+        },
+        {
+          "concurso": 2489,
+          "missing": 13,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2494,
+          "missing": 22,
+          "numero": 16,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2495,
+          "missing": 14,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2498,
+          "missing": 47,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2513,
+          "missing": 19,
+          "numero": 16,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2514,
+          "missing": 52,
+          "numero": 27,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2515,
+          "missing": 54,
+          "numero": 7,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2516,
+          "missing": 52,
+          "numero": 60,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2522,
+          "missing": 25,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2535,
+          "missing": 24,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2543,
+          "missing": 30,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2544,
+          "missing": 55,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2545,
+          "missing": 20,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2547,
+          "missing": 57,
+          "numero": 21,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2549,
+          "missing": 6,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2552,
+          "missing": 33,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2556,
+          "missing": 6,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2557,
+          "missing": 16,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2558,
+          "missing": 18,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2561,
+          "missing": 22,
+          "numero": 1,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 11
+        },
+        {
+          "concurso": 2563,
+          "missing": 14,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2567,
+          "missing": 60,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2571,
+          "missing": 18,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2573,
+          "missing": 37,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2579,
+          "missing": 5,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2582,
+          "missing": 17,
+          "numero": 46,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 2586,
+          "missing": 49,
+          "numero": 7,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2589,
+          "missing": 1,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2591,
+          "missing": 21,
+          "numero": 22,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2599,
+          "missing": 60,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2602,
+          "missing": 46,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        },
+        {
+          "concurso": 2608,
+          "missing": 7,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 2621,
+          "missing": 47,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2623,
+          "missing": 20,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2624,
+          "missing": 58,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 11
+        },
+        {
+          "concurso": 2633,
+          "missing": 54,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2640,
+          "missing": 28,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2642,
+          "missing": 49,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2643,
+          "missing": 59,
+          "numero": 13,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2664,
+          "missing": 52,
+          "numero": 51,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2681,
+          "missing": 42,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2687,
+          "missing": 24,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2696,
+          "missing": 39,
+          "numero": 30,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2712,
+          "missing": 42,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 2715,
+          "missing": 50,
+          "numero": 20,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        },
+        {
+          "concurso": 2720,
+          "missing": 23,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 2724,
+          "missing": 21,
+          "numero": 7,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2730,
+          "missing": 7,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2732,
+          "missing": 49,
+          "numero": 48,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2736,
+          "missing": 26,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 2737,
+          "missing": 30,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2739,
+          "missing": 37,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2744,
+          "missing": 38,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2745,
+          "missing": 7,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2753,
+          "missing": 55,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 16
+        },
+        {
+          "concurso": 2755,
+          "missing": 41,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2756,
+          "missing": 18,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2768,
+          "missing": 12,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2773,
+          "missing": 57,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2778,
+          "missing": 40,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 10
+        },
+        {
+          "concurso": 2780,
+          "missing": 14,
+          "numero": 15,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2786,
+          "missing": 6,
+          "numero": 26,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2787,
+          "missing": 23,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2810,
+          "missing": 57,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 2812,
+          "missing": 42,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2818,
+          "missing": 47,
+          "numero": 20,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2828,
+          "missing": 58,
+          "numero": 33,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 14
+        },
+        {
+          "concurso": 2830,
+          "missing": 28,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2842,
+          "missing": 55,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 6
+        },
+        {
+          "concurso": 2845,
+          "missing": 56,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 22
+        },
+        {
+          "concurso": 2846,
+          "missing": 17,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2847,
+          "missing": 53,
+          "numero": 9,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 19
+        },
+        {
+          "concurso": 2848,
+          "missing": 5,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2849,
+          "missing": 19,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 1
+        },
+        {
+          "concurso": 2851,
+          "missing": 17,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2852,
+          "missing": 22,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 12
+        },
+        {
+          "concurso": 2855,
+          "missing": 12,
+          "numero": 29,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2868,
+          "missing": 22,
+          "numero": 46,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2881,
+          "missing": 39,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2884,
+          "missing": 37,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2895,
+          "missing": 44,
+          "numero": 40,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2904,
+          "missing": 38,
+          "numero": 41,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2905,
+          "missing": 26,
+          "numero": 41,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2908,
+          "missing": 38,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 3
+        },
+        {
+          "concurso": 2910,
+          "missing": 29,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2928,
+          "missing": 29,
+          "numero": 42,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2929,
+          "missing": 7,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2937,
+          "missing": 12,
+          "numero": 30,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2943,
+          "missing": 8,
+          "numero": 23,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2946,
+          "missing": 49,
+          "numero": 40,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 8
+        },
+        {
+          "concurso": 2951,
+          "missing": 45,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2957,
+          "missing": 19,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2964,
+          "missing": 17,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2967,
+          "missing": 6,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2969,
+          "missing": 5,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 14
+        },
+        {
+          "concurso": 2971,
+          "missing": 39,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2972,
+          "missing": 49,
+          "numero": 17,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2973,
+          "missing": 46,
+          "numero": 2,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2977,
+          "missing": 38,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 6
+        },
+        {
+          "concurso": 2984,
+          "missing": 42,
+          "numero": 29,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2986,
+          "missing": 1,
+          "numero": 60,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 3014,
+          "missing": 35,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 3015,
+          "missing": 58,
+          "numero": 13,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 3027,
+          "missing": 24,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 13
+        },
+        {
+          "concurso": 3035,
+          "missing": 56,
+          "numero": 32,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 3037,
+          "missing": 54,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 3048,
+          "missing": 44,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 19
+        },
+        {
+          "concurso": 3062,
+          "missing": 38,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 3063,
+          "missing": 35,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 3066,
+          "missing": 4,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 3072,
+          "missing": 40,
+          "numero": 11,
+          "familia": "associacao",
+          "concordancia": 3,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "limiar": 4,
+      "n": 154,
+      "top1": 8,
+      "top3": 24,
+      "top5": 42,
+      "detalhes": [
+        {
+          "concurso": 2299,
+          "missing": 44,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2300,
+          "missing": 54,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2302,
+          "missing": 44,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 7
+        },
+        {
+          "concurso": 2305,
+          "missing": 16,
+          "numero": 25,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2307,
+          "missing": 16,
+          "numero": 13,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2313,
+          "missing": 49,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2314,
+          "missing": 42,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2316,
+          "missing": 56,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2322,
+          "missing": 2,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2326,
+          "missing": 36,
+          "numero": 41,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2348,
+          "missing": 54,
+          "numero": 46,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2349,
+          "missing": 32,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2350,
+          "missing": 45,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2352,
+          "missing": 17,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2353,
+          "missing": 48,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 17
+        },
+        {
+          "concurso": 2356,
+          "missing": 10,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 19
+        },
+        {
+          "concurso": 2357,
+          "missing": 19,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2359,
+          "missing": 39,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2364,
+          "missing": 56,
+          "numero": 46,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2365,
+          "missing": 17,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2377,
+          "missing": 43,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 16
+        },
+        {
+          "concurso": 2384,
+          "missing": 22,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2385,
+          "missing": 43,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2391,
+          "missing": 27,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2394,
+          "missing": 5,
+          "numero": 18,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2396,
+          "missing": 39,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2399,
+          "missing": 51,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2400,
+          "missing": 21,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2402,
+          "missing": 60,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2419,
+          "missing": 43,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2425,
+          "missing": 46,
+          "numero": 47,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 23
+        },
+        {
+          "concurso": 2426,
+          "missing": 57,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2430,
+          "missing": 56,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2438,
+          "missing": 4,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2443,
+          "missing": 17,
+          "numero": 45,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2445,
+          "missing": 56,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 1
+        },
+        {
+          "concurso": 2446,
+          "missing": 51,
+          "numero": 34,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 3
+        },
+        {
+          "concurso": 2448,
+          "missing": 35,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2449,
+          "missing": 20,
+          "numero": 47,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2455,
+          "missing": 56,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 9
+        },
+        {
+          "concurso": 2461,
+          "missing": 21,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 18
+        },
+        {
+          "concurso": 2470,
+          "missing": 42,
+          "numero": 14,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2480,
+          "missing": 56,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 3
+        },
+        {
+          "concurso": 2489,
+          "missing": 13,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 4
+        },
+        {
+          "concurso": 2494,
+          "missing": 22,
+          "numero": 16,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2495,
+          "missing": 14,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2498,
+          "missing": 47,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2513,
+          "missing": 19,
+          "numero": 16,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 4
+        },
+        {
+          "concurso": 2514,
+          "missing": 52,
+          "numero": 27,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2515,
+          "missing": 54,
+          "numero": 7,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2516,
+          "missing": 52,
+          "numero": 60,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2522,
+          "missing": 25,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 2
+        },
+        {
+          "concurso": 2535,
+          "missing": 24,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2543,
+          "missing": 30,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2544,
+          "missing": 55,
+          "numero": 15,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2545,
+          "missing": 20,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2547,
+          "missing": 57,
+          "numero": 21,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2549,
+          "missing": 6,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2552,
+          "missing": 33,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2556,
+          "missing": 6,
+          "numero": 3,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2557,
+          "missing": 16,
+          "numero": 19,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 3
+        },
+        {
+          "concurso": 2558,
+          "missing": 18,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2561,
+          "missing": 22,
+          "numero": 43,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 24
+        },
+        {
+          "concurso": 2563,
+          "missing": 14,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2567,
+          "missing": 60,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2571,
+          "missing": 18,
+          "numero": 44,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2573,
+          "missing": 37,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2579,
+          "missing": 5,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2582,
+          "missing": 17,
+          "numero": 46,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 2586,
+          "missing": 49,
+          "numero": 7,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2589,
+          "missing": 1,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 13
+        },
+        {
+          "concurso": 2591,
+          "missing": 21,
+          "numero": 22,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2599,
+          "missing": 60,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2602,
+          "missing": 46,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 19
+        },
+        {
+          "concurso": 2608,
+          "missing": 7,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 15
+        },
+        {
+          "concurso": 2621,
+          "missing": 47,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2623,
+          "missing": 20,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2624,
+          "missing": 58,
+          "numero": 35,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 11
+        },
+        {
+          "concurso": 2633,
+          "missing": 54,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2640,
+          "missing": 28,
+          "numero": 26,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2642,
+          "missing": 49,
+          "numero": 55,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2643,
+          "missing": 59,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2664,
+          "missing": 52,
+          "numero": 51,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 2681,
+          "missing": 42,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 5
+        },
+        {
+          "concurso": 2687,
+          "missing": 24,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2696,
+          "missing": 39,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2712,
+          "missing": 42,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 2715,
+          "missing": 50,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 2
+        },
+        {
+          "concurso": 2720,
+          "missing": 23,
+          "numero": 40,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 21
+        },
+        {
+          "concurso": 2724,
+          "missing": 21,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2730,
+          "missing": 7,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 22
+        },
+        {
+          "concurso": 2732,
+          "missing": 49,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 14
+        },
+        {
+          "concurso": 2736,
+          "missing": 26,
+          "numero": 42,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 2737,
+          "missing": 30,
+          "numero": 12,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2739,
+          "missing": 37,
+          "numero": 10,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 9
+        },
+        {
+          "concurso": 2744,
+          "missing": 38,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2745,
+          "missing": 7,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2753,
+          "missing": 55,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2755,
+          "missing": 41,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 18
+        },
+        {
+          "concurso": 2756,
+          "missing": 18,
+          "numero": 25,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2768,
+          "missing": 12,
+          "numero": 24,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 15
+        },
+        {
+          "concurso": 2773,
+          "missing": 57,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 1
+        },
+        {
+          "concurso": 2778,
+          "missing": 40,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2780,
+          "missing": 14,
+          "numero": 26,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 21
+        },
+        {
+          "concurso": 2786,
+          "missing": 6,
+          "numero": 26,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2787,
+          "missing": 23,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2810,
+          "missing": 57,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 23
+        },
+        {
+          "concurso": 2812,
+          "missing": 42,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 2818,
+          "missing": 47,
+          "numero": 27,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 18
+        },
+        {
+          "concurso": 2828,
+          "missing": 58,
+          "numero": 33,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 14
+        },
+        {
+          "concurso": 2830,
+          "missing": 28,
+          "numero": 42,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 6
+        },
+        {
+          "concurso": 2842,
+          "missing": 55,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 6
+        },
+        {
+          "concurso": 2845,
+          "missing": 56,
+          "numero": 38,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 22
+        },
+        {
+          "concurso": 2846,
+          "missing": 17,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2847,
+          "missing": 53,
+          "numero": 9,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 19
+        },
+        {
+          "concurso": 2848,
+          "missing": 5,
+          "numero": 49,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 15
+        },
+        {
+          "concurso": 2849,
+          "missing": 19,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 1
+        },
+        {
+          "concurso": 2851,
+          "missing": 17,
+          "numero": 19,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 12
+        },
+        {
+          "concurso": 2852,
+          "missing": 22,
+          "numero": 51,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 7
+        },
+        {
+          "concurso": 2855,
+          "missing": 12,
+          "numero": 29,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 2868,
+          "missing": 22,
+          "numero": 46,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2881,
+          "missing": 39,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 10
+        },
+        {
+          "concurso": 2884,
+          "missing": 37,
+          "numero": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2895,
+          "missing": 44,
+          "numero": 44,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 1
+        },
+        {
+          "concurso": 2904,
+          "missing": 38,
+          "numero": 41,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 20
+        },
+        {
+          "concurso": 2905,
+          "missing": 26,
+          "numero": 41,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 16
+        },
+        {
+          "concurso": 2908,
+          "missing": 38,
+          "numero": 5,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 3
+        },
+        {
+          "concurso": 2910,
+          "missing": 29,
+          "numero": 56,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 10
+        },
+        {
+          "concurso": 2928,
+          "missing": 29,
+          "numero": 42,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2929,
+          "missing": 7,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 5
+        },
+        {
+          "concurso": 2937,
+          "missing": 12,
+          "numero": 30,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 5
+        },
+        {
+          "concurso": 2943,
+          "missing": 8,
+          "numero": 23,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 12
+        },
+        {
+          "concurso": 2946,
+          "missing": 49,
+          "numero": 42,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 9
+        },
+        {
+          "concurso": 2951,
+          "missing": 45,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2957,
+          "missing": 19,
+          "numero": 22,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 20
+        },
+        {
+          "concurso": 2964,
+          "missing": 17,
+          "numero": 53,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 6
+        },
+        {
+          "concurso": 2967,
+          "missing": 6,
+          "numero": 37,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 2
+        },
+        {
+          "concurso": 2969,
+          "missing": 5,
+          "numero": 20,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 14
+        },
+        {
+          "concurso": 2971,
+          "missing": 39,
+          "numero": 58,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 17
+        },
+        {
+          "concurso": 2972,
+          "missing": 49,
+          "numero": 17,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 2973,
+          "missing": 46,
+          "numero": 2,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 2977,
+          "missing": 38,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 6
+        },
+        {
+          "concurso": 2984,
+          "missing": 42,
+          "numero": 38,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 16
+        },
+        {
+          "concurso": 2986,
+          "missing": 1,
+          "numero": 28,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 16
+        },
+        {
+          "concurso": 3014,
+          "missing": 35,
+          "numero": 23,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 8
+        },
+        {
+          "concurso": 3015,
+          "missing": 58,
+          "numero": 13,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 8
+        },
+        {
+          "concurso": 3027,
+          "missing": 24,
+          "numero": 14,
+          "familia": "associacao",
+          "concordancia": 4,
+          "rank": 13
+        },
+        {
+          "concurso": 3035,
+          "missing": 56,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 23
+        },
+        {
+          "concurso": 3037,
+          "missing": 54,
+          "numero": 57,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 24
+        },
+        {
+          "concurso": 3048,
+          "missing": 44,
+          "numero": 48,
+          "familia": "knn",
+          "concordancia": 1,
+          "rank": 19
+        },
+        {
+          "concurso": 3062,
+          "missing": 38,
+          "numero": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 18
+        },
+        {
+          "concurso": 3063,
+          "missing": 35,
+          "numero": 54,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 7
+        },
+        {
+          "concurso": 3066,
+          "missing": 4,
+          "numero": 59,
+          "familia": "knn",
+          "concordancia": 2,
+          "rank": 11
+        },
+        {
+          "concurso": 3072,
+          "missing": 40,
+          "numero": 56,
+          "familia": "knn",
+          "concordancia": 3,
+          "rank": 19
+        }
+      ]
+    }
+  ],
+  "escolhido": {
+    "limiar": 4,
+    "n": 154,
+    "top1": 8,
+    "top3": 24,
+    "top5": 42,
+    "detalhes": [
+      {
+        "concurso": 2299,
+        "missing": 44,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 7
+      },
+      {
+        "concurso": 2300,
+        "missing": 54,
+        "numero": 55,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 5
+      },
+      {
+        "concurso": 2302,
+        "missing": 44,
+        "numero": 14,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 7
+      },
+      {
+        "concurso": 2305,
+        "missing": 16,
+        "numero": 25,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 2
+      },
+      {
+        "concurso": 2307,
+        "missing": 16,
+        "numero": 13,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 18
+      },
+      {
+        "concurso": 2313,
+        "missing": 49,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 8
+      },
+      {
+        "concurso": 2314,
+        "missing": 42,
+        "numero": 55,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 5
+      },
+      {
+        "concurso": 2316,
+        "missing": 56,
+        "numero": 37,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 10
+      },
+      {
+        "concurso": 2322,
+        "missing": 2,
+        "numero": 19,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 7
+      },
+      {
+        "concurso": 2326,
+        "missing": 36,
+        "numero": 41,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 5
+      },
+      {
+        "concurso": 2348,
+        "missing": 54,
+        "numero": 46,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 2
+      },
+      {
+        "concurso": 2349,
+        "missing": 32,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 9
+      },
+      {
+        "concurso": 2350,
+        "missing": 45,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 9
+      },
+      {
+        "concurso": 2352,
+        "missing": 17,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 21
+      },
+      {
+        "concurso": 2353,
+        "missing": 48,
+        "numero": 17,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 17
+      },
+      {
+        "concurso": 2356,
+        "missing": 10,
+        "numero": 12,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 19
+      },
+      {
+        "concurso": 2357,
+        "missing": 19,
+        "numero": 19,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 2359,
+        "missing": 39,
+        "numero": 20,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 4
+      },
+      {
+        "concurso": 2364,
+        "missing": 56,
+        "numero": 46,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 24
+      },
+      {
+        "concurso": 2365,
+        "missing": 17,
+        "numero": 38,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 13
+      },
+      {
+        "concurso": 2377,
+        "missing": 43,
+        "numero": 25,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 16
+      },
+      {
+        "concurso": 2384,
+        "missing": 22,
+        "numero": 43,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 2
+      },
+      {
+        "concurso": 2385,
+        "missing": 43,
+        "numero": 55,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 4
+      },
+      {
+        "concurso": 2391,
+        "missing": 27,
+        "numero": 37,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 6
+      },
+      {
+        "concurso": 2394,
+        "missing": 5,
+        "numero": 18,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 11
+      },
+      {
+        "concurso": 2396,
+        "missing": 39,
+        "numero": 39,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 2399,
+        "missing": 51,
+        "numero": 12,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 3
+      },
+      {
+        "concurso": 2400,
+        "missing": 21,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2402,
+        "missing": 60,
+        "numero": 43,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 15
+      },
+      {
+        "concurso": 2419,
+        "missing": 43,
+        "numero": 40,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 7
+      },
+      {
+        "concurso": 2425,
+        "missing": 46,
+        "numero": 47,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 23
+      },
+      {
+        "concurso": 2426,
+        "missing": 57,
+        "numero": 12,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 9
+      },
+      {
+        "concurso": 2430,
+        "missing": 56,
+        "numero": 24,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 17
+      },
+      {
+        "concurso": 2438,
+        "missing": 4,
+        "numero": 15,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 10
+      },
+      {
+        "concurso": 2443,
+        "missing": 17,
+        "numero": 45,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 15
+      },
+      {
+        "concurso": 2445,
+        "missing": 56,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 1
+      },
+      {
+        "concurso": 2446,
+        "missing": 51,
+        "numero": 34,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 3
+      },
+      {
+        "concurso": 2448,
+        "missing": 35,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 8
+      },
+      {
+        "concurso": 2449,
+        "missing": 20,
+        "numero": 47,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 7
+      },
+      {
+        "concurso": 2455,
+        "missing": 56,
+        "numero": 58,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 9
+      },
+      {
+        "concurso": 2461,
+        "missing": 21,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 18
+      },
+      {
+        "concurso": 2470,
+        "missing": 42,
+        "numero": 14,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 18
+      },
+      {
+        "concurso": 2480,
+        "missing": 56,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 3
+      },
+      {
+        "concurso": 2489,
+        "missing": 13,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 4
+      },
+      {
+        "concurso": 2494,
+        "missing": 22,
+        "numero": 16,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 4
+      },
+      {
+        "concurso": 2495,
+        "missing": 14,
+        "numero": 39,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2498,
+        "missing": 47,
+        "numero": 43,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 2
+      },
+      {
+        "concurso": 2513,
+        "missing": 19,
+        "numero": 16,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 4
+      },
+      {
+        "concurso": 2514,
+        "missing": 52,
+        "numero": 27,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 24
+      },
+      {
+        "concurso": 2515,
+        "missing": 54,
+        "numero": 7,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 20
+      },
+      {
+        "concurso": 2516,
+        "missing": 52,
+        "numero": 60,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 2
+      },
+      {
+        "concurso": 2522,
+        "missing": 25,
+        "numero": 15,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 2
+      },
+      {
+        "concurso": 2535,
+        "missing": 24,
+        "numero": 44,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 9
+      },
+      {
+        "concurso": 2543,
+        "missing": 30,
+        "numero": 3,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 5
+      },
+      {
+        "concurso": 2544,
+        "missing": 55,
+        "numero": 15,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2545,
+        "missing": 20,
+        "numero": 22,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 15
+      },
+      {
+        "concurso": 2547,
+        "missing": 57,
+        "numero": 21,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 22
+      },
+      {
+        "concurso": 2549,
+        "missing": 6,
+        "numero": 43,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 3
+      },
+      {
+        "concurso": 2552,
+        "missing": 33,
+        "numero": 10,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 2
+      },
+      {
+        "concurso": 2556,
+        "missing": 6,
+        "numero": 3,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 6
+      },
+      {
+        "concurso": 2557,
+        "missing": 16,
+        "numero": 19,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 3
+      },
+      {
+        "concurso": 2558,
+        "missing": 18,
+        "numero": 5,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 9
+      },
+      {
+        "concurso": 2561,
+        "missing": 22,
+        "numero": 43,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 24
+      },
+      {
+        "concurso": 2563,
+        "missing": 14,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 24
+      },
+      {
+        "concurso": 2567,
+        "missing": 60,
+        "numero": 24,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 13
+      },
+      {
+        "concurso": 2571,
+        "missing": 18,
+        "numero": 44,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 12
+      },
+      {
+        "concurso": 2573,
+        "missing": 37,
+        "numero": 57,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 20
+      },
+      {
+        "concurso": 2579,
+        "missing": 5,
+        "numero": 25,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 2
+      },
+      {
+        "concurso": 2582,
+        "missing": 17,
+        "numero": 46,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 21
+      },
+      {
+        "concurso": 2586,
+        "missing": 49,
+        "numero": 7,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2589,
+        "missing": 1,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 13
+      },
+      {
+        "concurso": 2591,
+        "missing": 21,
+        "numero": 22,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 10
+      },
+      {
+        "concurso": 2599,
+        "missing": 60,
+        "numero": 55,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 14
+      },
+      {
+        "concurso": 2602,
+        "missing": 46,
+        "numero": 12,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 19
+      },
+      {
+        "concurso": 2608,
+        "missing": 7,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 15
+      },
+      {
+        "concurso": 2621,
+        "missing": 47,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 6
+      },
+      {
+        "concurso": 2623,
+        "missing": 20,
+        "numero": 40,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 11
+      },
+      {
+        "concurso": 2624,
+        "missing": 58,
+        "numero": 35,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 11
+      },
+      {
+        "concurso": 2633,
+        "missing": 54,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 2640,
+        "missing": 28,
+        "numero": 26,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 9
+      },
+      {
+        "concurso": 2642,
+        "missing": 49,
+        "numero": 55,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 16
+      },
+      {
+        "concurso": 2643,
+        "missing": 59,
+        "numero": 20,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 17
+      },
+      {
+        "concurso": 2664,
+        "missing": 52,
+        "numero": 51,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 8
+      },
+      {
+        "concurso": 2681,
+        "missing": 42,
+        "numero": 56,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 5
+      },
+      {
+        "concurso": 2687,
+        "missing": 24,
+        "numero": 24,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 2696,
+        "missing": 39,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 21
+      },
+      {
+        "concurso": 2712,
+        "missing": 42,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 23
+      },
+      {
+        "concurso": 2715,
+        "missing": 50,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 2
+      },
+      {
+        "concurso": 2720,
+        "missing": 23,
+        "numero": 40,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 21
+      },
+      {
+        "concurso": 2724,
+        "missing": 21,
+        "numero": 38,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 21
+      },
+      {
+        "concurso": 2730,
+        "missing": 7,
+        "numero": 58,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 22
+      },
+      {
+        "concurso": 2732,
+        "missing": 49,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 14
+      },
+      {
+        "concurso": 2736,
+        "missing": 26,
+        "numero": 42,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 8
+      },
+      {
+        "concurso": 2737,
+        "missing": 30,
+        "numero": 12,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 15
+      },
+      {
+        "concurso": 2739,
+        "missing": 37,
+        "numero": 10,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 9
+      },
+      {
+        "concurso": 2744,
+        "missing": 38,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 12
+      },
+      {
+        "concurso": 2745,
+        "missing": 7,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 16
+      },
+      {
+        "concurso": 2753,
+        "missing": 55,
+        "numero": 58,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 6
+      },
+      {
+        "concurso": 2755,
+        "missing": 41,
+        "numero": 38,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 18
+      },
+      {
+        "concurso": 2756,
+        "missing": 18,
+        "numero": 25,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 6
+      },
+      {
+        "concurso": 2768,
+        "missing": 12,
+        "numero": 24,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 15
+      },
+      {
+        "concurso": 2773,
+        "missing": 57,
+        "numero": 57,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 2778,
+        "missing": 40,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 5
+      },
+      {
+        "concurso": 2780,
+        "missing": 14,
+        "numero": 26,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 21
+      },
+      {
+        "concurso": 2786,
+        "missing": 6,
+        "numero": 26,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 12
+      },
+      {
+        "concurso": 2787,
+        "missing": 23,
+        "numero": 39,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 18
+      },
+      {
+        "concurso": 2810,
+        "missing": 57,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 23
+      },
+      {
+        "concurso": 2812,
+        "missing": 42,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 7
+      },
+      {
+        "concurso": 2818,
+        "missing": 47,
+        "numero": 27,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 18
+      },
+      {
+        "concurso": 2828,
+        "missing": 58,
+        "numero": 33,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 14
+      },
+      {
+        "concurso": 2830,
+        "missing": 28,
+        "numero": 42,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 6
+      },
+      {
+        "concurso": 2842,
+        "missing": 55,
+        "numero": 22,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 6
+      },
+      {
+        "concurso": 2845,
+        "missing": 56,
+        "numero": 38,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 22
+      },
+      {
+        "concurso": 2846,
+        "missing": 17,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2847,
+        "missing": 53,
+        "numero": 9,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 19
+      },
+      {
+        "concurso": 2848,
+        "missing": 5,
+        "numero": 49,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 15
+      },
+      {
+        "concurso": 2849,
+        "missing": 19,
+        "numero": 19,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 1
+      },
+      {
+        "concurso": 2851,
+        "missing": 17,
+        "numero": 19,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 12
+      },
+      {
+        "concurso": 2852,
+        "missing": 22,
+        "numero": 51,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 7
+      },
+      {
+        "concurso": 2855,
+        "missing": 12,
+        "numero": 29,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 11
+      },
+      {
+        "concurso": 2868,
+        "missing": 22,
+        "numero": 46,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 10
+      },
+      {
+        "concurso": 2881,
+        "missing": 39,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 10
+      },
+      {
+        "concurso": 2884,
+        "missing": 37,
+        "numero": 17,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 6
+      },
+      {
+        "concurso": 2895,
+        "missing": 44,
+        "numero": 44,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 1
+      },
+      {
+        "concurso": 2904,
+        "missing": 38,
+        "numero": 41,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 20
+      },
+      {
+        "concurso": 2905,
+        "missing": 26,
+        "numero": 41,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 16
+      },
+      {
+        "concurso": 2908,
+        "missing": 38,
+        "numero": 5,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 3
+      },
+      {
+        "concurso": 2910,
+        "missing": 29,
+        "numero": 56,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 10
+      },
+      {
+        "concurso": 2928,
+        "missing": 29,
+        "numero": 42,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 20
+      },
+      {
+        "concurso": 2929,
+        "missing": 7,
+        "numero": 20,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 5
+      },
+      {
+        "concurso": 2937,
+        "missing": 12,
+        "numero": 30,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 5
+      },
+      {
+        "concurso": 2943,
+        "missing": 8,
+        "numero": 23,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 12
+      },
+      {
+        "concurso": 2946,
+        "missing": 49,
+        "numero": 42,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 9
+      },
+      {
+        "concurso": 2951,
+        "missing": 45,
+        "numero": 57,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 18
+      },
+      {
+        "concurso": 2957,
+        "missing": 19,
+        "numero": 22,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 20
+      },
+      {
+        "concurso": 2964,
+        "missing": 17,
+        "numero": 53,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 6
+      },
+      {
+        "concurso": 2967,
+        "missing": 6,
+        "numero": 37,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 2
+      },
+      {
+        "concurso": 2969,
+        "missing": 5,
+        "numero": 20,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 14
+      },
+      {
+        "concurso": 2971,
+        "missing": 39,
+        "numero": 58,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 17
+      },
+      {
+        "concurso": 2972,
+        "missing": 49,
+        "numero": 17,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 24
+      },
+      {
+        "concurso": 2973,
+        "missing": 46,
+        "numero": 2,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 18
+      },
+      {
+        "concurso": 2977,
+        "missing": 38,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 6
+      },
+      {
+        "concurso": 2984,
+        "missing": 42,
+        "numero": 38,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 16
+      },
+      {
+        "concurso": 2986,
+        "missing": 1,
+        "numero": 28,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 16
+      },
+      {
+        "concurso": 3014,
+        "missing": 35,
+        "numero": 23,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 8
+      },
+      {
+        "concurso": 3015,
+        "missing": 58,
+        "numero": 13,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 8
+      },
+      {
+        "concurso": 3027,
+        "missing": 24,
+        "numero": 14,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 13
+      },
+      {
+        "concurso": 3035,
+        "missing": 56,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 23
+      },
+      {
+        "concurso": 3037,
+        "missing": 54,
+        "numero": 57,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 24
+      },
+      {
+        "concurso": 3048,
+        "missing": 44,
+        "numero": 48,
+        "familia": "knn",
+        "concordancia": 1,
+        "rank": 19
+      },
+      {
+        "concurso": 3062,
+        "missing": 38,
+        "numero": 39,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 18
+      },
+      {
+        "concurso": 3063,
+        "missing": 35,
+        "numero": 54,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 7
+      },
+      {
+        "concurso": 3066,
+        "missing": 4,
+        "numero": 59,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 11
+      },
+      {
+        "concurso": 3072,
+        "missing": 40,
+        "numero": 56,
+        "familia": "knn",
+        "concordancia": 3,
+        "rank": 19
+      }
+    ]
+  },
+  "holdout": {
+    "limiar": 4,
+    "n": 2,
+    "top1": 2,
+    "top3": 2,
+    "top5": 2,
+    "detalhes": [
+      {
+        "concurso": 3092,
+        "missing": 39,
+        "numero": 39,
+        "familia": "knn",
+        "concordancia": 2,
+        "rank": 1
+      },
+      {
+        "concurso": 3094,
+        "missing": 17,
+        "numero": 17,
+        "familia": "associacao",
+        "concordancia": 4,
+        "rank": 1
+      }
+    ]
+  },
+  "ativacao": "somente quando detector externo indicar que o grupo está em 5/6"
+}

@@ -1,0 +1,537 @@
+{
+  "melhorias": [
+    "regimes 12/60",
+    "exatidao angular gaussiana",
+    "DC/IC/Nodo Sul",
+    "antiscia/contra-antiscia",
+    "harmonicas 2,3,5,7,9,11",
+    "Bayes de origem",
+    "comite",
+    "troca controlada"
+  ],
+  "selecao": {
+    "lambda": 10000,
+    "alpha_fantasma": 0.35,
+    "beta_bayes": 0.05,
+    "trocas": 3,
+    "validacao6": 0.74,
+    "validacao20": 2.06
+  },
+  "holdout": {
+    "principal6": 9,
+    "v2_6": 9,
+    "principal20": 24,
+    "v2_20": 26,
+    "linhas": [
+      {
+        "concurso": 3085,
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "v2": [
+          5,
+          8,
+          10,
+          33,
+          37,
+          53
+        ],
+        "acertos_principal": 2,
+        "acertos_v2": 2
+      },
+      {
+        "concurso": 3086,
+        "principal": [
+          32,
+          33,
+          38,
+          44,
+          49,
+          56
+        ],
+        "v2": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          49
+        ],
+        "acertos_principal": 1,
+        "acertos_v2": 1
+      },
+      {
+        "concurso": 3087,
+        "principal": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          56
+        ],
+        "v2": [
+          28,
+          32,
+          33,
+          37,
+          38,
+          44
+        ],
+        "acertos_principal": 0,
+        "acertos_v2": 0
+      },
+      {
+        "concurso": 3088,
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "v2": [
+          5,
+          10,
+          33,
+          36,
+          37,
+          53
+        ],
+        "acertos_principal": 1,
+        "acertos_v2": 1
+      },
+      {
+        "concurso": 3089,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v2": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 1,
+        "acertos_v2": 1
+      },
+      {
+        "concurso": 3090,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v2": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 1,
+        "acertos_v2": 1
+      },
+      {
+        "concurso": 3091,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v2": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 0,
+        "acertos_v2": 0
+      },
+      {
+        "concurso": 3092,
+        "principal": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          42
+        ],
+        "v2": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          37
+        ],
+        "acertos_principal": 1,
+        "acertos_v2": 1
+      },
+      {
+        "concurso": 3093,
+        "principal": [
+          8,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "v2": [
+          5,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "acertos_principal": 2,
+        "acertos_v2": 2
+      },
+      {
+        "concurso": 3094,
+        "principal": [
+          10,
+          27,
+          32,
+          39,
+          40,
+          51
+        ],
+        "v2": [
+          7,
+          19,
+          27,
+          32,
+          39,
+          51
+        ],
+        "acertos_principal": 0,
+        "acertos_v2": 0
+      }
+    ]
+  },
+  "origens_selecionadas": [
+    "vertice_positivo",
+    "sol_dc_dif_ij_exatidao",
+    "sol_dc_meio_exatidao",
+    "sol_asc_dif_ji_exatidao",
+    "lua_dc_dif_ji_exatidao",
+    "mc_ven_dif_ij_exatidao",
+    "sol_ic_dif_ij_exatidao",
+    "sol_mc_dif_ji_exatidao",
+    "sol_mc_dif_ij_exatidao",
+    "parte_fortuna_dc_dif_ji_exatidao",
+    "mc_jup_dif_ji_exatidao",
+    "mc_dc_dif_ji_exatidao",
+    "asc_ic_dif_ij_exatidao",
+    "parte_fortuna_nod_sul_soma_exatidao",
+    "mc_parte_fortuna_soma_exatidao",
+    "ven_nod_meio_exatidao",
+    "asc_ven_dif_ij_exatidao",
+    "ven_nod_sul_meio_exatidao",
+    "asc_ven_dif_ji_exatidao",
+    "parte_fortuna_nod_dif_ji_exatidao",
+    "mc_ic_dif_ji_exatidao",
+    "harm7_parte_fortuna",
+    "ven_dc_dif_ij_exatidao",
+    "harm3_nod",
+    "harm9_jup",
+    "lua_ven_dif_ji_exatidao",
+    "lua_ic_dif_ij_exatidao",
+    "lua_ic_dif_ji_exatidao",
+    "exato_parte_fortuna",
+    "parte_fortuna_dc_dif_ij_exatidao",
+    "parte_fortuna_dc_meio_exatidao",
+    "ven_parte_fortuna_soma_exatidao",
+    "harm3_jup",
+    "parte_fortuna_ic_dif_ij_exatidao",
+    "sol_nod_soma_exatidao",
+    "harm11_mc",
+    "harm3_asc",
+    "mc_nod_sul_meio_exatidao",
+    "asc_jup_meio_exatidao",
+    "nod_dc_meio_exatidao",
+    "vertice_oposto",
+    "jup_ic_meio_exatidao",
+    "harm5_ic",
+    "lua_mc_meio_exatidao",
+    "lua_ic_soma_exatidao",
+    "exato_jup",
+    "antiscia_ven",
+    "harm7_dc",
+    "jup_dc_meio_exatidao",
+    "contra_antiscia_jup",
+    "ven_nod_sul_dif_ij_exatidao",
+    "nod_nod_sul_dif_ji_exatidao",
+    "jup_ic_dif_ji_exatidao",
+    "lua_dc_soma_exatidao",
+    "harm3_dc",
+    "asc_jup_dif_ij_exatidao",
+    "parte_fortuna_ic_dif_ji_exatidao",
+    "harm11_asc",
+    "asc_parte_fortuna_meio_exatidao",
+    "lua_mc_dif_ji_exatidao",
+    "lua_asc_dif_ij_exatidao",
+    "sol_parte_fortuna_dif_ij_exatidao",
+    "jup_ven_meio_exatidao",
+    "harm2_nod",
+    "harm2_nod_sul",
+    "ven_dc_dif_ji_exatidao",
+    "nod_ic_dif_ji_exatidao",
+    "mc_nod_sul_dif_ij_exatidao",
+    "asc_nod_dif_ij_exatidao",
+    "dc_nod_sul_dif_ij_exatidao",
+    "harm9_nod",
+    "jup_ven_dif_ij_exatidao",
+    "lua_nod_soma_exatidao",
+    "sol_nod_dif_ij_exatidao",
+    "mc_nod_meio_exatidao",
+    "mc_ven_dif_ji_exatidao",
+    "mc_asc_soma_exatidao",
+    "dc_ic_soma_exatidao",
+    "jup_dc_dif_ij_exatidao",
+    "ven_nod_sul_soma_exatidao",
+    "sol_ven_soma_exatidao",
+    "harm2_parte_fortuna",
+    "sol_nod_sul_soma_exatidao",
+    "parte_fortuna_ic_meio_exatidao",
+    "parte_fortuna_nod_dif_ij_exatidao",
+    "sol_nod_dif_ji_exatidao",
+    "asc_parte_fortuna_soma_exatidao",
+    "lua_nod_sul_dif_ji_exatidao",
+    "sol_ven_dif_ij_exatidao",
+    "asc_jup_soma_exatidao",
+    "harm5_nod_sul",
+    "sol_lua_meio_exatidao",
+    "harm11_jup",
+    "mc_dc_dif_ij_exatidao",
+    "asc_ic_dif_ji_exatidao",
+    "sol_ic_dif_ji_exatidao",
+    "sol_nod_sul_dif_ij_exatidao",
+    "parte_fortuna_nod_sul_dif_ij_exatidao",
+    "harm7_asc",
+    "mc_jup_meio_exatidao"
+  ],
+  "pesos_maiores": [
+    {
+      "formula": "vertice_positivo",
+      "peso": -0.015667438021203302
+    },
+    {
+      "formula": "vertice_positivo|regime3",
+      "peso": -0.015400268596704072
+    },
+    {
+      "formula": "vertice_positivo|regime4",
+      "peso": -0.008673362779007853
+    },
+    {
+      "formula": "vertice_positivo|regime1",
+      "peso": -0.006446827854579116
+    },
+    {
+      "formula": "vertice_positivo|regime2",
+      "peso": -0.005928550389611341
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao|regime3",
+      "peso": 0.00337961453014057
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao",
+      "peso": 0.003326377953237998
+    },
+    {
+      "formula": "sol_dc_meio_exatidao",
+      "peso": -0.0024998749281471486
+    },
+    {
+      "formula": "sol_dc_meio_exatidao|regime3",
+      "peso": -0.002379659265194043
+    },
+    {
+      "formula": "lua_dc_dif_ji_exatidao",
+      "peso": 0.0020777860678969882
+    },
+    {
+      "formula": "sol_asc_dif_ji_exatidao|regime3",
+      "peso": -0.002069597312227243
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao|regime2",
+      "peso": 0.0019284424411439192
+    },
+    {
+      "formula": "parte_fortuna_dc_dif_ji_exatidao|regime3",
+      "peso": 0.0019064784684917858
+    },
+    {
+      "formula": "sol_asc_dif_ji_exatidao",
+      "peso": -0.0019061223493757999
+    },
+    {
+      "formula": "lua_dc_dif_ji_exatidao|regime3",
+      "peso": 0.0019030725071069695
+    },
+    {
+      "formula": "sol_mc_dif_ji_exatidao|regime3",
+      "peso": 0.0018939563175195526
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao|regime4",
+      "peso": 0.001873376349888174
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao",
+      "peso": 0.001860274719806827
+    },
+    {
+      "formula": "mc_parte_fortuna_soma_exatidao|regime3",
+      "peso": 0.0018572158660423688
+    },
+    {
+      "formula": "sol_mc_dif_ji_exatidao",
+      "peso": 0.0018331799161795698
+    },
+    {
+      "formula": "parte_fortuna_dc_dif_ji_exatidao",
+      "peso": 0.0018003228723186709
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao|regime4",
+      "peso": 0.0017990711720918804
+    },
+    {
+      "formula": "mc_parte_fortuna_soma_exatidao",
+      "peso": 0.001795778403655542
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao|regime3",
+      "peso": 0.0017539212660975566
+    },
+    {
+      "formula": "sol_dc_meio_exatidao|regime4",
+      "peso": -0.0016967133861603176
+    },
+    {
+      "formula": "asc_ic_dif_ij_exatidao",
+      "peso": 0.0016927243317415444
+    },
+    {
+      "formula": "mc_dc_dif_ji_exatidao",
+      "peso": 0.0016927243317415405
+    },
+    {
+      "formula": "ven_nod_meio_exatidao",
+      "peso": 0.0016499759023603235
+    },
+    {
+      "formula": "sol_ic_dif_ij_exatidao",
+      "peso": -0.0016424366270263613
+    },
+    {
+      "formula": "asc_ven_dif_ji_exatidao|regime3",
+      "peso": 0.001635702934145995
+    },
+    {
+      "formula": "sol_mc_dif_ji_exatidao|regime4",
+      "peso": 0.0016262860690559292
+    },
+    {
+      "formula": "mc_ic_dif_ji_exatidao|regime3",
+      "peso": 0.0016252659941921412
+    },
+    {
+      "formula": "ven_nod_meio_exatidao|regime3",
+      "peso": 0.0016217534342743121
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao|regime1",
+      "peso": 0.0015814121025652615
+    },
+    {
+      "formula": "harm7_parte_fortuna",
+      "peso": 0.0015775486084692184
+    },
+    {
+      "formula": "sol_nod_dif_ij_exatidao|regime4",
+      "peso": 0.0015743422322787057
+    },
+    {
+      "formula": "asc_ven_dif_ji_exatidao",
+      "peso": 0.0015712105625873749
+    },
+    {
+      "formula": "mc_jup_dif_ji_exatidao",
+      "peso": -0.0015665136069110059
+    },
+    {
+      "formula": "sol_mc_dif_ij_exatidao",
+      "peso": -0.0015613116382966641
+    },
+    {
+      "formula": "mc_ic_dif_ji_exatidao",
+      "peso": 0.0015580944814553967
+    }
+  ],
+  "proximo_3095": {
+    "positivo": "Aquário",
+    "oposto": "Leão",
+    "jogo6": [
+      1,
+      5,
+      10,
+      19,
+      23,
+      35
+    ],
+    "grupo20": [
+      1,
+      5,
+      10,
+      11,
+      19,
+      20,
+      23,
+      28,
+      30,
+      32,
+      33,
+      34,
+      35,
+      36,
+      40,
+      45,
+      46,
+      49,
+      53,
+      56
+    ],
+    "congelado": true
+  }
+}

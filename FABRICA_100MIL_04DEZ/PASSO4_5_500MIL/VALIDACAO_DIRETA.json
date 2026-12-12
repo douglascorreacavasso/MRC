@@ -1,0 +1,28 @@
+{
+  "formulas": 500000,
+  "ids_unicos": 500000,
+  "grau_2": 166667,
+  "grau_3": 166667,
+  "grau_4": 166666,
+  "amostra_calculo_direto": 101,
+  "maior_erro_ganho_brier": 6.680654873747471e-08,
+  "probabilidade_minima_observada": 0.33506652532590864,
+  "probabilidade_maxima_observada": 0.6684025591136404,
+  "sem_vazamento_estrutural": true,
+  "passou": true,
+  "baseline_regressao_media_soma": {
+    "coeficiente": -0.49,
+    "treino": {
+      "ganho_brier": 0.07364661991596222,
+      "correlacao": 0.5983564258550835
+    },
+    "validacao": {
+      "ganho_brier": 0.06761281192302704,
+      "correlacao": 0.5648650248618604
+    },
+    "teste": {
+      "ganho_brier": 0.07517145574092865,
+      "correlacao": 0.6107374860775148
+    }
+  }
+}

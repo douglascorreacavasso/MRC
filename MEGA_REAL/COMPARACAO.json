@@ -1,0 +1,377 @@
+{
+ "simuladas": 20,
+ "embaralhado": {
+  "coluna antiga -> prêmio/lua de concursos depois": 9
+ },
+ "resumo_real": {
+  "pasta": "E:\\PROJETOS NERAEL\\15 - padro de dados massivos\\MEGA_REAL\\entradas\\real",
+  "arquivos": [
+   "calculos.csv",
+   "sorteios.csv"
+  ],
+  "colunas": 29,
+  "linhas": 3033,
+  "sorteios": 3033,
+  "limite_z_varredura": 5.8,
+  "testes_varredura": 102602,
+  "segundos": 155.4
+ },
+ "categorias": [
+  {
+   "categoria": "PREVÊ O SORTEIO (regra de dezena combinada)",
+   "real": 0,
+   "simuladas_media": 0.05,
+   "simuladas_max": 1,
+   "simuladas_com_algum": 1,
+   "p_empirico": 1.0
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "real": 28,
+   "simuladas_media": 34.0,
+   "simuladas_max": 34,
+   "simuladas_com_algum": 20,
+   "p_empirico": 1.0
+  },
+  {
+   "categoria": "fantasma (hipótese)",
+   "real": 2,
+   "simuladas_media": 0.1,
+   "simuladas_max": 1,
+   "simuladas_com_algum": 2,
+   "p_empirico": 0.048
+  },
+  {
+   "categoria": "fórmula de prêmio/ganhadores",
+   "real": 2,
+   "simuladas_media": 0.0,
+   "simuladas_max": 0,
+   "simuladas_com_algum": 0,
+   "p_empirico": 0.048
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "real": 10,
+   "simuladas_media": 10.0,
+   "simuladas_max": 10,
+   "simuladas_com_algum": 20,
+   "p_empirico": 1.0
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "real": 8,
+   "simuladas_media": 8.0,
+   "simuladas_max": 8,
+   "simuladas_com_algum": 20,
+   "p_empirico": 1.0
+  },
+  {
+   "categoria": "prêmio/ganhadores/lua entre si",
+   "real": 4,
+   "simuladas_media": 4.0,
+   "simuladas_max": 4,
+   "simuladas_com_algum": 20,
+   "p_empirico": 1.0
+  },
+  {
+   "categoria": "sorteio x prêmio no mesmo concurso (comportamento dos apostadores)",
+   "real": 4,
+   "simuladas_media": 0.0,
+   "simuladas_max": 0,
+   "simuladas_com_algum": 0,
+   "p_empirico": 0.048
+  }
+ ],
+ "achados_real": [
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação desvio -> amplitude atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação soma -> baixas_1a30 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "prêmio/ganhadores/lua entre si",
+   "achado": "relação premio_5 -> premio_4 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "prêmio/ganhadores/lua entre si",
+   "achado": "relação ganhadores_4 -> ganhadores_6 atraso 0 (x²)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação desvio -> maior_salto atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação menor_salto -> consecutivos atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação amplitude -> maior_salto atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação amplitude -> ultima_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação amplitude -> primeira_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação soma -> ultima_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação soma -> soma_digitos atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação soma -> primeira_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação desvio -> primeira_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação desvio -> ultima_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação pares -> primos atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação desvio -> moldura atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "prêmio/ganhadores/lua entre si",
+   "achado": "relação ganhadores_6 -> ganhadores_5 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "sorteio x prêmio no mesmo concurso (comportamento dos apostadores)",
+   "achado": "relação soma -> premio_4 atraso 0 (x)",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "prêmio/ganhadores/lua entre si",
+   "achado": "relação ganhadores_6 -> acumulou atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação moldura -> amplitude atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "sorteio x prêmio no mesmo concurso (comportamento dos apostadores)",
+   "achado": "relação baixas_1a30 -> premio_4 atraso 0 (x)",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação soma_digitos -> baixas_1a30 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação ultima_dezena -> baixas_1a30 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "sorteio x prêmio no mesmo concurso (comportamento dos apostadores)",
+   "achado": "relação soma -> premio_5 atraso 0 (x)",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação moldura -> maior_salto atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação fibonacci -> primeira_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação primeira_dezena -> baixas_1a30 atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "sorteio x prêmio no mesmo concurso (comportamento dos apostadores)",
+   "achado": "relação baixas_1a30 -> premio_5 atraso 0 (x)",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação maior_salto -> primeira_dezena atraso 0 (x)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "relação baixas_1a30 -> desvio atraso 0 (x²)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para primeira_dezena",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para amplitude",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para desvio",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para ultima_dezena",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para soma",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "fórmula de prêmio/ganhadores",
+   "achado": "fórmula para premio_4",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "fórmula de prêmio/ganhadores",
+   "achado": "fórmula para premio_5",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "conta do próprio sorteio (matemática, mesmo concurso)",
+   "achado": "fórmula para baixas_1a30",
+   "aparece_em_simuladas": "2 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho acumulou | ganhadores_6 alto (t-0) E premio_6 alto (t-0)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho ultima_dezena | soma baixo (t-0) E amplitude baixo (t-0)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho primeira_dezena | soma alto (t-0) E amplitude baixo (t-0)",
+   "aparece_em_simuladas": "16 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho primeira_dezena | soma alto (t-0) E desvio baixo (t-0)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho ultima_dezena | soma baixo (t-0) E desvio baixo (t-0)",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho premio_6 | ganhadores_6 alto (t-0) E ganhadores_4 alto (t-0)",
+   "aparece_em_simuladas": "19 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho premio_6 | acumulou baixo (t-0) E ganhadores_4 alto (t-0)",
+   "aparece_em_simuladas": "16 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho ultima_dezena | amplitude baixo (t-0) E baixas_1a30 alto (t-0)",
+   "aparece_em_simuladas": "17 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho premio_6 | ganhadores_6 alto (t-0) E ganhadores_5 alto (t-0)",
+   "aparece_em_simuladas": "1 de 20"
+  },
+  {
+   "categoria": "gatilho no mesmo concurso",
+   "achado": "gatilho primeira_dezena | desvio baixo (t-0) E baixas_1a30 baixo (t-0)",
+   "aparece_em_simuladas": "10 de 20"
+  },
+  {
+   "categoria": "fantasma (hipótese)",
+   "achado": "fantasma premio_4 regime",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "fantasma (hipótese)",
+   "achado": "fantasma premio_5 regime",
+   "aparece_em_simuladas": "0 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda ganhadores_6 ~ premio_6",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda premio_6 ~ ganhadores_5",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda premio_6 ~ ganhadores_4",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda premio_6 ~ acumulou",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda ganhadores_5 ~ ganhadores_4",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda lua_iluminacao ~ lua_dist_terra",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda lua_idade ~ lua_dist_terra",
+   "aparece_em_simuladas": "20 de 20"
+  },
+  {
+   "categoria": "onda lenta compartilhada",
+   "achado": "onda lua_iluminacao ~ lua_idade",
+   "aparece_em_simuladas": "20 de 20"
+  }
+ ]
+}

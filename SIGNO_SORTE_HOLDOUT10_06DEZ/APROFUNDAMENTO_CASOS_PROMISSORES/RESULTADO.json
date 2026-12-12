@@ -1,0 +1,1490 @@
+{
+  "explicacao_dos_dois_casos": {
+    "3092": {
+      "faltante": 39,
+      "melhores_entradas": [
+        {
+          "variavel": "relacional__venus_lua",
+          "valor": 66.221,
+          "suporte_regime": 773,
+          "rank_faltante": 2,
+          "lift_faltante": 1.3024162788106322,
+          "rank_global": 44,
+          "deslocamento": 42
+        },
+        {
+          "variavel": "auto__asp_mer_nod",
+          "valor": 3.0,
+          "suporte_regime": 146,
+          "rank_faltante": 3,
+          "lift_faltante": 1.4675184993976942,
+          "rank_global": 44,
+          "deslocamento": 41
+        },
+        {
+          "variavel": "harmonica__h5",
+          "valor": 13.0,
+          "suporte_regime": 314,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3489311459110116,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "eventos__ceu_harm",
+          "valor": 11.0,
+          "suporte_regime": 360,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3218483584255396,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "relacional__harmonicos",
+          "valor": 11.0,
+          "suporte_regime": 360,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3218483584255396,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "evolutiva__plu_nodo",
+          "valor": 20.313000000000045,
+          "suporte_regime": 310,
+          "rank_faltante": 6,
+          "lift_faltante": 1.268236157718121,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "auto__mar_lon",
+          "valor": 151.544,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "financeira__jup_ven",
+          "valor": 60.68299999999999,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "relacional__jupiter_venus",
+          "valor": 60.68299999999999,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "vocacional__jup_mc",
+          "valor": 138.89704800000004,
+          "suporte_regime": 772,
+          "rank_faltante": 9,
+          "lift_faltante": 1.1976261178530356,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "evolutiva__sat_nodo",
+          "valor": 44.19199999999995,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.1828066205525127,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "auto__nod_signo",
+          "valor": 10.0,
+          "suporte_regime": 229,
+          "rank_faltante": 11,
+          "lift_faltante": 1.262657605795962,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "evolutiva__nodo_signo",
+          "valor": 10.0,
+          "suporte_regime": 229,
+          "rank_faltante": 11,
+          "lift_faltante": 1.262657605795962,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "auto__asp_sol_mar",
+          "valor": 3.0,
+          "suporte_regime": 239,
+          "rank_faltante": 11,
+          "lift_faltante": 1.2537397913802864,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "auto__nod_lon",
+          "valor": 323.85,
+          "suporte_regime": 464,
+          "rank_faltante": 12,
+          "lift_faltante": 1.2074519298841788,
+          "rank_global": 44,
+          "deslocamento": 32
+        },
+        {
+          "variavel": "auto__sol_signo",
+          "valor": 8.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "auto__taro_sol",
+          "valor": 14.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "personalidade__sol_signo",
+          "valor": 8.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "financeira__jup_sat",
+          "valor": 138.70500000000004,
+          "suporte_regime": 464,
+          "rank_faltante": 15,
+          "lift_faltante": 1.185498258431739,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "vocacional__sat_jup",
+          "valor": 138.705,
+          "suporte_regime": 464,
+          "rank_faltante": 15,
+          "lift_faltante": 1.185498258431739,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "auto__ano_pessoal_mega",
+          "valor": 6.0,
+          "suporte_regime": 403,
+          "rank_faltante": 15,
+          "lift_faltante": 1.1842225002843818,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "ciclos__ano_pessoal",
+          "valor": 6.0,
+          "suporte_regime": 403,
+          "rank_faltante": 15,
+          "lift_faltante": 1.1842225002843818,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "auto__mes_ramo",
+          "valor": 12.0,
+          "suporte_regime": 254,
+          "rank_faltante": 16,
+          "lift_faltante": 1.2219213951596504,
+          "rank_global": 44,
+          "deslocamento": 28
+        },
+        {
+          "variavel": "eventos__ceu_tens",
+          "valor": 11.0,
+          "suporte_regime": 266,
+          "rank_faltante": 16,
+          "lift_faltante": 1.2064974224297247,
+          "rank_global": 44,
+          "deslocamento": 28
+        },
+        {
+          "variavel": "relacional__tensos",
+          "valor": 11.0,
+          "suporte_regime": 266,
+          "rank_faltante": 16,
+          "lift_faltante": 1.2064974224297247,
+          "rank_global": 44,
+          "deslocamento": 28
+        },
+        {
+          "variavel": "sombras__tensao",
+          "valor": 11.0,
+          "suporte_regime": 266,
+          "rank_faltante": 16,
+          "lift_faltante": 1.2064974224297247,
+          "rank_global": 44,
+          "deslocamento": 28
+        },
+        {
+          "variavel": "auto__asp_mar_nod",
+          "valor": 5.0,
+          "suporte_regime": 163,
+          "rank_faltante": 17,
+          "lift_faltante": 1.2030104356596967,
+          "rank_global": 44,
+          "deslocamento": 27
+        },
+        {
+          "variavel": "sombras__plu_lua",
+          "valor": 162.32799999999997,
+          "suporte_regime": 309,
+          "rank_faltante": 17,
+          "lift_faltante": 1.1743493719888074,
+          "rank_global": 44,
+          "deslocamento": 27
+        },
+        {
+          "variavel": "ancestral__eixo_iv_x",
+          "valor": 3.050664,
+          "suporte_regime": 309,
+          "rank_faltante": 17,
+          "lift_faltante": 1.1417285561002293,
+          "rank_global": 44,
+          "deslocamento": 27
+        },
+        {
+          "variavel": "auto__asp_lua_mer",
+          "valor": 3.0,
+          "suporte_regime": 249,
+          "rank_faltante": 18,
+          "lift_faltante": 1.16515508797388,
+          "rank_global": 44,
+          "deslocamento": 26
+        }
+      ],
+      "maiores_deslocamentos": [
+        {
+          "variavel": "relacional__venus_lua",
+          "valor": 66.221,
+          "suporte_regime": 773,
+          "rank_faltante": 2,
+          "lift_faltante": 1.3024162788106322,
+          "rank_global": 44,
+          "deslocamento": 42
+        },
+        {
+          "variavel": "auto__asp_mer_nod",
+          "valor": 3.0,
+          "suporte_regime": 146,
+          "rank_faltante": 3,
+          "lift_faltante": 1.4675184993976942,
+          "rank_global": 44,
+          "deslocamento": 41
+        },
+        {
+          "variavel": "harmonica__h5",
+          "valor": 13.0,
+          "suporte_regime": 314,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3489311459110116,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "eventos__ceu_harm",
+          "valor": 11.0,
+          "suporte_regime": 360,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3218483584255396,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "relacional__harmonicos",
+          "valor": 11.0,
+          "suporte_regime": 360,
+          "rank_faltante": 6,
+          "lift_faltante": 1.3218483584255396,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "evolutiva__plu_nodo",
+          "valor": 20.313000000000045,
+          "suporte_regime": 310,
+          "rank_faltante": 6,
+          "lift_faltante": 1.268236157718121,
+          "rank_global": 44,
+          "deslocamento": 38
+        },
+        {
+          "variavel": "auto__mar_lon",
+          "valor": 151.544,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "financeira__jup_ven",
+          "valor": 60.68299999999999,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "relacional__jupiter_venus",
+          "valor": 60.68299999999999,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.2226765066385523,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "vocacional__jup_mc",
+          "valor": 138.89704800000004,
+          "suporte_regime": 772,
+          "rank_faltante": 9,
+          "lift_faltante": 1.1976261178530356,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "evolutiva__sat_nodo",
+          "valor": 44.19199999999995,
+          "suporte_regime": 773,
+          "rank_faltante": 9,
+          "lift_faltante": 1.1828066205525127,
+          "rank_global": 44,
+          "deslocamento": 35
+        },
+        {
+          "variavel": "auto__nod_signo",
+          "valor": 10.0,
+          "suporte_regime": 229,
+          "rank_faltante": 11,
+          "lift_faltante": 1.262657605795962,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "evolutiva__nodo_signo",
+          "valor": 10.0,
+          "suporte_regime": 229,
+          "rank_faltante": 11,
+          "lift_faltante": 1.262657605795962,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "auto__asp_sol_mar",
+          "valor": 3.0,
+          "suporte_regime": 239,
+          "rank_faltante": 11,
+          "lift_faltante": 1.2537397913802864,
+          "rank_global": 44,
+          "deslocamento": 33
+        },
+        {
+          "variavel": "auto__nod_lon",
+          "valor": 323.85,
+          "suporte_regime": 464,
+          "rank_faltante": 12,
+          "lift_faltante": 1.2074519298841788,
+          "rank_global": 44,
+          "deslocamento": 32
+        },
+        {
+          "variavel": "auto__sol_signo",
+          "valor": 8.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "auto__taro_sol",
+          "valor": 14.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "personalidade__sol_signo",
+          "valor": 8.0,
+          "suporte_regime": 255,
+          "rank_faltante": 15,
+          "lift_faltante": 1.2173103710269724,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "financeira__jup_sat",
+          "valor": 138.70500000000004,
+          "suporte_regime": 464,
+          "rank_faltante": 15,
+          "lift_faltante": 1.185498258431739,
+          "rank_global": 44,
+          "deslocamento": 29
+        },
+        {
+          "variavel": "vocacional__sat_jup",
+          "valor": 138.705,
+          "suporte_regime": 464,
+          "rank_faltante": 15,
+          "lift_faltante": 1.185498258431739,
+          "rank_global": 44,
+          "deslocamento": 29
+        }
+      ]
+    },
+    "3094": {
+      "faltante": 17,
+      "melhores_entradas": [
+        {
+          "variavel": "sombras__net_lua",
+          "valor": 167.185,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2890105740181268,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__ano_tronco",
+          "valor": 3.0,
+          "suporte_regime": 392,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2592776299770032,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__sat_lon",
+          "valor": 7.976,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__ven_signo",
+          "valor": 6.0,
+          "suporte_regime": 267,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2183624723243207,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "corporal_historica__lua_sat",
+          "valor": 173.524,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.201123489425982,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "sombras__sat_lua",
+          "valor": 173.524,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.201123489425982,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__lua_mansao",
+          "valor": 13.0,
+          "suporte_regime": 802,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1891454466983167,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "ciclos__mansao",
+          "valor": 13.0,
+          "suporte_regime": 802,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1891454466983167,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__jup_lon",
+          "valor": 146.89,
+          "suporte_regime": 773,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1613516840102944,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__mer_dign",
+          "valor": 0.0,
+          "suporte_regime": 2076,
+          "rank_faltante": 2,
+          "lift_faltante": 1.092058117271524,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__net_lon",
+          "valor": 1.637,
+          "suporte_regime": 310,
+          "rank_faltante": 3,
+          "lift_faltante": 1.2597148791540786,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "vocacional__sat_mc",
+          "valor": 4.150305000000003,
+          "suporte_regime": 310,
+          "rank_faltante": 3,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__plu_signo",
+          "valor": 10.0,
+          "suporte_regime": 411,
+          "rank_faltante": 3,
+          "lift_faltante": 1.157910599852172,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__sol_grau",
+          "valor": 11.79,
+          "suporte_regime": 773,
+          "rank_faltante": 3,
+          "lift_faltante": 1.1134608929170864,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__asp_mar_jup",
+          "valor": 1.0,
+          "suporte_regime": 139,
+          "rank_faltante": 4,
+          "lift_faltante": 1.3212554999087573,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "harmonica__h5",
+          "valor": 14.0,
+          "suporte_regime": 310,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__dia_pessoal_mega",
+          "valor": 3.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__dia_universal",
+          "valor": 7.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "ciclos__dia_pessoal",
+          "valor": 3.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "eventos__dia_universal",
+          "valor": 7.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__ura_signo",
+          "valor": 2.0,
+          "suporte_regime": 146,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2018746610891626,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "corporal_historica__agua",
+          "valor": 1.0,
+          "suporte_regime": 593,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1970910803485093,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__sat_dign",
+          "valor": -2.0,
+          "suporte_regime": 294,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1718277945619335,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__sat_signo",
+          "valor": 0.0,
+          "suporte_regime": 294,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1718277945619335,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__ano_pessoal_mega",
+          "valor": 6.0,
+          "suporte_regime": 405,
+          "rank_faltante": 4,
+          "lift_faltante": 1.152062024533178,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "ciclos__ano_pessoal",
+          "valor": 6.0,
+          "suporte_regime": 405,
+          "rank_faltante": 4,
+          "lift_faltante": 1.152062024533178,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "personalidade__sol_lua",
+          "valor": 57.339,
+          "suporte_regime": 773,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1134608929170864,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "financeira__jup_sat",
+          "valor": 138.914,
+          "suporte_regime": 463,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1098918646167997,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "vocacional__sat_jup",
+          "valor": 138.914,
+          "suporte_regime": 463,
+          "rank_faltante": 4,
+          "lift_faltante": 1.1098918646167997,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "geografica__nodo_asc",
+          "valor": 126.48179399999998,
+          "suporte_regime": 773,
+          "rank_faltante": 4,
+          "lift_faltante": 1.0895154973704821,
+          "rank_global": 7,
+          "deslocamento": 3
+        }
+      ],
+      "maiores_deslocamentos": [
+        {
+          "variavel": "sombras__net_lua",
+          "valor": 167.185,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2890105740181268,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__ano_tronco",
+          "valor": 3.0,
+          "suporte_regime": 392,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2592776299770032,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__sat_lon",
+          "valor": 7.976,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__ven_signo",
+          "valor": 6.0,
+          "suporte_regime": 267,
+          "rank_faltante": 2,
+          "lift_faltante": 1.2183624723243207,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "corporal_historica__lua_sat",
+          "valor": 173.524,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.201123489425982,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "sombras__sat_lua",
+          "valor": 173.524,
+          "suporte_regime": 310,
+          "rank_faltante": 2,
+          "lift_faltante": 1.201123489425982,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__lua_mansao",
+          "valor": 13.0,
+          "suporte_regime": 802,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1891454466983167,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "ciclos__mansao",
+          "valor": 13.0,
+          "suporte_regime": 802,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1891454466983167,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__jup_lon",
+          "valor": 146.89,
+          "suporte_regime": 773,
+          "rank_faltante": 2,
+          "lift_faltante": 1.1613516840102944,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__mer_dign",
+          "valor": 0.0,
+          "suporte_regime": 2076,
+          "rank_faltante": 2,
+          "lift_faltante": 1.092058117271524,
+          "rank_global": 7,
+          "deslocamento": 5
+        },
+        {
+          "variavel": "auto__net_lon",
+          "valor": 1.637,
+          "suporte_regime": 310,
+          "rank_faltante": 3,
+          "lift_faltante": 1.2597148791540786,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "vocacional__sat_mc",
+          "valor": 4.150305000000003,
+          "suporte_regime": 310,
+          "rank_faltante": 3,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__plu_signo",
+          "valor": 10.0,
+          "suporte_regime": 411,
+          "rank_faltante": 3,
+          "lift_faltante": 1.157910599852172,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__sol_grau",
+          "valor": 11.79,
+          "suporte_regime": 773,
+          "rank_faltante": 3,
+          "lift_faltante": 1.1134608929170864,
+          "rank_global": 7,
+          "deslocamento": 4
+        },
+        {
+          "variavel": "auto__asp_mar_jup",
+          "valor": 1.0,
+          "suporte_regime": 139,
+          "rank_faltante": 4,
+          "lift_faltante": 1.3212554999087573,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "harmonica__h5",
+          "valor": 14.0,
+          "suporte_regime": 310,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2304191842900303,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__dia_pessoal_mega",
+          "valor": 3.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "auto__dia_universal",
+          "valor": 7.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "ciclos__dia_pessoal",
+          "valor": 3.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        },
+        {
+          "variavel": "eventos__dia_universal",
+          "valor": 7.0,
+          "suporte_regime": 352,
+          "rank_faltante": 4,
+          "lift_faltante": 1.2171471015339421,
+          "rank_global": 7,
+          "deslocamento": 3
+        }
+      ]
+    }
+  },
+  "meta_seletor": {
+    "variavel_escolhida": "eventos__ceu_tens",
+    "meta_validacao": {
+      "n": 54,
+      "top1": 4,
+      "detalhes": [
+        {
+          "concurso": 2768,
+          "missing": 12,
+          "pred": 24,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2773,
+          "missing": 57,
+          "pred": 57,
+          "familia": "knn",
+          "acertou": true
+        },
+        {
+          "concurso": 2778,
+          "missing": 40,
+          "pred": 49,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2780,
+          "missing": 14,
+          "pred": 15,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2786,
+          "missing": 6,
+          "pred": 26,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2787,
+          "missing": 23,
+          "pred": 39,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2810,
+          "missing": 57,
+          "pred": 34,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2812,
+          "missing": 42,
+          "pred": 49,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2818,
+          "missing": 47,
+          "pred": 20,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2828,
+          "missing": 58,
+          "pred": 33,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2830,
+          "missing": 28,
+          "pred": 42,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2842,
+          "missing": 55,
+          "pred": 22,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2845,
+          "missing": 56,
+          "pred": 38,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2846,
+          "missing": 17,
+          "pred": 48,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2847,
+          "missing": 53,
+          "pred": 9,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2848,
+          "missing": 5,
+          "pred": 5,
+          "familia": "associacao",
+          "acertou": true
+        },
+        {
+          "concurso": 2849,
+          "missing": 19,
+          "pred": 19,
+          "familia": "associacao",
+          "acertou": true
+        },
+        {
+          "concurso": 2851,
+          "missing": 17,
+          "pred": 19,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2852,
+          "missing": 22,
+          "pred": 19,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2855,
+          "missing": 12,
+          "pred": 38,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2868,
+          "missing": 22,
+          "pred": 46,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2881,
+          "missing": 39,
+          "pred": 48,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2884,
+          "missing": 37,
+          "pred": 17,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2895,
+          "missing": 44,
+          "pred": 44,
+          "familia": "knn",
+          "acertou": true
+        },
+        {
+          "concurso": 2904,
+          "missing": 38,
+          "pred": 41,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2905,
+          "missing": 26,
+          "pred": 41,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2908,
+          "missing": 38,
+          "pred": 5,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2910,
+          "missing": 29,
+          "pred": 56,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2928,
+          "missing": 29,
+          "pred": 34,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2929,
+          "missing": 7,
+          "pred": 20,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2937,
+          "missing": 12,
+          "pred": 30,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2943,
+          "missing": 8,
+          "pred": 40,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2946,
+          "missing": 49,
+          "pred": 42,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2951,
+          "missing": 45,
+          "pred": 1,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2957,
+          "missing": 19,
+          "pred": 1,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2964,
+          "missing": 17,
+          "pred": 53,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2967,
+          "missing": 6,
+          "pred": 37,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 2969,
+          "missing": 5,
+          "pred": 20,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2971,
+          "missing": 39,
+          "pred": 58,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2972,
+          "missing": 49,
+          "pred": 17,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2973,
+          "missing": 46,
+          "pred": 2,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2977,
+          "missing": 38,
+          "pred": 54,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2984,
+          "missing": 42,
+          "pred": 38,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 2986,
+          "missing": 1,
+          "pred": 28,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3014,
+          "missing": 35,
+          "pred": 23,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 3015,
+          "missing": 58,
+          "pred": 13,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3027,
+          "missing": 24,
+          "pred": 14,
+          "familia": "associacao",
+          "acertou": false
+        },
+        {
+          "concurso": 3035,
+          "missing": 56,
+          "pred": 54,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3037,
+          "missing": 54,
+          "pred": 57,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3048,
+          "missing": 44,
+          "pred": 48,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3062,
+          "missing": 38,
+          "pred": 39,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3063,
+          "missing": 35,
+          "pred": 54,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3066,
+          "missing": 4,
+          "pred": 59,
+          "familia": "knn",
+          "acertou": false
+        },
+        {
+          "concurso": 3072,
+          "missing": 40,
+          "pred": 56,
+          "familia": "knn",
+          "acertou": false
+        }
+      ]
+    },
+    "holdout": {
+      "n": 2,
+      "top1": 2,
+      "detalhes": [
+        {
+          "concurso": 3092,
+          "missing": 39,
+          "pred": 39,
+          "familia": "knn",
+          "concordancia": 2,
+          "regime": "11.0",
+          "placar_regime": [
+            1,
+            2
+          ],
+          "acertou": true
+        },
+        {
+          "concurso": 3094,
+          "missing": 17,
+          "pred": 17,
+          "familia": "associacao",
+          "concordancia": 4,
+          "regime": "9.0",
+          "placar_regime": [
+            1,
+            1
+          ],
+          "acertou": true
+        }
+      ]
+    }
+  },
+  "top_detectores_meta_validacao": [
+    {
+      "variavel": "eventos__ceu_tens",
+      "top1": 4,
+      "n": 54
+    },
+    {
+      "variavel": "relacional__tensos",
+      "top1": 4,
+      "n": 54
+    },
+    {
+      "variavel": "sombras__tensao",
+      "top1": 4,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__casa12",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__casa4",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__casa8",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__eixo_iv_x",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__nod_casa",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__nodo_sul",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__plu_casa",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__sat_casa",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "ancestral__triada",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__ano_pessoal_mega",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__ano_ramo",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__ano_tronco",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_jup_net",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_jup_nod",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_jup_plu",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_jup_sat",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_jup_ura",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_jup",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_mar",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_mer",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_net",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_nod",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_plu",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_sat",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_ura",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_lua_ven",
+      "top1": 3,
+      "n": 54
+    },
+    {
+      "variavel": "auto__asp_mar_jup",
+      "top1": 3,
+      "n": 54
+    }
+  ],
+  "limite": "dois casos finais explicam mecanismos, mas não satisfazem sozinhos a regra de três"
+}

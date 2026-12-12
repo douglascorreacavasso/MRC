@@ -1,0 +1,5 @@
+p='mcr6_extratores.py'; s=open(p,encoding='utf-8').read()
+s=s.replace("from mcr6_ferramentas import ALFA, NS, achado, p_max, surr_fase, z","from mcr6_ferramentas import ALFA, NS, achado, nulos_adapt, p_max, surr_fase, z")
+s=s.replace("    nulos = [busca(_phase_random_2d(g, rng))[0] for _ in range(19)]\n","    nulos = nulos_adapt(real[0], lambda: busca(_phase_random_2d(g, rng))[0])\n")
+s=s.replace("    nulos = [sim(_phase_random_2d(g, rng))[0] for _ in range(NS)]\n","    nulos = nulos_adapt(real, lambda: sim(_phase_random_2d(g, rng))[0])\n")
+open(p,'w',encoding='utf-8').write(s); print(s.count('nulos_adapt'))

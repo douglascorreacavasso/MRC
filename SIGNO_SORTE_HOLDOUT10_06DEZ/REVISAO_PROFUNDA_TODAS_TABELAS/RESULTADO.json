@@ -1,0 +1,971 @@
+{
+  "linhas_alinhadas": 3080,
+  "colunas_lidas": 749,
+  "colunas_validas": 749,
+  "regra": "valor do concurso t-1 contra cobertura diversidade36 em t",
+  "top_colunas": [
+    {
+      "coluna": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "r_treino": -0.132691003590948,
+      "r_validacao": -0.12526703738072018,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.12526703738072018
+    },
+    {
+      "coluna": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "r_treino": -0.157819580825376,
+      "r_validacao": -0.0571303485531373,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.0571303485531373
+    },
+    {
+      "coluna": "acertos_TEC_Massas_ZonaFria",
+      "r_treino": -0.05476671108261365,
+      "r_validacao": -0.07221800800509486,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.05476671108261365
+    },
+    {
+      "coluna": "ceu_mar_dign",
+      "r_treino": -0.05619008667753895,
+      "r_validacao": -0.049327351795895424,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.049327351795895424
+    },
+    {
+      "coluna": "dna_mega_histo_dados_hi_energialunar",
+      "r_treino": -0.04428732710454215,
+      "r_validacao": -0.06751888615693426,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.04428732710454215
+    },
+    {
+      "coluna": "dna_mega_histo_Planilha_energialunar",
+      "r_treino": -0.04428732710454215,
+      "r_validacao": -0.06751888615693426,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.04428732710454215
+    },
+    {
+      "coluna": "dna_mega_formu_AI_Adjus_Corrective4",
+      "r_treino": -0.044114664076403305,
+      "r_validacao": -0.05807244899089415,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.044114664076403305
+    },
+    {
+      "coluna": "dna_mega_formu_Megasena_Sugestao Fut B - Num 2",
+      "r_treino": -0.11203309241400788,
+      "r_validacao": -0.041423114075290694,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.041423114075290694
+    },
+    {
+      "coluna": "ceu_ven_grau",
+      "r_treino": 0.05550103180385015,
+      "r_validacao": 0.036072868912631714,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.036072868912631714
+    },
+    {
+      "coluna": "ceu_asp_ven_sat",
+      "r_treino": 0.033720112205007216,
+      "r_validacao": 0.07767647589969183,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.033720112205007216
+    },
+    {
+      "coluna": "lab_concurso_e_dia__mesma_raiz",
+      "r_treino": -0.04342684219748067,
+      "r_validacao": -0.033330769671105334,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.033330769671105334
+    },
+    {
+      "coluna": "ceu_mar_lon_sen",
+      "r_treino": 0.033102239047944196,
+      "r_validacao": 0.03313874619866424,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.033102239047944196
+    },
+    {
+      "coluna": "ceu_asp_mar_sat",
+      "r_treino": 0.03301186756770042,
+      "r_validacao": 0.03899918703744859,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.03301186756770042
+    },
+    {
+      "coluna": "dna_mega_formu_Megasena_Sugestao Fut B - Num 4",
+      "r_treino": -0.13274083554443625,
+      "r_validacao": -0.03209411461462202,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.03209411461462202
+    },
+    {
+      "coluna": "acertos_TEC_IA_COMBINADA",
+      "r_treino": -0.031098702534898274,
+      "r_validacao": -0.036883111937857524,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.031098702534898274
+    },
+    {
+      "coluna": "lab_dia_e_concurso_data__mesma_raiz",
+      "r_treino": -0.03492447095963263,
+      "r_validacao": -0.030239694887721415,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.030239694887721415
+    },
+    {
+      "coluna": "lab_dia__mesma_raiz",
+      "r_treino": -0.029905206851158668,
+      "r_validacao": -0.03541379725869368,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.029905206851158668
+    },
+    {
+      "coluna": "lab_dia_e_runa_data__mesma_raiz",
+      "r_treino": -0.029374819622327276,
+      "r_validacao": -0.06315944769842505,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.029374819622327276
+    },
+    {
+      "coluna": "terminacao_8",
+      "r_treino": -0.028964124103643147,
+      "r_validacao": -0.03151433119591866,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.028964124103643147
+    },
+    {
+      "coluna": "dna_saida_trat_Analise__Vel. Angular Lua (°/h)",
+      "r_treino": 0.028812144931233477,
+      "r_validacao": 0.05204060629755969,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.028812144931233477
+    },
+    {
+      "coluna": "dna_saida_trat_Analise__Altitude (°)",
+      "r_treino": -0.027462059707036215,
+      "r_validacao": -0.06351792117418463,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.027462059707036215
+    },
+    {
+      "coluna": "dna_Valores_P__ML_SignoSolar",
+      "r_treino": -0.02722418990776849,
+      "r_validacao": -0.06248470708346099,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.02722418990776849
+    },
+    {
+      "coluna": "dna_mega_histo_dados_hi_signosolar",
+      "r_treino": -0.02722418990776849,
+      "r_validacao": -0.062428430071734535,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.02722418990776849
+    },
+    {
+      "coluna": "dna_mega_histo_Planilha_signosolar",
+      "r_treino": -0.02722418990776849,
+      "r_validacao": -0.062428430071734535,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.02722418990776849
+    },
+    {
+      "coluna": "dna_Valores_P__Visual_IdadeDaLua",
+      "r_treino": 0.026971778478404332,
+      "r_validacao": 0.048922226562182675,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971778478404332
+    },
+    {
+      "coluna": "dna_Valores_P__ML_IdadeDaLua",
+      "r_treino": 0.026971778478404332,
+      "r_validacao": 0.048922226562182675,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971778478404332
+    },
+    {
+      "coluna": "dna_mega_histo_dados_hi_idadedalua",
+      "r_treino": 0.026971778478404332,
+      "r_validacao": 0.04285388678434902,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971778478404332
+    },
+    {
+      "coluna": "dna_mega_histo_Planilha_idadedalua",
+      "r_treino": 0.026971778478404332,
+      "r_validacao": 0.04285388678434902,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971778478404332
+    },
+    {
+      "coluna": "dna_mega_histo_dados_hi_angulolunar",
+      "r_treino": 0.026971002635433478,
+      "r_validacao": 0.04285370895581129,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971002635433478
+    },
+    {
+      "coluna": "dna_mega_histo_Planilha_angulolunar",
+      "r_treino": 0.026971002635433478,
+      "r_validacao": 0.04285370895581129,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026971002635433478
+    },
+    {
+      "coluna": "ceu_lua_fase",
+      "r_treino": 0.026770208245941774,
+      "r_validacao": 0.05412860437769579,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026770208245941774
+    },
+    {
+      "coluna": "dna_saida_trat_Analise__Fase (°)",
+      "r_treino": 0.02676764503654077,
+      "r_validacao": 0.03753928108535067,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.02676764503654077
+    },
+    {
+      "coluna": "caixa_lua_idade",
+      "r_treino": 0.026761279546911876,
+      "r_validacao": 0.04331221135220703,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026761279546911876
+    },
+    {
+      "coluna": "dna_saida_trat_Analise__Idade da Lua (dias)",
+      "r_treino": 0.026761279546911876,
+      "r_validacao": 0.03753751941993781,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026761279546911876
+    },
+    {
+      "coluna": "lab_dia_e_semana__mesma_raiz",
+      "r_treino": -0.026580572501867697,
+      "r_validacao": -0.041655966412585885,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.026580572501867697
+    },
+    {
+      "coluna": "ceu_tithi",
+      "r_treino": 0.026328362052545812,
+      "r_validacao": 0.05190681874128514,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.026328362052545812
+    },
+    {
+      "coluna": "dna_mega_formu_Megasena_Sugestao Fut B - Num 3",
+      "r_treino": -0.11696637933252407,
+      "r_validacao": -0.025807035682511633,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.025807035682511633
+    },
+    {
+      "coluna": "lab_concurso_data_e_runa_data__mesma_raiz",
+      "r_treino": -0.025272927967056782,
+      "r_validacao": -0.03130340474441825,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.025272927967056782
+    },
+    {
+      "coluna": "lab_hex_data_e_runa_data__mesma_raiz",
+      "r_treino": -0.025023688883617178,
+      "r_validacao": -0.030321084525459046,
+      "r_holdout": 0.0,
+      "n_holdout": 6,
+      "estavel": true,
+      "score": 0.025023688883617178
+    },
+    {
+      "coluna": "ceu_dia_universal",
+      "r_treino": -0.024999035593949587,
+      "r_validacao": -0.04209637607578342,
+      "r_holdout": null,
+      "n_holdout": 0,
+      "estavel": true,
+      "score": 0.024999035593949587
+    }
+  ],
+  "top_cruzamentos": [
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_asp_ven_sat",
+      "operacao": "diferenca",
+      "r_treino": -0.13663415524644715,
+      "r_validacao": -0.1395965649598417,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13663415524644715
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia_e_runa_data__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.13543792820733822,
+      "r_validacao": -0.1348212953955207,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1348212953955207
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_mar_dign",
+      "operacao": "soma",
+      "r_treino": -0.13972537080817818,
+      "r_validacao": -0.13307466951414038,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13307466951414038
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_asp_mar_sat",
+      "operacao": "diferenca",
+      "r_treino": -0.1362520470355783,
+      "r_validacao": -0.13213751585279734,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13213751585279734
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_dados_hi_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.13672627236042686,
+      "r_validacao": -0.1314884964112389,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1314884964112389
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_Planilha_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.13672627236042686,
+      "r_validacao": -0.1314884964112389,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1314884964112389
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "acertos_TEC_Massas_ZonaFria",
+      "operacao": "soma",
+      "r_treino": -0.13755668614880498,
+      "r_validacao": -0.13145521786467507,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13145521786467507
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_Valores_P__ML_SignoSolar",
+      "operacao": "soma",
+      "r_treino": -0.13079795799430938,
+      "r_validacao": -0.14043032151183038,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13079795799430938
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_dados_hi_signosolar",
+      "operacao": "soma",
+      "r_treino": -0.13079795799430938,
+      "r_validacao": -0.1399584093254652,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13079795799430938
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_Planilha_signosolar",
+      "operacao": "soma",
+      "r_treino": -0.13079795799430938,
+      "r_validacao": -0.1399584093254652,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13079795799430938
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_formu_AI_Adjus_Corrective4",
+      "operacao": "soma",
+      "r_treino": -0.13685342658269808,
+      "r_validacao": -0.13067450813079282,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13067450813079282
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "terminacao_8",
+      "operacao": "soma",
+      "r_treino": -0.13473493103734174,
+      "r_validacao": -0.13040145404918335,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13040145404918335
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_concurso_e_dia__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.1378282397382994,
+      "r_validacao": -0.13022332931146433,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.13022332931146433
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_mar_lon_sen",
+      "operacao": "diferenca",
+      "r_treino": -0.13536807169950715,
+      "r_validacao": -0.1296563002778565,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1296563002778565
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia_e_concurso_data__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.13595473141368694,
+      "r_validacao": -0.12919884265523127,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12919884265523127
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.1348417684374202,
+      "r_validacao": -0.1288072157803129,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1288072157803129
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "acertos_TEC_IA_COMBINADA",
+      "operacao": "soma",
+      "r_treino": -0.13518079038110006,
+      "r_validacao": -0.1285163761396296,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1285163761396296
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_saida_trat_Analise__Vel. Angular Lua (°/h)",
+      "operacao": "diferenca",
+      "r_treino": -0.13339523740761625,
+      "r_validacao": -0.12638967970285203,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12638967970285203
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_saida_trat_Analise__Vel. Angular Lua (°/h)",
+      "operacao": "soma",
+      "r_treino": -0.13192262653299197,
+      "r_validacao": -0.12408531695158115,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12408531695158115
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_mar_lon_sen",
+      "operacao": "soma",
+      "r_treino": -0.12866844891946017,
+      "r_validacao": -0.12229076666695454,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12229076666695454
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "acertos_TEC_IA_COMBINADA",
+      "operacao": "diferenca",
+      "r_treino": -0.12913301814807526,
+      "r_validacao": -0.12048602603249285,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12048602603249285
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia__mesma_raiz",
+      "operacao": "diferenca",
+      "r_treino": -0.12902548643614006,
+      "r_validacao": -0.12017788840968423,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.12017788840968423
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "terminacao_8",
+      "operacao": "diferenca",
+      "r_treino": -0.12927317200122218,
+      "r_validacao": -0.1186247558357221,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.1186247558357221
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_formu_AI_Adjus_Corrective4",
+      "operacao": "diferenca",
+      "r_treino": -0.127192996471787,
+      "r_validacao": -0.11862010449617316,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11862010449617316
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia_e_concurso_data__mesma_raiz",
+      "operacao": "diferenca",
+      "r_treino": -0.1268108539712166,
+      "r_validacao": -0.11845331353047982,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11845331353047982
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "acertos_TEC_Massas_ZonaFria",
+      "operacao": "diferenca",
+      "r_treino": -0.12676573843590713,
+      "r_validacao": -0.11760284660676808,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11760284660676808
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_dados_hi_energialunar",
+      "operacao": "diferenca",
+      "r_treino": -0.12731210291837847,
+      "r_validacao": -0.11758049355968818,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11758049355968818
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_Planilha_energialunar",
+      "operacao": "diferenca",
+      "r_treino": -0.12731210291837847,
+      "r_validacao": -0.11758049355968818,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11758049355968818
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_concurso_e_dia__mesma_raiz",
+      "operacao": "diferenca",
+      "r_treino": -0.1249725407713536,
+      "r_validacao": -0.11753753500248455,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11753753500248455
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_mar_dign",
+      "operacao": "diferenca",
+      "r_treino": -0.1224995324127607,
+      "r_validacao": -0.11575123306245742,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11575123306245742
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "lab_dia_e_runa_data__mesma_raiz",
+      "operacao": "diferenca",
+      "r_treino": -0.1274087413128141,
+      "r_validacao": -0.11290402577917302,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11290402577917302
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_asp_mar_sat",
+      "operacao": "soma",
+      "r_treino": -0.12288543197122259,
+      "r_validacao": -0.11260188694003125,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.11260188694003125
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_asp_ven_sat",
+      "operacao": "soma",
+      "r_treino": -0.12251004730378952,
+      "r_validacao": -0.10682012959144307,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.10682012959144307
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_Valores_P__Visual_IdadeDaLua",
+      "operacao": "diferenca",
+      "r_treino": -0.10596909234587838,
+      "r_validacao": -0.11475363006949883,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.10596909234587838
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "ceu_ven_grau",
+      "operacao": "diferenca",
+      "r_treino": -0.12463536392855763,
+      "r_validacao": -0.10315608125076668,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.10315608125076668
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "operacao": "soma",
+      "r_treino": -0.16125393518656272,
+      "r_validacao": -0.0952034911054851,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.0952034911054851
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_formu_Megasena_Sugestao Fut B - Num 2",
+      "operacao": "soma",
+      "r_treino": -0.15102910583831924,
+      "r_validacao": -0.09479860988636565,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.09479860988636565
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_dados_hi_signosolar",
+      "operacao": "diferenca",
+      "r_treino": -0.10730405113043982,
+      "r_validacao": -0.08554316082996387,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.08554316082996387
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_histo_Planilha_signosolar",
+      "operacao": "diferenca",
+      "r_treino": -0.10730405113043982,
+      "r_validacao": -0.08554316082996387,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.08554316082996387
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_Valores_P__ML_SignoSolar",
+      "operacao": "diferenca",
+      "r_treino": -0.10730405113043982,
+      "r_validacao": -0.08466911132569054,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.08466911132569054
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 6",
+      "b": "dna_mega_formu_Megasena_Sugestao Fut B - Num 4",
+      "operacao": "soma",
+      "r_treino": -0.15293665539692597,
+      "r_validacao": -0.08236351931539165,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.08236351931539165
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "dna_Valores_P__Visual_IdadeDaLua",
+      "operacao": "diferenca",
+      "r_treino": -0.1334441768450166,
+      "r_validacao": -0.08196266213276185,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.08196266213276185
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "dna_Valores_P__ML_SignoSolar",
+      "operacao": "soma",
+      "r_treino": -0.15707700633195226,
+      "r_validacao": -0.07610153149811315,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07610153149811315
+    },
+    {
+      "a": "acertos_TEC_Massas_ZonaFria",
+      "b": "ceu_mar_dign",
+      "operacao": "soma",
+      "r_treino": -0.07767279272066471,
+      "r_validacao": -0.07559364915887606,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07559364915887606
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "dna_mega_histo_dados_hi_signosolar",
+      "operacao": "soma",
+      "r_treino": -0.15707700633195226,
+      "r_validacao": -0.07498203572797937,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07498203572797937
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "dna_mega_histo_Planilha_signosolar",
+      "operacao": "soma",
+      "r_treino": -0.15707700633195226,
+      "r_validacao": -0.07498203572797937,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07498203572797937
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 2",
+      "b": "dna_Valores_P__Visual_IdadeDaLua",
+      "operacao": "diferenca",
+      "r_treino": -0.09960553174139146,
+      "r_validacao": -0.07158723211453252,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07158723211453252
+    },
+    {
+      "a": "ceu_mar_dign",
+      "b": "dna_mega_formu_AI_Adjus_Corrective4",
+      "operacao": "soma",
+      "r_treino": -0.07048014073639879,
+      "r_validacao": -0.07153354143334671,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.07048014073639879
+    },
+    {
+      "a": "ceu_mar_dign",
+      "b": "dna_mega_histo_dados_hi_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.06915518489122605,
+      "r_validacao": -0.07653272697755581,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06915518489122605
+    },
+    {
+      "a": "ceu_mar_dign",
+      "b": "dna_mega_histo_Planilha_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.06915518489122605,
+      "r_validacao": -0.07653272697755581,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06915518489122605
+    },
+    {
+      "a": "acertos_TEC_Massas_ZonaFria",
+      "b": "dna_mega_histo_dados_hi_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.06911962784399342,
+      "r_validacao": -0.09885306114655412,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06911962784399342
+    },
+    {
+      "a": "acertos_TEC_Massas_ZonaFria",
+      "b": "dna_mega_histo_Planilha_energialunar",
+      "operacao": "soma",
+      "r_treino": -0.06911962784399342,
+      "r_validacao": -0.09885306114655412,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06911962784399342
+    },
+    {
+      "a": "acertos_TEC_Massas_ZonaFria",
+      "b": "dna_mega_formu_AI_Adjus_Corrective4",
+      "operacao": "soma",
+      "r_treino": -0.0690088755305817,
+      "r_validacao": -0.09034067725681744,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.0690088755305817
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "ceu_asp_ven_sat",
+      "operacao": "diferenca",
+      "r_treino": -0.16104570194018136,
+      "r_validacao": -0.06876472111920957,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06876472111920957
+    },
+    {
+      "a": "acertos_TEC_Massas_ZonaFria",
+      "b": "lab_concurso_e_dia__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.06740670996051565,
+      "r_validacao": -0.06983526391471619,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06740670996051565
+    },
+    {
+      "a": "ceu_mar_dign",
+      "b": "lab_concurso_e_dia__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.07047491117513946,
+      "r_validacao": -0.0664843810887374,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.0664843810887374
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "lab_dia_e_runa_data__mesma_raiz",
+      "operacao": "soma",
+      "r_treino": -0.15971242822520107,
+      "r_validacao": -0.06460978432706573,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06460978432706573
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "ceu_ven_grau",
+      "operacao": "diferenca",
+      "r_treino": -0.15078731621845787,
+      "r_validacao": -0.06446937690753768,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06446937690753768
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "ceu_asp_mar_sat",
+      "operacao": "diferenca",
+      "r_treino": -0.16106091604941783,
+      "r_validacao": -0.06373781547867303,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06373781547867303
+    },
+    {
+      "a": "dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+      "b": "ceu_mar_dign",
+      "operacao": "soma",
+      "r_treino": -0.16309273501757166,
+      "r_validacao": -0.06322959962997725,
+      "r_holdout": 0.0,
+      "estavel": true,
+      "score": 0.06322959962997725
+    }
+  ],
+  "holdout_n": 6
+}

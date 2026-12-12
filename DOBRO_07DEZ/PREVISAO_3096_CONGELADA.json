@@ -1,0 +1,676 @@
+{
+ "concurso": 3096,
+ "data": "2026-12-08",
+ "base": "sorteios até o 3095",
+ "linhas": [
+  {
+   "nome": "balde_est_amplitude_ant2_lam0.98_cru",
+   "jogo6": [
+    1,
+    2,
+    5,
+    16,
+    22,
+    27
+   ],
+   "grupo20": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    10,
+    14,
+    16,
+    17,
+    21,
+    22,
+    27,
+    36,
+    38,
+    42,
+    43,
+    47,
+    53,
+    55,
+    58
+   ]
+  },
+  {
+   "nome": "balde_est_repetidas_ant1_lam1.0_cru",
+   "jogo6": [
+    10,
+    23,
+    37,
+    42,
+    43,
+    53
+   ],
+   "grupo20": [
+    2,
+    5,
+    10,
+    16,
+    17,
+    23,
+    29,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    42,
+    43,
+    44,
+    46,
+    51,
+    53,
+    56
+   ]
+  },
+  {
+   "nome": "balde_est_maior_salto_ant2_lam1.0_cru",
+   "jogo6": [
+    6,
+    17,
+    30,
+    33,
+    36,
+    60
+   ],
+   "grupo20": [
+    2,
+    4,
+    5,
+    6,
+    10,
+    13,
+    17,
+    19,
+    27,
+    30,
+    33,
+    34,
+    35,
+    36,
+    38,
+    46,
+    48,
+    57,
+    58,
+    60
+   ]
+  },
+  {
+   "nome": "balde_est_soma_media50_lam0.98_cru",
+   "jogo6": [
+    9,
+    10,
+    27,
+    28,
+    44,
+    46
+   ],
+   "grupo20": [
+    3,
+    6,
+    9,
+    10,
+    14,
+    15,
+    22,
+    23,
+    27,
+    28,
+    32,
+    35,
+    36,
+    39,
+    40,
+    44,
+    46,
+    47,
+    49,
+    60
+   ]
+  },
+  {
+   "nome": "estrutura_soma_media30",
+   "jogo6": [
+    9,
+    17,
+    29,
+    40,
+    43,
+    49
+   ],
+   "grupo20": [
+    4,
+    6,
+    9,
+    15,
+    17,
+    18,
+    28,
+    29,
+    37,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    47,
+    49,
+    53,
+    54,
+    58
+   ]
+  },
+  {
+   "nome": "freq_w1000",
+   "jogo6": [
+    10,
+    11,
+    27,
+    38,
+    44,
+    46
+   ],
+   "grupo20": [
+    9,
+    10,
+    11,
+    14,
+    16,
+    17,
+    25,
+    27,
+    30,
+    32,
+    34,
+    35,
+    37,
+    38,
+    42,
+    43,
+    44,
+    46,
+    49,
+    53
+   ]
+  },
+  {
+   "nome": "freq_wtodo",
+   "jogo6": [
+    5,
+    10,
+    27,
+    37,
+    38,
+    53
+   ],
+   "grupo20": [
+    4,
+    5,
+    10,
+    11,
+    16,
+    17,
+    23,
+    27,
+    30,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    42,
+    43,
+    44,
+    46,
+    53
+   ]
+  },
+  {
+   "nome": "balde_est_soma_digitos_ant2_lam0.98_cru",
+   "jogo6": [
+    27,
+    28,
+    39,
+    47,
+    57,
+    58
+   ],
+   "grupo20": [
+    6,
+    9,
+    13,
+    14,
+    25,
+    27,
+    28,
+    33,
+    35,
+    38,
+    39,
+    40,
+    41,
+    44,
+    46,
+    47,
+    53,
+    57,
+    58,
+    60
+   ]
+  },
+  {
+   "nome": "comite_de_estado_N1000_m20",
+   "jogo6": [
+    10,
+    11,
+    27,
+    37,
+    44,
+    53
+   ],
+   "grupo20": [
+    4,
+    6,
+    10,
+    11,
+    16,
+    17,
+    27,
+    30,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    41,
+    43,
+    44,
+    46,
+    53,
+    56
+   ],
+   "tecnicas": [
+    "balde_est_colunas_distintas_media50_lam1.0_cru",
+    "classe_mod10_calor55",
+    "freq_w1000",
+    "balde_ganhadores6_anterior_lam1.0_cru",
+    "estrutura_consecutivos_ar1_todo",
+    "balde_acum_anterior_lam1.0_cru",
+    "estrutura_maior_salto_media30",
+    "balde_est_amplitude_media50_lam1.0_cru",
+    "balde_est_soma_ant1_lam1.0_cru",
+    "grafo_pagerank_w1000",
+    "balde_est_linhas_distintas_ant2_lam1.0_cru",
+    "balde_est_soma_digitos_media10_lam1.0_cru",
+    "balde_est_baixas_media50_lam1.0_cru",
+    "grafo_forca_w1000",
+    "balde_est_soma_digitos_ant2_lam1.0_cru",
+    "estrutura_soma_media30",
+    "classe_mod5_calor55",
+    "estrutura_soma_digitos_media30",
+    "par_est_soma_ant1__acum_anterior_cru",
+    "balde_est_pares_ant2_lam1.0_cru"
+   ]
+  }
+ ],
+ "fantasmas": {
+  "formulas": [
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 36,
+    "hits_no_passado": 331
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 20,
+    "hits_no_passado": 331
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 36,
+    "hits_no_passado": 330
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 52,
+    "hits_no_passado": 329
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 38,
+    "hits_no_passado": 328
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 22,
+    "hits_no_passado": 328
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 6,
+    "hits_no_passado": 327
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 50,
+    "hits_no_passado": 327
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 24,
+    "hits_no_passado": 327
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 12,
+    "hits_no_passado": 327
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 31,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 36,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 51,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 15,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G1_sorteio_anterior",
+    "dezena": 44,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 49,
+    "hits_no_passado": 350
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 15,
+    "hits_no_passado": 349
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 37,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 44,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 16,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 48,
+    "hits_no_passado": 341
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 13,
+    "hits_no_passado": 340
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 29,
+    "hits_no_passado": 340
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 43,
+    "hits_no_passado": 340
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 9,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 5,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 57,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 44,
+    "hits_no_passado": 338
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 4,
+    "hits_no_passado": 338
+   },
+   {
+    "familia": "G2_dois_sorteios_anteriores",
+    "dezena": 29,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 54,
+    "hits_no_passado": 335
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 15,
+    "hits_no_passado": 333
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 1,
+    "hits_no_passado": 330
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 34,
+    "hits_no_passado": 328
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 8,
+    "hits_no_passado": 328
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 47,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 9,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 36,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 17,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 21,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 49,
+    "hits_no_passado": 326
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 19,
+    "hits_no_passado": 325
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 6,
+    "hits_no_passado": 324
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 4,
+    "hits_no_passado": 324
+   },
+   {
+    "familia": "G3_calendario",
+    "dezena": 37,
+    "hits_no_passado": 324
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 15,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 15,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 15,
+    "hits_no_passado": 342
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 47,
+    "hits_no_passado": 340
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 25,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 25,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 26,
+    "hits_no_passado": 339
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 24,
+    "hits_no_passado": 338
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 11,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 11,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 11,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 33,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 33,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 33,
+    "hits_no_passado": 337
+   },
+   {
+    "familia": "G5_estatisticas_do_anterior",
+    "dezena": 49,
+    "hits_no_passado": 336
+   }
+  ],
+  "jogo6_mais_votadas": [
+   11,
+   15,
+   33,
+   36,
+   44,
+   49
+  ],
+  "votos": {
+   "1": 1,
+   "4": 2,
+   "5": 1,
+   "6": 2,
+   "8": 1,
+   "9": 2,
+   "11": 3,
+   "12": 1,
+   "13": 1,
+   "15": 6,
+   "16": 1,
+   "17": 1,
+   "19": 1,
+   "20": 1,
+   "21": 1,
+   "22": 1,
+   "24": 2,
+   "25": 2,
+   "26": 1,
+   "29": 2,
+   "31": 1,
+   "33": 3,
+   "34": 1,
+   "36": 4,
+   "37": 2,
+   "38": 1,
+   "43": 1,
+   "44": 3,
+   "47": 2,
+   "48": 1,
+   "49": 3,
+   "50": 1,
+   "51": 1,
+   "52": 1,
+   "54": 1,
+   "57": 1
+  }
+ }
+}

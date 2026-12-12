@@ -1,0 +1,503 @@
+{
+ "resumo": {
+  "pasta": "E:\\PROJETOS NERAEL\\15 - padro de dados massivos\\MEGA_REAL\\entradas\\sim_10",
+  "arquivos": [
+   "calculos.csv",
+   "sorteios.csv"
+  ],
+  "colunas": 29,
+  "linhas": 3033,
+  "sorteios": 3033,
+  "limite_z_varredura": 5.8,
+  "testes_varredura": 102602,
+  "segundos": 138.6
+ },
+ "achados": {
+  "ondas": [
+   {
+    "a": "calculos.csv › ganhadores_6",
+    "b": "calculos.csv › premio_6",
+    "atrasos": 5,
+    "z": 15.4
+   },
+   {
+    "a": "calculos.csv › premio_6",
+    "b": "calculos.csv › ganhadores_5",
+    "atrasos": 5,
+    "z": 13.1
+   },
+   {
+    "a": "calculos.csv › premio_6",
+    "b": "calculos.csv › ganhadores_4",
+    "atrasos": 5,
+    "z": 20.5
+   },
+   {
+    "a": "calculos.csv › premio_6",
+    "b": "calculos.csv › acumulou",
+    "atrasos": 5,
+    "z": 33.8
+   },
+   {
+    "a": "calculos.csv › ganhadores_5",
+    "b": "calculos.csv › ganhadores_4",
+    "atrasos": 5,
+    "z": 33.8
+   },
+   {
+    "a": "calculos.csv › lua_iluminacao",
+    "b": "calculos.csv › lua_dist_terra",
+    "atrasos": 32,
+    "z": 12.7
+   },
+   {
+    "a": "calculos.csv › lua_idade",
+    "b": "calculos.csv › lua_dist_terra",
+    "atrasos": 26,
+    "z": 10.8
+   },
+   {
+    "a": "calculos.csv › lua_iluminacao",
+    "b": "calculos.csv › lua_idade",
+    "atrasos": 118,
+    "z": 50.9
+   }
+  ],
+  "atraso": [
+   {
+    "origem": "calculos.csv › desvio",
+    "destino": "calculos.csv › amplitude",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.925755438223069,
+    "z": 50.98383231510697
+   },
+   {
+    "origem": "calculos.csv › soma",
+    "destino": "calculos.csv › baixas_1a30",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.8683910979421641,
+    "z": 47.82462440231081
+   },
+   {
+    "origem": "calculos.csv › premio_5",
+    "destino": "calculos.csv › premio_4",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.8282644495962159,
+    "z": 45.614742368494305
+   },
+   {
+    "origem": "calculos.csv › ganhadores_4",
+    "destino": "calculos.csv › ganhadores_6",
+    "atraso": 0,
+    "tipo": "x²",
+    "r": 0.7695233068880818,
+    "z": 42.3797102572299
+   },
+   {
+    "origem": "calculos.csv › desvio",
+    "destino": "calculos.csv › maior_salto",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6938450531561334,
+    "z": 38.21190606309449
+   },
+   {
+    "origem": "calculos.csv › amplitude",
+    "destino": "calculos.csv › ultima_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6608836333305239,
+    "z": 36.39663236134629
+   },
+   {
+    "origem": "calculos.csv › menor_salto",
+    "destino": "calculos.csv › consecutivos",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.6604601166237815,
+    "z": 36.373308161597976
+   },
+   {
+    "origem": "calculos.csv › amplitude",
+    "destino": "calculos.csv › maior_salto",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6451044660585625,
+    "z": 35.527631343313
+   },
+   {
+    "origem": "calculos.csv › soma",
+    "destino": "calculos.csv › ultima_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6334262592547136,
+    "z": 34.88448120576543
+   },
+   {
+    "origem": "calculos.csv › amplitude",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.6304722362087533,
+    "z": 34.721795242052075
+   },
+   {
+    "origem": "calculos.csv › soma",
+    "destino": "calculos.csv › soma_digitos",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6042353244587697,
+    "z": 33.276858216680694
+   },
+   {
+    "origem": "calculos.csv › desvio",
+    "destino": "calculos.csv › ultima_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6038423092414108,
+    "z": 33.255213815673905
+   },
+   {
+    "origem": "calculos.csv › soma",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.6015205682491005,
+    "z": 33.127349318698045
+   },
+   {
+    "origem": "calculos.csv › desvio",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.5919107335603903,
+    "z": 32.59810997522141
+   },
+   {
+    "origem": "calculos.csv › pares",
+    "destino": "calculos.csv › primos",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.5579264528051685,
+    "z": 30.726504581577217
+   },
+   {
+    "origem": "calculos.csv › desvio",
+    "destino": "calculos.csv › moldura",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.5451095061910796,
+    "z": 30.020640991708753
+   },
+   {
+    "origem": "calculos.csv › ganhadores_6",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.5257199796874593,
+    "z": 28.952807817725606
+   },
+   {
+    "origem": "calculos.csv › ganhadores_6",
+    "destino": "calculos.csv › acumulou",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.49611313484488434,
+    "z": 27.322279548045046
+   },
+   {
+    "origem": "calculos.csv › ultima_dezena",
+    "destino": "calculos.csv › baixas_1a30",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.49146230910595257,
+    "z": 27.066146113867642
+   },
+   {
+    "origem": "calculos.csv › moldura",
+    "destino": "calculos.csv › amplitude",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.47400858490382214,
+    "z": 26.10492275912984
+   },
+   {
+    "origem": "calculos.csv › soma_digitos",
+    "destino": "calculos.csv › baixas_1a30",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.46785367931401406,
+    "z": 25.765955617755644
+   },
+   {
+    "origem": "calculos.csv › baixas_1a30",
+    "destino": "calculos.csv › desvio",
+    "atraso": 0,
+    "tipo": "x²",
+    "r": -0.4593702016584448,
+    "z": 25.29874777388848
+   },
+   {
+    "origem": "calculos.csv › fibonacci",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.44154578616271506,
+    "z": 24.317109456436754
+   },
+   {
+    "origem": "calculos.csv › primeira_dezena",
+    "destino": "calculos.csv › baixas_1a30",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.43344435216589094,
+    "z": 23.870941780447946
+   },
+   {
+    "origem": "calculos.csv › maior_salto",
+    "destino": "calculos.csv › ultima_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.4291165661872017,
+    "z": 23.63259901137204
+   },
+   {
+    "origem": "calculos.csv › moldura",
+    "destino": "calculos.csv › maior_salto",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.42031250651246843,
+    "z": 23.147735856789485
+   },
+   {
+    "origem": "calculos.csv › soma_digitos",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": 0.4110555600253656,
+    "z": 22.63793101205181
+   },
+   {
+    "origem": "calculos.csv › maior_salto",
+    "destino": "calculos.csv › primeira_dezena",
+    "atraso": 0,
+    "tipo": "x",
+    "r": -0.4038476693146693,
+    "z": 22.24097315885775
+   },
+   {
+    "origem": "calculos.csv › baixas_1a30",
+    "destino": "calculos.csv › amplitude",
+    "atraso": 0,
+    "tipo": "x²",
+    "r": -0.40052428017406283,
+    "z": 22.057945214687358
+   },
+   {
+    "origem": "calculos.csv › soma",
+    "destino": "calculos.csv › amplitude",
+    "atraso": 0,
+    "tipo": "x²",
+    "r": -0.3911073753446791,
+    "z": 21.539331035471555
+   }
+  ],
+  "formulas": [
+   {
+    "alvo": "calculos.csv › amplitude",
+    "constante": 9.232161956060548,
+    "termos": [
+     "+2.165·[calculos.csv › desvio]",
+     "-0.075·[(calculos.csv › desvio − média)²]",
+     "+0.039·[calculos.csv › maior_salto × calculos.csv › menor_salto]"
+    ],
+    "r2_prova": 0.886911866138115
+   },
+   {
+    "alvo": "calculos.csv › desvio",
+    "constante": 2.1235619351821144,
+    "termos": [
+     "+0.279·[calculos.csv › amplitude]",
+     "+0.027·[calculos.csv › moldura × calculos.csv › maior_salto]",
+     "-0.000·[(calculos.csv › soma − média)²]"
+    ],
+    "r2_prova": 0.8860241759023053
+   },
+   {
+    "alvo": "calculos.csv › primeira_dezena",
+    "constante": -20.003955645917898,
+    "termos": [
+     "+0.326·[calculos.csv › amplitude]",
+     "+0.275·[calculos.csv › soma]",
+     "-0.004·[calculos.csv › soma × calculos.csv › amplitude]",
+     "-0.040·[calculos.csv › desvio × calculos.csv › fibonacci]"
+    ],
+    "r2_prova": 0.858434528362327
+   },
+   {
+    "alvo": "calculos.csv › ultima_dezena",
+    "constante": -20.003955645916026,
+    "termos": [
+     "-0.004·[calculos.csv › soma × calculos.csv › amplitude]",
+     "+0.275·[calculos.csv › soma]",
+     "+1.326·[calculos.csv › amplitude]",
+     "-0.040·[calculos.csv › desvio × calculos.csv › fibonacci]"
+    ],
+    "r2_prova": 0.8656586242921965
+   },
+   {
+    "alvo": "calculos.csv › maior_salto",
+    "constante": -2.1369800368368277,
+    "termos": [
+     "+1.144·[calculos.csv › desvio]",
+     "-1.349·[calculos.csv › menor_salto]",
+     "+0.000·[(calculos.csv › soma − média)²]",
+     "+0.136·[calculos.csv › amplitude]"
+    ],
+    "r2_prova": 0.5648865383931315
+   },
+   {
+    "alvo": "calculos.csv › soma",
+    "constante": 212.26923273263625,
+    "termos": [
+     "-12.066·[calculos.csv › baixas_1a30]",
+     "+0.056·[calculos.csv › soma_digitos × calculos.csv › ultima_dezena]",
+     "+0.008·[calculos.csv › primeira_dezena × calculos.csv › ultima_dezena]",
+     "+0.456·[calculos.csv › primeira_dezena × calculos.csv › baixas_1a30]",
+     "-2.272·[calculos.csv › soma_digitos]",
+     "-0.233·[calculos.csv › ultima_dezena × calculos.csv › baixas_1a30]"
+    ],
+    "r2_prova": 0.9023429474868563
+   },
+   {
+    "alvo": "calculos.csv › moldura",
+    "constante": 0.5627065821234254,
+    "termos": [
+     "+0.230·[calculos.csv › desvio]",
+     "+0.000·[(calculos.csv › soma − média)²]",
+     "-0.070·[calculos.csv › soma_digitos]",
+     "+0.006·[calculos.csv › soma]",
+     "+0.008·[(calculos.csv › desvio − média)²]"
+    ],
+    "r2_prova": 0.5716365795878864
+   },
+   {
+    "alvo": "calculos.csv › fibonacci",
+    "constante": 1.5723459169865608,
+    "termos": [
+     "-0.008·[calculos.csv › soma]",
+     "+0.003·[calculos.csv › moldura × calculos.csv › amplitude]",
+     "-0.031·[calculos.csv › pares × calculos.csv › moldura]",
+     "+0.000·[(calculos.csv › soma − média)²]",
+     "+0.001·[calculos.csv › desvio × calculos.csv › amplitude]"
+    ],
+    "r2_prova": 0.25525895182213876
+   }
+  ],
+  "fantasmas": [],
+  "gatilhos": [
+   {
+    "alvo": "calculos.csv › acumulou",
+    "cond1": "calculos.csv › ganhadores_6 alto (t-0)",
+    "cond2": "calculos.csv › premio_6 alto (t-0)",
+    "efeito": -0.9424,
+    "linhas": 503,
+    "z": -42.7,
+    "z_so_um": 17.4
+   },
+   {
+    "alvo": "calculos.csv › ultima_dezena",
+    "cond1": "calculos.csv › soma baixo (t-0)",
+    "cond2": "calculos.csv › amplitude baixo (t-0)",
+    "efeito": -18.835031193240148,
+    "linhas": 189,
+    "z": -33.3,
+    "z_so_um": 8.9
+   },
+   {
+    "alvo": "calculos.csv › ultima_dezena",
+    "cond1": "calculos.csv › soma baixo (t-0)",
+    "cond2": "calculos.csv › desvio baixo (t-0)",
+    "efeito": -18.456121017082346,
+    "linhas": 190,
+    "z": -32.6,
+    "z_so_um": 9.3
+   },
+   {
+    "alvo": "calculos.csv › amplitude",
+    "cond1": "calculos.csv › desvio baixo (t-0)",
+    "cond2": "calculos.csv › maior_salto baixo (t-0)",
+    "efeito": -17.202857915649204,
+    "linhas": 404,
+    "z": -32.5,
+    "z_so_um": 15.9
+   },
+   {
+    "alvo": "calculos.csv › primeira_dezena",
+    "cond1": "calculos.csv › soma alto (t-0)",
+    "cond2": "calculos.csv › amplitude baixo (t-0)",
+    "efeito": 18.648414376321355,
+    "linhas": 165,
+    "z": 32.0,
+    "z_so_um": 8.6
+   },
+   {
+    "alvo": "calculos.csv › ultima_dezena",
+    "cond1": "calculos.csv › amplitude baixo (t-0)",
+    "cond2": "calculos.csv › baixas_1a30 alto (t-0)",
+    "efeito": -18.217448931246594,
+    "linhas": 181,
+    "z": -31.5,
+    "z_so_um": 8.8
+   },
+   {
+    "alvo": "calculos.csv › desvio",
+    "cond1": "calculos.csv › amplitude baixo (t-0)",
+    "cond2": "calculos.csv › maior_salto baixo (t-0)",
+    "efeito": -6.4752599589318365,
+    "linhas": 389,
+    "z": -31.1,
+    "z_so_um": 15.3
+   },
+   {
+    "alvo": "calculos.csv › ultima_dezena",
+    "cond1": "calculos.csv › desvio baixo (t-0)",
+    "cond2": "calculos.csv › baixas_1a30 alto (t-0)",
+    "efeito": -17.27516339869281,
+    "linhas": 198,
+    "z": -31.1,
+    "z_so_um": 7.4
+   },
+   {
+    "alvo": "calculos.csv › premio_6",
+    "cond1": "calculos.csv › ganhadores_6 alto (t-0)",
+    "cond2": "calculos.csv › ganhadores_4 alto (t-0)",
+    "efeito": 38595226.93100116,
+    "linhas": 252,
+    "z": 31.1,
+    "z_so_um": 11.0
+   },
+   {
+    "alvo": "calculos.csv › primeira_dezena",
+    "cond1": "calculos.csv › soma alto (t-0)",
+    "cond2": "calculos.csv › desvio baixo (t-0)",
+    "efeito": 18.31605115809442,
+    "linhas": 161,
+    "z": 31.0,
+    "z_so_um": 9.4
+   }
+  ],
+  "motivos": [],
+  "sorteios": {
+   "condicionadas": [],
+   "marginais": [],
+   "testes": 39600,
+   "z_limite": 5.101431168069902,
+   "contas": [],
+   "combinados": []
+  }
+ }
+}

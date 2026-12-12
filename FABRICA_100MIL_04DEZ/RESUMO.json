@@ -1,0 +1,53 @@
+{
+  "catalogo_existente": 2708,
+  "por_categoria_existente": {
+    "calculo_mega": 29,
+    "classe_metodo": 115,
+    "laboratorio_esoterico_99": 99,
+    "metodo_codigo": 2418,
+    "tecnica_mega_47": 47
+  },
+  "metodos_acrescentados": 401,
+  "por_categoria_acrescentada": {
+    "aprendizado_maquina": 69,
+    "associacao_informacao": 28,
+    "combinatoria_grafos": 44,
+    "distribuicoes_continuas": 27,
+    "econometria_bolsa": 82,
+    "inferencia_testes": 31,
+    "probabilidade_discreta": 31,
+    "series_temporais": 53,
+    "sinais_caos": 36
+  },
+  "receitas": {
+    "solicitadas": 100000,
+    "gravadas": 100000,
+    "ids_unicos": 100000,
+    "formulas_unicas": 100000,
+    "espaco_combinatorio": 74880000000,
+    "por_modelo": {
+      "arima": 5000,
+      "change_point": 5000,
+      "conformal": 5000,
+      "copula": 5000,
+      "elastic_net": 5000,
+      "ensemble_rank": 5000,
+      "garch": 5000,
+      "gradient_boost": 5000,
+      "graph_rank": 5000,
+      "hmm": 5000,
+      "isolation": 5000,
+      "kalman": 5000,
+      "logistica": 5000,
+      "matrix_profile": 5000,
+      "naive_bayes": 5000,
+      "random_forest": 5000,
+      "ridge": 5000,
+      "rulefit": 5000,
+      "score_linear": 5000,
+      "symbolic": 5000
+    }
+  },
+  "regra_de_evidencia": "receita é candidata; só vira regra após vencer linha de base em teste cego e 3 concursos prospectivos",
+  "autoria": "catálogo/fábrica criados por Codex; técnicas antigas permanecem atribuídas às fontes originais"
+}

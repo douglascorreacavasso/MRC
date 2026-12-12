@@ -1,0 +1,772 @@
+{
+ "colunas_cheia": 176,
+ "colunas_cruz": 744,
+ "concursos_cheia": 3079,
+ "concursos_cruz": 2971,
+ "achados": {
+  "grupos (M_cruz)": [
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: ceu_sat_lon, ceu_sat_signo, ceu_sat_dign",
+    "p": 0.00036176901130954554,
+    "escore": 0.7282340947329775,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_ura_lon, ceu_ura_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.8737244090079269,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_4, dna_mega_histo_dados_hi_w_base_4, dna_mega_histo_Planilha_w_base_4",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999947,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_jup_lon, ceu_jup_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.9621313356050167,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 10 colunas que andam juntas: ceu_lua_fase, ceu_tithi, dna_saida_trat_Analise__Fase (°), dna_saida_trat_Analise__Idade da Lua (dias), dna_Valores_P__Visual_IdadeDaLua, dna_Valores_P__ML_IdadeDaLua, dna_mega_histo_dados_hi_idadedalua, dna_mega_histo_dados_hi_angulolunar, dna_mega_histo_Planilha_idadedalua, dna_mega_histo_Planilha_angulolunar",
+    "p": 0.00036176901130954554,
+    "escore": 0.890278593010035,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: dna_saida_trat_Analise__Altitude (°), dna_mega_histo_dados_hi_energialunar, dna_mega_histo_Planilha_energialunar (e contra elas, no sentido oposto: dna_saida_trat_Analise__Vel. Angular Lua (°/h))",
+    "p": 0.00036176901130954554,
+    "escore": 0.7322773585568177,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_Valores_P__ML_FaseDaLua, dna_mega_histo_dados_hi_fasedalua, dna_mega_histo_Planilha_fasedalua",
+    "p": 0.00036176901130954554,
+    "escore": 0.9991166104065368,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 8 colunas que andam juntas: dna_saida_trat_Analise__Dist. Sol-Lua (°), dna_saida_trat_Analise__Iluminação (%), dna_mega_histo_dados_hi_percentualiluminado, dna_mega_histo_Planilha_percentualiluminado (e contra elas, no sentido oposto: dna_Valores_P__Visual_DistanciaLua_km, dna_Valores_P__ML_DistanciaLua_km, dna_mega_histo_dados_hi_distancialua_km, dna_mega_histo_Planilha_distancialua_km)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9758853557696118,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: ceu_lua_vel, dna_saida_trat_Analise__Paralaxe Horizontal (°) (e contra elas, no sentido oposto: dna_saida_trat_Analise__Distância (km), dna_saida_trat_Analise__Dist. Terra-Lua (km))",
+    "p": 0.00036176901130954554,
+    "escore": 0.9359076568070902,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_formu_Megasena_MMP DP 10 Sorteios/20 Sorteios/50 Sortei, dna_mega_formu_Megasena_MMP Amplitude 10 Sorteios/20 Sorteios/50",
+    "p": 0.00036176901130954554,
+    "escore": 0.9158080449557559,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_mar_lon, ceu_mar_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.9424476924452625,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: ceu_lua_lon, ceu_lua_signo, dna_saida_trat_Analise__Ascensão Reta (°), dna_saida_trat_Analise__Ascensão Reta Lua (h), dna_saida_trat_Analise__Ecl. Longitude (°)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9525125601566877,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: ceu_lua_lon_sen, dna_saida_trat_Analise__Declinação (°), dna_saida_trat_Analise__Declinação Lua (deg)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9090409188498079,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_ven_lon, ceu_ven_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.9457601803655199,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 6 colunas que andam juntas: dna_mega_histo_dados_hi_DiaAstronomico, dna_mega_histo_dados_hi_Dia_Juliano, dna_mega_histo_dados_hi_dia_juliano, dna_mega_histo_Planilha_DiaAstronomico, dna_mega_histo_Planilha_Dia_Juliano, dna_mega_histo_Planilha_dia_juliano",
+    "p": 0.00036176901130954554,
+    "escore": 0.999999999999973,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_3, dna_mega_histo_dados_hi_r_h_3, dna_mega_histo_Planilha_r_h_3",
+    "p": 0.00036176901130954554,
+    "escore": 1.0000000000000002,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_1, dna_mega_histo_dados_hi_w_base_1, dna_mega_histo_Planilha_w_base_1",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999999,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_1, dna_mega_histo_dados_hi_r_h_1, dna_mega_histo_Planilha_r_h_1 (e contra elas, no sentido oposto: dna_mega_formu_AI_Adjus_Corrective2)",
+    "p": 0.00036176901130954554,
+    "escore": 0.7841780627164514,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_2, dna_mega_histo_dados_hi_w_base_2, dna_mega_histo_Planilha_w_base_2",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999981,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_2, dna_mega_histo_dados_hi_r_h_2, dna_mega_histo_Planilha_r_h_2",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999994,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_5, dna_mega_histo_dados_hi_w_base_5, dna_mega_histo_Planilha_w_base_5",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999956,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_0, dna_mega_histo_dados_hi_r_h_0, dna_mega_histo_Planilha_r_h_0",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_5, dna_mega_histo_dados_hi_r_h_5, dna_mega_histo_Planilha_r_h_5",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_r_h_4, dna_mega_histo_dados_hi_r_h_4, dna_mega_histo_Planilha_r_h_4",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999992,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_histo_dados_hi_elementozodiacal, dna_mega_histo_Planilha_elementozodiacal",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 6 colunas que andam juntas: ceu_sol_lon, ceu_sol_signo, ceu_taro_sol, dna_Valores_P__ML_SignoSolar, dna_mega_histo_dados_hi_signosolar, dna_mega_histo_Planilha_signosolar",
+    "p": 0.00036176901130954554,
+    "escore": 0.8617365311302662,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_ura_lon_sen, ceu_net_lon_sen",
+    "p": 0.00036176901130954554,
+    "escore": 0.6545013989320264,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_plu_lon, ceu_plu_lon_cos",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999937,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_0, dna_mega_histo_dados_hi_w_base_0, dna_mega_histo_Planilha_w_base_0",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999939,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_nod_lon, ceu_nod_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.9493918339700066,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_net_lon, ceu_net_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.8522821929723313,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_mer_lon, ceu_mer_signo",
+    "p": 0.00036176901130954554,
+    "escore": 0.9408331995571668,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_mes_ramo, dna_saida_trat_Analise__Tempo Sideral Local (°)",
+    "p": 0.00036176901130954554,
+    "escore": 0.5808282992266859,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_MOPS_Res_w_base_3, dna_mega_histo_dados_hi_w_base_3, dna_mega_histo_Planilha_w_base_3",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999996,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: caixa_terminacoes_repetidas, dna_saida_trat_Megasena_Qtd_Terminacoes_Repetidas, dna_mega_formu_Megasena_Qtd_Terminacoes_Repetidas, dna_analise_me_Analise__Qtd_Terminacoes_Repetidas, dna_analise_me_Analise__Qtd_Terminacoes_Repetidas.1",
+    "p": 0.00036176901130954554,
+    "escore": 0.9593902586019942,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 11 colunas que andam juntas: caixa_dia_semana, dna_Valores_P__Visual_DiaSemanaNum, dna_Valores_P__ML_DiaSemanaNum, dna_mega_histo_dados_hi_DiaSemanaNum, dna_mega_histo_dados_hi_Weekday, dna_mega_histo_dados_hi_diasemananum, dna_mega_histo_Planilha_DiaSemanaNum, dna_mega_histo_Planilha_Weekday, dna_mega_histo_Planilha_diasemananum (e contra elas, no sentido oposto: dna_mega_histo_dados_hi_ΔDias, dna_mega_histo_Planilha_ΔDias)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9192524421504163,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: dna_Valores_P__Visual_Valor_Acumulado, dna_Valores_P__ML_Valor_Acumulado, dna_mega_histo_dados_hi_valor_acumulado, dna_mega_histo_Planilha_valor_acumulado",
+    "p": 0.00036176901130954554,
+    "escore": 0.999724079643209,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: dna_Valores_P__Visual_Valor_Arrecadado, dna_Valores_P__ML_Valor_Arrecadado, dna_mega_histo_dados_hi_valor_arrecadado, dna_mega_histo_Planilha_valor_arrecadado",
+    "p": 0.00036176901130954554,
+    "escore": 0.999322522798773,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 11 colunas que andam juntas: caixa_ganhadores_6, caixa_premio_6, dna_saida_trat_Megasena_Ganhadores 6 acertos, dna_saida_trat_Megasena_Premio 6 acertos (R$), dna_saida_trat_Analise__Premio_Por_Ganhador_6_acertos, dna_mega_formu_Megasena_Ganhadores 6 acertos, dna_mega_formu_Megasena_Premio 6 acertos (R$), dna_analise_me_Analise__Ganhadores 6 acertos, dna_analise_me_Analise__Premio 6 acertos (R$), dna_analise_me_Analise__Premio_Por_Ganhador_6_acertos, dna_mega_histo_dados_hi_Premio 6 acertos (R$)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9356791426850519,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_histo_dados_hi_Decada, dna_mega_histo_Planilha_Decada",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999977,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 16 colunas que andam juntas: dna_saida_trat_Analise__Dia_Mes, dna_analise_me_Analise__Dia_Mes, dna_Valores_P__Visual_Dia, dna_Valores_P__ML_Dia, dna_mega_histo_dados_hi_Dia, dna_mega_histo_dados_hi_DiaDoMes, dna_mega_histo_dados_hi_SemanaDoMes, dna_mega_histo_dados_hi_SemanaDoMes_2, dna_mega_histo_dados_hi_dia, dna_mega_histo_dados_hi_semanadomes, dna_mega_histo_Planilha_Dia, dna_mega_histo_Planilha_DiaDoMes, dna_mega_histo_Planilha_SemanaDoMes, dna_mega_histo_Planilha_SemanaDoMes_2, dna_mega_histo_Planilha_dia, dna_mega_histo_Planilha_semanadomes",
+    "p": 0.00036176901130954554,
+    "escore": 0.9655036728749181,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 8 colunas que andam juntas: dna_mega_histo_dados_hi_DiaDoTrimestre, dna_mega_histo_dados_hi_DiaDoSemestre, dna_mega_histo_dados_hi_diadotrimestre, dna_mega_histo_dados_hi_diadosemestre, dna_mega_histo_Planilha_DiaDoTrimestre, dna_mega_histo_Planilha_DiaDoSemestre, dna_mega_histo_Planilha_diadotrimestre, dna_mega_histo_Planilha_diadosemestre",
+    "p": 0.00036176901130954554,
+    "escore": 0.832015558104732,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_histo_dados_hi_diasateproximoferiado, dna_mega_histo_Planilha_diasateproximoferiado",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 13 colunas que andam juntas: dna_saida_trat_dados_AI_X_Feriado_Cod, dna_saida_trat_Analise__Semana_Ano, dna_mega_formu_dados_AI_X_Feriado_Cod, dna_analise_me_Analise__Semana_Ano, dna_mega_histo_dados_hi_NumeroSemanaISO, dna_mega_histo_dados_hi_SemanaDoAno, dna_mega_histo_dados_hi_numerosemanaiso, dna_mega_histo_dados_hi_semanadoano, dna_mega_histo_dados_hi_Semana_Ano, dna_mega_histo_Planilha_NumeroSemanaISO, dna_mega_histo_Planilha_SemanaDoAno, dna_mega_histo_Planilha_numerosemanaiso, dna_mega_histo_Planilha_semanadoano",
+    "p": 0.00036176901130954554,
+    "escore": 0.9980961229666004,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 49 colunas que andam juntas: caixa_mes, dna_saida_trat_Analise__Mes, dna_saida_trat_Analise__Dia_Ano, dna_analise_me_Analise__Mes, dna_analise_me_Analise__Dia_Ano, dna_Valores_P__Visual_Mes, dna_Valores_P__ML_Mes, dna_mega_histo_dados_hi_Mês, dna_mega_histo_dados_hi_Trimestre, dna_mega_histo_dados_hi_DiaDoAno, dna_mega_histo_dados_hi_DiasDesdeInicioDoAno, dna_mega_histo_dados_hi_NumeroDiaNoAno, dna_mega_histo_dados_hi_Bimestre, dna_mega_histo_dados_hi_Quadrimestre, dna_mega_histo_dados_hi_Mes, dna_mega_histo_dados_hi_mes, dna_mega_histo_dados_hi_trimestre, dna_mega_histo_dados_hi_diadoano, dna_mega_histo_dados_hi_bimestre, dna_mega_histo_dados_hi_quadrimestre, dna_mega_histo_dados_hi_numerodianoano, dna_mega_histo_dados_hi_diaastronomico, dna_mega_histo_Planilha_Mês, dna_mega_histo_Planilha_Trimestre, dna_mega_histo_Planilha_DiaDoAno, dna_mega_histo_Planilha_DiasDesdeInicioDoAno, dna_mega_histo_Planilha_NumeroDiaNoAno, dna_mega_histo_Planilha_Bimestre, dna_mega_histo_Planilha_Quadrimestre, dna_mega_histo_Planilha_Mes, dna_mega_histo_Planilha_mes, dna_mega_histo_Planilha_trimestre, dna_mega_histo_Planilha_diadoano, dna_mega_histo_Planilha_bimestre, dna_mega_histo_Planilha_quadrimestre, dna_mega_histo_Planilha_numerodianoano, dna_mega_histo_Planilha_diaastronomico (e contra elas, no sentido oposto: dna_saida_trat_Analise__Ano, dna_analise_me_Analise__Ano, dna_Valores_P__Visual_Ano, dna_Valores_P__ML_Ano, dna_mega_histo_dados_hi_Ano, dna_mega_histo_dados_hi_DiasRestantesAno, dna_mega_histo_dados_hi_ano, dna_mega_histo_dados_hi_diasrestantesano, dna_mega_histo_Planilha_Ano, dna_mega_histo_Planilha_DiasRestantesAno, dna_mega_histo_Planilha_ano, dna_mega_histo_Planilha_diasrestantesano)",
+    "p": 0.00036176901130954554,
+    "escore": 0.8772962680471621,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_hex_concurso__mesma_raiz, lab_dia_e_hex_concurso__mesma_raiz, lab_mes_dia_e_hex_concurso__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6112223684970535,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_hex_data__mesma_raiz, lab_data_e_hex_data__mesma_raiz, lab_mes_dia_e_hex_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6261547770616619,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_data__mesma_raiz, lab_data_e_mes_dia__mesma_raiz, lab_data_e_hex_concurso__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6349334074799374,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_concurso__mesma_raiz, lab_concurso_e_data__mesma_raiz, lab_concurso_e_hex_concurso__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6296571122735074,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_mes_dia__mesma_raiz, lab_mes_dia_e_concurso_data__mesma_raiz, lab_mes_dia_e_runa_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6051205163267446,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_runa_data__mesma_raiz, lab_data_e_runa_data__mesma_raiz, lab_hex_data_e_runa_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6208570128735218,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_dia__mesma_raiz, lab_dia_e_mes_dia__mesma_raiz, lab_dia_e_hex_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6186913088667313,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: lab_concurso_data__mesma_raiz, lab_dia_e_concurso_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6727725961644118,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_concurso_data__mesma_terminacao, lab_data_e_concurso_data__mesma_terminacao, lab_dia_e_concurso_data__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6348560020558768,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: lab_dia__mesma_terminacao, lab_dia_e_mes_dia__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6673033681722477,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_mes_dia__mesma_terminacao, lab_data_e_mes_dia__mesma_terminacao, lab_mes_dia_e_hex_concurso__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6228016450231585,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_hex_data__mesma_terminacao, lab_dia_e_hex_data__mesma_terminacao, lab_hex_concurso_e_hex_data__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.63638672432834,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_data__mesma_terminacao, lab_data_e_dia__mesma_terminacao, lab_data_e_hex_data__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6188237503383479,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_concurso__mesma_terminacao, lab_concurso_e_data__mesma_terminacao, lab_concurso_e_dia__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6227855014139981,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_semana__mesma_terminacao, lab_concurso_e_semana__mesma_terminacao, lab_dia_e_semana__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.629810439335847,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_hex_concurso__mesma_terminacao, lab_concurso_e_hex_concurso__mesma_terminacao, lab_dia_e_hex_concurso__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6214674737935921,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_runa_data__mesma_terminacao, lab_dia_e_runa_data__mesma_terminacao, lab_hex_concurso_e_runa_data__mesma_terminacao",
+    "p": 0.00036176901130954554,
+    "escore": 0.6291701365190537,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_SERIES_TEM_AUDITORI_acertos_time, dna_SERIES_TEM_AUDITORI_diferenca",
+    "p": 0.00036176901130954554,
+    "escore": 0.5710125034966945,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 14 colunas que andam juntas: consecutivos, dna_saida_trat_Megasena_Qtd_Dezenas_Vizinhos, dna_saida_trat_Megasena_Maior_Sequencia_Consecutiva, dna_mega_formu_Megasena_Qtd_Dezenas_Vizinhos, dna_mega_formu_Megasena_Maior_Sequencia_Consecutiva, dna_analise_me_Analise__Qtd_Dezenas_Vizinhos, dna_analise_me_Analise__Maior_Sequencia_Consecutiva, dna_analise_me_Analise__Qtd_Dezenas_Vizinhos.1, dna_analise_me_Analise__Maior_Sequencia_Consecutiva.1 (e contra elas, no sentido oposto: menor_salto, dna_saida_trat_Megasena_Menor_Salto_Numerico, dna_mega_formu_Megasena_Menor_Salto_Numerico, dna_analise_me_Analise__Menor_Salto_Numerico, dna_analise_me_Analise__Menor_Salto_Numerico.1)",
+    "p": 0.00036176901130954554,
+    "escore": 0.8765397827702001,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 8 colunas que andam juntas: dna_mega_formu_MOPS_Res_F_Meta, dna_mega_formu_MOPS_Res_Regime, dna_mega_formu_AI_Adjus_F_Meta, dna_mega_formu_AI_Adjus_Regime, dna_mega_histo_dados_hi_f_meta, dna_mega_histo_dados_hi_regime, dna_mega_histo_Planilha_f_meta, dna_mega_histo_Planilha_regime",
+    "p": 0.00036176901130954554,
+    "escore": 0.8642293122979811,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: lab_semana__mesma_raiz, lab_dia_e_semana__mesma_raiz, lab_semana_e_hex_data__mesma_raiz",
+    "p": 0.00036176901130954554,
+    "escore": 0.6205261315961003,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Qtd_Dezenas_Coluna6, dna_analise_me_Analise__Qtd_Dezenas_Coluna6",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 7 colunas que andam juntas: caixa_mult3, dna_saida_trat_Megasena_Múltiplos de 3, dna_saida_trat_Analise__Qtd_Dezenas_Coluna3, dna_mega_formu_Megasena_Múltiplos de 3, dna_analise_me_Analise__Múltiplos de 3, dna_analise_me_Analise__Múltiplos de 3.1, dna_analise_me_Analise__Qtd_Dezenas_Coluna3",
+    "p": 0.00036176901130954554,
+    "escore": 0.8161882935850953,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_dados_AI_X_Score_Global, dna_mega_formu_dados_AI_X_Score_Global",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999997,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Qtd_Dezenas_Coluna2, dna_analise_me_Analise__Qtd_Dezenas_Coluna2",
+    "p": 0.00036176901130954554,
+    "escore": 1.0000000000000002,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Qtd_Dezenas_Coluna1, dna_analise_me_Analise__Qtd_Dezenas_Coluna1",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999999,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Qtd_Dezenas_Coluna4, dna_analise_me_Analise__Qtd_Dezenas_Coluna4",
+    "p": 0.00036176901130954554,
+    "escore": 0.9999999999999999,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Qtd_Dezenas_Coluna5, dna_analise_me_Analise__Qtd_Dezenas_Coluna5",
+    "p": 0.00036176901130954554,
+    "escore": 1.0,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 22 colunas que andam juntas: pares, dna_saida_trat_Megasena_Números Pares, dna_saida_trat_Megasena_Proporcao_Par_Impar, dna_saida_trat_Analise__Cluster_PCA, dna_mega_formu_Megasena_Números Pares, dna_mega_formu_Megasena_Proporcao_Par_Impar, dna_analise_me_Analise__Números Pares, dna_analise_me_Analise__Proporcao_Par_Impar, dna_analise_me_Analise__Números Pares.1, dna_analise_me_Analise__Proporcao_Par_Impar.1, dna_analise_me_Analise__Cluster_PCA (e contra elas, no sentido oposto: primos, dna_saida_trat_Megasena_Números Ímpares, dna_saida_trat_Megasena_Números Primos, dna_saida_trat_Analise__PCA_Component_1, dna_mega_formu_Megasena_Números Ímpares, dna_mega_formu_Megasena_Números Primos, dna_analise_me_Analise__Números Ímpares, dna_analise_me_Analise__Números Primos, dna_analise_me_Analise__Números Ímpares.1, dna_analise_me_Analise__Números Primos.1, dna_analise_me_Analise__PCA_Component_1)",
+    "p": 0.00036176901130954554,
+    "escore": 0.7875794558189172,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_Megasena_Sugestao Fut A - Num 1, dna_mega_formu_Megasena_Sugestao Fut A - Num 2, dna_mega_formu_Megasena_Sugestao Fut A - Num 3",
+    "p": 0.00036176901130954554,
+    "escore": 0.6407643581653888,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_formu_Megasena_Sugestao Fut A - Num 5, dna_mega_formu_Megasena_Sugestao Fut A - Num 6",
+    "p": 0.00036176901130954554,
+    "escore": 0.6862444451441124,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: dna_analise_me_Analise__Números na Moldura, dna_analise_me_Analise__Números na Moldura.1 (e contra elas, no sentido oposto: dna_analise_me_Analise__Números no Centro, dna_analise_me_Analise__Números no Centro.1)",
+    "p": 0.00036176901130954554,
+    "escore": 0.9106988645279707,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_saida_trat_Analise__Cluster_Dezenas, dna_analise_me_Analise__Cluster_Dezenas",
+    "p": 0.00036176901130954554,
+    "escore": 1.0000000000000004,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: terminacao_0, dna_saida_trat_Analise__Múltiplos de 5, dna_analise_me_Analise__Múltiplos de 5",
+    "p": 0.00036176901130954554,
+    "escore": 0.7762535739734164,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: acertos_VET_Triangulares, dna_saida_trat_Megasena_Números Triangulares, dna_mega_formu_Megasena_Números Triangulares, dna_analise_me_Analise__Números Triangulares, dna_analise_me_Analise__Números Triangulares.1",
+    "p": 0.00036176901130954554,
+    "escore": 0.8884519072596259,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: acertos_VET_Media_Movel, acertos_VET_Soma_Alvo",
+    "p": 0.00036176901130954554,
+    "escore": 0.8247183601617575,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: decada_3, dna_saida_trat_Analise__Qtd_Q3, dna_analise_me_Analise__Qtd_Q3",
+    "p": 0.00036176901130954554,
+    "escore": 0.8462912234309057,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: decada_2, dna_saida_trat_Analise__Qtd_Q2, dna_analise_me_Analise__Qtd_Q2",
+    "p": 0.00036176901130954554,
+    "escore": 0.836375702446276,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: dna_mega_formu_Megasena_Sugestao Fut B - Num 1, dna_mega_formu_Megasena_Sugestao Fut B - Num 2",
+    "p": 0.00036176901130954554,
+    "escore": 0.6223716607329464,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_mega_formu_Megasena_Sugestao Fut B - Num 3, dna_mega_formu_Megasena_Sugestao Fut B - Num 4, dna_mega_formu_Megasena_Sugestao Fut B - Num 5",
+    "p": 0.00036176901130954554,
+    "escore": 0.6796122553237378,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: caixa_moldura, dna_saida_trat_Megasena_Números na Moldura, dna_mega_formu_Megasena_Números na Moldura",
+    "p": 0.00036176901130954554,
+    "escore": 0.9923260932471308,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 15 colunas que andam juntas: amplitude, maior_salto, caixa_desvio, dna_saida_trat_Megasena_Desvio Padrão, dna_saida_trat_Megasena_Amplitude_Dezenas, dna_saida_trat_Megasena_Maior_Salto_Numerico, dna_mega_formu_Megasena_Desvio Padrão, dna_mega_formu_Megasena_Amplitude_Dezenas, dna_mega_formu_Megasena_Maior_Salto_Numerico, dna_analise_me_Analise__Desvio Padrão, dna_analise_me_Analise__Amplitude_Dezenas, dna_analise_me_Analise__Maior_Salto_Numerico, dna_analise_me_Analise__Desvio Padrão.1, dna_analise_me_Analise__Amplitude_Dezenas.1, dna_analise_me_Analise__Maior_Salto_Numerico.1",
+    "p": 0.00036176901130954554,
+    "escore": 0.8175195324177609,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 6 colunas que andam juntas: caixa_fibonacci, acertos_VET_Fibonacci, dna_saida_trat_Megasena_Números de Fibonacci, dna_mega_formu_Megasena_Números de Fibonacci, dna_analise_me_Analise__Números de Fibonacci, dna_analise_me_Analise__Números de Fibonacci.1",
+    "p": 0.00036176901130954554,
+    "escore": 0.9204141438618834,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 24 colunas que andam juntas: menor_dezena, dna_saida_trat_Numeros_Número 1, dna_saida_trat_Numeros_Número 2, dna_saida_trat_dados_AI_N1, dna_saida_trat_dados_AI_N2, dna_mega_formu_Megasena_AN, dna_mega_formu_Megasena_AO, dna_mega_formu_Megasena_AP, dna_mega_formu_Megasena_AQ, dna_mega_formu_dados_AI_N1, dna_mega_formu_dados_AI_N2, dna_mega_formu_MOPS_Res_H1, dna_mega_formu_MOPS_Res_H2, dna_mega_formu_MOPS_Res_P1, dna_mega_formu_MOPS_Res_P2, dna_mega_formu_AI_Adjus_Pred1, dna_mega_formu_AI_Adjus_Pred2 (e contra elas, no sentido oposto: decada_0, dna_saida_trat_Megasena_Qtd_Numeros_Primeira_Linha, dna_saida_trat_Analise__Qtd_Q1, dna_mega_formu_Megasena_Qtd_Numeros_Primeira_Linha, dna_analise_me_Analise__Qtd_Numeros_Primeira_Linha, dna_analise_me_Analise__Qtd_Numeros_Primeira_Linha.1, dna_analise_me_Analise__Qtd_Q1)",
+    "p": 0.00036176901130954554,
+    "escore": 0.7810085584827201,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: dna_saida_trat_Analise__Premio_Por_Ganhador_4_acertos, dna_analise_me_Analise__Premio 4 acertos (R$), dna_analise_me_Analise__Premio_Por_Ganhador_4_acertos",
+    "p": 0.00036176901130954554,
+    "escore": 0.9082619162491294,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 17 colunas que andam juntas: caixa_ganhadores_5, caixa_ganhadores_4, dna_saida_trat_Megasena_Ganhadores 5 acertos, dna_saida_trat_Megasena_Ganhadores 4 acertos, dna_mega_formu_Megasena_Ganhadores 5 acertos, dna_mega_formu_Megasena_Ganhadores 4 acertos, dna_analise_me_Analise__Ganhadores 5 acertos, dna_analise_me_Analise__Ganhadores 4 acertos (e contra elas, no sentido oposto: caixa_premio_5, caixa_premio_4, dna_saida_trat_Megasena_Premio 5 acertos (R$), dna_saida_trat_Megasena_Premio 4 acertos (R$), dna_saida_trat_Analise__Premio_Por_Ganhador_5_acertos, dna_mega_formu_Megasena_Premio 5 acertos (R$), dna_mega_formu_Megasena_Premio 4 acertos (R$), dna_analise_me_Analise__Premio 5 acertos (R$), dna_analise_me_Analise__Premio_Por_Ganhador_5_acertos)",
+    "p": 0.00036176901130954554,
+    "escore": 0.7367104575023029,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: soma_digitos, dna_saida_trat_Megasena_Soma_Digitos_Dezenas, dna_mega_formu_Megasena_Soma_Digitos_Dezenas, dna_analise_me_Analise__Soma_Digitos_Dezenas, dna_analise_me_Analise__Soma_Digitos_Dezenas.1",
+    "p": 0.00036176901130954554,
+    "escore": 0.9896277200585655,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 53 colunas que andam juntas: soma, maior_dezena, decada_5, dna_saida_trat_Numeros_Número 3, dna_saida_trat_Numeros_Número 4, dna_saida_trat_Numeros_Número 5, dna_saida_trat_Numeros_Número 6, dna_saida_trat_Megasena_Soma dos Números, dna_saida_trat_Megasena_Média Aritmética, dna_saida_trat_Megasena_Qtd_Numeros_Ultima_Linha, dna_saida_trat_dados_AI_N3, dna_saida_trat_dados_AI_N4, dna_saida_trat_dados_AI_N5, dna_saida_trat_dados_AI_N6, dna_saida_trat_Analise__Qtd_Q4, dna_saida_trat_Analise__PCA_Component_2, dna_mega_formu_Megasena_Soma dos Números, dna_mega_formu_Megasena_Média Aritmética, dna_mega_formu_Megasena_Qtd_Numeros_Ultima_Linha, dna_mega_formu_Megasena_AR, dna_mega_formu_Megasena_AS, dna_mega_formu_Megasena_AT, dna_mega_formu_Megasena_AU, dna_mega_formu_Megasena_AV, dna_mega_formu_Megasena_AW, dna_mega_formu_Megasena_AX, dna_mega_formu_Megasena_AY, dna_mega_formu_Megasena_Score_PI_Phi_Harmonico, dna_mega_formu_dados_AI_N3, dna_mega_formu_dados_AI_N4, dna_mega_formu_dados_AI_N5, dna_mega_formu_dados_AI_N6, dna_mega_formu_MOPS_Res_H3, dna_mega_formu_MOPS_Res_H4, dna_mega_formu_MOPS_Res_H5, dna_mega_formu_MOPS_Res_H6, dna_mega_formu_MOPS_Res_P3, dna_mega_formu_MOPS_Res_P4, dna_mega_formu_MOPS_Res_P5, dna_mega_formu_MOPS_Res_P6, dna_mega_formu_AI_Adjus_Pred3, dna_mega_formu_AI_Adjus_Pred4, dna_mega_formu_AI_Adjus_Pred5, dna_mega_formu_AI_Adjus_Pred6, dna_analise_me_Analise__Soma dos Números, dna_analise_me_Analise__Média Aritmética, dna_analise_me_Analise__Qtd_Numeros_Ultima_Linha, dna_analise_me_Analise__Soma dos Números.1, dna_analise_me_Analise__Média Aritmética.1, dna_analise_me_Analise__Qtd_Numeros_Ultima_Linha.1, dna_analise_me_Analise__Qtd_Q4, dna_analise_me_Analise__PCA_Component_2 (e contra elas, no sentido oposto: caixa_baixas_1a30)",
+    "p": 0.00036176901130954554,
+    "escore": 0.7107298013304617,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: repete_do_anterior, caixa_repetidas_do_anterior, acertos_TEC_Particula_Direcional, acertos_VET_Repetidos",
+    "p": 0.00036176901130954554,
+    "escore": 0.8998041642286804,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: acertos_VET_Frequencia, acertos_VET_Paridade",
+    "p": 0.00036176901130954554,
+    "escore": 0.7261465078791836,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: acertos_TEC_CLASSES_FELIZES, acertos_TEC_IA_COMBINADA, acertos_TEC_Pendulo_Quente, acertos_TEC_Quentes, tecnicas_soma_acertos",
+    "p": 0.00036176901130954554,
+    "escore": 0.6897432028697832,
+    "tipo": "grupo"
+   }
+  ],
+  "fatores_latentes (M_cruz)": [
+   {
+    "descricao": "fator oculto nº 1: move juntas 153 colunas (dna_mega_formu_Megasena_Score_PI_Phi_Harmonico, dna_mega_formu_Megasena_Soma dos Números, dna_mega_formu_Megasena_Média Aritmética, soma, dna_saida_trat_Megasena_Soma dos Números, dna_saida_trat_Megasena_Média Aritmética, dna_analise_me_Analise__Média Aritmética.1, dna_analise_me_Analise__Média Aritmética); explica 8% da variação (acaso: 0%)",
+    "p": 1e-06,
+    "escore": 59.96855515914106,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 2: move juntas 117 colunas (dna_mega_histo_Planilha_DiasRestantesAno, dna_mega_histo_dados_hi_diasrestantesano, dna_mega_histo_Planilha_diasrestantesano, dna_mega_histo_dados_hi_DiasRestantesAno, dna_analise_me_Analise__Dia_Ano, dna_saida_trat_Analise__Dia_Ano, dna_mega_histo_Planilha_NumeroDiaNoAno, dna_mega_histo_dados_hi_diadoano); explica 7% da variação (acaso: 0%)",
+    "p": 1e-06,
+    "escore": 52.33879420386411,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 3: move juntas 48 colunas (dna_mega_formu_Megasena_Desvio Padrão, dna_saida_trat_Megasena_Desvio Padrão, caixa_desvio, dna_analise_me_Analise__Desvio Padrão.1, dna_analise_me_Analise__Desvio Padrão, dna_mega_formu_Megasena_Amplitude_Dezenas, dna_analise_me_Analise__Amplitude_Dezenas, dna_analise_me_Analise__Amplitude_Dezenas.1); explica 4% da variação (acaso: 0%)",
+    "p": 1e-06,
+    "escore": 31.324934662384788,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 4: move juntas 24 colunas (dna_analise_me_Analise__Números Ímpares, dna_analise_me_Analise__Proporcao_Par_Impar, dna_analise_me_Analise__Proporcao_Par_Impar.1, dna_analise_me_Analise__Números Pares.1, dna_analise_me_Analise__Números Ímpares.1, dna_analise_me_Analise__Números Pares, dna_mega_formu_Megasena_Números Pares, dna_mega_formu_Megasena_Números Ímpares); explica 3% da variação (acaso: 0%)",
+    "p": 1e-06,
+    "escore": 22.93072890463164,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 5: move juntas 20 colunas (dna_Valores_P__ML_Dia, dna_Valores_P__Visual_Dia, dna_mega_histo_Planilha_DiaDoMes, dna_mega_histo_dados_hi_DiaDoMes, dna_mega_histo_dados_hi_dia, dna_mega_histo_Planilha_Dia, dna_mega_histo_dados_hi_Dia, dna_mega_histo_Planilha_dia); explica 2% da variação (acaso: 0%)",
+    "p": 1e-06,
+    "escore": 17.558633896249095,
+    "tipo": "fator_oculto"
+   }
+  ],
+  "direcao_causal (M_cruz)": [],
+  "ciclos_multiescala (M_cruz)": [
+   {
+    "descricao": "dna_Valores_P__Visual_Valor_Acumulado: ritmo de 5 em 5 (fase mais alta = 3 de 5)",
+    "p": 1e-06,
+    "escore": 46.67279753118287,
+    "tipo": "ciclo"
+   },
+   {
+    "descricao": "dna_Valores_P__ML_Valor_Acumulado: ritmo de 5 em 5 (fase mais alta = 3 de 5)",
+    "p": 1e-06,
+    "escore": 46.67279750951952,
+    "tipo": "ciclo"
+   },
+   {
+    "descricao": "dna_mega_histo_dados_hi_valor_acumulado: ritmo de 5 em 5 (fase mais alta = 3 de 5)",
+    "p": 1e-06,
+    "escore": 47.32664522562674,
+    "tipo": "ciclo"
+   },
+   {
+    "descricao": "dna_mega_histo_Planilha_valor_acumulado: ritmo de 5 em 5 (fase mais alta = 3 de 5)",
+    "p": 1e-06,
+    "escore": 47.326645225059686,
+    "tipo": "ciclo"
+   }
+  ],
+  "mic_relacoes dirigido (sorteio x outras fontes)": [
+   {
+    "descricao": "soma × dna_saida_trat_Megasena_Média Aritmética: relação de qualquer forma (MIC 0.96; correlação comum só 1.00)",
+    "p": 1e-06,
+    "escore": 0.9647924721029592,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "soma × dna_saida_trat_Megasena_Soma dos Números: relação de qualquer forma (MIC 0.96; correlação comum só 1.00)",
+    "p": 1e-06,
+    "escore": 0.9616143058344597,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "maior_dezena × dna_saida_trat_Numeros_Número 6: relação de qualquer forma (MIC 0.92; correlação comum só 1.00)",
+    "p": 1e-06,
+    "escore": 0.9241152302494711,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "maior_dezena × dna_saida_trat_dados_AI_N6: relação de qualquer forma (MIC 0.92; correlação comum só 1.00)",
+    "p": 1e-06,
+    "escore": 0.9194208742190246,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "soma_digitos × dna_saida_trat_Megasena_Soma_Digitos_Dezenas: relação de qualquer forma (MIC 0.90; correlação comum só 1.00)",
+    "p": 1e-06,
+    "escore": 0.8967644909194017,
+    "tipo": "relacao"
+   }
+  ],
+  "episodios (M_cheia: sorteio + técnicas + Laboratório)": [],
+  "Laboratório: técnica contra o acaso (z da média de acertos)": [
+   {
+    "descricao": "data_e_mes_dia__mesma_raiz: média 1.290 contra 1.244 esperado (z +2.55); 1ª metade +0.099, 2ª metade -0.007",
+    "p": 0.010730920339688976,
+    "escore": 2.5513412336853714,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia_e_runa_data__mesma_raiz: média 1.308 contra 1.264 esperado (z +2.47); 1ª metade +0.090, 2ª metade -0.002",
+    "p": 0.013548091731812468,
+    "escore": 2.4690272070372212,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia_e_runa_data__mesma_terminacao: média 1.174 contra 1.137 esperado (z +2.23); 1ª metade +0.033, 2ª metade +0.042",
+    "p": 0.02580457032665987,
+    "escore": 2.229140313747728,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia__mesma_raiz: média 0.696 contra 0.667 esperado (z +2.13); 1ª metade +0.068, 2ª metade -0.010",
+    "p": 0.0334984527049572,
+    "escore": 2.1260577329732944,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "hex_data__unica: média 0.112 contra 0.100 esperado (z +2.06); 1ª metade +0.019, 2ª metade +0.004",
+    "p": 0.03919603219365603,
+    "escore": 2.0621229468372055,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia_e_semana__mesma_raiz: média 1.323 contra 1.286 esperado (z +2.06); 1ª metade +0.068, 2ª metade +0.005",
+    "p": 0.03936807546746762,
+    "escore": 2.060318782710457,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_hex_data__mesma_terminacao: média 1.171 contra 1.137 esperado (z +2.06); 1ª metade +0.027, 2ª metade +0.042",
+    "p": 0.0394093048450601,
+    "escore": 2.059887417636986,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "hex_data_e_runa_data__mesma_terminacao: média 1.174 contra 1.140 esperado (z +1.97); 1ª metade +0.023, 2ª metade +0.044",
+    "p": 0.049026874302966095,
+    "escore": 1.968357882672079,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia_e_concurso_data__mesma_raiz: média 1.294 contra 1.260 esperado (z +1.92); 1ª metade +0.045, 2ª metade +0.023",
+    "p": 0.0550013074920832,
+    "escore": 1.9188658974250385,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_mes_dia__mesma_terminacao: média 1.166 contra 1.134 esperado (z +1.89); 1ª metade +0.047, 2ª metade +0.017",
+    "p": 0.058479183601694705,
+    "escore": 1.8920885502004943,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_runa_data__mesma_terminacao: média 1.166 contra 1.135 esperado (z +1.83); 1ª metade +0.024, 2ª metade +0.038",
+    "p": 0.06658955630069875,
+    "escore": 1.8344342710064476,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "mes_dia_e_hex_data__mesma_terminacao: média 1.163 contra 1.132 esperado (z +1.83); 1ª metade +0.027, 2ª metade +0.036",
+    "p": 0.06702011364418113,
+    "escore": 1.8315391240173395,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "runa_data__mesma_terminacao: média 0.622 contra 0.600 esperado (z +1.72); 1ª metade +0.017, 2ª metade +0.027",
+    "p": 0.08580565230802317,
+    "escore": 1.717950456968045,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_data_e_runa_data__mesma_terminacao: média 1.174 contra 1.145 esperado (z +1.71); 1ª metade +0.010, 2ª metade +0.048",
+    "p": 0.08720720841126174,
+    "escore": 1.7103173323927703,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_mes_dia__mesma_raiz: média 1.290 contra 1.260 esperado (z +1.65); 1ª metade +0.066, 2ª metade -0.006",
+    "p": 0.09993509831073603,
+    "escore": 1.645168350797316,
+    "tipo": "lab"
+   }
+  ],
+  "previsao_conformal (M_cheia)": []
+ },
+ "segundos": 2793
+}

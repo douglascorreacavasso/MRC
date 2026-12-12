@@ -1,0 +1,30 @@
+{
+  "grupo_6": {
+    "acertos_melhor": 1,
+    "esperado_aleatorio": 0.8833333333333333,
+    "p_cauda_sem_corrigir_milhao": 0.6035324910481769,
+    "top10_soma_acertos": 10,
+    "observacao": "p descritivo; seleção entre 1 milhão exige correção e não permite promoção"
+  },
+  "grupo_20": {
+    "acertos_melhor": 0,
+    "esperado_aleatorio": 0.6666666666666666,
+    "p_cauda_sem_corrigir_milhao": 0.9999999999999999,
+    "top10_soma_acertos": 5,
+    "observacao": "p descritivo; seleção entre 1 milhão exige correção e não permite promoção"
+  },
+  "grupo_36": {
+    "acertos_melhor": 0,
+    "esperado_aleatorio": 0.31666666666666665,
+    "p_cauda_sem_corrigir_milhao": 0.9999999999999999,
+    "top10_soma_acertos": 3,
+    "observacao": "p descritivo; seleção entre 1 milhão exige correção e não permite promoção"
+  },
+  "grupo_60": {
+    "acertos_melhor": 2,
+    "esperado_aleatorio": 1.0,
+    "p_cauda_sem_corrigir_milhao": 0.2639010709000001,
+    "top10_soma_acertos": 14,
+    "observacao": "p descritivo; seleção entre 1 milhão exige correção e não permite promoção"
+  }
+}

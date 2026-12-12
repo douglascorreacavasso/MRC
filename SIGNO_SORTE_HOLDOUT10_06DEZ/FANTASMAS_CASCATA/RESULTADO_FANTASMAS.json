@@ -1,0 +1,1797 @@
+{
+  "regra": "resíduo nunca é descartado; vira variável-fantasma em fila",
+  "splits": {
+    "treino": "1-2884",
+    "validacao": "2885-3084",
+    "holdout": "3085-3094"
+  },
+  "lambda_escolhido_na_validacao": 10000,
+  "validacao_top6": 0.545,
+  "holdout_top6": 0.5,
+  "holdout_acertos_total": 5,
+  "residuos_fantasmas": [
+    {
+      "concurso": 3085,
+      "real": [
+        10,
+        27,
+        29,
+        37,
+        39,
+        59
+      ],
+      "jogo": [
+        8,
+        20,
+        32,
+        36,
+        44,
+        56
+      ],
+      "acertos": 0,
+      "faltantes": [
+        {
+          "numero": 10,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.005015
+            },
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.004707
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.004095
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.003853
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.003793
+            }
+          ]
+        },
+        {
+          "numero": 27,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "lua_parte_fortuna_diferenca_oposto",
+              "efeito": 0.00311
+            },
+            {
+              "interacao": "sol_mc_diferenca_oposto",
+              "efeito": -0.002243
+            },
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.001657
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma_oposto",
+              "efeito": 0.000645
+            },
+            {
+              "interacao": "asc_ven_soma_oposto",
+              "efeito": 0.000465
+            }
+          ]
+        },
+        {
+          "numero": 29,
+          "rank": 56,
+          "fantasmas": [
+            {
+              "interacao": "lua_mc_diferenca_oposto",
+              "efeito": -0.005589
+            },
+            {
+              "interacao": "lua_mc_meio_oposto",
+              "efeito": -0.004289
+            },
+            {
+              "interacao": "asc_ven_meio",
+              "efeito": 0.004216
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma_oposto",
+              "efeito": -0.003537
+            },
+            {
+              "interacao": "asc_nod_diferenca",
+              "efeito": -0.003135
+            }
+          ]
+        },
+        {
+          "numero": 37,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "ven_oposto_azul",
+              "efeito": -0.002369
+            },
+            {
+              "interacao": "asc_nod_soma",
+              "efeito": -0.001392
+            },
+            {
+              "interacao": "mc_parte_fortuna_meio_oposto",
+              "efeito": -0.001332
+            },
+            {
+              "interacao": "sol_mc_soma_oposto",
+              "efeito": 0.000978
+            },
+            {
+              "interacao": "lua_jup_meio_oposto",
+              "efeito": -0.00094
+            }
+          ]
+        },
+        {
+          "numero": 39,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "lua_parte_fortuna_diferenca_oposto",
+              "efeito": 0.00311
+            },
+            {
+              "interacao": "sol_mc_diferenca_oposto",
+              "efeito": -0.002243
+            },
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.001657
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma_oposto",
+              "efeito": 0.000645
+            },
+            {
+              "interacao": "asc_ven_soma_oposto",
+              "efeito": 0.000465
+            }
+          ]
+        },
+        {
+          "numero": 59,
+          "rank": 21,
+          "fantasmas": [
+            {
+              "interacao": "sol_lua_soma_oposto",
+              "efeito": 0.004913
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.003314
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma",
+              "efeito": -0.003035
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.002146
+            },
+            {
+              "interacao": "mc_parte_fortuna_diferenca",
+              "efeito": -0.002046
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3086,
+      "real": [
+        3,
+        20,
+        35,
+        38,
+        43,
+        46
+      ],
+      "jogo": [
+        8,
+        20,
+        32,
+        36,
+        44,
+        56
+      ],
+      "acertos": 1,
+      "faltantes": [
+        {
+          "numero": 3,
+          "rank": 51,
+          "fantasmas": [
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.00242
+            },
+            {
+              "interacao": "sol_mc_diferenca_oposto",
+              "efeito": -0.002276
+            },
+            {
+              "interacao": "lua_jup_soma",
+              "efeito": -0.001808
+            },
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.001657
+            },
+            {
+              "interacao": "lua_asc_diferenca_oposto",
+              "efeito": -0.001459
+            }
+          ]
+        },
+        {
+          "numero": 35,
+          "rank": 46,
+          "fantasmas": [
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.00474
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.002855
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002372
+            },
+            {
+              "interacao": "lua_nod_meio",
+              "efeito": -0.001269
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma",
+              "efeito": -0.001145
+            }
+          ]
+        },
+        {
+          "numero": 38,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "sol_ven_meio_oposto",
+              "efeito": 0.007898
+            },
+            {
+              "interacao": "mc_nod_diferenca",
+              "efeito": -0.001371
+            },
+            {
+              "interacao": "sol_ven_diferenca",
+              "efeito": 0.001178
+            },
+            {
+              "interacao": "mc_asc_soma",
+              "efeito": -0.001087
+            },
+            {
+              "interacao": "sol_oposto_azul",
+              "efeito": -0.000918
+            }
+          ]
+        },
+        {
+          "numero": 43,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "ven_direto_azul",
+              "efeito": -0.009999
+            },
+            {
+              "interacao": "sol_jup_meio",
+              "efeito": 0.002001
+            },
+            {
+              "interacao": "lua_asc_soma_oposto",
+              "efeito": 0.001137
+            },
+            {
+              "interacao": "sol_mc_soma",
+              "efeito": -0.000943
+            },
+            {
+              "interacao": "asc_nod_meio",
+              "efeito": -0.000587
+            }
+          ]
+        },
+        {
+          "numero": 46,
+          "rank": 11,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.004741
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.003909
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.003892
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.001942
+            },
+            {
+              "interacao": "mc_jup_soma_oposto",
+              "efeito": 0.001765
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3087,
+      "real": [
+        6,
+        10,
+        23,
+        25,
+        48,
+        50
+      ],
+      "jogo": [
+        8,
+        20,
+        32,
+        34,
+        44,
+        56
+      ],
+      "acertos": 0,
+      "faltantes": [
+        {
+          "numero": 6,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "mc_ven_diferenca",
+              "efeito": 0.004466
+            },
+            {
+              "interacao": "sol_nod_soma",
+              "efeito": -0.003163
+            },
+            {
+              "interacao": "lua_mc_meio_oposto",
+              "efeito": -0.003129
+            },
+            {
+              "interacao": "sol_asc_meio",
+              "efeito": 0.002012
+            },
+            {
+              "interacao": "lua_ven_soma",
+              "efeito": -0.001953
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "rank": 6,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.004764
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.004156
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.003947
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.001952
+            },
+            {
+              "interacao": "mc_jup_soma_oposto",
+              "efeito": 0.001778
+            }
+          ]
+        },
+        {
+          "numero": 23,
+          "rank": 46,
+          "fantasmas": [
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.002883
+            },
+            {
+              "interacao": "lua_nod_meio",
+              "efeito": -0.001368
+            },
+            {
+              "interacao": "nod_direto_azul",
+              "efeito": -0.001172
+            },
+            {
+              "interacao": "lua_mc_soma",
+              "efeito": -0.001144
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma",
+              "efeito": -0.001084
+            }
+          ]
+        },
+        {
+          "numero": 25,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "ven_oposto_azul",
+              "efeito": -0.004276
+            },
+            {
+              "interacao": "sol_lua_soma_oposto",
+              "efeito": 0.003585
+            },
+            {
+              "interacao": "asc_nod_soma",
+              "efeito": -0.001396
+            },
+            {
+              "interacao": "lua_parte_fortuna_diferenca",
+              "efeito": -0.001077
+            },
+            {
+              "interacao": "mc_parte_fortuna_diferenca",
+              "efeito": -0.001026
+            }
+          ]
+        },
+        {
+          "numero": 48,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.004857
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.004675
+            },
+            {
+              "interacao": "mc_nod_meio",
+              "efeito": -0.003489
+            },
+            {
+              "interacao": "mc_ven_soma_oposto",
+              "efeito": 0.002757
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002418
+            }
+          ]
+        },
+        {
+          "numero": 50,
+          "rank": 11,
+          "fantasmas": [
+            {
+              "interacao": "sol_ven_meio_oposto",
+              "efeito": 0.008016
+            },
+            {
+              "interacao": "lua_nod_diferenca",
+              "efeito": 0.002463
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.002258
+            },
+            {
+              "interacao": "mc_nod_diferenca",
+              "efeito": -0.001464
+            },
+            {
+              "interacao": "sol_ven_diferenca",
+              "efeito": 0.001195
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3088,
+      "real": [
+        10,
+        21,
+        24,
+        28,
+        34,
+        44
+      ],
+      "jogo": [
+        8,
+        18,
+        20,
+        32,
+        44,
+        56
+      ],
+      "acertos": 1,
+      "faltantes": [
+        {
+          "numero": 10,
+          "rank": 11,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.010745
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.007562
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.00502
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.003335
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.003284
+            }
+          ]
+        },
+        {
+          "numero": 21,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "sol_mc_diferenca",
+              "efeito": -0.006191
+            },
+            {
+              "interacao": "sol_lua_diferenca",
+              "efeito": 0.002533
+            },
+            {
+              "interacao": "asc_ven_soma",
+              "efeito": 0.002121
+            },
+            {
+              "interacao": "lua_jup_meio",
+              "efeito": -0.001525
+            },
+            {
+              "interacao": "asc_ven_diferenca",
+              "efeito": -0.000937
+            }
+          ]
+        },
+        {
+          "numero": 24,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.012007
+            },
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.006301
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.005826
+            },
+            {
+              "interacao": "mc_nod_meio",
+              "efeito": -0.005649
+            },
+            {
+              "interacao": "lua_parte_fortuna_meio",
+              "efeito": -0.003989
+            }
+          ]
+        },
+        {
+          "numero": 28,
+          "rank": 56,
+          "fantasmas": [
+            {
+              "interacao": "mc_ven_meio_oposto",
+              "efeito": -0.005287
+            },
+            {
+              "interacao": "mc_jup_soma",
+              "efeito": -0.004571
+            },
+            {
+              "interacao": "lua_asc_diferenca_oposto",
+              "efeito": -0.003133
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma_oposto",
+              "efeito": -0.002906
+            },
+            {
+              "interacao": "lua_jup_soma",
+              "efeito": -0.002787
+            }
+          ]
+        },
+        {
+          "numero": 34,
+          "rank": 11,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.010745
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.007562
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.00502
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.003335
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.003284
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3089,
+      "real": [
+        17,
+        18,
+        27,
+        36,
+        58,
+        59
+      ],
+      "jogo": [
+        9,
+        13,
+        21,
+        33,
+        45,
+        57
+      ],
+      "acertos": 0,
+      "faltantes": [
+        {
+          "numero": 17,
+          "rank": 51,
+          "fantasmas": [
+            {
+              "interacao": "asc_ven_meio",
+              "efeito": 0.009159
+            },
+            {
+              "interacao": "asc_nod_diferenca",
+              "efeito": -0.004845
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.004043
+            },
+            {
+              "interacao": "mc_jup_soma",
+              "efeito": -0.003052
+            },
+            {
+              "interacao": "lua_ven_meio",
+              "efeito": -0.002564
+            }
+          ]
+        },
+        {
+          "numero": 18,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "mc_nod_meio",
+              "efeito": -0.003916
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.002848
+            },
+            {
+              "interacao": "sol_asc_meio",
+              "efeito": 0.002829
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002767
+            },
+            {
+              "interacao": "lua_asc_diferenca_oposto",
+              "efeito": -0.002062
+            }
+          ]
+        },
+        {
+          "numero": 27,
+          "rank": 46,
+          "fantasmas": [
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.003198
+            },
+            {
+              "interacao": "sol_mc_diferenca_oposto",
+              "efeito": -0.002354
+            },
+            {
+              "interacao": "mc_nod_diferenca",
+              "efeito": -0.001644
+            },
+            {
+              "interacao": "mc_asc_soma",
+              "efeito": -0.001536
+            },
+            {
+              "interacao": "sol_ven_diferenca",
+              "efeito": 0.001408
+            }
+          ]
+        },
+        {
+          "numero": 36,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.003421
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.002195
+            },
+            {
+              "interacao": "lua_nod_soma",
+              "efeito": -0.001538
+            },
+            {
+              "interacao": "sol_parte_fortuna_diferenca",
+              "efeito": -0.001203
+            },
+            {
+              "interacao": "sol_asc_meio_oposto",
+              "efeito": -0.001154
+            }
+          ]
+        },
+        {
+          "numero": 58,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "mc_ven_meio_oposto",
+              "efeito": -0.004503
+            },
+            {
+              "interacao": "parte_fortuna_direto_azul",
+              "efeito": 0.002246
+            },
+            {
+              "interacao": "cascata_sol_lua_mc",
+              "efeito": 0.001614
+            },
+            {
+              "interacao": "lua_asc_soma_oposto",
+              "efeito": 0.001607
+            },
+            {
+              "interacao": "sol_lua_soma",
+              "efeito": -0.001187
+            }
+          ]
+        },
+        {
+          "numero": 59,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.006699
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.004665
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.004662
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.002745
+            },
+            {
+              "interacao": "mc_jup_soma_oposto",
+              "efeito": 0.001918
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3090,
+      "real": [
+        10,
+        14,
+        27,
+        28,
+        47,
+        57
+      ],
+      "jogo": [
+        2,
+        14,
+        26,
+        33,
+        38,
+        50
+      ],
+      "acertos": 1,
+      "faltantes": [
+        {
+          "numero": 10,
+          "rank": 46,
+          "fantasmas": [
+            {
+              "interacao": "mc_ven_meio_oposto",
+              "efeito": -0.004876
+            },
+            {
+              "interacao": "lua_jup_meio_oposto",
+              "efeito": -0.000682
+            },
+            {
+              "interacao": "asc_jup_meio_oposto",
+              "efeito": 0.000475
+            },
+            {
+              "interacao": "sol_nod_meio",
+              "efeito": 0.00014
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.0
+            }
+          ]
+        },
+        {
+          "numero": 27,
+          "rank": 51,
+          "fantasmas": [
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.005854
+            },
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.004221
+            },
+            {
+              "interacao": "sol_mc_diferenca_oposto",
+              "efeito": -0.002497
+            },
+            {
+              "interacao": "mc_asc_soma",
+              "efeito": -0.001863
+            },
+            {
+              "interacao": "mc_nod_diferenca",
+              "efeito": -0.001828
+            }
+          ]
+        },
+        {
+          "numero": 28,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "sol_nod_meio_oposto",
+              "efeito": -0.00268
+            },
+            {
+              "interacao": "mc_ven_meio",
+              "efeito": 0.001994
+            },
+            {
+              "interacao": "lua_jup_meio",
+              "efeito": -0.001156
+            },
+            {
+              "interacao": "asc_jup_meio",
+              "efeito": -0.001058
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.0
+            }
+          ]
+        },
+        {
+          "numero": 47,
+          "rank": 21,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.008126
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.005493
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.004938
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.003623
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.003168
+            }
+          ]
+        },
+        {
+          "numero": 57,
+          "rank": 6,
+          "fantasmas": [
+            {
+              "interacao": "mc_jup_diferenca",
+              "efeito": 0.005449
+            },
+            {
+              "interacao": "lua_mc_diferenca_oposto",
+              "efeito": -0.004401
+            },
+            {
+              "interacao": "sol_mc_diferenca",
+              "efeito": -0.003511
+            },
+            {
+              "interacao": "asc_ven_soma",
+              "efeito": 0.003328
+            },
+            {
+              "interacao": "sol_direto_azul",
+              "efeito": 0.002786
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3091,
+      "real": [
+        4,
+        19,
+        22,
+        23,
+        28,
+        37
+      ],
+      "jogo": [
+        2,
+        14,
+        26,
+        33,
+        38,
+        50
+      ],
+      "acertos": 0,
+      "faltantes": [
+        {
+          "numero": 4,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.00441
+            },
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.004054
+            },
+            {
+              "interacao": "sol_nod_meio_oposto",
+              "efeito": -0.002755
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002561
+            },
+            {
+              "interacao": "asc_jup_meio",
+              "efeito": -0.001653
+            }
+          ]
+        },
+        {
+          "numero": 19,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "ven_direto_azul",
+              "efeito": -0.008406
+            },
+            {
+              "interacao": "mc_ven_diferenca",
+              "efeito": 0.004141
+            },
+            {
+              "interacao": "sol_nod_soma",
+              "efeito": -0.003861
+            },
+            {
+              "interacao": "sol_jup_meio",
+              "efeito": 0.002491
+            },
+            {
+              "interacao": "asc_nod_meio",
+              "efeito": -0.00175
+            }
+          ]
+        },
+        {
+          "numero": 22,
+          "rank": 46,
+          "fantasmas": [
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.005297
+            },
+            {
+              "interacao": "lua_mc_diferenca_oposto",
+              "efeito": -0.003829
+            },
+            {
+              "interacao": "mc_ven_meio_oposto",
+              "efeito": -0.003545
+            },
+            {
+              "interacao": "lua_ven_soma",
+              "efeito": -0.001631
+            },
+            {
+              "interacao": "lua_ven_diferenca",
+              "efeito": 0.001562
+            }
+          ]
+        },
+        {
+          "numero": 23,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.011417
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.006142
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.005075
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.004677
+            },
+            {
+              "interacao": "asc_jup_diferenca",
+              "efeito": -0.002825
+            }
+          ]
+        },
+        {
+          "numero": 28,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.00441
+            },
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.004054
+            },
+            {
+              "interacao": "sol_nod_meio_oposto",
+              "efeito": -0.002755
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002561
+            },
+            {
+              "interacao": "asc_jup_meio",
+              "efeito": -0.001653
+            }
+          ]
+        },
+        {
+          "numero": 37,
+          "rank": 21,
+          "fantasmas": [
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.004877
+            },
+            {
+              "interacao": "asc_nod_soma",
+              "efeito": -0.003915
+            },
+            {
+              "interacao": "ven_oposto_azul",
+              "efeito": -0.003524
+            },
+            {
+              "interacao": "sol_jup_soma",
+              "efeito": 0.00271
+            },
+            {
+              "interacao": "mc_ven_soma_oposto",
+              "efeito": 0.002556
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3092,
+      "real": [
+        3,
+        29,
+        30,
+        39,
+        44,
+        51
+      ],
+      "jogo": [
+        2,
+        14,
+        26,
+        32,
+        38,
+        50
+      ],
+      "acertos": 0,
+      "faltantes": [
+        {
+          "numero": 3,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.009668
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.004883
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.004206
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002857
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002723
+            }
+          ]
+        },
+        {
+          "numero": 29,
+          "rank": 56,
+          "fantasmas": [
+            {
+              "interacao": "asc_ven_meio",
+              "efeito": 0.012442
+            },
+            {
+              "interacao": "asc_nod_diferenca",
+              "efeito": -0.007963
+            },
+            {
+              "interacao": "lua_ven_diferenca_oposto",
+              "efeito": -0.004878
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.004263
+            },
+            {
+              "interacao": "mc_jup_soma",
+              "efeito": -0.003858
+            }
+          ]
+        },
+        {
+          "numero": 30,
+          "rank": 41,
+          "fantasmas": [
+            {
+              "interacao": "sol_asc_meio",
+              "efeito": 0.005148
+            },
+            {
+              "interacao": "mc_nod_meio",
+              "efeito": -0.003729
+            },
+            {
+              "interacao": "lua_ven_meio",
+              "efeito": -0.002207
+            },
+            {
+              "interacao": "lua_parte_fortuna_meio",
+              "efeito": -0.00206
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.0
+            }
+          ]
+        },
+        {
+          "numero": 39,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.009668
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.004883
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.004206
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002857
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002723
+            }
+          ]
+        },
+        {
+          "numero": 44,
+          "rank": 6,
+          "fantasmas": [
+            {
+              "interacao": "sol_ven_meio",
+              "efeito": 0.009308
+            },
+            {
+              "interacao": "lua_nod_meio",
+              "efeito": -0.001584
+            },
+            {
+              "interacao": "sol_parte_fortuna_meio",
+              "efeito": 0.000527
+            },
+            {
+              "interacao": "mc_asc_meio_oposto",
+              "efeito": -0.000263
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.0
+            }
+          ]
+        },
+        {
+          "numero": 51,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.009668
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma_oposto",
+              "efeito": 0.004883
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.004206
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.002857
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002723
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3093,
+      "real": [
+        9,
+        11,
+        20,
+        32,
+        40,
+        49
+      ],
+      "jogo": [
+        2,
+        14,
+        26,
+        32,
+        38,
+        50
+      ],
+      "acertos": 1,
+      "faltantes": [
+        {
+          "numero": 9,
+          "rank": 11,
+          "fantasmas": [
+            {
+              "interacao": "mc_jup_diferenca",
+              "efeito": 0.005501
+            },
+            {
+              "interacao": "lua_mc_meio_oposto",
+              "efeito": -0.003938
+            },
+            {
+              "interacao": "asc_ven_soma",
+              "efeito": 0.003413
+            },
+            {
+              "interacao": "sol_mc_diferenca",
+              "efeito": -0.003332
+            },
+            {
+              "interacao": "sol_direto_azul",
+              "efeito": 0.002779
+            }
+          ]
+        },
+        {
+          "numero": 11,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.010837
+            },
+            {
+              "interacao": "asc_ven_meio_oposto",
+              "efeito": -0.005634
+            },
+            {
+              "interacao": "sol_asc_soma",
+              "efeito": -0.00444
+            },
+            {
+              "interacao": "sol_nod_diferenca",
+              "efeito": 0.003959
+            },
+            {
+              "interacao": "asc_jup_diferenca",
+              "efeito": -0.002695
+            }
+          ]
+        },
+        {
+          "numero": 20,
+          "rank": 6,
+          "fantasmas": [
+            {
+              "interacao": "sol_ven_meio",
+              "efeito": 0.008562
+            },
+            {
+              "interacao": "asc_parte_fortuna_soma",
+              "efeito": -0.006818
+            },
+            {
+              "interacao": "sol_lua_soma_oposto",
+              "efeito": 0.004512
+            },
+            {
+              "interacao": "lua_nod_diferenca",
+              "efeito": 0.002864
+            },
+            {
+              "interacao": "mc_parte_fortuna_diferenca",
+              "efeito": -0.001405
+            }
+          ]
+        },
+        {
+          "numero": 40,
+          "rank": 21,
+          "fantasmas": [
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.004376
+            },
+            {
+              "interacao": "sol_nod_meio_oposto",
+              "efeito": -0.002149
+            },
+            {
+              "interacao": "sol_lua_diferenca",
+              "efeito": 0.001774
+            },
+            {
+              "interacao": "lua_nod_soma",
+              "efeito": -0.001608
+            },
+            {
+              "interacao": "asc_jup_meio",
+              "efeito": -0.001577
+            }
+          ]
+        },
+        {
+          "numero": 49,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.004821
+            },
+            {
+              "interacao": "ven_oposto_azul",
+              "efeito": -0.003254
+            },
+            {
+              "interacao": "asc_nod_soma",
+              "efeito": -0.002933
+            },
+            {
+              "interacao": "sol_jup_soma",
+              "efeito": 0.002692
+            },
+            {
+              "interacao": "mc_ven_soma_oposto",
+              "efeito": 0.002442
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3094,
+      "real": [
+        1,
+        9,
+        17,
+        22,
+        28,
+        53
+      ],
+      "jogo": [
+        9,
+        14,
+        21,
+        33,
+        45,
+        57
+      ],
+      "acertos": 1,
+      "faltantes": [
+        {
+          "numero": 1,
+          "rank": 16,
+          "fantasmas": [
+            {
+              "interacao": "ven_oposto_azul",
+              "efeito": -0.005952
+            },
+            {
+              "interacao": "mc_direto_azul",
+              "efeito": 0.004783
+            },
+            {
+              "interacao": "sol_parte_fortuna_soma",
+              "efeito": 0.004707
+            },
+            {
+              "interacao": "lua_mc_diferenca_oposto",
+              "efeito": -0.004541
+            },
+            {
+              "interacao": "sol_jup_soma",
+              "efeito": 0.003375
+            }
+          ]
+        },
+        {
+          "numero": 17,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "asc_ven_meio",
+              "efeito": 0.011193
+            },
+            {
+              "interacao": "parte_fortuna_direto_azul",
+              "efeito": 0.005321
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.004464
+            },
+            {
+              "interacao": "mc_jup_soma",
+              "efeito": -0.003939
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma_oposto",
+              "efeito": -0.002334
+            }
+          ]
+        },
+        {
+          "numero": 22,
+          "rank": 31,
+          "fantasmas": [
+            {
+              "interacao": "mc_asc_diferenca",
+              "efeito": 0.008069
+            },
+            {
+              "interacao": "mc_ven_meio_oposto",
+              "efeito": -0.004563
+            },
+            {
+              "interacao": "lua_mc_meio_oposto",
+              "efeito": -0.003484
+            },
+            {
+              "interacao": "asc_ven_soma",
+              "efeito": 0.003451
+            },
+            {
+              "interacao": "lua_asc_diferenca_oposto",
+              "efeito": -0.002729
+            }
+          ]
+        },
+        {
+          "numero": 28,
+          "rank": 26,
+          "fantasmas": [
+            {
+              "interacao": "asc_direto_azul",
+              "efeito": -0.004646
+            },
+            {
+              "interacao": "lua_asc_diferenca",
+              "efeito": 0.002906
+            },
+            {
+              "interacao": "lua_mc_meio",
+              "efeito": 0.002692
+            },
+            {
+              "interacao": "lua_asc_soma_oposto",
+              "efeito": 0.002127
+            },
+            {
+              "interacao": "sol_nod_meio_oposto",
+              "efeito": -0.002018
+            }
+          ]
+        },
+        {
+          "numero": 53,
+          "rank": 36,
+          "fantasmas": [
+            {
+              "interacao": "asc_ven_meio",
+              "efeito": 0.011193
+            },
+            {
+              "interacao": "parte_fortuna_direto_azul",
+              "efeito": 0.005321
+            },
+            {
+              "interacao": "sol_mc_meio",
+              "efeito": -0.004464
+            },
+            {
+              "interacao": "mc_jup_soma",
+              "efeito": -0.003939
+            },
+            {
+              "interacao": "lua_parte_fortuna_soma_oposto",
+              "efeito": -0.002334
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "maiores_interacoes": [
+    {
+      "interacao": "sol_ven_meio",
+      "peso": 0.003622
+    },
+    {
+      "interacao": "lua_nod_meio_oposto",
+      "peso": 0.003512
+    },
+    {
+      "interacao": "mc_asc_diferenca",
+      "peso": 0.003449
+    },
+    {
+      "interacao": "sol_ven_meio_oposto",
+      "peso": 0.003004
+    },
+    {
+      "interacao": "asc_ven_meio",
+      "peso": 0.002932
+    },
+    {
+      "interacao": "ven_direto_azul",
+      "peso": -0.002732
+    },
+    {
+      "interacao": "mc_jup_diferenca",
+      "peso": 0.002728
+    },
+    {
+      "interacao": "lua_mc_diferenca_oposto",
+      "peso": -0.002714
+    },
+    {
+      "interacao": "mc_direto_azul",
+      "peso": 0.00245
+    },
+    {
+      "interacao": "sol_lua_soma_oposto",
+      "peso": 0.002386
+    },
+    {
+      "interacao": "lua_ven_diferenca_oposto",
+      "peso": -0.002311
+    },
+    {
+      "interacao": "asc_nod_diferenca",
+      "peso": -0.00228
+    },
+    {
+      "interacao": "asc_parte_fortuna_soma",
+      "peso": -0.002258
+    },
+    {
+      "interacao": "sol_nod_diferenca",
+      "peso": 0.002182
+    },
+    {
+      "interacao": "lua_mc_meio_oposto",
+      "peso": -0.002083
+    },
+    {
+      "interacao": "sol_mc_meio",
+      "peso": -0.002069
+    },
+    {
+      "interacao": "parte_fortuna_direto_azul",
+      "peso": 0.001888
+    },
+    {
+      "interacao": "asc_parte_fortuna_soma_oposto",
+      "peso": 0.001879
+    },
+    {
+      "interacao": "mc_nod_meio",
+      "peso": -0.001832
+    },
+    {
+      "interacao": "sol_parte_fortuna_soma",
+      "peso": 0.001815
+    },
+    {
+      "interacao": "mc_jup_soma",
+      "peso": -0.001722
+    },
+    {
+      "interacao": "sol_mc_diferenca",
+      "peso": -0.001694
+    },
+    {
+      "interacao": "mc_ven_diferenca",
+      "peso": 0.001673
+    },
+    {
+      "interacao": "sol_nod_soma",
+      "peso": -0.00166
+    },
+    {
+      "interacao": "asc_direto_azul",
+      "peso": -0.001657
+    },
+    {
+      "interacao": "lua_nod_diferenca",
+      "peso": 0.001643
+    },
+    {
+      "interacao": "lua_mc_meio",
+      "peso": 0.001609
+    },
+    {
+      "interacao": "lua_parte_fortuna_meio",
+      "peso": -0.001594
+    },
+    {
+      "interacao": "asc_ven_meio_oposto",
+      "peso": -0.001492
+    },
+    {
+      "interacao": "sol_asc_meio",
+      "peso": 0.001456
+    }
+  ],
+  "congelado_3095": {
+    "jogo": [
+      1,
+      13,
+      25,
+      34,
+      37,
+      49
+    ],
+    "sem_resultado": true
+  }
+}

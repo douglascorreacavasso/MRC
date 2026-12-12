@@ -1,0 +1,505 @@
+{
+  "auditoria_previa": [
+    "V2 fez uma troca certo-por-certo e demais erro-por-erro",
+    "um único bloco de validação era frágil",
+    "velocidade/retro/dignidade/ciclos detalhados não ativavam origens"
+  ],
+  "tecnicas_novas": [
+    "quatro blocos temporais",
+    "penalidade de instabilidade",
+    "pior bloco no objetivo",
+    "gatilho por margem",
+    "retrogradação",
+    "dignidade",
+    "aspectos natais",
+    "fase lunar",
+    "tithi",
+    "numerologia"
+  ],
+  "selecao": {
+    "validacao6": 0.7150000000000001,
+    "validacao20": 2.0525,
+    "pior_bloco6": 0.7,
+    "desvio_blocos": 0.025980762113533184,
+    "lambda": 100,
+    "alpha": 0.35,
+    "beta": 0,
+    "trocas_max": 1,
+    "margem": 1.0
+  },
+  "holdout": {
+    "principal6": 9,
+    "v3_6": 9,
+    "principal20": 24,
+    "v3_20": 25,
+    "linhas": [
+      {
+        "concurso": 3085,
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "v3": [
+          5,
+          10,
+          25,
+          29,
+          33,
+          53
+        ],
+        "principal_hits": 2,
+        "v3_hits": 2,
+        "principal20": 3,
+        "v3_20": 3
+      },
+      {
+        "concurso": 3086,
+        "principal": [
+          32,
+          33,
+          38,
+          44,
+          49,
+          56
+        ],
+        "v3": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          49
+        ],
+        "principal_hits": 1,
+        "v3_hits": 1,
+        "principal20": 2,
+        "v3_20": 2
+      },
+      {
+        "concurso": 3087,
+        "principal": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          56
+        ],
+        "v3": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          56
+        ],
+        "principal_hits": 0,
+        "v3_hits": 0,
+        "principal20": 3,
+        "v3_20": 3
+      },
+      {
+        "concurso": 3088,
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "v3": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "principal_hits": 1,
+        "v3_hits": 1,
+        "principal20": 2,
+        "v3_20": 2
+      },
+      {
+        "concurso": 3089,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v3": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "principal_hits": 1,
+        "v3_hits": 1,
+        "principal20": 2,
+        "v3_20": 2
+      },
+      {
+        "concurso": 3090,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v3": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "principal_hits": 1,
+        "v3_hits": 1,
+        "principal20": 3,
+        "v3_20": 3
+      },
+      {
+        "concurso": 3091,
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "v3": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "principal_hits": 0,
+        "v3_hits": 0,
+        "principal20": 3,
+        "v3_20": 3
+      },
+      {
+        "concurso": 3092,
+        "principal": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          42
+        ],
+        "v3": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          42
+        ],
+        "principal_hits": 1,
+        "v3_hits": 1,
+        "principal20": 1,
+        "v3_20": 2
+      },
+      {
+        "concurso": 3093,
+        "principal": [
+          8,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "v3": [
+          8,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "principal_hits": 2,
+        "v3_hits": 2,
+        "principal20": 3,
+        "v3_20": 3
+      },
+      {
+        "concurso": 3094,
+        "principal": [
+          10,
+          27,
+          32,
+          39,
+          40,
+          51
+        ],
+        "v3": [
+          10,
+          27,
+          32,
+          39,
+          40,
+          51
+        ],
+        "principal_hits": 0,
+        "v3_hits": 0,
+        "principal20": 2,
+        "v3_20": 2
+      }
+    ]
+  },
+  "pesos": [
+    {
+      "formula": "vertice_positivo|constante",
+      "peso": -0.1313365460288114
+    },
+    {
+      "formula": "mc_ic_dif_ij_exatidao|constante",
+      "peso": 0.04065915121973021
+    },
+    {
+      "formula": "sol_jup_meio_exatidao|lua_sin",
+      "peso": 0.02807908027703098
+    },
+    {
+      "formula": "harm9_jup|constante",
+      "peso": 0.027738355029500415
+    },
+    {
+      "formula": "harm3_asc|constante",
+      "peso": -0.027255008309732213
+    },
+    {
+      "formula": "contra_antiscia_lua|constante",
+      "peso": 0.024072276637577234
+    },
+    {
+      "formula": "sol_dc_meio_exatidao|constante",
+      "peso": -0.0236046319191314
+    },
+    {
+      "formula": "sol_jup_meio_exatidao|tithi",
+      "peso": 0.021655905293085573
+    },
+    {
+      "formula": "ven_dc_dif_ij_exatidao|tithi",
+      "peso": 0.020449439320394613
+    },
+    {
+      "formula": "harm9_jup|dia_pessoal",
+      "peso": 0.019909960090165588
+    },
+    {
+      "formula": "ven_ic_dif_ij_exatidao|tithi",
+      "peso": 0.019865728186895623
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao|retro",
+      "peso": 0.019036502196543452
+    },
+    {
+      "formula": "sol_nod_sul_dif_ij_exatidao|constante",
+      "peso": 0.01899796627978616
+    },
+    {
+      "formula": "parte_fortuna_dc_dif_ij_exatidao|tithi",
+      "peso": -0.018836255915200183
+    },
+    {
+      "formula": "mc_asc_meio_exatidao|lua_cos",
+      "peso": -0.018219528701643083
+    },
+    {
+      "formula": "sol_asc_dif_ij_exatidao|retro",
+      "peso": 0.018198743106968663
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao|constante",
+      "peso": 0.01806378856107967
+    },
+    {
+      "formula": "harm3_jup|constante",
+      "peso": 0.017902701983030043
+    },
+    {
+      "formula": "sol_nod_sul_meio_exatidao|tithi",
+      "peso": -0.017809952968412774
+    },
+    {
+      "formula": "harm3_jup|lua_sin",
+      "peso": -0.017422699782077257
+    },
+    {
+      "formula": "sol_dc_dif_ij_exatidao|constante",
+      "peso": 0.016745215742565177
+    },
+    {
+      "formula": "sol_mc_dif_ji_exatidao|constante",
+      "peso": 0.01633420593409463
+    },
+    {
+      "formula": "mc_parte_fortuna_soma_exatidao|constante",
+      "peso": 0.016230902081633955
+    },
+    {
+      "formula": "asc_jup_soma_exatidao|constante",
+      "peso": 0.016083188793702453
+    },
+    {
+      "formula": "mc_asc_meio_exatidao|dia_pessoal",
+      "peso": -0.01607150270861906
+    },
+    {
+      "formula": "contra_antiscia_lua|lua_sin",
+      "peso": 0.015942851996444643
+    },
+    {
+      "formula": "ven_nod_sul_meio_exatidao|tithi",
+      "peso": -0.015754229401345566
+    },
+    {
+      "formula": "jup_ic_meio_exatidao|tithi",
+      "peso": 0.015153897487956973
+    },
+    {
+      "formula": "harm9_jup|tithi",
+      "peso": -0.015018237843796614
+    },
+    {
+      "formula": "jup_parte_fortuna_soma_exatidao|lua_cos",
+      "peso": 0.01483003849088643
+    },
+    {
+      "formula": "antiscia_nod|constante",
+      "peso": 0.014827123492885246
+    },
+    {
+      "formula": "contra_antiscia_nod_sul|constante",
+      "peso": 0.014827123492885239
+    },
+    {
+      "formula": "lua_ven_soma_exatidao|dia_pessoal",
+      "peso": -0.01480435108006385
+    },
+    {
+      "formula": "mc_asc_meio_exatidao|lua_sin",
+      "peso": 0.014624946597491357
+    },
+    {
+      "formula": "mc_asc_meio_exatidao|constante",
+      "peso": 0.01453511758747969
+    },
+    {
+      "formula": "mc_ven_dif_ij_exatidao|tithi",
+      "peso": -0.01448410040812629
+    },
+    {
+      "formula": "contra_antiscia_lua|natal_azul",
+      "peso": 0.014151219071625957
+    },
+    {
+      "formula": "jup_nod_sul_dif_ji_exatidao|lua_sin",
+      "peso": 0.01404236685431272
+    },
+    {
+      "formula": "harm9_jup|lua_sin",
+      "peso": -0.013716310318918333
+    },
+    {
+      "formula": "sol_nod_sul_dif_ij_exatidao|dia_pessoal",
+      "peso": 0.013355109398488895
+    },
+    {
+      "formula": "lua_mc_dif_ij_exatidao|constante",
+      "peso": 0.013235098368115391
+    },
+    {
+      "formula": "ven_ic_dif_ij_exatidao|dia_universal",
+      "peso": -0.013204935740799758
+    },
+    {
+      "formula": "lua_mc_dif_ij_exatidao|tithi",
+      "peso": 0.013134656432867728
+    },
+    {
+      "formula": "harm3_jup|tithi",
+      "peso": -0.012783147120690794
+    },
+    {
+      "formula": "jup_parte_fortuna_soma_exatidao|constante",
+      "peso": 0.012628224492569621
+    },
+    {
+      "formula": "harm9_jup|natal_azul",
+      "peso": -0.012398443291502942
+    },
+    {
+      "formula": "antiscia_nod|dignidade",
+      "peso": 0.012370735259228868
+    },
+    {
+      "formula": "contra_antiscia_nod_sul|dignidade",
+      "peso": 0.012370735259228842
+    },
+    {
+      "formula": "mc_nod_meio_exatidao|lua_cos",
+      "peso": 0.012243976706551033
+    },
+    {
+      "formula": "parte_fortuna_nod_sul_dif_ji_exatidao|tithi",
+      "peso": -0.01217769854531117
+    }
+  ],
+  "proximo_3095": {
+    "positivo": "Aquário",
+    "oposto": "Leão",
+    "jogo6": [
+      10,
+      11,
+      19,
+      23,
+      35,
+      47
+    ],
+    "grupo20": [
+      1,
+      5,
+      7,
+      10,
+      11,
+      19,
+      23,
+      28,
+      30,
+      32,
+      33,
+      35,
+      36,
+      40,
+      41,
+      45,
+      46,
+      49,
+      52,
+      56
+    ],
+    "congelado": true
+  }
+}

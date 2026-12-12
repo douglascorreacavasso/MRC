@@ -1,0 +1,750 @@
+coluna,fonte,primeiro_concurso,ultimo_concurso,concursos_com_valor
+soma,sorteio,1,3089,3089
+amplitude,sorteio,1,3089,3089
+pares,sorteio,1,3089,3089
+primos,sorteio,1,3089,3089
+consecutivos,sorteio,1,3089,3089
+menor_dezena,sorteio,1,3089,3089
+maior_dezena,sorteio,1,3089,3089
+maior_salto,sorteio,1,3089,3089
+menor_salto,sorteio,1,3089,3089
+soma_digitos,sorteio,1,3089,3089
+decada_0,sorteio,1,3089,3089
+decada_1,sorteio,1,3089,3089
+decada_2,sorteio,1,3089,3089
+decada_3,sorteio,1,3089,3089
+decada_4,sorteio,1,3089,3089
+decada_5,sorteio,1,3089,3089
+terminacao_0,sorteio,1,3089,3089
+terminacao_1,sorteio,1,3089,3089
+terminacao_2,sorteio,1,3089,3089
+terminacao_3,sorteio,1,3089,3089
+terminacao_4,sorteio,1,3089,3089
+terminacao_5,sorteio,1,3089,3089
+terminacao_6,sorteio,1,3089,3089
+terminacao_7,sorteio,1,3089,3089
+terminacao_8,sorteio,1,3089,3089
+terminacao_9,sorteio,1,3089,3089
+repete_do_anterior,sorteio,2,3089,3088
+repete_de_2_antes,sorteio,3,3089,3087
+caixa_repetidas_do_anterior,calculos da Caixa,1,3033,3033
+caixa_desvio,calculos da Caixa,1,3033,3033
+caixa_mult3,calculos da Caixa,1,3033,3033
+caixa_fibonacci,calculos da Caixa,1,3033,3033
+caixa_moldura,calculos da Caixa,1,3033,3033
+caixa_terminacoes_repetidas,calculos da Caixa,1,3033,3033
+caixa_baixas_1a30,calculos da Caixa,1,3033,3033
+caixa_ganhadores_6,calculos da Caixa,1,3032,3009
+caixa_premio_6,calculos da Caixa,1,3032,3009
+caixa_ganhadores_5,calculos da Caixa,1,3032,3009
+caixa_premio_5,calculos da Caixa,1,3032,3009
+caixa_ganhadores_4,calculos da Caixa,1,3032,3009
+caixa_premio_4,calculos da Caixa,1,3032,3009
+caixa_acumulou,calculos da Caixa,1,3032,2943
+caixa_lua_iluminacao,calculos da Caixa,1,2887,2887
+caixa_lua_idade,calculos da Caixa,1,2887,2887
+caixa_lua_dist_terra,calculos da Caixa,1,2887,2887
+caixa_dia_semana,calculos da Caixa,1,3033,3010
+caixa_mes,calculos da Caixa,1,3033,3010
+ceu_sol_lon,ASTRAL,1,3033,3010
+ceu_sol_lon_sen,ASTRAL,1,3033,3010
+ceu_sol_lon_cos,ASTRAL,1,3033,3010
+ceu_sol_vel,ASTRAL,1,3033,3010
+ceu_sol_signo,ASTRAL,1,3033,3010
+ceu_sol_grau,ASTRAL,1,3033,3010
+ceu_sol_dign,ASTRAL,1,3033,3010
+ceu_lua_lon,ASTRAL,1,3033,3010
+ceu_lua_lon_sen,ASTRAL,1,3033,3010
+ceu_lua_lon_cos,ASTRAL,1,3033,3010
+ceu_lua_vel,ASTRAL,1,3033,3010
+ceu_lua_signo,ASTRAL,1,3033,3010
+ceu_lua_grau,ASTRAL,1,3033,3010
+ceu_lua_dign,ASTRAL,1,3033,3010
+ceu_mer_lon,ASTRAL,1,3033,3010
+ceu_mer_lon_sen,ASTRAL,1,3033,3010
+ceu_mer_lon_cos,ASTRAL,1,3033,3010
+ceu_mer_vel,ASTRAL,1,3033,3010
+ceu_mer_signo,ASTRAL,1,3033,3010
+ceu_mer_grau,ASTRAL,1,3033,3010
+ceu_ven_lon,ASTRAL,1,3033,3010
+ceu_ven_lon_sen,ASTRAL,1,3033,3010
+ceu_ven_lon_cos,ASTRAL,1,3033,3010
+ceu_ven_vel,ASTRAL,1,3033,3010
+ceu_ven_signo,ASTRAL,1,3033,3010
+ceu_ven_grau,ASTRAL,1,3033,3010
+ceu_ven_dign,ASTRAL,1,3033,3010
+ceu_mar_lon,ASTRAL,1,3033,3010
+ceu_mar_lon_sen,ASTRAL,1,3033,3010
+ceu_mar_lon_cos,ASTRAL,1,3033,3010
+ceu_mar_vel,ASTRAL,1,3033,3010
+ceu_mar_signo,ASTRAL,1,3033,3010
+ceu_mar_grau,ASTRAL,1,3033,3010
+ceu_mar_dign,ASTRAL,1,3033,3010
+ceu_jup_lon,ASTRAL,1,3033,3010
+ceu_jup_lon_sen,ASTRAL,1,3033,3010
+ceu_jup_lon_cos,ASTRAL,1,3033,3010
+ceu_jup_vel,ASTRAL,1,3033,3010
+ceu_jup_signo,ASTRAL,1,3033,3010
+ceu_jup_grau,ASTRAL,1,3033,3010
+ceu_jup_dign,ASTRAL,1,3033,3010
+ceu_sat_lon,ASTRAL,1,3033,3010
+ceu_sat_lon_sen,ASTRAL,1,3033,3010
+ceu_sat_lon_cos,ASTRAL,1,3033,3010
+ceu_sat_vel,ASTRAL,1,3033,3010
+ceu_sat_signo,ASTRAL,1,3033,3010
+ceu_sat_grau,ASTRAL,1,3033,3010
+ceu_sat_dign,ASTRAL,1,3033,3010
+ceu_ura_lon,ASTRAL,1,3033,3010
+ceu_ura_lon_sen,ASTRAL,1,3033,3010
+ceu_ura_lon_cos,ASTRAL,1,3033,3010
+ceu_ura_vel,ASTRAL,1,3033,3010
+ceu_ura_signo,ASTRAL,1,3033,3010
+ceu_ura_grau,ASTRAL,1,3033,3010
+ceu_net_lon,ASTRAL,1,3033,3010
+ceu_net_lon_sen,ASTRAL,1,3033,3010
+ceu_net_lon_cos,ASTRAL,1,3033,3010
+ceu_net_vel,ASTRAL,1,3033,3010
+ceu_net_signo,ASTRAL,1,3033,3010
+ceu_net_grau,ASTRAL,1,3033,3010
+ceu_plu_lon,ASTRAL,1,3033,3010
+ceu_plu_lon_sen,ASTRAL,1,3033,3010
+ceu_plu_lon_cos,ASTRAL,1,3033,3010
+ceu_plu_vel,ASTRAL,1,3033,3010
+ceu_plu_grau,ASTRAL,1,3033,3010
+ceu_nod_lon,ASTRAL,1,3033,3010
+ceu_nod_lon_sen,ASTRAL,1,3033,3010
+ceu_nod_lon_cos,ASTRAL,1,3033,3010
+ceu_nod_vel,ASTRAL,1,3033,3010
+ceu_nod_signo,ASTRAL,1,3033,3010
+ceu_nod_grau,ASTRAL,1,3033,3010
+ceu_asp_sol_lua,ASTRAL,1,3033,3010
+ceu_asp_sol_mar,ASTRAL,1,3033,3010
+ceu_asp_sol_jup,ASTRAL,1,3033,3010
+ceu_asp_sol_sat,ASTRAL,1,3033,3010
+ceu_asp_sol_ura,ASTRAL,1,3033,3010
+ceu_asp_sol_net,ASTRAL,1,3033,3010
+ceu_asp_sol_plu,ASTRAL,1,3033,3010
+ceu_asp_sol_nod,ASTRAL,1,3033,3010
+ceu_asp_lua_mer,ASTRAL,1,3033,3010
+ceu_asp_lua_ven,ASTRAL,1,3033,3010
+ceu_asp_lua_mar,ASTRAL,1,3033,3010
+ceu_asp_lua_jup,ASTRAL,1,3033,3010
+ceu_asp_lua_sat,ASTRAL,1,3033,3010
+ceu_asp_lua_ura,ASTRAL,1,3033,3010
+ceu_asp_lua_net,ASTRAL,1,3033,3010
+ceu_asp_lua_plu,ASTRAL,1,3033,3010
+ceu_asp_lua_nod,ASTRAL,1,3033,3010
+ceu_asp_mer_mar,ASTRAL,1,3033,3010
+ceu_asp_mer_jup,ASTRAL,1,3033,3010
+ceu_asp_mer_sat,ASTRAL,1,3033,3010
+ceu_asp_mer_ura,ASTRAL,1,3033,3010
+ceu_asp_mer_net,ASTRAL,1,3033,3010
+ceu_asp_mer_plu,ASTRAL,1,3033,3010
+ceu_asp_mer_nod,ASTRAL,1,3033,3010
+ceu_asp_ven_mar,ASTRAL,1,3033,3010
+ceu_asp_ven_jup,ASTRAL,1,3033,3010
+ceu_asp_ven_sat,ASTRAL,1,3033,3010
+ceu_asp_ven_ura,ASTRAL,1,3033,3010
+ceu_asp_ven_net,ASTRAL,1,3033,3010
+ceu_asp_ven_plu,ASTRAL,1,3033,3010
+ceu_asp_ven_nod,ASTRAL,1,3033,3010
+ceu_asp_mar_jup,ASTRAL,1,3033,3010
+ceu_asp_mar_sat,ASTRAL,1,3033,3010
+ceu_asp_mar_ura,ASTRAL,1,3033,3010
+ceu_asp_mar_net,ASTRAL,1,3033,3010
+ceu_asp_mar_plu,ASTRAL,1,3033,3010
+ceu_asp_mar_nod,ASTRAL,1,3033,3010
+ceu_asp_jup_sat,ASTRAL,1,3033,3010
+ceu_asp_jup_ura,ASTRAL,1,3033,3010
+ceu_asp_jup_net,ASTRAL,1,3033,3010
+ceu_asp_jup_plu,ASTRAL,1,3033,3010
+ceu_asp_jup_nod,ASTRAL,1,3033,3010
+ceu_asp_sat_ura,ASTRAL,1,3033,3010
+ceu_asp_sat_net,ASTRAL,1,3033,3010
+ceu_asp_sat_plu,ASTRAL,1,3033,3010
+ceu_asp_sat_nod,ASTRAL,1,3033,3010
+ceu_asp_ura_plu,ASTRAL,1,3033,3010
+ceu_asp_ura_nod,ASTRAL,1,3033,3010
+ceu_asp_net_nod,ASTRAL,1,3033,3010
+ceu_asp_plu_nod,ASTRAL,1,3033,3010
+ceu_natal_conj,ASTRAL,1,3033,3010
+ceu_natal_sext,ASTRAL,1,3033,3010
+ceu_natal_quad,ASTRAL,1,3033,3010
+ceu_natal_trig,ASTRAL,1,3033,3010
+ceu_natal_opos,ASTRAL,1,3033,3010
+ceu_natal_total,ASTRAL,1,3033,3010
+ceu_lua_fase,ASTRAL,1,3033,3010
+ceu_lua_mansao,ASTRAL,1,3033,3010
+ceu_tithi,ASTRAL,1,3033,3010
+ceu_dia_tronco,ASTRAL,1,3033,3010
+ceu_dia_ramo,ASTRAL,1,3033,3010
+ceu_mes_tronco,ASTRAL,1,3033,3010
+ceu_mes_ramo,ASTRAL,1,3033,3010
+ceu_ano_tronco,ASTRAL,1,3033,3010
+ceu_ano_ramo,ASTRAL,1,3033,3010
+ceu_tzolkin_tom,ASTRAL,1,3033,3010
+ceu_tzolkin_selo,ASTRAL,1,3033,3010
+ceu_taro_sol,ASTRAL,1,3033,3010
+ceu_dia_universal,ASTRAL,1,3033,3010
+ceu_dia_pessoal_mega,ASTRAL,1,3033,3010
+ceu_ano_pessoal_mega,ASTRAL,1,3033,3010
+acertos_TEC_Ancora_Temporal,técnicas (47),11,3089,3079
+acertos_TEC_CLASSES_FELIZES,técnicas (47),11,3089,3079
+acertos_TEC_Caos_Modular,técnicas (47),11,3089,3079
+acertos_TEC_ESPELHO,técnicas (47),11,3089,3079
+acertos_TEC_EVIL_ODIOUS,técnicas (47),11,3089,3079
+acertos_TEC_GRADIENTE_CAMPO,técnicas (47),11,3089,3079
+acertos_TEC_Geometria_M,técnicas (47),11,3089,3079
+acertos_TEC_IA_COMBINADA,técnicas (47),11,3089,3079
+acertos_TEC_LAPLACIANO,técnicas (47),11,3089,3079
+acertos_TEC_Massas_ZonaFria,técnicas (47),11,3089,3079
+acertos_TEC_Molas_Geometrica,técnicas (47),11,3089,3079
+acertos_TEC_Ondulacao,técnicas (47),11,3089,3079
+acertos_TEC_Osciladores,técnicas (47),11,3089,3079
+acertos_TEC_Particula_Direcional,técnicas (47),11,3089,3079
+acertos_TEC_Pendulo_Quente,técnicas (47),11,3089,3079
+acertos_TEC_Quentes,técnicas (47),11,3089,3079
+acertos_TEC_Vizinhanca,técnicas (47),11,3089,3079
+acertos_VET_Amplitude_Extremos,técnicas (47),11,3089,3079
+acertos_VET_Atraso,técnicas (47),11,3089,3079
+acertos_VET_Caos,técnicas (47),11,3089,3079
+acertos_VET_Centroide,técnicas (47),11,3089,3079
+acertos_VET_Consecutivos_Historicos,técnicas (47),11,3089,3079
+acertos_VET_Coocorrencia_Ultimo,técnicas (47),11,3089,3079
+acertos_VET_Diagonais,técnicas (47),11,3089,3079
+acertos_VET_Espelhos,técnicas (47),11,3089,3079
+acertos_VET_Excentricidade,técnicas (47),11,3089,3079
+acertos_VET_Fibonacci,técnicas (47),11,3089,3079
+acertos_VET_Frequencia,técnicas (47),11,3089,3079
+acertos_VET_Frios,técnicas (47),11,3089,3079
+acertos_VET_Grafos,técnicas (47),11,3089,3079
+acertos_VET_Hash_Deterministico,técnicas (47),11,3089,3079
+acertos_VET_Massas,técnicas (47),11,3089,3079
+acertos_VET_Matriz_Modular,técnicas (47),11,3089,3079
+acertos_VET_Media_Movel,técnicas (47),11,3089,3079
+acertos_VET_Moldura_Centro,técnicas (47),11,3089,3079
+acertos_VET_Onda_Senoidal,técnicas (47),11,3089,3079
+acertos_VET_Paridade,técnicas (47),11,3089,3079
+acertos_VET_Periodos,técnicas (47),11,3089,3079
+acertos_VET_Primos,técnicas (47),11,3089,3079
+acertos_VET_Quadrantes,técnicas (47),11,3089,3079
+acertos_VET_Repetidos,técnicas (47),11,3089,3079
+acertos_VET_Sequencia_Aritmetica,técnicas (47),11,3089,2954
+acertos_VET_Soma_Alvo,técnicas (47),11,3089,3079
+acertos_VET_Terminacao,técnicas (47),11,3089,3079
+acertos_VET_Triangulares,técnicas (47),11,3089,3079
+acertos_VET_Vizinhos,técnicas (47),11,3089,3079
+acertos_VET_FFT,técnicas (47),17,3089,3073
+tecnicas_soma_acertos,técnicas (47),11,3089,3079
+tecnicas_uniao_tamanho,técnicas (47),11,3089,3079
+tecnicas_uniao_cobre,técnicas (47),11,3089,3079
+lab_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso__unica,Laboratório Esotérico (99),1,3089,3089
+lab_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data__unica,Laboratório Esotérico (99),1,3089,3089
+lab_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia__unica,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia__unica,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data__unica,Laboratório Esotérico (99),1,3089,3089
+lab_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_semana__unica,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso__unica,Laboratório Esotérico (99),1,3089,3089
+lab_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_hex_data__unica,Laboratório Esotérico (99),1,3089,3089
+lab_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_runa_data__unica,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_mes_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_mes_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_concurso_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_concurso_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_mes_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_mes_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_concurso_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_concurso_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_data_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_mes_dia__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_mes_dia__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_concurso_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_concurso_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_dia_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_concurso_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_concurso_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_mes_dia_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_semana__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_semana__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_concurso_data_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_hex_concurso__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_hex_concurso__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_semana_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso_e_hex_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso_e_hex_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_hex_concurso_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_hex_data_e_runa_data__mesma_raiz,Laboratório Esotérico (99),1,3089,3089
+lab_hex_data_e_runa_data__mesma_terminacao,Laboratório Esotérico (99),1,3089,3089
+lab_soma_acertos,Laboratório Esotérico (99),1,3089,3089
+dna_saida_trat_Numeros_Número 1,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Numeros_Número 2,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Numeros_Número 3,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Numeros_Número 4,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Numeros_Número 5,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Numeros_Número 6,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números Pares,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números Ímpares,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números Primos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Soma dos Números,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Média Aritmética,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Desvio Padrão,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Múltiplos de 3,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números de Fibonacci,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números Triangulares,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Números na Moldura,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Ganhadores 6 acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Premio 6 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Ganhadores 5 acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Premio 5 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Ganhadores 4 acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Premio 4 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Amplitude_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Maior_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Menor_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Qtd_Dezenas_Vizinhos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Maior_Sequencia_Consecutiva,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Soma_Digitos_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Qtd_Terminacoes_Repetidas,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Qtd_Numeros_Primeira_Linha,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Qtd_Numeros_Ultima_Linha,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Megasena_Proporcao_Par_Impar,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N1,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N2,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N3,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N4,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N5,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_N6,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_X_Score_Global,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_dados_AI_X_Feriado_Cod,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Premio_Por_Ganhador_6_acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Premio_Por_Ganhador_5_acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Premio_Por_Ganhador_4_acertos,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Ano,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Mes,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Dia_Mes,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Semana_Ano,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Dia_Ano,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Q1,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Q2,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Q3,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Q4,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna1,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna2,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna3,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna4,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna5,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Qtd_Dezenas_Coluna6,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Múltiplos de 5,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__PCA_Component_1,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__PCA_Component_2,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Cluster_PCA,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Cluster_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Altitude (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Azimute (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Distância (km),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Dist. Terra-Lua (km),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Declinação (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Ascensão Reta (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Ascensão Reta Lua (h),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Declinação Lua (deg),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Ecl. Longitude (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Ecl. Latitude (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Paralaxe Horizontal (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Tempo Sideral Local (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Dist. Sol-Lua (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Vel. Angular Lua (°/h),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Fase (°),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Iluminação (%),DNA_CACHE (469),1,3033,3033
+dna_saida_trat_Analise__Idade da Lua (dias),DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números Pares,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números Ímpares,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números Primos,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Soma dos Números,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Média Aritmética,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Desvio Padrão,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Múltiplos de 3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números de Fibonacci,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números Triangulares,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Números na Moldura,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Ganhadores 6 acertos,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Premio 6 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Ganhadores 5 acertos,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Premio 5 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Ganhadores 4 acertos,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Premio 4 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Amplitude_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Maior_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Menor_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Qtd_Dezenas_Vizinhos,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Maior_Sequencia_Consecutiva,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Soma_Digitos_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Qtd_Terminacoes_Repetidas,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Qtd_Numeros_Primeira_Linha,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Qtd_Numeros_Ultima_Linha,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Proporcao_Par_Impar,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_MMP Soma 10 Sorteios/20 Sorteios/50 Sort,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_MMP DP 10 Sorteios/20 Sorteios/50 Sortei,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_MMP Amplitude 10 Sorteios/20 Sorteios/50,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AN,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AO,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AP,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AQ,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AR,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AS,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AT,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AU,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AV,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AW,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AX,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_AY,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut A - Num 6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Sugestao Fut B - Num 6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_Megasena_Score_PI_Phi_Harmonico,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_N6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_X_Score_Global,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_dados_AI_X_Feriado_Cod,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_H6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_P6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_F_Meta,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_Regime,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_0,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_w_base_5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_0,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_MOPS_Res_r_h_5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_F_Meta,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Regime,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Pred6,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective1,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective2,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective3,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective4,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective5,DNA_CACHE (469),1,3033,3033
+dna_mega_formu_AI_Adjus_Corrective6,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Pares,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Ímpares,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Primos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Soma dos Números,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Média Aritmética,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Desvio Padrão,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Múltiplos de 3,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números de Fibonacci,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Triangulares,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números na Moldura,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números no Centro,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Ganhadores 6 acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio 6 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Ganhadores 5 acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio 5 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Ganhadores 4 acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio 4 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Amplitude_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Maior_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Menor_Salto_Numerico,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Vizinhos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Maior_Sequencia_Consecutiva,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Soma_Digitos_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Terminacoes_Repetidas,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Numeros_Primeira_Linha,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Numeros_Ultima_Linha,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Proporcao_Par_Impar,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Soma dos Números.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Média Aritmética.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Desvio Padrão.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Pares.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Ímpares.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Primos.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Múltiplos de 3.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números de Fibonacci.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números Triangulares.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números na Moldura.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Números no Centro.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Amplitude_Dezenas.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Maior_Salto_Numerico.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Menor_Salto_Numerico.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Vizinhos.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Maior_Sequencia_Consecutiva.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Soma_Digitos_Dezenas.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Terminacoes_Repetidas.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Numeros_Primeira_Linha.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Numeros_Ultima_Linha.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Proporcao_Par_Impar.1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio_Por_Ganhador_6_acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio_Por_Ganhador_5_acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Premio_Por_Ganhador_4_acertos,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Ano,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Mes,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Dia_Mes,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Semana_Ano,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Dia_Ano,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Q1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Q2,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Q3,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Q4,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna2,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna3,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna4,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna5,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Qtd_Dezenas_Coluna6,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Múltiplos de 5,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__PCA_Component_1,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__PCA_Component_2,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Cluster_PCA,DNA_CACHE (469),1,3033,3033
+dna_analise_me_Analise__Cluster_Dezenas,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_Valor_Arrecadado,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_Valor_Acumulado,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_IdadeDaLua,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_DistanciaLua_km,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_DiaSemanaNum,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_Dia,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_Mes,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__Visual_Ano,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_Valor_Arrecadado,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_Valor_Acumulado,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_IdadeDaLua,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_FaseDaLua,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_DistanciaLua_km,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_SignoSolar,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_DiaSemanaNum,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_Dia,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_Mes,DNA_CACHE (469),1,3033,3033
+dna_Valores_P__ML_Ano,DNA_CACHE (469),1,3033,3033
+dna_SERIES_TEM_AUDITORI_acertos_fixa,DNA_CACHE (469),1,3033,3033
+dna_SERIES_TEM_AUDITORI_acertos_time,DNA_CACHE (469),1,3033,3033
+dna_SERIES_TEM_AUDITORI_diferenca,DNA_CACHE (469),1,3033,3033
+dna_SERIES_TEM_AUDITORI_acumulado_fixa,DNA_CACHE (469),1,3033,3033
+dna_SERIES_TEM_AUDITORI_acumulado_time,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Ano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Mês,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Dia,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_NumeroSemanaISO,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Trimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaDoMes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_SemanaDoMes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiasDesdeInicioDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_SemanaDoMes_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaAstronomico,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_SemanaDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_NumeroDiaNoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Decada,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Bimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Quadrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaDoTrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaDoSemestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiasRestantesAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_DiaSemanaNum,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Mes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Weekday,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Dia_Juliano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_ΔDias,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_f_meta,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_regime,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_0,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_1,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_3,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_4,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_w_base_5,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_0,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_1,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_3,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_4,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_r_h_5,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_valor_arrecadado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_valor_acumulado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_idadedalua,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_fasedalua,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_distancialua_km,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_signosolar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diasemananum,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_dia,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_mes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_ano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_angulolunar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_percentualiluminado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_energialunar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_elementozodiacal,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diasateproximoferiado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_numerosemanaiso,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_trimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diadoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_semanadomes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_semanadoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_bimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_quadrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diadotrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diadosemestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diasrestantesano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_numerodianoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_dia_juliano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_diaastronomico,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Premio 6 acertos (R$),DNA_CACHE (469),1,3033,3033
+dna_mega_histo_dados_hi_Semana_Ano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Ano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Mês,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Dia,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_NumeroSemanaISO,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Trimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaDoMes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_SemanaDoMes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiasDesdeInicioDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_SemanaDoMes_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaAstronomico,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_SemanaDoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_NumeroDiaNoAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Decada,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Bimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Quadrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaDoTrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaDoSemestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiasRestantesAno,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_DiaSemanaNum,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Mes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Weekday,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_Dia_Juliano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_ΔDias,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_f_meta,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_regime,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_0,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_1,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_3,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_4,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_w_base_5,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_0,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_1,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_2,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_3,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_4,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_r_h_5,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_valor_arrecadado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_valor_acumulado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_idadedalua,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_fasedalua,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_distancialua_km,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_signosolar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diasemananum,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_dia,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_mes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_ano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_angulolunar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_percentualiluminado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_energialunar,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_elementozodiacal,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diasateproximoferiado,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_numerosemanaiso,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_trimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diadoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_semanadomes,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_semanadoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_bimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_quadrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diadotrimestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diadosemestre,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diasrestantesano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_numerodianoano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_dia_juliano,DNA_CACHE (469),1,3033,3033
+dna_mega_histo_Planilha_diaastronomico,DNA_CACHE (469),1,3033,3033

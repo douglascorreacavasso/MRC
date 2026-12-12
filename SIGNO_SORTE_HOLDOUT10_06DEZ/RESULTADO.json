@@ -1,0 +1,456 @@
+{
+  "concursos": 3095,
+  "faixa": [
+    1,
+    3095
+  ],
+  "hora_convencao": "20:00 America/Sao_Paulo; horários históricos individuais não disponíveis",
+  "definicao_signo": "Sol arquetípico a 15 graus + regente tradicional; aspectos do céu e mapa natal da Mega",
+  "frequencia_vencedores": {
+    "Áries": 117,
+    "Touro": 611,
+    "Gêmeos": 118,
+    "Câncer": 192,
+    "Leão": 238,
+    "Virgem": 313,
+    "Libra": 123,
+    "Escorpião": 384,
+    "Sagitário": 134,
+    "Capricórnio": 290,
+    "Aquário": 120,
+    "Peixes": 455
+  },
+  "relacoes_permutacao": [
+    {
+      "alvo": "soma",
+      "eta2": 0.003240970265867476,
+      "p_permutacao": 0.530938123752495
+    },
+    {
+      "alvo": "pares",
+      "eta2": 0.003237113844327354,
+      "p_permutacao": 0.5588822355289421
+    },
+    {
+      "alvo": "baixas",
+      "eta2": 0.0021740144563656,
+      "p_permutacao": 0.8243512974051896
+    },
+    {
+      "alvo": "amplitude",
+      "eta2": 0.005206229997482885,
+      "p_permutacao": 0.17365269461077845
+    },
+    {
+      "alvo": "primos",
+      "eta2": 0.005116571436530162,
+      "p_permutacao": 0.1536926147704591
+    },
+    {
+      "alvo": "consecutiva",
+      "eta2": 0.0024333734534140107,
+      "p_permutacao": 0.7265469061876247
+    },
+    {
+      "alvo": "repetidas",
+      "eta2": 0.0055599519096200915,
+      "p_permutacao": 0.0998003992015968
+    },
+    {
+      "alvo": "grupo_dominante",
+      "eta2": 0.002542426359352537,
+      "p_permutacao": 0.7365269461077845
+    },
+    {
+      "alvo": "acumulou_retrospetivo",
+      "eta2": 0.004207698762209903,
+      "p_permutacao": 0.25349301397205587
+    }
+  ],
+  "periodos": {
+    "grande": 240,
+    "medio": 60,
+    "micro": 12
+  },
+  "modelos_holdout10": {
+    "astral_signo": {
+      "treino_top6": 0.6214999999999999,
+      "validacao_top6": 0.714,
+      "teste_top6": 0.8,
+      "teste_top20": 2.5,
+      "pesos": [
+        0.5371428571428571,
+        0.6171428571428571,
+        0.19428571428571428,
+        0.49714285714285716
+      ],
+      "escolhidas": [
+        971,
+        4548,
+        1727,
+        4095,
+        3094
+      ]
+    },
+    "numerico": {
+      "treino_top6": 0.6265000000000001,
+      "validacao_top6": 0.6890000000000001,
+      "teste_top6": 0.7,
+      "teste_top20": 2.0,
+      "pesos": [
+        0.5369976163830913,
+        -0.059710973075358796,
+        -0.09227391792957743,
+        -0.47097237535030284,
+        0.38932271725753026,
+        -0.2523963855477277
+      ],
+      "escolhidas": [
+        3196,
+        383,
+        968,
+        311,
+        1486
+      ]
+    },
+    "combinado": {
+      "treino_top6": 0.6134999999999999,
+      "validacao_top6": 0.72,
+      "teste_top6": 0.4,
+      "teste_top20": 1.9,
+      "pesos": [
+        0.2506460585432122,
+        -0.10482105163124808,
+        -0.22663751050970032,
+        -0.3790274688949122,
+        0.07411493736581129,
+        0.14433962568348963,
+        -0.10163751050970031,
+        -0.2101966819078555,
+        0.43632535372112285,
+        -0.3027661823229677
+      ],
+      "escolhidas": [
+        3934,
+        2874,
+        2455,
+        2720,
+        243
+      ]
+    }
+  },
+  "baseline": {
+    "top6": 0.6,
+    "top20": 2.0
+  },
+  "holdout_concursos": [
+    3086,
+    3087,
+    3088,
+    3089,
+    3090,
+    3091,
+    3092,
+    3093,
+    3094,
+    3095
+  ],
+  "transicoes": {
+    "Áries": {
+      "Áries": 35,
+      "Touro": 14,
+      "Gêmeos": 8,
+      "Câncer": 6,
+      "Leão": 13,
+      "Virgem": 4,
+      "Libra": 7,
+      "Escorpião": 9,
+      "Sagitário": 1,
+      "Capricórnio": 5,
+      "Aquário": 4,
+      "Peixes": 11
+    },
+    "Touro": {
+      "Áries": 15,
+      "Touro": 238,
+      "Gêmeos": 13,
+      "Câncer": 32,
+      "Leão": 39,
+      "Virgem": 71,
+      "Libra": 19,
+      "Escorpião": 70,
+      "Sagitário": 12,
+      "Capricórnio": 34,
+      "Aquário": 16,
+      "Peixes": 52
+    },
+    "Gêmeos": {
+      "Áries": 9,
+      "Touro": 11,
+      "Gêmeos": 35,
+      "Câncer": 3,
+      "Leão": 6,
+      "Virgem": 10,
+      "Libra": 14,
+      "Escorpião": 11,
+      "Sagitário": 7,
+      "Capricórnio": 2,
+      "Aquário": 3,
+      "Peixes": 7
+    },
+    "Câncer": {
+      "Áries": 5,
+      "Touro": 29,
+      "Gêmeos": 5,
+      "Câncer": 30,
+      "Leão": 23,
+      "Virgem": 21,
+      "Libra": 13,
+      "Escorpião": 31,
+      "Sagitário": 4,
+      "Capricórnio": 10,
+      "Aquário": 3,
+      "Peixes": 18
+    },
+    "Leão": {
+      "Áries": 9,
+      "Touro": 50,
+      "Gêmeos": 5,
+      "Câncer": 25,
+      "Leão": 60,
+      "Virgem": 15,
+      "Libra": 10,
+      "Escorpião": 22,
+      "Sagitário": 19,
+      "Capricórnio": 7,
+      "Aquário": 7,
+      "Peixes": 9
+    },
+    "Virgem": {
+      "Áries": 6,
+      "Touro": 67,
+      "Gêmeos": 16,
+      "Câncer": 16,
+      "Leão": 16,
+      "Virgem": 109,
+      "Libra": 8,
+      "Escorpião": 26,
+      "Sagitário": 6,
+      "Capricórnio": 17,
+      "Aquário": 3,
+      "Peixes": 23
+    },
+    "Libra": {
+      "Áries": 11,
+      "Touro": 13,
+      "Gêmeos": 13,
+      "Câncer": 10,
+      "Leão": 12,
+      "Virgem": 4,
+      "Libra": 28,
+      "Escorpião": 11,
+      "Sagitário": 4,
+      "Capricórnio": 5,
+      "Aquário": 3,
+      "Peixes": 9
+    },
+    "Escorpião": {
+      "Áries": 9,
+      "Touro": 72,
+      "Gêmeos": 5,
+      "Câncer": 32,
+      "Leão": 32,
+      "Virgem": 25,
+      "Libra": 8,
+      "Escorpião": 152,
+      "Sagitário": 5,
+      "Capricórnio": 23,
+      "Aquário": 3,
+      "Peixes": 18
+    },
+    "Sagitário": {
+      "Áries": 6,
+      "Touro": 12,
+      "Gêmeos": 3,
+      "Câncer": 6,
+      "Leão": 12,
+      "Virgem": 10,
+      "Libra": 2,
+      "Escorpião": 5,
+      "Sagitário": 44,
+      "Capricórnio": 0,
+      "Aquário": 1,
+      "Peixes": 33
+    },
+    "Capricórnio": {
+      "Áries": 3,
+      "Touro": 35,
+      "Gêmeos": 7,
+      "Câncer": 11,
+      "Leão": 10,
+      "Virgem": 17,
+      "Libra": 4,
+      "Escorpião": 14,
+      "Sagitário": 2,
+      "Capricórnio": 149,
+      "Aquário": 26,
+      "Peixes": 12
+    },
+    "Aquário": {
+      "Áries": 4,
+      "Touro": 11,
+      "Gêmeos": 3,
+      "Câncer": 5,
+      "Leão": 4,
+      "Virgem": 6,
+      "Libra": 3,
+      "Escorpião": 7,
+      "Sagitário": 1,
+      "Capricórnio": 23,
+      "Aquário": 47,
+      "Peixes": 5
+    },
+    "Peixes": {
+      "Áries": 5,
+      "Touro": 59,
+      "Gêmeos": 5,
+      "Câncer": 16,
+      "Leão": 11,
+      "Virgem": 21,
+      "Libra": 7,
+      "Escorpião": 26,
+      "Sagitário": 29,
+      "Capricórnio": 15,
+      "Aquário": 4,
+      "Peixes": 257
+    }
+  },
+  "segundos": 49.66,
+  "aviso": "estudo simbólico; sinal só é útil se o holdout vencer o acaso e controles",
+  "significancia_holdout": {
+    "astral_top6_total": 9,
+    "p_9_ou_mais_por_acaso": 0.13180451303402427,
+    "astral_top20_total": 24,
+    "p_24_ou_mais_por_acaso": 0.15796626670862757,
+    "conclusao": "pista promissora; manter ativa e rastrear resíduos-fantasma",
+    "uso": "diagnóstico; nunca descarte automático"
+  },
+  "proximo_concurso_congelado": {
+    "concurso": 3096,
+    "signo_vencedor": "Aquário",
+    "scores_signos": {
+      "Áries": 0.745248,
+      "Touro": -0.939652,
+      "Gêmeos": -1.371793,
+      "Câncer": -0.489921,
+      "Leão": 0.587757,
+      "Virgem": -0.642024,
+      "Libra": -0.983169,
+      "Escorpião": 0.236203,
+      "Sagitário": 1.248725,
+      "Capricórnio": 1.253353,
+      "Aquário": 1.494154,
+      "Peixes": -1.138881
+    },
+    "ceu_mega": 0.6610488333333122,
+    "congelado_sem_resultado": true,
+    "modelos": {
+      "astral_signo": {
+        "jogo_6": [
+          10,
+          11,
+          23,
+          35,
+          46,
+          47
+        ],
+        "grupo_20": [
+          1,
+          5,
+          6,
+          10,
+          11,
+          19,
+          23,
+          28,
+          32,
+          33,
+          34,
+          35,
+          36,
+          40,
+          41,
+          45,
+          46,
+          47,
+          49,
+          56
+        ]
+      },
+      "numerico": {
+        "jogo_6": [
+          10,
+          11,
+          33,
+          34,
+          53,
+          56
+        ],
+        "grupo_20": [
+          5,
+          8,
+          10,
+          11,
+          12,
+          13,
+          16,
+          33,
+          34,
+          37,
+          41,
+          42,
+          43,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          59
+        ]
+      },
+      "combinado": {
+        "jogo_6": [
+          33,
+          34,
+          51,
+          52,
+          53,
+          56
+        ],
+        "grupo_20": [
+          5,
+          7,
+          8,
+          10,
+          12,
+          13,
+          16,
+          19,
+          33,
+          34,
+          41,
+          42,
+          45,
+          46,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57
+        ]
+      }
+    }
+  }
+}

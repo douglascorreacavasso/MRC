@@ -1,0 +1,17 @@
+# MRC — Procurador de padrões
+
+O núcleo reutilizável está em `MCR_V4` e `MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `SIGNO_SORTE_HOLDOUT10_06DEZ`.
+
+## Reproduzir os cálculos
+
+Instale NumPy em um ambiente Python e execute na raiz do repositório:
+
+```sh
+python -m pip install numpy
+python ferramentas/mega_cruzamentos_temporais.py
+python ferramentas/mcr_sexta_dezena.py SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json auditoria.json
+```
+
+O primeiro comando de análise cruza frequência recente e transições entre sorteios anteriores, com grupos de 6, 20, 36 e 40. A base empacotada inclui o [concurso 3097 da Caixa](https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena/3097). O segundo comando reproduz a auditoria de cobertura com os grupos históricos gravados até o concurso 3094.
+
+Rotinas legadas e geradores do painel em `APP_V3` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.

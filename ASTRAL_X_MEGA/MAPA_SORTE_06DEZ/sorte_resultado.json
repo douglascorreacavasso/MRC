@@ -1,0 +1,1822 @@
+{
+ "hipoteses": 40,
+ "concursos": 3094,
+ "corte_treino_teste": 1800,
+ "tabela": [
+  {
+   "definicao": "regente_do_dia",
+   "numeros": "grau_exato",
+   "z_total": -2.54,
+   "z_treino": -1.8,
+   "z_teste": -1.81,
+   "media_acertos": 0.0863,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "meio_ceu",
+   "numeros": "resto12",
+   "z_total": 2.5,
+   "z_treino": 1.55,
+   "z_teste": 2.04,
+   "media_acertos": 0.5291,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "jupiter",
+   "numeros": "grau_exato",
+   "z_total": 2.19,
+   "z_treino": 1.11,
+   "z_teste": 2.08,
+   "media_acertos": 0.1118,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "mais_pontos_de_sorte",
+   "numeros": "grau_exato",
+   "z_total": 2.07,
+   "z_treino": 0.72,
+   "z_teste": 2.36,
+   "media_acertos": 0.1112,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "ascendente",
+   "numeros": "bloco",
+   "z_total": -1.97,
+   "z_treino": -1.18,
+   "z_teste": -1.65,
+   "media_acertos": 0.4771,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "sol",
+   "numeros": "resto12",
+   "z_total": 1.8,
+   "z_treino": 1.84,
+   "z_teste": 0.62,
+   "media_acertos": 0.521,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "venus",
+   "numeros": "bloco",
+   "z_total": 1.78,
+   "z_treino": 0.2,
+   "z_teste": 2.51,
+   "media_acertos": 0.5207,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "sol",
+   "numeros": "grau_exato",
+   "z_total": 1.77,
+   "z_treino": 0.87,
+   "z_teste": 1.71,
+   "media_acertos": 0.1096,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "mais_pontos_de_sorte",
+   "numeros": "bloco",
+   "z_total": 1.75,
+   "z_treino": 0.09,
+   "z_teste": 2.6,
+   "media_acertos": 0.5204,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "regente_do_dia",
+   "numeros": "raiz_digital",
+   "z_total": 1.66,
+   "z_treino": 1.5,
+   "z_teste": 0.8,
+   "media_acertos": 0.6955,
+   "esperado": 0.6735,
+   "n_medio": 6.73
+  },
+  {
+   "definicao": "parte_fortuna",
+   "numeros": "resto12",
+   "z_total": 1.58,
+   "z_treino": 1.47,
+   "z_teste": 0.71,
+   "media_acertos": 0.5184,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "sol",
+   "numeros": "raiz_digital",
+   "z_total": 1.5,
+   "z_treino": 2.32,
+   "z_teste": -0.42,
+   "media_acertos": 0.6946,
+   "esperado": 0.6746,
+   "n_medio": 6.75
+  },
+  {
+   "definicao": "nodo_norte",
+   "numeros": "resto12",
+   "z_total": -1.33,
+   "z_treino": -1.04,
+   "z_teste": -0.84,
+   "media_acertos": 0.4845,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "sol",
+   "numeros": "bloco",
+   "z_total": 1.3,
+   "z_treino": 1.66,
+   "z_teste": 0.06,
+   "media_acertos": 0.5152,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "regente_do_dia",
+   "numeros": "bloco",
+   "z_total": -1.17,
+   "z_treino": -0.89,
+   "z_teste": -0.75,
+   "media_acertos": 0.4864,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "ascendente",
+   "numeros": "grau_exato",
+   "z_total": -1.16,
+   "z_treino": -0.86,
+   "z_teste": -0.79,
+   "media_acertos": 0.0937,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "parte_fortuna",
+   "numeros": "raiz_digital",
+   "z_total": 1.09,
+   "z_treino": 0.2,
+   "z_teste": 1.45,
+   "media_acertos": 0.6897,
+   "esperado": 0.6752,
+   "n_medio": 6.75
+  },
+  {
+   "definicao": "ascendente",
+   "numeros": "resto12",
+   "z_total": -1.08,
+   "z_treino": -1.84,
+   "z_teste": 0.49,
+   "media_acertos": 0.4874,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "nodo_norte",
+   "numeros": "grau_exato",
+   "z_total": -1.04,
+   "z_treino": -1.33,
+   "z_teste": -0.05,
+   "media_acertos": 0.0944,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "meio_ceu",
+   "numeros": "raiz_digital",
+   "z_total": 1.03,
+   "z_treino": 0.96,
+   "z_teste": 0.47,
+   "media_acertos": 0.6881,
+   "esperado": 0.6744,
+   "n_medio": 6.74
+  },
+  {
+   "definicao": "regente_do_dia",
+   "numeros": "resto12",
+   "z_total": 1.03,
+   "z_treino": 0.27,
+   "z_teste": 1.27,
+   "media_acertos": 0.512,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "meio_ceu",
+   "numeros": "bloco",
+   "z_total": 1.03,
+   "z_treino": -0.67,
+   "z_teste": 2.38,
+   "media_acertos": 0.512,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "meio_ceu",
+   "numeros": "grau_exato",
+   "z_total": 0.76,
+   "z_treino": -0.7,
+   "z_teste": 1.99,
+   "media_acertos": 0.1041,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "venus",
+   "numeros": "raiz_digital",
+   "z_total": 0.72,
+   "z_treino": 0.49,
+   "z_teste": 0.54,
+   "media_acertos": 0.6852,
+   "esperado": 0.6756,
+   "n_medio": 6.76
+  },
+  {
+   "definicao": "jupiter",
+   "numeros": "bloco",
+   "z_total": 0.69,
+   "z_treino": -0.96,
+   "z_teste": 2.21,
+   "media_acertos": 0.5081,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "venus",
+   "numeros": "grau_exato",
+   "z_total": 0.64,
+   "z_treino": 0.24,
+   "z_teste": 0.69,
+   "media_acertos": 0.1034,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "jupiter",
+   "numeros": "raiz_digital",
+   "z_total": -0.61,
+   "z_treino": -1.51,
+   "z_teste": 0.84,
+   "media_acertos": 0.6697,
+   "esperado": 0.6778,
+   "n_medio": 6.78
+  },
+  {
+   "definicao": "lua",
+   "numeros": "grau_exato",
+   "z_total": -0.56,
+   "z_treino": 0.56,
+   "z_teste": -1.53,
+   "media_acertos": 0.097,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "jupiter",
+   "numeros": "resto12",
+   "z_total": -0.39,
+   "z_treino": -0.24,
+   "z_teste": -0.32,
+   "media_acertos": 0.4955,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "lua",
+   "numeros": "raiz_digital",
+   "z_total": 0.39,
+   "z_treino": -0.62,
+   "z_teste": 1.33,
+   "media_acertos": 0.6797,
+   "esperado": 0.6746,
+   "n_medio": 6.75
+  },
+  {
+   "definicao": "mais_pontos_de_sorte",
+   "numeros": "resto12",
+   "z_total": 0.36,
+   "z_treino": 0.89,
+   "z_teste": -0.49,
+   "media_acertos": 0.5042,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "nodo_norte",
+   "numeros": "raiz_digital",
+   "z_total": -0.35,
+   "z_treino": -0.13,
+   "z_teste": -0.39,
+   "media_acertos": 0.6778,
+   "esperado": 0.6824,
+   "n_medio": 6.82
+  },
+  {
+   "definicao": "parte_fortuna",
+   "numeros": "grau_exato",
+   "z_total": 0.34,
+   "z_treino": 2.13,
+   "z_teste": -1.99,
+   "media_acertos": 0.1018,
+   "esperado": 0.1,
+   "n_medio": 1.0
+  },
+  {
+   "definicao": "lua",
+   "numeros": "resto12",
+   "z_total": -0.19,
+   "z_treino": 1.26,
+   "z_teste": -1.78,
+   "media_acertos": 0.4977,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "ascendente",
+   "numeros": "raiz_digital",
+   "z_total": -0.18,
+   "z_treino": -0.72,
+   "z_teste": 0.57,
+   "media_acertos": 0.6758,
+   "esperado": 0.6782,
+   "n_medio": 6.78
+  },
+  {
+   "definicao": "parte_fortuna",
+   "numeros": "bloco",
+   "z_total": 0.17,
+   "z_treino": 0.67,
+   "z_teste": -0.54,
+   "media_acertos": 0.5019,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "lua",
+   "numeros": "bloco",
+   "z_total": -0.11,
+   "z_treino": 0.09,
+   "z_teste": -0.28,
+   "media_acertos": 0.4987,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "venus",
+   "numeros": "resto12",
+   "z_total": 0.11,
+   "z_treino": 1.18,
+   "z_teste": -1.22,
+   "media_acertos": 0.5013,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "nodo_norte",
+   "numeros": "bloco",
+   "z_total": 0.06,
+   "z_treino": 1.04,
+   "z_teste": -1.14,
+   "media_acertos": 0.5006,
+   "esperado": 0.5,
+   "n_medio": 5.0
+  },
+  {
+   "definicao": "mais_pontos_de_sorte",
+   "numeros": "raiz_digital",
+   "z_total": -0.04,
+   "z_treino": -0.31,
+   "z_teste": 0.31,
+   "media_acertos": 0.6787,
+   "esperado": 0.6793,
+   "n_medio": 6.79
+  }
+ ],
+ "maximo_da_familia": {
+  "z": 2.54,
+  "nulo_media": 2.48,
+  "nulo_p95": 3.27,
+  "chance": 0.429
+ },
+ "andada_10_em_10": {
+  "z": 0.68,
+  "janelas": 129,
+  "nulo_media": 0.08,
+  "nulo_dp": 1.02,
+  "chance": 0.289,
+  "regras_mais_escolhidas": [
+   [
+    "meio_ceu/resto12",
+    102
+   ],
+   [
+    "sol/raiz_digital",
+    23
+   ],
+   [
+    "parte_fortuna/grau_exato",
+    4
+   ]
+  ]
+ },
+ "ultimos_10": {
+  "regra": "regente_do_dia / grau_exato",
+  "z_no_passado": -2.54,
+  "direcao": -1,
+  "concursos": [
+   3085,
+   3086,
+   3087,
+   3088,
+   3089,
+   3090,
+   3091,
+   3092,
+   3093,
+   3094
+  ],
+  "acertos": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "esperado": 1.0,
+  "desvio_na_direcao": -0.0,
+  "z": -0.0
+ },
+ "por_signo": {
+  "jupiter": [
+   {
+    "signo": "Áries",
+    "concursos": 199,
+    "media": 0.538,
+    "esperado": 0.5,
+    "z": 0.82
+   },
+   {
+    "signo": "Touro",
+    "concursos": 280,
+    "media": 0.539,
+    "esperado": 0.5,
+    "z": 1.01
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 307,
+    "media": 0.479,
+    "esperado": 0.5,
+    "z": -0.57
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 366,
+    "media": 0.481,
+    "esperado": 0.5,
+    "z": -0.56
+   },
+   {
+    "signo": "Leão",
+    "concursos": 293,
+    "media": 0.546,
+    "esperado": 0.5,
+    "z": 1.22
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 232,
+    "media": 0.496,
+    "esperado": 0.5,
+    "z": -0.1
+   },
+   {
+    "signo": "Libra",
+    "concursos": 229,
+    "media": 0.467,
+    "esperado": 0.5,
+    "z": -0.77
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 230,
+    "media": 0.63,
+    "esperado": 0.5,
+    "z": 3.05
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 227,
+    "media": 0.612,
+    "esperado": 0.5,
+    "z": 2.61
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 270,
+    "media": 0.456,
+    "esperado": 0.5,
+    "z": -1.13
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 252,
+    "media": 0.472,
+    "esperado": 0.5,
+    "z": -0.68
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 209,
+    "media": 0.397,
+    "esperado": 0.5,
+    "z": -2.3
+   }
+  ],
+  "parte_fortuna": [
+   {
+    "signo": "Áries",
+    "concursos": 250,
+    "media": 0.544,
+    "esperado": 0.5,
+    "z": 1.07
+   },
+   {
+    "signo": "Touro",
+    "concursos": 261,
+    "media": 0.51,
+    "esperado": 0.5,
+    "z": 0.24
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 260,
+    "media": 0.512,
+    "esperado": 0.5,
+    "z": 0.29
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 250,
+    "media": 0.5,
+    "esperado": 0.5,
+    "z": 0.0
+   },
+   {
+    "signo": "Leão",
+    "concursos": 255,
+    "media": 0.502,
+    "esperado": 0.5,
+    "z": 0.05
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 266,
+    "media": 0.511,
+    "esperado": 0.5,
+    "z": 0.28
+   },
+   {
+    "signo": "Libra",
+    "concursos": 262,
+    "media": 0.538,
+    "esperado": 0.5,
+    "z": 0.95
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 243,
+    "media": 0.547,
+    "esperado": 0.5,
+    "z": 1.14
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 263,
+    "media": 0.483,
+    "esperado": 0.5,
+    "z": -0.43
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 269,
+    "media": 0.439,
+    "esperado": 0.5,
+    "z": -1.55
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 256,
+    "media": 0.492,
+    "esperado": 0.5,
+    "z": -0.19
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 259,
+    "media": 0.452,
+    "esperado": 0.5,
+    "z": -1.2
+   }
+  ],
+  "ascendente": [
+   {
+    "signo": "Áries",
+    "concursos": 296,
+    "media": 0.514,
+    "esperado": 0.5,
+    "z": 0.36
+   },
+   {
+    "signo": "Touro",
+    "concursos": 389,
+    "media": 0.527,
+    "esperado": 0.5,
+    "z": 0.82
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 305,
+    "media": 0.439,
+    "esperado": 0.5,
+    "z": -1.64
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 221,
+    "media": 0.498,
+    "esperado": 0.5,
+    "z": -0.05
+   },
+   {
+    "signo": "Leão",
+    "concursos": 221,
+    "media": 0.493,
+    "esperado": 0.5,
+    "z": -0.16
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 105,
+    "media": 0.419,
+    "esperado": 0.5,
+    "z": -1.28
+   },
+   {
+    "signo": "Libra",
+    "concursos": 190,
+    "media": 0.526,
+    "esperado": 0.5,
+    "z": 0.56
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 221,
+    "media": 0.394,
+    "esperado": 0.5,
+    "z": -2.44
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 262,
+    "media": 0.489,
+    "esperado": 0.5,
+    "z": -0.29
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 287,
+    "media": 0.467,
+    "esperado": 0.5,
+    "z": -0.87
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 298,
+    "media": 0.487,
+    "esperado": 0.5,
+    "z": -0.36
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 299,
+    "media": 0.428,
+    "esperado": 0.5,
+    "z": -1.92
+   }
+  ],
+  "meio_ceu": [
+   {
+    "signo": "Áries",
+    "concursos": 230,
+    "media": 0.487,
+    "esperado": 0.5,
+    "z": -0.31
+   },
+   {
+    "signo": "Touro",
+    "concursos": 230,
+    "media": 0.417,
+    "esperado": 0.5,
+    "z": -1.93
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 187,
+    "media": 0.54,
+    "esperado": 0.5,
+    "z": 0.85
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 271,
+    "media": 0.487,
+    "esperado": 0.5,
+    "z": -0.33
+   },
+   {
+    "signo": "Leão",
+    "concursos": 252,
+    "media": 0.54,
+    "esperado": 0.5,
+    "z": 0.97
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 241,
+    "media": 0.606,
+    "esperado": 0.5,
+    "z": 2.54
+   },
+   {
+    "signo": "Libra",
+    "concursos": 237,
+    "media": 0.565,
+    "esperado": 0.5,
+    "z": 1.55
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 264,
+    "media": 0.523,
+    "esperado": 0.5,
+    "z": 0.57
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 292,
+    "media": 0.61,
+    "esperado": 0.5,
+    "z": 2.89
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 289,
+    "media": 0.471,
+    "esperado": 0.5,
+    "z": -0.77
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 343,
+    "media": 0.426,
+    "esperado": 0.5,
+    "z": -2.13
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 258,
+    "media": 0.5,
+    "esperado": 0.5,
+    "z": 0.0
+   }
+  ],
+  "sol": [
+   {
+    "signo": "Áries",
+    "concursos": 254,
+    "media": 0.547,
+    "esperado": 0.5,
+    "z": 1.16
+   },
+   {
+    "signo": "Touro",
+    "concursos": 260,
+    "media": 0.538,
+    "esperado": 0.5,
+    "z": 0.96
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 265,
+    "media": 0.483,
+    "esperado": 0.5,
+    "z": -0.43
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 273,
+    "media": 0.524,
+    "esperado": 0.5,
+    "z": 0.61
+   },
+   {
+    "signo": "Leão",
+    "concursos": 282,
+    "media": 0.532,
+    "esperado": 0.5,
+    "z": 0.83
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 270,
+    "media": 0.459,
+    "esperado": 0.5,
+    "z": -1.03
+   },
+   {
+    "signo": "Libra",
+    "concursos": 267,
+    "media": 0.479,
+    "esperado": 0.5,
+    "z": -0.52
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 261,
+    "media": 0.563,
+    "esperado": 0.5,
+    "z": 1.58
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 258,
+    "media": 0.469,
+    "esperado": 0.5,
+    "z": -0.77
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 205,
+    "media": 0.522,
+    "esperado": 0.5,
+    "z": 0.49
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 246,
+    "media": 0.537,
+    "esperado": 0.5,
+    "z": 0.89
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 253,
+    "media": 0.534,
+    "esperado": 0.5,
+    "z": 0.83
+   }
+  ],
+  "lua": [
+   {
+    "signo": "Áries",
+    "concursos": 250,
+    "media": 0.548,
+    "esperado": 0.5,
+    "z": 1.17
+   },
+   {
+    "signo": "Touro",
+    "concursos": 262,
+    "media": 0.485,
+    "esperado": 0.5,
+    "z": -0.38
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 251,
+    "media": 0.478,
+    "esperado": 0.5,
+    "z": -0.54
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 262,
+    "media": 0.508,
+    "esperado": 0.5,
+    "z": 0.19
+   },
+   {
+    "signo": "Leão",
+    "concursos": 262,
+    "media": 0.45,
+    "esperado": 0.5,
+    "z": -1.24
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 254,
+    "media": 0.469,
+    "esperado": 0.5,
+    "z": -0.78
+   },
+   {
+    "signo": "Libra",
+    "concursos": 258,
+    "media": 0.477,
+    "esperado": 0.5,
+    "z": -0.58
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 268,
+    "media": 0.496,
+    "esperado": 0.5,
+    "z": -0.09
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 261,
+    "media": 0.51,
+    "esperado": 0.5,
+    "z": 0.24
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 256,
+    "media": 0.48,
+    "esperado": 0.5,
+    "z": -0.48
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 262,
+    "media": 0.534,
+    "esperado": 0.5,
+    "z": 0.86
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 248,
+    "media": 0.552,
+    "esperado": 0.5,
+    "z": 1.27
+   }
+  ],
+  "venus": [
+   {
+    "signo": "Áries",
+    "concursos": 289,
+    "media": 0.516,
+    "esperado": 0.5,
+    "z": 0.41
+   },
+   {
+    "signo": "Touro",
+    "concursos": 222,
+    "media": 0.473,
+    "esperado": 0.5,
+    "z": -0.62
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 314,
+    "media": 0.522,
+    "esperado": 0.5,
+    "z": 0.61
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 227,
+    "media": 0.445,
+    "esperado": 0.5,
+    "z": -1.28
+   },
+   {
+    "signo": "Leão",
+    "concursos": 316,
+    "media": 0.468,
+    "esperado": 0.5,
+    "z": -0.87
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 245,
+    "media": 0.555,
+    "esperado": 0.5,
+    "z": 1.33
+   },
+   {
+    "signo": "Libra",
+    "concursos": 268,
+    "media": 0.571,
+    "esperado": 0.5,
+    "z": 1.79
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 283,
+    "media": 0.601,
+    "esperado": 0.5,
+    "z": 2.62
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 203,
+    "media": 0.478,
+    "esperado": 0.5,
+    "z": -0.49
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 282,
+    "media": 0.532,
+    "esperado": 0.5,
+    "z": 0.83
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 208,
+    "media": 0.62,
+    "esperado": 0.5,
+    "z": 2.68
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 237,
+    "media": 0.46,
+    "esperado": 0.5,
+    "z": -0.95
+   }
+  ],
+  "nodo_norte": [
+   {
+    "signo": "Áries",
+    "concursos": 350,
+    "media": 0.474,
+    "esperado": 0.5,
+    "z": -0.74
+   },
+   {
+    "signo": "Touro",
+    "concursos": 340,
+    "media": 0.506,
+    "esperado": 0.5,
+    "z": 0.17
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 337,
+    "media": 0.493,
+    "esperado": 0.5,
+    "z": -0.21
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 252,
+    "media": 0.5,
+    "esperado": 0.5,
+    "z": 0.0
+   },
+   {
+    "signo": "Leão",
+    "concursos": 244,
+    "media": 0.533,
+    "esperado": 0.5,
+    "z": 0.79
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 259,
+    "media": 0.486,
+    "esperado": 0.5,
+    "z": -0.34
+   },
+   {
+    "signo": "Libra",
+    "concursos": 231,
+    "media": 0.524,
+    "esperado": 0.5,
+    "z": 0.56
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 154,
+    "media": 0.481,
+    "esperado": 0.5,
+    "z": -0.37
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 158,
+    "media": 0.481,
+    "esperado": 0.5,
+    "z": -0.37
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 161,
+    "media": 0.522,
+    "esperado": 0.5,
+    "z": 0.43
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 232,
+    "media": 0.478,
+    "esperado": 0.5,
+    "z": -0.51
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 376,
+    "media": 0.524,
+    "esperado": 0.5,
+    "z": 0.72
+   }
+  ],
+  "regente_do_dia": [
+   {
+    "signo": "Áries",
+    "concursos": 186,
+    "media": 0.495,
+    "esperado": 0.5,
+    "z": -0.11
+   },
+   {
+    "signo": "Touro",
+    "concursos": 265,
+    "media": 0.472,
+    "esperado": 0.5,
+    "z": -0.71
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 283,
+    "media": 0.484,
+    "esperado": 0.5,
+    "z": -0.41
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 284,
+    "media": 0.44,
+    "esperado": 0.5,
+    "z": -1.56
+   },
+   {
+    "signo": "Leão",
+    "concursos": 251,
+    "media": 0.53,
+    "esperado": 0.5,
+    "z": 0.73
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 257,
+    "media": 0.459,
+    "esperado": 0.5,
+    "z": -1.01
+   },
+   {
+    "signo": "Libra",
+    "concursos": 287,
+    "media": 0.491,
+    "esperado": 0.5,
+    "z": -0.23
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 270,
+    "media": 0.544,
+    "esperado": 0.5,
+    "z": 1.13
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 264,
+    "media": 0.462,
+    "esperado": 0.5,
+    "z": -0.95
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 258,
+    "media": 0.465,
+    "esperado": 0.5,
+    "z": -0.87
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 248,
+    "media": 0.516,
+    "esperado": 0.5,
+    "z": 0.39
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 241,
+    "media": 0.485,
+    "esperado": 0.5,
+    "z": -0.35
+   }
+  ],
+  "mais_pontos_de_sorte": [
+   {
+    "signo": "Áries",
+    "concursos": 307,
+    "media": 0.518,
+    "esperado": 0.5,
+    "z": 0.48
+   },
+   {
+    "signo": "Touro",
+    "concursos": 338,
+    "media": 0.544,
+    "esperado": 0.5,
+    "z": 1.26
+   },
+   {
+    "signo": "Gêmeos",
+    "concursos": 354,
+    "media": 0.492,
+    "esperado": 0.5,
+    "z": -0.25
+   },
+   {
+    "signo": "Câncer",
+    "concursos": 385,
+    "media": 0.496,
+    "esperado": 0.5,
+    "z": -0.12
+   },
+   {
+    "signo": "Leão",
+    "concursos": 306,
+    "media": 0.542,
+    "esperado": 0.5,
+    "z": 1.15
+   },
+   {
+    "signo": "Virgem",
+    "concursos": 215,
+    "media": 0.535,
+    "esperado": 0.5,
+    "z": 0.79
+   },
+   {
+    "signo": "Libra",
+    "concursos": 232,
+    "media": 0.487,
+    "esperado": 0.5,
+    "z": -0.3
+   },
+   {
+    "signo": "Escorpião",
+    "concursos": 218,
+    "media": 0.624,
+    "esperado": 0.5,
+    "z": 2.82
+   },
+   {
+    "signo": "Sagitário",
+    "concursos": 192,
+    "media": 0.599,
+    "esperado": 0.5,
+    "z": 2.12
+   },
+   {
+    "signo": "Capricórnio",
+    "concursos": 231,
+    "media": 0.476,
+    "esperado": 0.5,
+    "z": -0.56
+   },
+   {
+    "signo": "Aquário",
+    "concursos": 174,
+    "media": 0.511,
+    "esperado": 0.5,
+    "z": 0.23
+   },
+   {
+    "signo": "Peixes",
+    "concursos": 142,
+    "media": 0.408,
+    "esperado": 0.5,
+    "z": -1.68
+   }
+  ]
+ },
+ "por_signo_resumo": {
+  "celulas": 120,
+  "acima_2": 11,
+  "acima_3": 1,
+  "maior": 3.05
+ },
+ "congelado_3095": {
+  "regra": "regente_do_dia / grau_exato",
+  "z_no_passado": -2.54,
+  "direcao": "abaixo",
+  "signo": "Sagitário",
+  "dezenas": [
+   43
+  ]
+ },
+ "exemplos": {
+  "2926": {
+   "jupiter": "Câncer",
+   "parte_fortuna": "Virgem",
+   "ascendente": "Touro",
+   "meio_ceu": "Aquário",
+   "sol": "Libra",
+   "lua": "Gêmeos",
+   "venus": "Virgem",
+   "nodo_norte": "Peixes",
+   "regente_do_dia": "Peixes",
+   "mais_pontos_de_sorte": "Virgem",
+   "dezenas_sorteadas": [
+    3,
+    4,
+    14,
+    35,
+    45,
+    49
+   ],
+   "dezenas_signo_jupiter_bloco": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "2927": {
+   "jupiter": "Câncer",
+   "parte_fortuna": "Leão",
+   "ascendente": "Touro",
+   "meio_ceu": "Aquário",
+   "sol": "Libra",
+   "lua": "Leão",
+   "venus": "Libra",
+   "nodo_norte": "Peixes",
+   "regente_do_dia": "Escorpião",
+   "mais_pontos_de_sorte": "Câncer",
+   "dezenas_sorteadas": [
+    11,
+    27,
+    34,
+    55,
+    56,
+    58
+   ],
+   "dezenas_signo_jupiter_bloco": [
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "3094": {
+   "jupiter": "Leão",
+   "parte_fortuna": "Leão",
+   "ascendente": "Câncer",
+   "meio_ceu": "Áries",
+   "sol": "Sagitário",
+   "lua": "Libra",
+   "venus": "Libra",
+   "nodo_norte": "Aquário",
+   "regente_do_dia": "Leão",
+   "mais_pontos_de_sorte": "Leão",
+   "dezenas_sorteadas": [
+    53,
+    9,
+    17,
+    22,
+    1,
+    28
+   ],
+   "dezenas_signo_jupiter_bloco": [
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  "3095": {
+   "jupiter": "Leão",
+   "parte_fortuna": "Câncer",
+   "ascendente": "Câncer",
+   "meio_ceu": "Áries",
+   "sol": "Sagitário",
+   "lua": "Escorpião",
+   "venus": "Escorpião",
+   "nodo_norte": "Aquário",
+   "regente_do_dia": "Sagitário",
+   "mais_pontos_de_sorte": "Câncer",
+   "dezenas_sorteadas": null,
+   "dezenas_signo_jupiter_bloco": [
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  }
+ },
+ "hipotese_literal_bloco": [
+  {
+   "definicao": "jupiter",
+   "z_total": 0.69,
+   "z_treino": -0.96,
+   "z_teste": 2.21,
+   "media": 0.5081,
+   "esperado": 0.5,
+   "ultimos10_acertos": 7,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "definicao": "parte_fortuna",
+   "z_total": 0.17,
+   "z_treino": 0.67,
+   "z_teste": -0.54,
+   "media": 0.5019,
+   "esperado": 0.5,
+   "ultimos10_acertos": 4,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "definicao": "ascendente",
+   "z_total": -1.97,
+   "z_treino": -1.18,
+   "z_teste": -1.65,
+   "media": 0.4771,
+   "esperado": 0.5,
+   "ultimos10_acertos": 3,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "definicao": "meio_ceu",
+   "z_total": 1.03,
+   "z_treino": -0.67,
+   "z_teste": 2.38,
+   "media": 0.512,
+   "esperado": 0.5,
+   "ultimos10_acertos": 4,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "definicao": "sol",
+   "z_total": 1.3,
+   "z_treino": 1.66,
+   "z_teste": 0.06,
+   "media": 0.5152,
+   "esperado": 0.5,
+   "ultimos10_acertos": 4,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "definicao": "lua",
+   "z_total": -0.11,
+   "z_treino": 0.09,
+   "z_teste": -0.28,
+   "media": 0.4987,
+   "esperado": 0.5,
+   "ultimos10_acertos": 2,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "definicao": "venus",
+   "z_total": 1.78,
+   "z_treino": 0.2,
+   "z_teste": 2.51,
+   "media": 0.5207,
+   "esperado": 0.5,
+   "ultimos10_acertos": 3,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "definicao": "nodo_norte",
+   "z_total": 0.06,
+   "z_treino": 1.04,
+   "z_teste": -1.14,
+   "media": 0.5006,
+   "esperado": 0.5,
+   "ultimos10_acertos": 2,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "definicao": "regente_do_dia",
+   "z_total": -1.17,
+   "z_treino": -0.89,
+   "z_teste": -0.75,
+   "media": 0.4864,
+   "esperado": 0.5,
+   "ultimos10_acertos": 9,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    1,
+    2,
+    2,
+    0,
+    0,
+    2,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "definicao": "mais_pontos_de_sorte",
+   "z_total": 1.75,
+   "z_treino": 0.09,
+   "z_teste": 2.6,
+   "media": 0.5204,
+   "esperado": 0.5,
+   "ultimos10_acertos": 7,
+   "ultimos10_esperado": 5.0,
+   "ultimos10_por_concurso": [
+    0,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1
+   ]
+  }
+ ],
+ "andada_sorte_5mais": {
+  "z": 0.78,
+  "janelas": 129,
+  "nulo_media": 0.05,
+  "nulo_dp": 0.99,
+  "chance": 0.216,
+  "acertos_total": 712,
+  "esperado_total": 693.3
+ },
+ "ultimos_10_sem_olhar": {
+  "regra": "meio_ceu / resto12",
+  "z_no_passado": 2.5,
+  "concursos": [
+   3085,
+   3086,
+   3087,
+   3088,
+   3089,
+   3090,
+   3091,
+   3092,
+   3093,
+   3094
+  ],
+  "acertos_por_concurso": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "acertos": 5,
+  "esperado": 5.0,
+  "z": 0.0
+ },
+ "congelado_3095_sorte": {
+  "regra": "meio_ceu / resto12",
+  "z_no_passado": 2.5,
+  "signo": "Áries",
+  "dezenas": [
+   1,
+   13,
+   25,
+   37,
+   49
+  ],
+  "todas_as_definicoes_bloco": {
+   "jupiter": {
+    "signo": "Leão",
+    "dezenas": [
+     21,
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "parte_fortuna": {
+    "signo": "Câncer",
+    "dezenas": [
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "ascendente": {
+    "signo": "Câncer",
+    "dezenas": [
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "meio_ceu": {
+    "signo": "Áries",
+    "dezenas": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "sol": {
+    "signo": "Sagitário",
+    "dezenas": [
+     41,
+     42,
+     43,
+     44,
+     45
+    ]
+   },
+   "lua": {
+    "signo": "Escorpião",
+    "dezenas": [
+     36,
+     37,
+     38,
+     39,
+     40
+    ]
+   },
+   "venus": {
+    "signo": "Escorpião",
+    "dezenas": [
+     36,
+     37,
+     38,
+     39,
+     40
+    ]
+   },
+   "nodo_norte": {
+    "signo": "Aquário",
+    "dezenas": [
+     51,
+     52,
+     53,
+     54,
+     55
+    ]
+   },
+   "regente_do_dia": {
+    "signo": "Sagitário",
+    "dezenas": [
+     41,
+     42,
+     43,
+     44,
+     45
+    ]
+   },
+   "mais_pontos_de_sorte": {
+    "signo": "Câncer",
+    "dezenas": [
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  }
+ }
+}

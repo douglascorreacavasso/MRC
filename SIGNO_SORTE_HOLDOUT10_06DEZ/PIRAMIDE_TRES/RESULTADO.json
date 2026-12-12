@@ -1,0 +1,729 @@
+{
+  "diretriz": "positivo -> oposto -> origem/exato; se falhar, rastreio reverso do faltante",
+  "selecao": {
+    "lambda": 100,
+    "alpha": 1.5,
+    "validacao6": 0.725,
+    "validacao20": 2.105
+  },
+  "holdout": {
+    "principal6": 9,
+    "piramide6": 8,
+    "principal20": 24,
+    "piramide20": 23
+  },
+  "diagnostico": [
+    {
+      "concurso": 3085,
+      "positivo": "Leão",
+      "oposto": "Aquário",
+      "acertos_antes": 2,
+      "acertos_piramide": 0,
+      "faltantes": [
+        {
+          "numero": 10,
+          "origem_signo": "Capricórnio",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_jup_soma",
+            "origem_lua_nod_dif_ba",
+            "origem_jup_ven_dif_ba"
+          ]
+        },
+        {
+          "numero": 27,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_asc_dif_ab",
+            "origem_sol_parte_fortuna_dif_ba",
+            "origem_lua_asc_dif_ba"
+          ]
+        },
+        {
+          "numero": 29,
+          "origem_signo": "Leão",
+          "vertice": "positivo",
+          "geradores_exatos": [
+            "origem_ven_parte_fortuna_dif_ab",
+            "origem_ven_nod_soma"
+          ]
+        },
+        {
+          "numero": 37,
+          "origem_signo": "Áries",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_mc_soma",
+            "origem_sol_ven_meio",
+            "origem_asc_jup_soma"
+          ]
+        },
+        {
+          "numero": 39,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "sol_exato",
+            "origem_asc_ven_dif_ab",
+            "origem_ven_parte_fortuna_soma"
+          ]
+        },
+        {
+          "numero": 59,
+          "origem_signo": "Aquário",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "mc_exato",
+            "origem_lua_asc_meio",
+            "origem_jup_ven_soma"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3086,
+      "positivo": "Escorpião",
+      "oposto": "Touro",
+      "acertos_antes": 1,
+      "acertos_piramide": 1,
+      "faltantes": [
+        {
+          "numero": 3,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": []
+        },
+        {
+          "numero": 20,
+          "origem_signo": "Escorpião",
+          "vertice": "positivo",
+          "geradores_exatos": [
+            "origem_sol_mc_dif_ba"
+          ]
+        },
+        {
+          "numero": 35,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_mc_jup_dif_ab",
+            "origem_ven_parte_fortuna_soma"
+          ]
+        },
+        {
+          "numero": 43,
+          "origem_signo": "Libra",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_ven_dif_ba",
+            "origem_lua_ven_meio"
+          ]
+        },
+        {
+          "numero": 46,
+          "origem_signo": "Capricórnio",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_lua_meio",
+            "origem_sol_jup_dif_ba",
+            "origem_lua_nod_soma"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3087,
+      "positivo": "Escorpião",
+      "oposto": "Touro",
+      "acertos_antes": 0,
+      "acertos_piramide": 1,
+      "faltantes": [
+        {
+          "numero": 6,
+          "origem_signo": "Virgem",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_ven_dif_ab",
+            "origem_mc_asc_meio"
+          ]
+        },
+        {
+          "numero": 10,
+          "origem_signo": "Capricórnio",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_jup_meio",
+            "origem_asc_parte_fortuna_soma",
+            "origem_jup_ven_dif_ba"
+          ]
+        },
+        {
+          "numero": 23,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_ven_parte_fortuna_dif_ba"
+          ]
+        },
+        {
+          "numero": 48,
+          "origem_signo": "Peixes",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_lua_meio"
+          ]
+        },
+        {
+          "numero": 50,
+          "origem_signo": "Touro",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_sol_mc_meio",
+            "origem_lua_nod_soma"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3088,
+      "positivo": "Leão",
+      "oposto": "Aquário",
+      "acertos_antes": 1,
+      "acertos_piramide": 1,
+      "faltantes": [
+        {
+          "numero": 21,
+          "origem_signo": "Sagitário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_asc_ven_dif_ba",
+            "origem_ven_nod_dif_ba"
+          ]
+        },
+        {
+          "numero": 24,
+          "origem_signo": "Peixes",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_jup_soma",
+            "origem_mc_jup_soma",
+            "origem_asc_ven_meio"
+          ]
+        },
+        {
+          "numero": 28,
+          "origem_signo": "Câncer",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_ven_parte_fortuna_soma"
+          ]
+        },
+        {
+          "numero": 34,
+          "origem_signo": "Capricórnio",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "ven_exato",
+            "origem_sol_asc_dif_ba",
+            "origem_sol_nod_soma",
+            "origem_lua_ven_soma",
+            "origem_mc_ven_soma"
+          ]
+        },
+        {
+          "numero": 44,
+          "origem_signo": "Escorpião",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_ven_parte_fortuna_meio"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3089,
+      "positivo": "Capricórnio",
+      "oposto": "Câncer",
+      "acertos_antes": 1,
+      "acertos_piramide": 1,
+      "faltantes": [
+        {
+          "numero": 17,
+          "origem_signo": "Leão",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": []
+        },
+        {
+          "numero": 18,
+          "origem_signo": "Virgem",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": []
+        },
+        {
+          "numero": 27,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_lua_dif_ba",
+            "origem_sol_asc_dif_ab",
+            "origem_sol_asc_meio",
+            "origem_asc_parte_fortuna_dif_ab"
+          ]
+        },
+        {
+          "numero": 58,
+          "origem_signo": "Capricórnio",
+          "vertice": "positivo",
+          "geradores_exatos": [
+            "origem_mc_nod_meio"
+          ]
+        },
+        {
+          "numero": 59,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_jup_ven_soma"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3090,
+      "positivo": "Capricórnio",
+      "oposto": "Câncer",
+      "acertos_antes": 1,
+      "acertos_piramide": 1,
+      "faltantes": [
+        {
+          "numero": 10,
+          "origem_signo": "Capricórnio",
+          "vertice": "positivo",
+          "geradores_exatos": [
+            "origem_jup_ven_dif_ba"
+          ]
+        },
+        {
+          "numero": 14,
+          "origem_signo": "Touro",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "asc_exato",
+            "origem_sol_nod_dif_ba",
+            "origem_lua_jup_dif_ba",
+            "origem_mc_asc_dif_ba"
+          ]
+        },
+        {
+          "numero": 28,
+          "origem_signo": "Câncer",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_sol_asc_meio"
+          ]
+        },
+        {
+          "numero": 47,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_nod_dif_ab",
+            "origem_lua_jup_dif_ab",
+            "origem_mc_asc_dif_ab"
+          ]
+        },
+        {
+          "numero": 57,
+          "origem_signo": "Sagitário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_asc_parte_fortuna_soma"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3091,
+      "positivo": "Capricórnio",
+      "oposto": "Câncer",
+      "acertos_antes": 0,
+      "acertos_piramide": 0,
+      "faltantes": [
+        {
+          "numero": 4,
+          "origem_signo": "Câncer",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_asc_nod_meio"
+          ]
+        },
+        {
+          "numero": 19,
+          "origem_signo": "Libra",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_ven_dif_ba",
+            "origem_jup_nod_soma"
+          ]
+        },
+        {
+          "numero": 22,
+          "origem_signo": "Capricórnio",
+          "vertice": "positivo",
+          "geradores_exatos": []
+        },
+        {
+          "numero": 23,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_parte_fortuna_dif_ba",
+            "origem_lua_nod_dif_ab",
+            "origem_mc_parte_fortuna_dif_ab"
+          ]
+        },
+        {
+          "numero": 28,
+          "origem_signo": "Câncer",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_sol_asc_meio",
+            "origem_lua_parte_fortuna_meio"
+          ]
+        },
+        {
+          "numero": 37,
+          "origem_signo": "Áries",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_mc_jup_dif_ab",
+            "origem_ven_parte_fortuna_meio"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3092,
+      "positivo": "Virgem",
+      "oposto": "Peixes",
+      "acertos_antes": 1,
+      "acertos_piramide": 0,
+      "faltantes": [
+        {
+          "numero": 3,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_ven_parte_fortuna_dif_ab"
+          ]
+        },
+        {
+          "numero": 29,
+          "origem_signo": "Leão",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_jup_parte_fortuna_meio",
+            "origem_ven_nod_soma"
+          ]
+        },
+        {
+          "numero": 30,
+          "origem_signo": "Virgem",
+          "vertice": "positivo",
+          "geradores_exatos": [
+            "origem_lua_ven_meio",
+            "origem_lua_nod_dif_ab",
+            "origem_mc_parte_fortuna_dif_ab",
+            "origem_jup_ven_meio",
+            "origem_jup_nod_dif_ba"
+          ]
+        },
+        {
+          "numero": 39,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_asc_jup_soma",
+            "origem_parte_fortuna_nod_dif_ab"
+          ]
+        },
+        {
+          "numero": 44,
+          "origem_signo": "Escorpião",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_jup_dif_ba",
+            "origem_parte_fortuna_nod_meio"
+          ]
+        },
+        {
+          "numero": 51,
+          "origem_signo": "Gêmeos",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_parte_fortuna_dif_ba",
+            "origem_lua_asc_dif_ba"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3093,
+      "positivo": "Capricórnio",
+      "oposto": "Câncer",
+      "acertos_antes": 2,
+      "acertos_piramide": 3,
+      "faltantes": [
+        {
+          "numero": 9,
+          "origem_signo": "Sagitário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_mc_asc_meio",
+            "origem_asc_nod_soma"
+          ]
+        },
+        {
+          "numero": 11,
+          "origem_signo": "Aquário",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_jup_ven_dif_ba"
+          ]
+        },
+        {
+          "numero": 40,
+          "origem_signo": "Câncer",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_sol_mc_dif_ab",
+            "origem_asc_jup_soma",
+            "origem_asc_ven_dif_ab",
+            "origem_asc_nod_dif_ba",
+            "origem_jup_nod_meio"
+          ]
+        }
+      ]
+    },
+    {
+      "concurso": 3094,
+      "positivo": "Gêmeos",
+      "oposto": "Sagitário",
+      "acertos_antes": 0,
+      "acertos_piramide": 0,
+      "faltantes": [
+        {
+          "numero": 1,
+          "origem_signo": "Áries",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_jup_parte_fortuna_dif_ba"
+          ]
+        },
+        {
+          "numero": 9,
+          "origem_signo": "Sagitário",
+          "vertice": "oposto",
+          "geradores_exatos": [
+            "origem_mc_asc_meio",
+            "origem_mc_nod_dif_ab",
+            "origem_asc_nod_soma"
+          ]
+        },
+        {
+          "numero": 17,
+          "origem_signo": "Leão",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_ven_soma"
+          ]
+        },
+        {
+          "numero": 22,
+          "origem_signo": "Capricórnio",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_lua_nod_dif_ba",
+            "origem_asc_nod_dif_ab"
+          ]
+        },
+        {
+          "numero": 28,
+          "origem_signo": "Câncer",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_mc_ven_dif_ab"
+          ]
+        },
+        {
+          "numero": 53,
+          "origem_signo": "Leão",
+          "vertice": "fora_dos_dois",
+          "geradores_exatos": [
+            "origem_sol_ven_dif_ba",
+            "origem_lua_jup_dif_ba",
+            "origem_lua_parte_fortuna_dif_ba"
+          ]
+        }
+      ]
+    }
+  ],
+  "pesos": [
+    {
+      "origem": "vertice_positivo",
+      "peso": -0.11822798323391853
+    },
+    {
+      "origem": "exato_jup",
+      "peso": 0.03169770947875041
+    },
+    {
+      "origem": "origem_asc_ven_dif_ba",
+      "peso": 0.027985402142989262
+    },
+    {
+      "origem": "origem_sol_mc_dif_ba",
+      "peso": 0.02603429563127547
+    },
+    {
+      "origem": "origem_mc_parte_fortuna_soma",
+      "peso": 0.026017460590006765
+    },
+    {
+      "origem": "origem_ven_nod_meio",
+      "peso": 0.0255033815127714
+    },
+    {
+      "origem": "exato_parte_fortuna",
+      "peso": -0.023850323020522687
+    },
+    {
+      "origem": "origem_sol_asc_dif_ba",
+      "peso": -0.02259675366929139
+    },
+    {
+      "origem": "origem_mc_ven_dif_ab",
+      "peso": 0.022124973427676907
+    },
+    {
+      "origem": "origem_mc_jup_dif_ba",
+      "peso": -0.020897385386794937
+    },
+    {
+      "origem": "origem_asc_ven_dif_ab",
+      "peso": -0.0196621791978701
+    },
+    {
+      "origem": "exato_mc",
+      "peso": 0.019423005882925032
+    },
+    {
+      "origem": "origem_lua_ven_dif_ba",
+      "peso": -0.018634247728152267
+    },
+    {
+      "origem": "origem_sol_mc_dif_ab",
+      "peso": -0.018465345597230724
+    },
+    {
+      "origem": "origem_lua_mc_dif_ba",
+      "peso": 0.01686323895905189
+    },
+    {
+      "origem": "origem_parte_fortuna_nod_dif_ba",
+      "peso": -0.016684479939620703
+    },
+    {
+      "origem": "origem_asc_parte_fortuna_meio",
+      "peso": 0.016411850246382153
+    },
+    {
+      "origem": "origem_asc_jup_meio",
+      "peso": 0.01519489882368905
+    },
+    {
+      "origem": "origem_mc_asc_dif_ab",
+      "peso": 0.014665592656432013
+    },
+    {
+      "origem": "origem_ven_parte_fortuna_soma",
+      "peso": -0.014502293607660742
+    },
+    {
+      "origem": "origem_asc_jup_dif_ab",
+      "peso": 0.014459170475031287
+    },
+    {
+      "origem": "origem_asc_nod_dif_ab",
+      "peso": 0.014355950923775913
+    },
+    {
+      "origem": "exato_nod",
+      "peso": 0.014348399581843252
+    },
+    {
+      "origem": "origem_mc_nod_meio",
+      "peso": 0.013995817136402534
+    },
+    {
+      "origem": "origem_sol_nod_dif_ab",
+      "peso": 0.013985633420011611
+    },
+    {
+      "origem": "origem_lua_parte_fortuna_dif_ab",
+      "peso": 0.013494210253238272
+    },
+    {
+      "origem": "origem_jup_nod_dif_ab",
+      "peso": -0.012682018323922828
+    },
+    {
+      "origem": "origem_asc_jup_soma",
+      "peso": 0.012486567681793561
+    },
+    {
+      "origem": "origem_sol_nod_dif_ba",
+      "peso": 0.012313248189384483
+    },
+    {
+      "origem": "exato_asc",
+      "peso": -0.011817510035186433
+    }
+  ],
+  "proximo_3095": {
+    "positivo": "Aquário",
+    "oposto": "Leão",
+    "jogo6": [
+      10,
+      20,
+      22,
+      28,
+      49,
+      52
+    ],
+    "grupo20": [
+      1,
+      5,
+      10,
+      19,
+      20,
+      21,
+      22,
+      25,
+      28,
+      30,
+      32,
+      33,
+      36,
+      39,
+      45,
+      46,
+      49,
+      52,
+      53,
+      56
+    ],
+    "congelado": true
+  }
+}

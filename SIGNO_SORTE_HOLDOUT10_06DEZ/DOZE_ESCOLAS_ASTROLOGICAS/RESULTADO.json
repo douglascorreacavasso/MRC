@@ -1,0 +1,1773 @@
+{
+  "programa": "MCR 12 escolas astrológicas",
+  "concursos": 3095,
+  "variaveis": 220,
+  "escolas": {
+    "personalidade": "personalidade e desenvolvimento psicológico",
+    "ancestral": "familiar, ancestral e transgeracional",
+    "relacional": "relacionamentos e grupos",
+    "evolutiva": "cármica, espiritual e evolutiva",
+    "ciclos": "preditiva e ciclos de vida",
+    "geografica": "geográfica e de localização",
+    "vocacional": "vocacional e profissional",
+    "eventos": "eventos e tomada de decisões",
+    "harmonica": "harmônica, matemática e geométrica",
+    "sombras": "sombras e inconsciente",
+    "financeira": "empresarial, financeira e coletiva",
+    "corporal_historica": "médica e corporal histórica (somente simbólica)"
+  },
+  "cortes": {
+    "treino": [
+      1,
+      2485
+    ],
+    "validacao": [
+      2486,
+      3085
+    ],
+    "teste": [
+      3086,
+      3095
+    ]
+  },
+  "resumo_familias": {
+    "auto_mcr": {
+      "n_variaveis": 142,
+      "melhor": {
+        "feature": "auto__net_grau",
+        "familia": "auto_mcr",
+        "validacao": {
+          "media_top6": 0.615,
+          "media_top20": 2.15,
+          "media_top36": 3.6733333333333333,
+          "fecha_top6": 0,
+          "fecha_top20": 2,
+          "fecha_top36": 22
+        }
+      }
+    },
+    "eventos": {
+      "n_variaveis": 7,
+      "melhor": {
+        "feature": "eventos__dia_universal",
+        "familia": "eventos",
+        "validacao": {
+          "media_top6": 0.6316666666666667,
+          "media_top20": 2.125,
+          "media_top36": 3.695,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 24
+        }
+      }
+    },
+    "harmonica": {
+      "n_variaveis": 7,
+      "melhor": {
+        "feature": "harmonica__h9",
+        "familia": "harmonica",
+        "validacao": {
+          "media_top6": 0.6233333333333333,
+          "media_top20": 2.118333333333333,
+          "media_top36": 3.716666666666667,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 25
+        }
+      }
+    },
+    "financeira": {
+      "n_variaveis": 7,
+      "melhor": {
+        "feature": "financeira__jup_ven",
+        "familia": "financeira",
+        "validacao": {
+          "media_top6": 0.6333333333333333,
+          "media_top20": 2.1016666666666666,
+          "media_top36": 3.65,
+          "fecha_top6": 0,
+          "fecha_top20": 1,
+          "fecha_top36": 25
+        }
+      }
+    },
+    "relacional": {
+      "n_variaveis": 6,
+      "melhor": {
+        "feature": "relacional__jupiter_venus",
+        "familia": "relacional",
+        "validacao": {
+          "media_top6": 0.6333333333333333,
+          "media_top20": 2.1016666666666666,
+          "media_top36": 3.65,
+          "fecha_top6": 0,
+          "fecha_top20": 1,
+          "fecha_top36": 25
+        }
+      }
+    },
+    "vocacional": {
+      "n_variaveis": 5,
+      "melhor": {
+        "feature": "vocacional__sol_mc",
+        "familia": "vocacional",
+        "validacao": {
+          "media_top6": 0.6116666666666667,
+          "media_top20": 2.0966666666666667,
+          "media_top36": 3.631666666666667,
+          "fecha_top6": 0,
+          "fecha_top20": 1,
+          "fecha_top36": 20
+        }
+      }
+    },
+    "ancestral": {
+      "n_variaveis": 9,
+      "melhor": {
+        "feature": "ancestral__sat_casa",
+        "familia": "ancestral",
+        "validacao": {
+          "media_top6": 0.635,
+          "media_top20": 2.095,
+          "media_top36": 3.6866666666666665,
+          "fecha_top6": 0,
+          "fecha_top20": 1,
+          "fecha_top36": 31
+        }
+      }
+    },
+    "sombras": {
+      "n_variaveis": 6,
+      "melhor": {
+        "feature": "sombras__tensao",
+        "familia": "sombras",
+        "validacao": {
+          "media_top6": 0.6416666666666667,
+          "media_top20": 2.091666666666667,
+          "media_top36": 3.723333333333333,
+          "fecha_top6": 0,
+          "fecha_top20": 1,
+          "fecha_top36": 24
+        }
+      }
+    },
+    "corporal_historica": {
+      "n_variaveis": 8,
+      "melhor": {
+        "feature": "corporal_historica__ar",
+        "familia": "corporal_historica",
+        "validacao": {
+          "media_top6": 0.64,
+          "media_top20": 2.091666666666667,
+          "media_top36": 3.685,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 30
+        }
+      }
+    },
+    "geografica": {
+      "n_variaveis": 5,
+      "melhor": {
+        "feature": "geografica__nodo_asc",
+        "familia": "geografica",
+        "validacao": {
+          "media_top6": 0.68,
+          "media_top20": 2.0866666666666664,
+          "media_top36": 3.6733333333333333,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 17
+        }
+      }
+    },
+    "evolutiva": {
+      "n_variaveis": 6,
+      "melhor": {
+        "feature": "evolutiva__retrogrados",
+        "familia": "evolutiva",
+        "validacao": {
+          "media_top6": 0.6266666666666667,
+          "media_top20": 2.085,
+          "media_top36": 3.7383333333333333,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 36
+        }
+      }
+    },
+    "personalidade": {
+      "n_variaveis": 6,
+      "melhor": {
+        "feature": "personalidade__retrogrados",
+        "familia": "personalidade",
+        "validacao": {
+          "media_top6": 0.6266666666666667,
+          "media_top20": 2.085,
+          "media_top36": 3.7383333333333333,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 36
+        }
+      }
+    },
+    "ciclos": {
+      "n_variaveis": 6,
+      "melhor": {
+        "feature": "ciclos__dia_pessoal",
+        "familia": "ciclos",
+        "validacao": {
+          "media_top6": 0.6116666666666667,
+          "media_top20": 2.078333333333333,
+          "media_top36": 3.6666666666666665,
+          "fecha_top6": 0,
+          "fecha_top20": 0,
+          "fecha_top36": 21
+        }
+      }
+    }
+  },
+  "top_individuais_validacao": [
+    {
+      "feature": "auto__net_grau",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.615,
+        "media_top20": 2.15,
+        "media_top36": 3.6733333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "feature": "auto__asp_jup_sat",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.135,
+        "media_top36": 3.72,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "feature": "auto__ura_signo",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6266666666666667,
+        "media_top20": 2.1333333333333333,
+        "media_top36": 3.745,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "auto__dia_universal",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6316666666666667,
+        "media_top20": 2.125,
+        "media_top36": 3.695,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "eventos__dia_universal",
+      "familia": "eventos",
+      "validacao": {
+        "media_top6": 0.6316666666666667,
+        "media_top20": 2.125,
+        "media_top36": 3.695,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "harmonica__h9",
+      "familia": "harmonica",
+      "validacao": {
+        "media_top6": 0.6233333333333333,
+        "media_top20": 2.118333333333333,
+        "media_top36": 3.716666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "feature": "auto__asp_lua_net",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.625,
+        "media_top20": 2.118333333333333,
+        "media_top36": 3.703333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "feature": "auto__net_signo",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.63,
+        "media_top20": 2.1083333333333334,
+        "media_top36": 3.69,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "feature": "auto__asp_ven_ura",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.625,
+        "media_top20": 2.105,
+        "media_top36": 3.63,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "feature": "auto__asp_mar_ura",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6466666666666666,
+        "media_top20": 2.1016666666666666,
+        "media_top36": 3.67,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "financeira__jup_ven",
+      "familia": "financeira",
+      "validacao": {
+        "media_top6": 0.6333333333333333,
+        "media_top20": 2.1016666666666666,
+        "media_top36": 3.65,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "feature": "relacional__jupiter_venus",
+      "familia": "relacional",
+      "validacao": {
+        "media_top6": 0.6333333333333333,
+        "media_top20": 2.1016666666666666,
+        "media_top36": 3.65,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "feature": "auto__mer_vel",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6116666666666667,
+        "media_top20": 2.1016666666666666,
+        "media_top36": 3.6266666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "auto__net_retro",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6783333333333333,
+        "media_top20": 2.1,
+        "media_top36": 3.6983333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "feature": "auto__asp_sol_ven",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.65,
+        "media_top20": 2.1,
+        "media_top36": 3.683333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "feature": "auto__natal_total",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6133333333333333,
+        "media_top20": 2.1,
+        "media_top36": 3.658333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "eventos__natal_total",
+      "familia": "eventos",
+      "validacao": {
+        "media_top6": 0.6133333333333333,
+        "media_top20": 2.1,
+        "media_top36": 3.658333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "financeira__natal_total",
+      "familia": "financeira",
+      "validacao": {
+        "media_top6": 0.6133333333333333,
+        "media_top20": 2.1,
+        "media_top36": 3.658333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "auto__asp_net_plu",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.69,
+        "media_top20": 2.098333333333333,
+        "media_top36": 3.7466666666666666,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 29
+      }
+    },
+    {
+      "feature": "auto__ven_grau",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6716666666666666,
+        "media_top20": 2.0966666666666667,
+        "media_top36": 3.703333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "feature": "vocacional__sol_mc",
+      "familia": "vocacional",
+      "validacao": {
+        "media_top6": 0.6116666666666667,
+        "media_top20": 2.0966666666666667,
+        "media_top36": 3.631666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "auto__asp_mar_sat",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6166666666666667,
+        "media_top20": 2.095,
+        "media_top36": 3.6883333333333335,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 32
+      }
+    },
+    {
+      "feature": "ancestral__sat_casa",
+      "familia": "ancestral",
+      "validacao": {
+        "media_top6": 0.635,
+        "media_top20": 2.095,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 31
+      }
+    },
+    {
+      "feature": "relacional__venus_marte",
+      "familia": "relacional",
+      "validacao": {
+        "media_top6": 0.62,
+        "media_top20": 2.0933333333333333,
+        "media_top36": 3.7,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 21
+      }
+    },
+    {
+      "feature": "harmonica__h3",
+      "familia": "harmonica",
+      "validacao": {
+        "media_top6": 0.6483333333333333,
+        "media_top20": 2.0933333333333333,
+        "media_top36": 3.675,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "feature": "auto__net_lon",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.74,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 33
+      }
+    },
+    {
+      "feature": "eventos__ceu_tens",
+      "familia": "eventos",
+      "validacao": {
+        "media_top6": 0.6416666666666667,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.723333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "relacional__tensos",
+      "familia": "relacional",
+      "validacao": {
+        "media_top6": 0.6416666666666667,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.723333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "sombras__tensao",
+      "familia": "sombras",
+      "validacao": {
+        "media_top6": 0.6416666666666667,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.723333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "corporal_historica__ar",
+      "familia": "corporal_historica",
+      "validacao": {
+        "media_top6": 0.64,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.685,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "auto__asp_sol_lua",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.091666666666667,
+        "media_top36": 3.68,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "feature": "auto__sat_retro",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.0866666666666664,
+        "media_top36": 3.715,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "geografica__nodo_asc",
+      "familia": "geografica",
+      "validacao": {
+        "media_top6": 0.68,
+        "media_top20": 2.0866666666666664,
+        "media_top36": 3.6733333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 17
+      }
+    },
+    {
+      "feature": "evolutiva__retrogrados",
+      "familia": "evolutiva",
+      "validacao": {
+        "media_top6": 0.6266666666666667,
+        "media_top20": 2.085,
+        "media_top36": 3.7383333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 36
+      }
+    },
+    {
+      "feature": "personalidade__retrogrados",
+      "familia": "personalidade",
+      "validacao": {
+        "media_top6": 0.6266666666666667,
+        "media_top20": 2.085,
+        "media_top36": 3.7383333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 36
+      }
+    },
+    {
+      "feature": "sombras__retrogrados",
+      "familia": "sombras",
+      "validacao": {
+        "media_top6": 0.6266666666666667,
+        "media_top20": 2.085,
+        "media_top36": 3.7383333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 36
+      }
+    },
+    {
+      "feature": "auto__asp_sol_plu",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6433333333333333,
+        "media_top20": 2.085,
+        "media_top36": 3.6966666666666668,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "feature": "financeira__ven_sat",
+      "familia": "financeira",
+      "validacao": {
+        "media_top6": 0.6,
+        "media_top20": 2.085,
+        "media_top36": 3.6816666666666666,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "relacional__venus_satur",
+      "familia": "relacional",
+      "validacao": {
+        "media_top6": 0.6,
+        "media_top20": 2.085,
+        "media_top36": 3.6816666666666666,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "auto__ura_vel",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6316666666666667,
+        "media_top20": 2.085,
+        "media_top36": 3.6483333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "feature": "auto__lua_lon",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6283333333333333,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.73,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "feature": "ancestral__nodo_sul",
+      "familia": "ancestral",
+      "validacao": {
+        "media_top6": 0.67,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.7133333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "feature": "auto__plu_lon",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.5916666666666667,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.6966666666666668,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "feature": "auto__mer_retro",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.65,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "feature": "evolutiva__lua_nodo",
+      "familia": "evolutiva",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.6333333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "auto__natal_trig",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6483333333333333,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.6283333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 3,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "financeira__natal_trig",
+      "familia": "financeira",
+      "validacao": {
+        "media_top6": 0.6483333333333333,
+        "media_top20": 2.0833333333333335,
+        "media_top36": 3.6283333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 3,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "feature": "auto__asp_ven_plu",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6683333333333333,
+        "media_top20": 2.0816666666666666,
+        "media_top36": 3.6733333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "auto__asp_mer_net",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6066666666666667,
+        "media_top20": 2.08,
+        "media_top36": 3.6883333333333335,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "feature": "auto__asp_sat_net",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.08,
+        "media_top36": 3.6683333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    }
+  ],
+  "top_cruzamentos_validacao": [
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__net_signo",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.635,
+        "media_top20": 2.165,
+        "media_top36": 3.7416666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__asp_sol_ven",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6566666666666666,
+        "media_top20": 2.1616666666666666,
+        "media_top36": 3.7116666666666664,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "relacional__venus_marte",
+      "familias": [
+        "auto_mcr",
+        "relacional"
+      ],
+      "validacao": {
+        "media_top6": 0.6166666666666667,
+        "media_top20": 2.1566666666666667,
+        "media_top36": 3.665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__net_retro",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.615,
+        "media_top20": 2.155,
+        "media_top36": 3.6966666666666668,
+        "fecha_top6": 0,
+        "fecha_top20": 3,
+        "fecha_top36": 29
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__asp_mar_ura",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6333333333333333,
+        "media_top20": 2.151666666666667,
+        "media_top36": 3.736666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 4,
+        "fecha_top36": 32
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__asp_net_plu",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.615,
+        "media_top20": 2.1466666666666665,
+        "media_top36": 3.71,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 32
+      }
+    },
+    {
+      "a": "auto__asp_lua_net",
+      "b": "auto__net_signo",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6233333333333333,
+        "media_top20": 2.1433333333333335,
+        "media_top36": 3.7733333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 29
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__net_signo",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.635,
+        "media_top20": 2.1433333333333335,
+        "media_top36": 3.7666666666666666,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 31
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "auto__asp_mar_ura",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6516666666666666,
+        "media_top20": 2.14,
+        "media_top36": 3.7116666666666664,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "a": "auto__asp_sol_ven",
+      "b": "auto__natal_total",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.625,
+        "media_top20": 2.1333333333333333,
+        "media_top36": 3.671666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__asp_sol_ven",
+      "b": "eventos__natal_total",
+      "familias": [
+        "auto_mcr",
+        "eventos"
+      ],
+      "validacao": {
+        "media_top6": 0.625,
+        "media_top20": 2.1333333333333333,
+        "media_top36": 3.671666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__asp_sol_ven",
+      "b": "financeira__natal_total",
+      "familias": [
+        "auto_mcr",
+        "financeira"
+      ],
+      "validacao": {
+        "media_top6": 0.625,
+        "media_top20": 2.1333333333333333,
+        "media_top36": 3.671666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__asp_mar_sat",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6066666666666667,
+        "media_top20": 2.131666666666667,
+        "media_top36": 3.6466666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 19
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__net_retro",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6616666666666666,
+        "media_top20": 2.13,
+        "media_top36": 3.72,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "a": "harmonica__h9",
+      "b": "auto__net_signo",
+      "familias": [
+        "harmonica",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6533333333333333,
+        "media_top20": 2.13,
+        "media_top36": 3.6783333333333332,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__asp_lua_net",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6083333333333333,
+        "media_top20": 2.1283333333333334,
+        "media_top36": 3.743333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__natal_total",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6066666666666667,
+        "media_top20": 2.1266666666666665,
+        "media_top36": 3.725,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "eventos__natal_total",
+      "familias": [
+        "auto_mcr",
+        "eventos"
+      ],
+      "validacao": {
+        "media_top6": 0.6066666666666667,
+        "media_top20": 2.1266666666666665,
+        "media_top36": 3.725,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "financeira__natal_total",
+      "familias": [
+        "auto_mcr",
+        "financeira"
+      ],
+      "validacao": {
+        "media_top6": 0.6066666666666667,
+        "media_top20": 2.1266666666666665,
+        "media_top36": 3.725,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "a": "auto__dia_universal",
+      "b": "eventos__dia_universal",
+      "familias": [
+        "auto_mcr",
+        "eventos"
+      ],
+      "validacao": {
+        "media_top6": 0.6316666666666667,
+        "media_top20": 2.125,
+        "media_top36": 3.695,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__asp_sol_ven",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6183333333333333,
+        "media_top20": 2.1233333333333335,
+        "media_top36": 3.7016666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "harmonica__h9",
+      "familias": [
+        "auto_mcr",
+        "harmonica"
+      ],
+      "validacao": {
+        "media_top6": 0.6333333333333333,
+        "media_top20": 2.1216666666666666,
+        "media_top36": 3.703333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "a": "auto__net_retro",
+      "b": "auto__asp_mar_sat",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6533333333333333,
+        "media_top20": 2.1216666666666666,
+        "media_top36": 3.6533333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 24
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "auto__asp_net_plu",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6566666666666666,
+        "media_top20": 2.12,
+        "media_top36": 3.7183333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 30
+      }
+    },
+    {
+      "a": "harmonica__h9",
+      "b": "auto__net_retro",
+      "familias": [
+        "harmonica",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6466666666666666,
+        "media_top20": 2.118333333333333,
+        "media_top36": 3.675,
+        "fecha_top6": 0,
+        "fecha_top20": 3,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__ura_signo",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6633333333333333,
+        "media_top20": 2.1166666666666667,
+        "media_top36": 3.6983333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "a": "auto__net_grau",
+      "b": "harmonica__h9",
+      "familias": [
+        "auto_mcr",
+        "harmonica"
+      ],
+      "validacao": {
+        "media_top6": 0.6466666666666666,
+        "media_top20": 2.1166666666666667,
+        "media_top36": 3.685,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "ancestral__sat_casa",
+      "familias": [
+        "auto_mcr",
+        "ancestral"
+      ],
+      "validacao": {
+        "media_top6": 0.62,
+        "media_top20": 2.115,
+        "media_top36": 3.6966666666666668,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "a": "auto__asp_ven_ura",
+      "b": "auto__asp_mar_ura",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.63,
+        "media_top20": 2.1133333333333333,
+        "media_top36": 3.7083333333333335,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 31
+      }
+    },
+    {
+      "a": "auto__net_retro",
+      "b": "auto__asp_sol_ven",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6516666666666666,
+        "media_top20": 2.1133333333333333,
+        "media_top36": 3.67,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 27
+      }
+    },
+    {
+      "a": "auto__dia_universal",
+      "b": "auto__net_retro",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6416666666666667,
+        "media_top20": 2.1133333333333333,
+        "media_top36": 3.6633333333333336,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 17
+      }
+    },
+    {
+      "a": "eventos__dia_universal",
+      "b": "auto__net_retro",
+      "familias": [
+        "eventos",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6416666666666667,
+        "media_top20": 2.1133333333333333,
+        "media_top36": 3.6633333333333336,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 17
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "harmonica__h9",
+      "familias": [
+        "auto_mcr",
+        "harmonica"
+      ],
+      "validacao": {
+        "media_top6": 0.63,
+        "media_top20": 2.1133333333333333,
+        "media_top36": 3.6433333333333335,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 20
+      }
+    },
+    {
+      "a": "harmonica__h9",
+      "b": "auto__asp_lua_net",
+      "familias": [
+        "harmonica",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6666666666666666,
+        "media_top20": 2.111666666666667,
+        "media_top36": 3.71,
+        "fecha_top6": 0,
+        "fecha_top20": 3,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "a": "auto__net_grau",
+      "b": "auto__asp_sol_ven",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.595,
+        "media_top20": 2.111666666666667,
+        "media_top36": 3.598333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 21
+      }
+    },
+    {
+      "a": "auto__net_retro",
+      "b": "auto__ven_grau",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6366666666666667,
+        "media_top20": 2.11,
+        "media_top36": 3.7183333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 21
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "financeira__jup_ven",
+      "familias": [
+        "auto_mcr",
+        "financeira"
+      ],
+      "validacao": {
+        "media_top6": 0.675,
+        "media_top20": 2.1083333333333334,
+        "media_top36": 3.7,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "relacional__jupiter_venus",
+      "familias": [
+        "auto_mcr",
+        "relacional"
+      ],
+      "validacao": {
+        "media_top6": 0.675,
+        "media_top20": 2.1083333333333334,
+        "media_top36": 3.7,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 22
+      }
+    },
+    {
+      "a": "auto__asp_lua_net",
+      "b": "ancestral__sat_casa",
+      "familias": [
+        "auto_mcr",
+        "ancestral"
+      ],
+      "validacao": {
+        "media_top6": 0.6283333333333333,
+        "media_top20": 2.1083333333333334,
+        "media_top36": 3.695,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "a": "auto__asp_sol_ven",
+      "b": "auto__ven_grau",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6683333333333333,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.7133333333333334,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 25
+      }
+    },
+    {
+      "a": "auto__asp_lua_net",
+      "b": "auto__ven_grau",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.665,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.6883333333333335,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "auto__natal_total",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6216666666666667,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "eventos__natal_total",
+      "familias": [
+        "auto_mcr",
+        "eventos"
+      ],
+      "validacao": {
+        "media_top6": 0.6216666666666667,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "financeira__natal_total",
+      "familias": [
+        "auto_mcr",
+        "financeira"
+      ],
+      "validacao": {
+        "media_top6": 0.6216666666666667,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      }
+    },
+    {
+      "a": "auto__asp_sol_ven",
+      "b": "ancestral__sat_casa",
+      "familias": [
+        "auto_mcr",
+        "ancestral"
+      ],
+      "validacao": {
+        "media_top6": 0.6183333333333333,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.6766666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 28
+      }
+    },
+    {
+      "a": "auto__asp_mar_ura",
+      "b": "auto__asp_mar_sat",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6083333333333333,
+        "media_top20": 2.1066666666666665,
+        "media_top36": 3.675,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__net_signo",
+      "b": "auto__net_retro",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6783333333333333,
+        "media_top20": 2.105,
+        "media_top36": 3.7116666666666664,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 29
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__asp_net_plu",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.105,
+        "media_top36": 3.6866666666666665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 29
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "auto__mer_vel",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.675,
+        "media_top20": 2.1033333333333335,
+        "media_top36": 3.6133333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      }
+    },
+    {
+      "a": "auto__asp_mar_sat",
+      "b": "ancestral__sat_casa",
+      "familias": [
+        "auto_mcr",
+        "ancestral"
+      ],
+      "validacao": {
+        "media_top6": 0.5933333333333334,
+        "media_top20": 2.1016666666666666,
+        "media_top36": 3.7183333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 28
+      }
+    }
+  ],
+  "teste_aberto_uma_vez": [
+    {
+      "feature": "auto__net_grau",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.615,
+        "media_top20": 2.15,
+        "media_top36": 3.6733333333333333,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 22
+      },
+      "teste": {
+        "media_top6": 0.6,
+        "media_top20": 2.0,
+        "media_top36": 4.0,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 0
+      }
+    },
+    {
+      "feature": "auto__asp_jup_sat",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6583333333333333,
+        "media_top20": 2.135,
+        "media_top36": 3.72,
+        "fecha_top6": 0,
+        "fecha_top20": 2,
+        "fecha_top36": 27
+      },
+      "teste": {
+        "media_top6": 0.8,
+        "media_top20": 2.2,
+        "media_top36": 3.9,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 0
+      }
+    },
+    {
+      "feature": "auto__ura_signo",
+      "familia": "auto_mcr",
+      "validacao": {
+        "media_top6": 0.6266666666666667,
+        "media_top20": 2.1333333333333333,
+        "media_top36": 3.745,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 30
+      },
+      "teste": {
+        "media_top6": 0.7,
+        "media_top20": 2.1,
+        "media_top36": 4.1,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 1
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__net_signo",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.635,
+        "media_top20": 2.165,
+        "media_top36": 3.7416666666666667,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 26
+      },
+      "tipo": "cruzamento",
+      "teste": {
+        "media_top6": 0.7,
+        "media_top20": 2.6,
+        "media_top36": 4.0,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 1
+      }
+    },
+    {
+      "a": "auto__asp_jup_sat",
+      "b": "auto__asp_sol_ven",
+      "familias": [
+        "auto_mcr",
+        "auto_mcr"
+      ],
+      "validacao": {
+        "media_top6": 0.6566666666666666,
+        "media_top20": 2.1616666666666666,
+        "media_top36": 3.7116666666666664,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 26
+      },
+      "tipo": "cruzamento",
+      "teste": {
+        "media_top6": 0.8,
+        "media_top20": 2.1,
+        "media_top36": 3.8,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 0
+      }
+    },
+    {
+      "a": "auto__ura_signo",
+      "b": "relacional__venus_marte",
+      "familias": [
+        "auto_mcr",
+        "relacional"
+      ],
+      "validacao": {
+        "media_top6": 0.6166666666666667,
+        "media_top20": 2.1566666666666667,
+        "media_top36": 3.665,
+        "fecha_top6": 0,
+        "fecha_top20": 1,
+        "fecha_top36": 23
+      },
+      "tipo": "cruzamento",
+      "teste": {
+        "media_top6": 0.8,
+        "media_top20": 2.1,
+        "media_top36": 3.2,
+        "fecha_top6": 0,
+        "fecha_top20": 0,
+        "fecha_top36": 1
+      }
+    }
+  ],
+  "segundos": 15.35,
+  "aviso": "hipóteses simbólicas avaliadas estatisticamente; não há garantia causal ou preditiva"
+}

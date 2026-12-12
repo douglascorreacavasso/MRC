@@ -1,0 +1,7688 @@
+{
+ "2": [
+  {
+   "id": 0,
+   "grau": 2,
+   "indices": [
+    60,
+    70
+   ],
+   "formula": "media3_m15 * media5_m4"
+  },
+  {
+   "id": 1,
+   "grau": 2,
+   "indices": [
+    168,
+    169
+   ],
+   "formula": "media100_m5 * volatilidade100_m5"
+  },
+  {
+   "id": 2,
+   "grau": 2,
+   "indices": [
+    41,
+    158
+   ],
+   "formula": "aceleracao_massa_19 * media50_m18"
+  },
+  {
+   "id": 3,
+   "grau": 2,
+   "indices": [
+    0,
+    67
+   ],
+   "formula": "anterior_soma * volatilidade5_m0"
+  },
+  {
+   "id": 4,
+   "grau": 2,
+   "indices": [
+    125,
+    171
+   ],
+   "formula": "volatilidade25_m7 * volatilidade100_m6"
+  },
+  {
+   "id": 5,
+   "grau": 2,
+   "indices": [
+    97,
+    155
+   ],
+   "formula": "volatilidade13_m5 * volatilidade50_m14"
+  },
+  {
+   "id": 6,
+   "grau": 2,
+   "indices": [
+    11,
+    175
+   ],
+   "formula": "anterior_helix_x * volatilidade100_m9"
+  },
+  {
+   "id": 7,
+   "grau": 2,
+   "indices": [
+    95,
+    157
+   ],
+   "formula": "volatilidade13_m4 * volatilidade50_m15"
+  },
+  {
+   "id": 8,
+   "grau": 2,
+   "indices": [
+    61,
+    151
+   ],
+   "formula": "volatilidade3_m15 * volatilidade50_m9"
+  },
+  {
+   "id": 9,
+   "grau": 2,
+   "indices": [
+    96,
+    104
+   ],
+   "formula": "media13_m5 * media13_m10"
+  },
+  {
+   "id": 10,
+   "grau": 2,
+   "indices": [
+    1,
+    55
+   ],
+   "formula": "anterior_media * volatilidade3_m9"
+  },
+  {
+   "id": 11,
+   "grau": 2,
+   "indices": [
+    192,
+    193
+   ],
+   "formula": "dia_ano_sen * dia_ano_cos"
+  },
+  {
+   "id": 12,
+   "grau": 2,
+   "indices": [
+    159,
+    185
+   ],
+   "formula": "volatilidade50_m18 * volatilidade100_m19"
+  },
+  {
+   "id": 13,
+   "grau": 2,
+   "indices": [
+    54,
+    137
+   ],
+   "formula": "media3_m9 * volatilidade25_m19"
+  },
+  {
+   "id": 14,
+   "grau": 2,
+   "indices": [
+    100,
+    187
+   ],
+   "formula": "media13_m7 * dia_semana_cos"
+  },
+  {
+   "id": 15,
+   "grau": 2,
+   "indices": [
+    60,
+    124
+   ],
+   "formula": "media3_m15 * media25_m7"
+  },
+  {
+   "id": 16,
+   "grau": 2,
+   "indices": [
+    78,
+    189
+   ],
+   "formula": "media5_m9 * dia_mes_cos"
+  },
+  {
+   "id": 17,
+   "grau": 2,
+   "indices": [
+    15,
+    27
+   ],
+   "formula": "anterior_entropia * aceleracao_massa_10"
+  },
+  {
+   "id": 18,
+   "grau": 2,
+   "indices": [
+    5,
+    15
+   ],
+   "formula": "anterior_impares * anterior_entropia"
+  },
+  {
+   "id": 19,
+   "grau": 2,
+   "indices": [
+    139,
+    156
+   ],
+   "formula": "volatilidade50_m0 * media50_m15"
+  },
+  {
+   "id": 20,
+   "grau": 2,
+   "indices": [
+    24,
+    30
+   ],
+   "formula": "velocidade_massa_9 * velocidade_massa_12"
+  },
+  {
+   "id": 21,
+   "grau": 2,
+   "indices": [
+    183,
+    187
+   ],
+   "formula": "volatilidade100_m18 * dia_semana_cos"
+  },
+  {
+   "id": 22,
+   "grau": 2,
+   "indices": [
+    62,
+    121
+   ],
+   "formula": "media3_m18 * volatilidade25_m5"
+  },
+  {
+   "id": 23,
+   "grau": 2,
+   "indices": [
+    4,
+    25
+   ],
+   "formula": "anterior_baixas * aceleracao_massa_9"
+  },
+  {
+   "id": 24,
+   "grau": 2,
+   "indices": [
+    12,
+    17
+   ],
+   "formula": "anterior_helix_y * anterior_gap_desvio"
+  },
+  {
+   "id": 25,
+   "grau": 2,
+   "indices": [
+    75,
+    161
+   ],
+   "formula": "volatilidade5_m6 * volatilidade50_m19"
+  },
+  {
+   "id": 26,
+   "grau": 2,
+   "indices": [
+    53,
+    58
+   ],
+   "formula": "volatilidade3_m7 * media3_m14"
+  },
+  {
+   "id": 27,
+   "grau": 2,
+   "indices": [
+    84,
+    114
+   ],
+   "formula": "media5_m15 * media25_m0"
+  },
+  {
+   "id": 28,
+   "grau": 2,
+   "indices": [
+    0,
+    192
+   ],
+   "formula": "anterior_soma * dia_ano_sen"
+  },
+  {
+   "id": 29,
+   "grau": 2,
+   "indices": [
+    10,
+    178
+   ],
+   "formula": "anterior_centro_y_grade * media100_m14"
+  },
+  {
+   "id": 30,
+   "grau": 2,
+   "indices": [
+    119,
+    121
+   ],
+   "formula": "volatilidade25_m4 * volatilidade25_m5"
+  },
+  {
+   "id": 31,
+   "grau": 2,
+   "indices": [
+    134,
+    135
+   ],
+   "formula": "media25_m18 * volatilidade25_m18"
+  },
+  {
+   "id": 32,
+   "grau": 2,
+   "indices": [
+    35,
+    139
+   ],
+   "formula": "aceleracao_massa_14 * volatilidade50_m0"
+  },
+  {
+   "id": 33,
+   "grau": 2,
+   "indices": [
+    79,
+    140
+   ],
+   "formula": "volatilidade5_m9 * media50_m3"
+  },
+  {
+   "id": 34,
+   "grau": 2,
+   "indices": [
+    26,
+    74
+   ],
+   "formula": "velocidade_massa_10 * media5_m6"
+  },
+  {
+   "id": 35,
+   "grau": 2,
+   "indices": [
+    89,
+    163
+   ],
+   "formula": "volatilidade5_m19 * volatilidade100_m0"
+  },
+  {
+   "id": 36,
+   "grau": 2,
+   "indices": [
+    20,
+    159
+   ],
+   "formula": "velocidade_massa_0 * volatilidade50_m18"
+  },
+  {
+   "id": 37,
+   "grau": 2,
+   "indices": [
+    13,
+    125
+   ],
+   "formula": "anterior_helix_z * volatilidade25_m7"
+  },
+  {
+   "id": 38,
+   "grau": 2,
+   "indices": [
+    8,
+    14
+   ],
+   "formula": "anterior_consecutiva * anterior_inercia"
+  },
+  {
+   "id": 39,
+   "grau": 2,
+   "indices": [
+    44,
+    125
+   ],
+   "formula": "media3_m3 * volatilidade25_m7"
+  },
+  {
+   "id": 40,
+   "grau": 2,
+   "indices": [
+    46,
+    51
+   ],
+   "formula": "media3_m4 * volatilidade3_m6"
+  },
+  {
+   "id": 41,
+   "grau": 2,
+   "indices": [
+    76,
+    112
+   ],
+   "formula": "media5_m7 * media13_m19"
+  },
+  {
+   "id": 42,
+   "grau": 2,
+   "indices": [
+    10,
+    26
+   ],
+   "formula": "anterior_centro_y_grade * velocidade_massa_10"
+  },
+  {
+   "id": 43,
+   "grau": 2,
+   "indices": [
+    13,
+    185
+   ],
+   "formula": "anterior_helix_z * volatilidade100_m19"
+  },
+  {
+   "id": 44,
+   "grau": 2,
+   "indices": [
+    5,
+    21
+   ],
+   "formula": "anterior_impares * aceleracao_massa_0"
+  },
+  {
+   "id": 45,
+   "grau": 2,
+   "indices": [
+    9,
+    16
+   ],
+   "formula": "anterior_centro_x_grade * anterior_gap_media"
+  },
+  {
+   "id": 46,
+   "grau": 2,
+   "indices": [
+    4,
+    84
+   ],
+   "formula": "anterior_baixas * media5_m15"
+  },
+  {
+   "id": 47,
+   "grau": 2,
+   "indices": [
+    49,
+    72
+   ],
+   "formula": "volatilidade3_m5 * media5_m5"
+  },
+  {
+   "id": 48,
+   "grau": 2,
+   "indices": [
+    130,
+    167
+   ],
+   "formula": "media25_m14 * volatilidade100_m4"
+  },
+  {
+   "id": 49,
+   "grau": 2,
+   "indices": [
+    11,
+    37
+   ],
+   "formula": "anterior_helix_x * aceleracao_massa_15"
+  },
+  {
+   "id": 50,
+   "grau": 2,
+   "indices": [
+    12,
+    89
+   ],
+   "formula": "anterior_helix_y * volatilidade5_m19"
+  },
+  {
+   "id": 51,
+   "grau": 2,
+   "indices": [
+    159,
+    171
+   ],
+   "formula": "volatilidade50_m18 * volatilidade100_m6"
+  },
+  {
+   "id": 52,
+   "grau": 2,
+   "indices": [
+    79,
+    170
+   ],
+   "formula": "volatilidade5_m9 * media100_m6"
+  },
+  {
+   "id": 53,
+   "grau": 2,
+   "indices": [
+    72,
+    102
+   ],
+   "formula": "media5_m5 * media13_m9"
+  },
+  {
+   "id": 54,
+   "grau": 2,
+   "indices": [
+    87,
+    193
+   ],
+   "formula": "volatilidade5_m18 * dia_ano_cos"
+  },
+  {
+   "id": 55,
+   "grau": 2,
+   "indices": [
+    64,
+    128
+   ],
+   "formula": "media3_m19 * media25_m10"
+  },
+  {
+   "id": 56,
+   "grau": 2,
+   "indices": [
+    99,
+    165
+   ],
+   "formula": "volatilidade13_m6 * volatilidade100_m3"
+  },
+  {
+   "id": 57,
+   "grau": 2,
+   "indices": [
+    161,
+    192
+   ],
+   "formula": "volatilidade50_m19 * dia_ano_sen"
+  },
+  {
+   "id": 58,
+   "grau": 2,
+   "indices": [
+    85,
+    147
+   ],
+   "formula": "volatilidade5_m15 * volatilidade50_m6"
+  },
+  {
+   "id": 59,
+   "grau": 2,
+   "indices": [
+    5,
+    190
+   ],
+   "formula": "anterior_impares * mes_sen"
+  },
+  {
+   "id": 60,
+   "grau": 2,
+   "indices": [
+    37,
+    54
+   ],
+   "formula": "aceleracao_massa_15 * media3_m9"
+  },
+  {
+   "id": 61,
+   "grau": 2,
+   "indices": [
+    96,
+    107
+   ],
+   "formula": "media13_m5 * volatilidade13_m14"
+  },
+  {
+   "id": 62,
+   "grau": 2,
+   "indices": [
+    34,
+    147
+   ],
+   "formula": "velocidade_massa_14 * volatilidade50_m6"
+  },
+  {
+   "id": 63,
+   "grau": 2,
+   "indices": [
+    72,
+    171
+   ],
+   "formula": "media5_m5 * volatilidade100_m6"
+  },
+  {
+   "id": 64,
+   "grau": 2,
+   "indices": [
+    10,
+    174
+   ],
+   "formula": "anterior_centro_y_grade * media100_m9"
+  },
+  {
+   "id": 65,
+   "grau": 2,
+   "indices": [
+    29,
+    142
+   ],
+   "formula": "aceleracao_massa_11 * media50_m4"
+  },
+  {
+   "id": 66,
+   "grau": 2,
+   "indices": [
+    9,
+    155
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade50_m14"
+  },
+  {
+   "id": 67,
+   "grau": 2,
+   "indices": [
+    125,
+    132
+   ],
+   "formula": "volatilidade25_m7 * media25_m15"
+  },
+  {
+   "id": 68,
+   "grau": 2,
+   "indices": [
+    7,
+    23
+   ],
+   "formula": "anterior_repetidas * aceleracao_massa_3"
+  },
+  {
+   "id": 69,
+   "grau": 2,
+   "indices": [
+    47,
+    176
+   ],
+   "formula": "volatilidade3_m4 * media100_m10"
+  },
+  {
+   "id": 70,
+   "grau": 2,
+   "indices": [
+    116,
+    162
+   ],
+   "formula": "media25_m3 * media100_m0"
+  },
+  {
+   "id": 71,
+   "grau": 2,
+   "indices": [
+    32,
+    33
+   ],
+   "formula": "velocidade_massa_13 * aceleracao_massa_13"
+  },
+  {
+   "id": 72,
+   "grau": 2,
+   "indices": [
+    2,
+    116
+   ],
+   "formula": "anterior_desvio * media25_m3"
+  },
+  {
+   "id": 73,
+   "grau": 2,
+   "indices": [
+    175,
+    180
+   ],
+   "formula": "volatilidade100_m9 * media100_m15"
+  },
+  {
+   "id": 74,
+   "grau": 2,
+   "indices": [
+    37,
+    173
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade100_m7"
+  },
+  {
+   "id": 75,
+   "grau": 2,
+   "indices": [
+    55,
+    120
+   ],
+   "formula": "volatilidade3_m9 * media25_m5"
+  },
+  {
+   "id": 76,
+   "grau": 2,
+   "indices": [
+    14,
+    83
+   ],
+   "formula": "anterior_inercia * volatilidade5_m14"
+  },
+  {
+   "id": 77,
+   "grau": 2,
+   "indices": [
+    61,
+    93
+   ],
+   "formula": "volatilidade3_m15 * volatilidade13_m3"
+  },
+  {
+   "id": 78,
+   "grau": 2,
+   "indices": [
+    163,
+    176
+   ],
+   "formula": "volatilidade100_m0 * media100_m10"
+  },
+  {
+   "id": 79,
+   "grau": 2,
+   "indices": [
+    78,
+    148
+   ],
+   "formula": "media5_m9 * media50_m7"
+  },
+  {
+   "id": 80,
+   "grau": 2,
+   "indices": [
+    113,
+    182
+   ],
+   "formula": "volatilidade13_m19 * media100_m18"
+  },
+  {
+   "id": 81,
+   "grau": 2,
+   "indices": [
+    101,
+    182
+   ],
+   "formula": "volatilidade13_m7 * media100_m18"
+  },
+  {
+   "id": 82,
+   "grau": 2,
+   "indices": [
+    164,
+    166
+   ],
+   "formula": "media100_m3 * media100_m4"
+  },
+  {
+   "id": 83,
+   "grau": 2,
+   "indices": [
+    102,
+    128
+   ],
+   "formula": "media13_m9 * media25_m10"
+  },
+  {
+   "id": 84,
+   "grau": 2,
+   "indices": [
+    45,
+    99
+   ],
+   "formula": "volatilidade3_m3 * volatilidade13_m6"
+  },
+  {
+   "id": 85,
+   "grau": 2,
+   "indices": [
+    10,
+    59
+   ],
+   "formula": "anterior_centro_y_grade * volatilidade3_m14"
+  },
+  {
+   "id": 86,
+   "grau": 2,
+   "indices": [
+    20,
+    150
+   ],
+   "formula": "velocidade_massa_0 * media50_m9"
+  },
+  {
+   "id": 87,
+   "grau": 2,
+   "indices": [
+    64,
+    70
+   ],
+   "formula": "media3_m19 * media5_m4"
+  },
+  {
+   "id": 88,
+   "grau": 2,
+   "indices": [
+    59,
+    80
+   ],
+   "formula": "volatilidade3_m14 * media5_m10"
+  },
+  {
+   "id": 89,
+   "grau": 2,
+   "indices": [
+    65,
+    69
+   ],
+   "formula": "volatilidade3_m19 * volatilidade5_m3"
+  },
+  {
+   "id": 90,
+   "grau": 2,
+   "indices": [
+    76,
+    128
+   ],
+   "formula": "media5_m7 * media25_m10"
+  },
+  {
+   "id": 91,
+   "grau": 2,
+   "indices": [
+    51,
+    178
+   ],
+   "formula": "volatilidade3_m6 * media100_m14"
+  },
+  {
+   "id": 92,
+   "grau": 2,
+   "indices": [
+    85,
+    154
+   ],
+   "formula": "volatilidade5_m15 * media50_m14"
+  },
+  {
+   "id": 93,
+   "grau": 2,
+   "indices": [
+    12,
+    37
+   ],
+   "formula": "anterior_helix_y * aceleracao_massa_15"
+  },
+  {
+   "id": 94,
+   "grau": 2,
+   "indices": [
+    14,
+    48
+   ],
+   "formula": "anterior_inercia * media3_m5"
+  },
+  {
+   "id": 95,
+   "grau": 2,
+   "indices": [
+    55,
+    156
+   ],
+   "formula": "volatilidade3_m9 * media50_m15"
+  },
+  {
+   "id": 96,
+   "grau": 2,
+   "indices": [
+    27,
+    135
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade25_m18"
+  },
+  {
+   "id": 97,
+   "grau": 2,
+   "indices": [
+    7,
+    146
+   ],
+   "formula": "anterior_repetidas * media50_m6"
+  },
+  {
+   "id": 98,
+   "grau": 2,
+   "indices": [
+    12,
+    72
+   ],
+   "formula": "anterior_helix_y * media5_m5"
+  },
+  {
+   "id": 99,
+   "grau": 2,
+   "indices": [
+    0,
+    18
+   ],
+   "formula": "anterior_soma * anterior_massa_baixa"
+  },
+  {
+   "id": 100,
+   "grau": 2,
+   "indices": [
+    12,
+    122
+   ],
+   "formula": "anterior_helix_y * media25_m6"
+  },
+  {
+   "id": 101,
+   "grau": 2,
+   "indices": [
+    118,
+    166
+   ],
+   "formula": "media25_m4 * media100_m4"
+  },
+  {
+   "id": 102,
+   "grau": 2,
+   "indices": [
+    9,
+    142
+   ],
+   "formula": "anterior_centro_x_grade * media50_m4"
+  },
+  {
+   "id": 103,
+   "grau": 2,
+   "indices": [
+    30,
+    100
+   ],
+   "formula": "velocidade_massa_12 * media13_m7"
+  },
+  {
+   "id": 104,
+   "grau": 2,
+   "indices": [
+    172,
+    175
+   ],
+   "formula": "media100_m7 * volatilidade100_m9"
+  },
+  {
+   "id": 105,
+   "grau": 2,
+   "indices": [
+    12,
+    172
+   ],
+   "formula": "anterior_helix_y * media100_m7"
+  },
+  {
+   "id": 106,
+   "grau": 2,
+   "indices": [
+    116,
+    153
+   ],
+   "formula": "media25_m3 * volatilidade50_m10"
+  },
+  {
+   "id": 107,
+   "grau": 2,
+   "indices": [
+    112,
+    185
+   ],
+   "formula": "media13_m19 * volatilidade100_m19"
+  },
+  {
+   "id": 108,
+   "grau": 2,
+   "indices": [
+    120,
+    176
+   ],
+   "formula": "media25_m5 * media100_m10"
+  },
+  {
+   "id": 109,
+   "grau": 2,
+   "indices": [
+    120,
+    139
+   ],
+   "formula": "media25_m5 * volatilidade50_m0"
+  },
+  {
+   "id": 110,
+   "grau": 2,
+   "indices": [
+    6,
+    73
+   ],
+   "formula": "anterior_primos * volatilidade5_m5"
+  },
+  {
+   "id": 111,
+   "grau": 2,
+   "indices": [
+    19,
+    144
+   ],
+   "formula": "anterior_massa_alta * media50_m5"
+  },
+  {
+   "id": 112,
+   "grau": 2,
+   "indices": [
+    24,
+    68
+   ],
+   "formula": "velocidade_massa_9 * media5_m3"
+  },
+  {
+   "id": 113,
+   "grau": 2,
+   "indices": [
+    64,
+    91
+   ],
+   "formula": "media3_m19 * volatilidade13_m0"
+  },
+  {
+   "id": 114,
+   "grau": 2,
+   "indices": [
+    8,
+    157
+   ],
+   "formula": "anterior_consecutiva * volatilidade50_m15"
+  },
+  {
+   "id": 115,
+   "grau": 2,
+   "indices": [
+    34,
+    189
+   ],
+   "formula": "velocidade_massa_14 * dia_mes_cos"
+  },
+  {
+   "id": 116,
+   "grau": 2,
+   "indices": [
+    35,
+    145
+   ],
+   "formula": "aceleracao_massa_14 * volatilidade50_m5"
+  },
+  {
+   "id": 117,
+   "grau": 2,
+   "indices": [
+    155,
+    173
+   ],
+   "formula": "volatilidade50_m14 * volatilidade100_m7"
+  },
+  {
+   "id": 118,
+   "grau": 2,
+   "indices": [
+    79,
+    118
+   ],
+   "formula": "volatilidade5_m9 * media25_m4"
+  },
+  {
+   "id": 119,
+   "grau": 2,
+   "indices": [
+    1,
+    72
+   ],
+   "formula": "anterior_media * media5_m5"
+  },
+  {
+   "id": 120,
+   "grau": 2,
+   "indices": [
+    60,
+    109
+   ],
+   "formula": "media3_m15 * volatilidade13_m15"
+  },
+  {
+   "id": 121,
+   "grau": 2,
+   "indices": [
+    3,
+    99
+   ],
+   "formula": "anterior_amplitude * volatilidade13_m6"
+  },
+  {
+   "id": 122,
+   "grau": 2,
+   "indices": [
+    25,
+    29
+   ],
+   "formula": "aceleracao_massa_9 * aceleracao_massa_11"
+  },
+  {
+   "id": 123,
+   "grau": 2,
+   "indices": [
+    129,
+    190
+   ],
+   "formula": "volatilidade25_m10 * mes_sen"
+  },
+  {
+   "id": 124,
+   "grau": 2,
+   "indices": [
+    60,
+    162
+   ],
+   "formula": "media3_m15 * media100_m0"
+  },
+  {
+   "id": 125,
+   "grau": 2,
+   "indices": [
+    84,
+    196
+   ],
+   "formula": "media5_m15 * concurso60_sen"
+  },
+  {
+   "id": 126,
+   "grau": 2,
+   "indices": [
+    74,
+    103
+   ],
+   "formula": "media5_m6 * volatilidade13_m9"
+  },
+  {
+   "id": 127,
+   "grau": 2,
+   "indices": [
+    153,
+    185
+   ],
+   "formula": "volatilidade50_m10 * volatilidade100_m19"
+  },
+  {
+   "id": 128,
+   "grau": 2,
+   "indices": [
+    115,
+    185
+   ],
+   "formula": "volatilidade25_m0 * volatilidade100_m19"
+  },
+  {
+   "id": 129,
+   "grau": 2,
+   "indices": [
+    31,
+    71
+   ],
+   "formula": "aceleracao_massa_12 * volatilidade5_m4"
+  },
+  {
+   "id": 130,
+   "grau": 2,
+   "indices": [
+    81,
+    173
+   ],
+   "formula": "volatilidade5_m10 * volatilidade100_m7"
+  },
+  {
+   "id": 131,
+   "grau": 2,
+   "indices": [
+    53,
+    108
+   ],
+   "formula": "volatilidade3_m7 * media13_m15"
+  },
+  {
+   "id": 132,
+   "grau": 2,
+   "indices": [
+    28,
+    137
+   ],
+   "formula": "velocidade_massa_11 * volatilidade25_m19"
+  },
+  {
+   "id": 133,
+   "grau": 2,
+   "indices": [
+    50,
+    103
+   ],
+   "formula": "media3_m6 * volatilidade13_m9"
+  },
+  {
+   "id": 134,
+   "grau": 2,
+   "indices": [
+    17,
+    138
+   ],
+   "formula": "anterior_gap_desvio * media50_m0"
+  },
+  {
+   "id": 135,
+   "grau": 2,
+   "indices": [
+    81,
+    100
+   ],
+   "formula": "volatilidade5_m10 * media13_m7"
+  },
+  {
+   "id": 136,
+   "grau": 2,
+   "indices": [
+    31,
+    194
+   ],
+   "formula": "aceleracao_massa_12 * ano_ciclo19_sen"
+  },
+  {
+   "id": 137,
+   "grau": 2,
+   "indices": [
+    162,
+    196
+   ],
+   "formula": "media100_m0 * concurso60_sen"
+  },
+  {
+   "id": 138,
+   "grau": 2,
+   "indices": [
+    78,
+    169
+   ],
+   "formula": "media5_m9 * volatilidade100_m5"
+  },
+  {
+   "id": 139,
+   "grau": 2,
+   "indices": [
+    56,
+    146
+   ],
+   "formula": "media3_m10 * media50_m6"
+  },
+  {
+   "id": 140,
+   "grau": 2,
+   "indices": [
+    43,
+    122
+   ],
+   "formula": "volatilidade3_m0 * media25_m6"
+  },
+  {
+   "id": 141,
+   "grau": 2,
+   "indices": [
+    84,
+    139
+   ],
+   "formula": "media5_m15 * volatilidade50_m0"
+  },
+  {
+   "id": 142,
+   "grau": 2,
+   "indices": [
+    118,
+    160
+   ],
+   "formula": "media25_m4 * media50_m19"
+  },
+  {
+   "id": 143,
+   "grau": 2,
+   "indices": [
+    28,
+    47
+   ],
+   "formula": "velocidade_massa_11 * volatilidade3_m4"
+  },
+  {
+   "id": 144,
+   "grau": 2,
+   "indices": [
+    9,
+    18
+   ],
+   "formula": "anterior_centro_x_grade * anterior_massa_baixa"
+  },
+  {
+   "id": 145,
+   "grau": 2,
+   "indices": [
+    53,
+    153
+   ],
+   "formula": "volatilidade3_m7 * volatilidade50_m10"
+  },
+  {
+   "id": 146,
+   "grau": 2,
+   "indices": [
+    97,
+    117
+   ],
+   "formula": "volatilidade13_m5 * volatilidade25_m3"
+  },
+  {
+   "id": 147,
+   "grau": 2,
+   "indices": [
+    26,
+    79
+   ],
+   "formula": "velocidade_massa_10 * volatilidade5_m9"
+  },
+  {
+   "id": 148,
+   "grau": 2,
+   "indices": [
+    44,
+    162
+   ],
+   "formula": "media3_m3 * media100_m0"
+  },
+  {
+   "id": 149,
+   "grau": 2,
+   "indices": [
+    87,
+    171
+   ],
+   "formula": "volatilidade5_m18 * volatilidade100_m6"
+  },
+  {
+   "id": 150,
+   "grau": 2,
+   "indices": [
+    6,
+    16
+   ],
+   "formula": "anterior_primos * anterior_gap_media"
+  },
+  {
+   "id": 151,
+   "grau": 2,
+   "indices": [
+    66,
+    143
+   ],
+   "formula": "media5_m0 * volatilidade50_m4"
+  },
+  {
+   "id": 152,
+   "grau": 2,
+   "indices": [
+    129,
+    194
+   ],
+   "formula": "volatilidade25_m10 * ano_ciclo19_sen"
+  },
+  {
+   "id": 153,
+   "grau": 2,
+   "indices": [
+    109,
+    121
+   ],
+   "formula": "volatilidade13_m15 * volatilidade25_m5"
+  },
+  {
+   "id": 154,
+   "grau": 2,
+   "indices": [
+    11,
+    190
+   ],
+   "formula": "anterior_helix_x * mes_sen"
+  },
+  {
+   "id": 155,
+   "grau": 2,
+   "indices": [
+    80,
+    192
+   ],
+   "formula": "media5_m10 * dia_ano_sen"
+  },
+  {
+   "id": 156,
+   "grau": 2,
+   "indices": [
+    96,
+    145
+   ],
+   "formula": "media13_m5 * volatilidade50_m5"
+  },
+  {
+   "id": 157,
+   "grau": 2,
+   "indices": [
+    72,
+    135
+   ],
+   "formula": "media5_m5 * volatilidade25_m18"
+  },
+  {
+   "id": 158,
+   "grau": 2,
+   "indices": [
+    36,
+    102
+   ],
+   "formula": "velocidade_massa_15 * media13_m9"
+  },
+  {
+   "id": 159,
+   "grau": 2,
+   "indices": [
+    127,
+    180
+   ],
+   "formula": "volatilidade25_m9 * media100_m15"
+  },
+  {
+   "id": 160,
+   "grau": 2,
+   "indices": [
+    2,
+    107
+   ],
+   "formula": "anterior_desvio * volatilidade13_m14"
+  },
+  {
+   "id": 161,
+   "grau": 2,
+   "indices": [
+    30,
+    80
+   ],
+   "formula": "velocidade_massa_12 * media5_m10"
+  },
+  {
+   "id": 162,
+   "grau": 2,
+   "indices": [
+    15,
+    85
+   ],
+   "formula": "anterior_entropia * volatilidade5_m15"
+  },
+  {
+   "id": 163,
+   "grau": 2,
+   "indices": [
+    9,
+    55
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade3_m9"
+  },
+  {
+   "id": 164,
+   "grau": 2,
+   "indices": [
+    22,
+    70
+   ],
+   "formula": "velocidade_massa_3 * media5_m4"
+  },
+  {
+   "id": 165,
+   "grau": 2,
+   "indices": [
+    89,
+    133
+   ],
+   "formula": "volatilidade5_m19 * volatilidade25_m15"
+  },
+  {
+   "id": 166,
+   "grau": 2,
+   "indices": [
+    95,
+    178
+   ],
+   "formula": "volatilidade13_m4 * media100_m14"
+  },
+  {
+   "id": 167,
+   "grau": 2,
+   "indices": [
+    8,
+    29
+   ],
+   "formula": "anterior_consecutiva * aceleracao_massa_11"
+  },
+  {
+   "id": 168,
+   "grau": 2,
+   "indices": [
+    31,
+    182
+   ],
+   "formula": "aceleracao_massa_12 * media100_m18"
+  },
+  {
+   "id": 169,
+   "grau": 2,
+   "indices": [
+    103,
+    161
+   ],
+   "formula": "volatilidade13_m9 * volatilidade50_m19"
+  },
+  {
+   "id": 170,
+   "grau": 2,
+   "indices": [
+    28,
+    93
+   ],
+   "formula": "velocidade_massa_11 * volatilidade13_m3"
+  },
+  {
+   "id": 171,
+   "grau": 2,
+   "indices": [
+    171,
+    190
+   ],
+   "formula": "volatilidade100_m6 * mes_sen"
+  },
+  {
+   "id": 172,
+   "grau": 2,
+   "indices": [
+    1,
+    30
+   ],
+   "formula": "anterior_media * velocidade_massa_12"
+  },
+  {
+   "id": 173,
+   "grau": 2,
+   "indices": [
+    42,
+    64
+   ],
+   "formula": "media3_m0 * media3_m19"
+  },
+  {
+   "id": 174,
+   "grau": 2,
+   "indices": [
+    38,
+    53
+   ],
+   "formula": "velocidade_massa_18 * volatilidade3_m7"
+  },
+  {
+   "id": 175,
+   "grau": 2,
+   "indices": [
+    82,
+    181
+   ],
+   "formula": "media5_m14 * volatilidade100_m15"
+  },
+  {
+   "id": 176,
+   "grau": 2,
+   "indices": [
+    110,
+    116
+   ],
+   "formula": "media13_m18 * media25_m3"
+  },
+  {
+   "id": 177,
+   "grau": 2,
+   "indices": [
+    64,
+    117
+   ],
+   "formula": "media3_m19 * volatilidade25_m3"
+  },
+  {
+   "id": 178,
+   "grau": 2,
+   "indices": [
+    125,
+    188
+   ],
+   "formula": "volatilidade25_m7 * dia_mes_sen"
+  },
+  {
+   "id": 179,
+   "grau": 2,
+   "indices": [
+    11,
+    97
+   ],
+   "formula": "anterior_helix_x * volatilidade13_m5"
+  },
+  {
+   "id": 180,
+   "grau": 2,
+   "indices": [
+    48,
+    195
+   ],
+   "formula": "media3_m5 * ano_ciclo19_cos"
+  },
+  {
+   "id": 181,
+   "grau": 2,
+   "indices": [
+    122,
+    135
+   ],
+   "formula": "media25_m6 * volatilidade25_m18"
+  },
+  {
+   "id": 182,
+   "grau": 2,
+   "indices": [
+    104,
+    117
+   ],
+   "formula": "media13_m10 * volatilidade25_m3"
+  },
+  {
+   "id": 183,
+   "grau": 2,
+   "indices": [
+    16,
+    122
+   ],
+   "formula": "anterior_gap_media * media25_m6"
+  },
+  {
+   "id": 184,
+   "grau": 2,
+   "indices": [
+    74,
+    190
+   ],
+   "formula": "media5_m6 * mes_sen"
+  },
+  {
+   "id": 185,
+   "grau": 2,
+   "indices": [
+    41,
+    63
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade3_m18"
+  },
+  {
+   "id": 186,
+   "grau": 2,
+   "indices": [
+    55,
+    169
+   ],
+   "formula": "volatilidade3_m9 * volatilidade100_m5"
+  },
+  {
+   "id": 187,
+   "grau": 2,
+   "indices": [
+    50,
+    127
+   ],
+   "formula": "media3_m6 * volatilidade25_m9"
+  },
+  {
+   "id": 188,
+   "grau": 2,
+   "indices": [
+    56,
+    73
+   ],
+   "formula": "media3_m10 * volatilidade5_m5"
+  },
+  {
+   "id": 189,
+   "grau": 2,
+   "indices": [
+    101,
+    125
+   ],
+   "formula": "volatilidade13_m7 * volatilidade25_m7"
+  },
+  {
+   "id": 190,
+   "grau": 2,
+   "indices": [
+    30,
+    58
+   ],
+   "formula": "velocidade_massa_12 * media3_m14"
+  },
+  {
+   "id": 191,
+   "grau": 2,
+   "indices": [
+    38,
+    40
+   ],
+   "formula": "velocidade_massa_18 * velocidade_massa_19"
+  },
+  {
+   "id": 192,
+   "grau": 2,
+   "indices": [
+    15,
+    180
+   ],
+   "formula": "anterior_entropia * media100_m15"
+  },
+  {
+   "id": 193,
+   "grau": 2,
+   "indices": [
+    13,
+    78
+   ],
+   "formula": "anterior_helix_z * media5_m9"
+  },
+  {
+   "id": 194,
+   "grau": 2,
+   "indices": [
+    49,
+    98
+   ],
+   "formula": "volatilidade3_m5 * media13_m6"
+  },
+  {
+   "id": 195,
+   "grau": 2,
+   "indices": [
+    41,
+    187
+   ],
+   "formula": "aceleracao_massa_19 * dia_semana_cos"
+  },
+  {
+   "id": 196,
+   "grau": 2,
+   "indices": [
+    42,
+    155
+   ],
+   "formula": "media3_m0 * volatilidade50_m14"
+  },
+  {
+   "id": 197,
+   "grau": 2,
+   "indices": [
+    89,
+    110
+   ],
+   "formula": "volatilidade5_m19 * media13_m18"
+  },
+  {
+   "id": 198,
+   "grau": 2,
+   "indices": [
+    77,
+    121
+   ],
+   "formula": "volatilidade5_m7 * volatilidade25_m5"
+  },
+  {
+   "id": 199,
+   "grau": 2,
+   "indices": [
+    46,
+    79
+   ],
+   "formula": "media3_m4 * volatilidade5_m9"
+  },
+  {
+   "id": 200,
+   "grau": 2,
+   "indices": [
+    60,
+    86
+   ],
+   "formula": "media3_m15 * media5_m18"
+  },
+  {
+   "id": 201,
+   "grau": 2,
+   "indices": [
+    4,
+    132
+   ],
+   "formula": "anterior_baixas * media25_m15"
+  },
+  {
+   "id": 202,
+   "grau": 2,
+   "indices": [
+    0,
+    163
+   ],
+   "formula": "anterior_soma * volatilidade100_m0"
+  },
+  {
+   "id": 203,
+   "grau": 2,
+   "indices": [
+    87,
+    139
+   ],
+   "formula": "volatilidade5_m18 * volatilidade50_m0"
+  },
+  {
+   "id": 204,
+   "grau": 2,
+   "indices": [
+    140,
+    150
+   ],
+   "formula": "media50_m3 * media50_m9"
+  },
+  {
+   "id": 205,
+   "grau": 2,
+   "indices": [
+    9,
+    115
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade25_m0"
+  },
+  {
+   "id": 206,
+   "grau": 2,
+   "indices": [
+    30,
+    175
+   ],
+   "formula": "velocidade_massa_12 * volatilidade100_m9"
+  },
+  {
+   "id": 207,
+   "grau": 2,
+   "indices": [
+    94,
+    104
+   ],
+   "formula": "media13_m4 * media13_m10"
+  },
+  {
+   "id": 208,
+   "grau": 2,
+   "indices": [
+    67,
+    161
+   ],
+   "formula": "volatilidade5_m0 * volatilidade50_m19"
+  },
+  {
+   "id": 209,
+   "grau": 2,
+   "indices": [
+    31,
+    45
+   ],
+   "formula": "aceleracao_massa_12 * volatilidade3_m3"
+  },
+  {
+   "id": 210,
+   "grau": 2,
+   "indices": [
+    42,
+    122
+   ],
+   "formula": "media3_m0 * media25_m6"
+  },
+  {
+   "id": 211,
+   "grau": 2,
+   "indices": [
+    22,
+    117
+   ],
+   "formula": "velocidade_massa_3 * volatilidade25_m3"
+  },
+  {
+   "id": 212,
+   "grau": 2,
+   "indices": [
+    83,
+    92
+   ],
+   "formula": "volatilidade5_m14 * media13_m3"
+  },
+  {
+   "id": 213,
+   "grau": 2,
+   "indices": [
+    119,
+    174
+   ],
+   "formula": "volatilidade25_m4 * media100_m9"
+  },
+  {
+   "id": 214,
+   "grau": 2,
+   "indices": [
+    89,
+    180
+   ],
+   "formula": "volatilidade5_m19 * media100_m15"
+  },
+  {
+   "id": 215,
+   "grau": 2,
+   "indices": [
+    27,
+    149
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade50_m7"
+  },
+  {
+   "id": 216,
+   "grau": 2,
+   "indices": [
+    97,
+    181
+   ],
+   "formula": "volatilidade13_m5 * volatilidade100_m15"
+  },
+  {
+   "id": 217,
+   "grau": 2,
+   "indices": [
+    47,
+    57
+   ],
+   "formula": "volatilidade3_m4 * volatilidade3_m10"
+  },
+  {
+   "id": 218,
+   "grau": 2,
+   "indices": [
+    19,
+    56
+   ],
+   "formula": "anterior_massa_alta * media3_m10"
+  },
+  {
+   "id": 219,
+   "grau": 2,
+   "indices": [
+    158,
+    180
+   ],
+   "formula": "media50_m18 * media100_m15"
+  },
+  {
+   "id": 220,
+   "grau": 2,
+   "indices": [
+    73,
+    141
+   ],
+   "formula": "volatilidade5_m5 * volatilidade50_m3"
+  },
+  {
+   "id": 221,
+   "grau": 2,
+   "indices": [
+    17,
+    19
+   ],
+   "formula": "anterior_gap_desvio * anterior_massa_alta"
+  },
+  {
+   "id": 222,
+   "grau": 2,
+   "indices": [
+    40,
+    174
+   ],
+   "formula": "velocidade_massa_19 * media100_m9"
+  },
+  {
+   "id": 223,
+   "grau": 2,
+   "indices": [
+    36,
+    91
+   ],
+   "formula": "velocidade_massa_15 * volatilidade13_m0"
+  },
+  {
+   "id": 224,
+   "grau": 2,
+   "indices": [
+    28,
+    145
+   ],
+   "formula": "velocidade_massa_11 * volatilidade50_m5"
+  },
+  {
+   "id": 225,
+   "grau": 2,
+   "indices": [
+    13,
+    133
+   ],
+   "formula": "anterior_helix_z * volatilidade25_m15"
+  },
+  {
+   "id": 226,
+   "grau": 2,
+   "indices": [
+    41,
+    175
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade100_m9"
+  },
+  {
+   "id": 227,
+   "grau": 2,
+   "indices": [
+    18,
+    83
+   ],
+   "formula": "anterior_massa_baixa * volatilidade5_m14"
+  },
+  {
+   "id": 228,
+   "grau": 2,
+   "indices": [
+    54,
+    70
+   ],
+   "formula": "media3_m9 * media5_m4"
+  },
+  {
+   "id": 229,
+   "grau": 2,
+   "indices": [
+    82,
+    94
+   ],
+   "formula": "media5_m14 * media13_m4"
+  },
+  {
+   "id": 230,
+   "grau": 2,
+   "indices": [
+    112,
+    125
+   ],
+   "formula": "media13_m19 * volatilidade25_m7"
+  },
+  {
+   "id": 231,
+   "grau": 2,
+   "indices": [
+    11,
+    100
+   ],
+   "formula": "anterior_helix_x * media13_m7"
+  },
+  {
+   "id": 232,
+   "grau": 2,
+   "indices": [
+    17,
+    196
+   ],
+   "formula": "anterior_gap_desvio * concurso60_sen"
+  },
+  {
+   "id": 233,
+   "grau": 2,
+   "indices": [
+    52,
+    119
+   ],
+   "formula": "media3_m7 * volatilidade25_m4"
+  },
+  {
+   "id": 234,
+   "grau": 2,
+   "indices": [
+    122,
+    172
+   ],
+   "formula": "media25_m6 * media100_m7"
+  },
+  {
+   "id": 235,
+   "grau": 2,
+   "indices": [
+    96,
+    154
+   ],
+   "formula": "media13_m5 * media50_m14"
+  },
+  {
+   "id": 236,
+   "grau": 2,
+   "indices": [
+    149,
+    183
+   ],
+   "formula": "volatilidade50_m7 * volatilidade100_m18"
+  },
+  {
+   "id": 237,
+   "grau": 2,
+   "indices": [
+    81,
+    140
+   ],
+   "formula": "volatilidade5_m10 * media50_m3"
+  },
+  {
+   "id": 238,
+   "grau": 2,
+   "indices": [
+    9,
+    192
+   ],
+   "formula": "anterior_centro_x_grade * dia_ano_sen"
+  },
+  {
+   "id": 239,
+   "grau": 2,
+   "indices": [
+    32,
+    76
+   ],
+   "formula": "velocidade_massa_13 * media5_m7"
+  },
+  {
+   "id": 240,
+   "grau": 2,
+   "indices": [
+    134,
+    193
+   ],
+   "formula": "media25_m18 * dia_ano_cos"
+  },
+  {
+   "id": 241,
+   "grau": 2,
+   "indices": [
+    115,
+    176
+   ],
+   "formula": "volatilidade25_m0 * media100_m10"
+  },
+  {
+   "id": 242,
+   "grau": 2,
+   "indices": [
+    5,
+    185
+   ],
+   "formula": "anterior_impares * volatilidade100_m19"
+  },
+  {
+   "id": 243,
+   "grau": 2,
+   "indices": [
+    25,
+    152
+   ],
+   "formula": "aceleracao_massa_9 * media50_m10"
+  },
+  {
+   "id": 244,
+   "grau": 2,
+   "indices": [
+    21,
+    89
+   ],
+   "formula": "aceleracao_massa_0 * volatilidade5_m19"
+  },
+  {
+   "id": 245,
+   "grau": 2,
+   "indices": [
+    6,
+    119
+   ],
+   "formula": "anterior_primos * volatilidade25_m4"
+  },
+  {
+   "id": 246,
+   "grau": 2,
+   "indices": [
+    64,
+    156
+   ],
+   "formula": "media3_m19 * media50_m15"
+  },
+  {
+   "id": 247,
+   "grau": 2,
+   "indices": [
+    54,
+    152
+   ],
+   "formula": "media3_m9 * media50_m10"
+  },
+  {
+   "id": 248,
+   "grau": 2,
+   "indices": [
+    34,
+    161
+   ],
+   "formula": "velocidade_massa_14 * volatilidade50_m19"
+  },
+  {
+   "id": 249,
+   "grau": 2,
+   "indices": [
+    77,
+    141
+   ],
+   "formula": "volatilidade5_m7 * volatilidade50_m3"
+  },
+  {
+   "id": 250,
+   "grau": 2,
+   "indices": [
+    60,
+    136
+   ],
+   "formula": "media3_m15 * media25_m19"
+  },
+  {
+   "id": 251,
+   "grau": 2,
+   "indices": [
+    6,
+    57
+   ],
+   "formula": "anterior_primos * volatilidade3_m10"
+  },
+  {
+   "id": 252,
+   "grau": 2,
+   "indices": [
+    19,
+    189
+   ],
+   "formula": "anterior_massa_alta * dia_mes_cos"
+  },
+  {
+   "id": 253,
+   "grau": 2,
+   "indices": [
+    85,
+    142
+   ],
+   "formula": "volatilidade5_m15 * media50_m4"
+  },
+  {
+   "id": 254,
+   "grau": 2,
+   "indices": [
+    47,
+    162
+   ],
+   "formula": "volatilidade3_m4 * media100_m0"
+  },
+  {
+   "id": 255,
+   "grau": 2,
+   "indices": [
+    67,
+    119
+   ],
+   "formula": "volatilidade5_m0 * volatilidade25_m4"
+  }
+ ],
+ "3": [
+  {
+   "id": 0,
+   "grau": 3,
+   "indices": [
+    6,
+    50,
+    170
+   ],
+   "formula": "anterior_primos * media3_m6 * media100_m6"
+  },
+  {
+   "id": 1,
+   "grau": 3,
+   "indices": [
+    17,
+    134,
+    149
+   ],
+   "formula": "anterior_gap_desvio * media25_m18 * volatilidade50_m7"
+  },
+  {
+   "id": 2,
+   "grau": 3,
+   "indices": [
+    51,
+    78,
+    173
+   ],
+   "formula": "volatilidade3_m6 * media5_m9 * volatilidade100_m7"
+  },
+  {
+   "id": 3,
+   "grau": 3,
+   "indices": [
+    29,
+    34,
+    65
+   ],
+   "formula": "aceleracao_massa_11 * velocidade_massa_14 * volatilidade3_m19"
+  },
+  {
+   "id": 4,
+   "grau": 3,
+   "indices": [
+    33,
+    56,
+    176
+   ],
+   "formula": "aceleracao_massa_13 * media3_m10 * media100_m10"
+  },
+  {
+   "id": 5,
+   "grau": 3,
+   "indices": [
+    48,
+    63,
+    82
+   ],
+   "formula": "media3_m5 * volatilidade3_m18 * media5_m14"
+  },
+  {
+   "id": 6,
+   "grau": 3,
+   "indices": [
+    54,
+    104,
+    116
+   ],
+   "formula": "media3_m9 * media13_m10 * media25_m3"
+  },
+  {
+   "id": 7,
+   "grau": 3,
+   "indices": [
+    61,
+    141,
+    157
+   ],
+   "formula": "volatilidade3_m15 * volatilidade50_m3 * volatilidade50_m15"
+  },
+  {
+   "id": 8,
+   "grau": 3,
+   "indices": [
+    61,
+    100,
+    120
+   ],
+   "formula": "volatilidade3_m15 * media13_m7 * media25_m5"
+  },
+  {
+   "id": 9,
+   "grau": 3,
+   "indices": [
+    35,
+    89,
+    177
+   ],
+   "formula": "aceleracao_massa_14 * volatilidade5_m19 * volatilidade100_m10"
+  },
+  {
+   "id": 10,
+   "grau": 3,
+   "indices": [
+    6,
+    119,
+    174
+   ],
+   "formula": "anterior_primos * volatilidade25_m4 * media100_m9"
+  },
+  {
+   "id": 11,
+   "grau": 3,
+   "indices": [
+    35,
+    121,
+    157
+   ],
+   "formula": "aceleracao_massa_14 * volatilidade25_m5 * volatilidade50_m15"
+  },
+  {
+   "id": 12,
+   "grau": 3,
+   "indices": [
+    55,
+    126,
+    197
+   ],
+   "formula": "volatilidade3_m9 * media25_m9 * concurso60_cos"
+  },
+  {
+   "id": 13,
+   "grau": 3,
+   "indices": [
+    41,
+    53,
+    108
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade3_m7 * media13_m15"
+  },
+  {
+   "id": 14,
+   "grau": 3,
+   "indices": [
+    84,
+    110,
+    186
+   ],
+   "formula": "media5_m15 * media13_m18 * dia_semana_sen"
+  },
+  {
+   "id": 15,
+   "grau": 3,
+   "indices": [
+    69,
+    145,
+    169
+   ],
+   "formula": "volatilidade5_m3 * volatilidade50_m5 * volatilidade100_m5"
+  },
+  {
+   "id": 16,
+   "grau": 3,
+   "indices": [
+    24,
+    125,
+    178
+   ],
+   "formula": "velocidade_massa_9 * volatilidade25_m7 * media100_m14"
+  },
+  {
+   "id": 17,
+   "grau": 3,
+   "indices": [
+    58,
+    139,
+    195
+   ],
+   "formula": "media3_m14 * volatilidade50_m0 * ano_ciclo19_cos"
+  },
+  {
+   "id": 18,
+   "grau": 3,
+   "indices": [
+    6,
+    40,
+    172
+   ],
+   "formula": "anterior_primos * velocidade_massa_19 * media100_m7"
+  },
+  {
+   "id": 19,
+   "grau": 3,
+   "indices": [
+    15,
+    132,
+    161
+   ],
+   "formula": "anterior_entropia * media25_m15 * volatilidade50_m19"
+  },
+  {
+   "id": 20,
+   "grau": 3,
+   "indices": [
+    75,
+    101,
+    171
+   ],
+   "formula": "volatilidade5_m6 * volatilidade13_m7 * volatilidade100_m6"
+  },
+  {
+   "id": 21,
+   "grau": 3,
+   "indices": [
+    85,
+    166,
+    186
+   ],
+   "formula": "volatilidade5_m15 * media100_m4 * dia_semana_sen"
+  },
+  {
+   "id": 22,
+   "grau": 3,
+   "indices": [
+    130,
+    144,
+    193
+   ],
+   "formula": "media25_m14 * media50_m5 * dia_ano_cos"
+  },
+  {
+   "id": 23,
+   "grau": 3,
+   "indices": [
+    33,
+    86,
+    185
+   ],
+   "formula": "aceleracao_massa_13 * media5_m18 * volatilidade100_m19"
+  },
+  {
+   "id": 24,
+   "grau": 3,
+   "indices": [
+    42,
+    48,
+    129
+   ],
+   "formula": "media3_m0 * media3_m5 * volatilidade25_m10"
+  },
+  {
+   "id": 25,
+   "grau": 3,
+   "indices": [
+    39,
+    59,
+    110
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade3_m14 * media13_m18"
+  },
+  {
+   "id": 26,
+   "grau": 3,
+   "indices": [
+    46,
+    78,
+    180
+   ],
+   "formula": "media3_m4 * media5_m9 * media100_m15"
+  },
+  {
+   "id": 27,
+   "grau": 3,
+   "indices": [
+    61,
+    63,
+    169
+   ],
+   "formula": "volatilidade3_m15 * volatilidade3_m18 * volatilidade100_m5"
+  },
+  {
+   "id": 28,
+   "grau": 3,
+   "indices": [
+    55,
+    128,
+    146
+   ],
+   "formula": "volatilidade3_m9 * media25_m10 * media50_m6"
+  },
+  {
+   "id": 29,
+   "grau": 3,
+   "indices": [
+    35,
+    38,
+    91
+   ],
+   "formula": "aceleracao_massa_14 * velocidade_massa_18 * volatilidade13_m0"
+  },
+  {
+   "id": 30,
+   "grau": 3,
+   "indices": [
+    135,
+    152,
+    161
+   ],
+   "formula": "volatilidade25_m18 * media50_m10 * volatilidade50_m19"
+  },
+  {
+   "id": 31,
+   "grau": 3,
+   "indices": [
+    160,
+    168,
+    192
+   ],
+   "formula": "media50_m19 * media100_m5 * dia_ano_sen"
+  },
+  {
+   "id": 32,
+   "grau": 3,
+   "indices": [
+    52,
+    86,
+    114
+   ],
+   "formula": "media3_m7 * media5_m18 * media25_m0"
+  },
+  {
+   "id": 33,
+   "grau": 3,
+   "indices": [
+    32,
+    58,
+    97
+   ],
+   "formula": "velocidade_massa_13 * media3_m14 * volatilidade13_m5"
+  },
+  {
+   "id": 34,
+   "grau": 3,
+   "indices": [
+    3,
+    18,
+    103
+   ],
+   "formula": "anterior_amplitude * anterior_massa_baixa * volatilidade13_m9"
+  },
+  {
+   "id": 35,
+   "grau": 3,
+   "indices": [
+    24,
+    32,
+    126
+   ],
+   "formula": "velocidade_massa_9 * velocidade_massa_13 * media25_m9"
+  },
+  {
+   "id": 36,
+   "grau": 3,
+   "indices": [
+    104,
+    130,
+    167
+   ],
+   "formula": "media13_m10 * media25_m14 * volatilidade100_m4"
+  },
+  {
+   "id": 37,
+   "grau": 3,
+   "indices": [
+    58,
+    59,
+    167
+   ],
+   "formula": "media3_m14 * volatilidade3_m14 * volatilidade100_m4"
+  },
+  {
+   "id": 38,
+   "grau": 3,
+   "indices": [
+    51,
+    95,
+    117
+   ],
+   "formula": "volatilidade3_m6 * volatilidade13_m4 * volatilidade25_m3"
+  },
+  {
+   "id": 39,
+   "grau": 3,
+   "indices": [
+    13,
+    23,
+    128
+   ],
+   "formula": "anterior_helix_z * aceleracao_massa_3 * media25_m10"
+  },
+  {
+   "id": 40,
+   "grau": 3,
+   "indices": [
+    16,
+    47,
+    52
+   ],
+   "formula": "anterior_gap_media * volatilidade3_m4 * media3_m7"
+  },
+  {
+   "id": 41,
+   "grau": 3,
+   "indices": [
+    81,
+    174,
+    197
+   ],
+   "formula": "volatilidade5_m10 * media100_m9 * concurso60_cos"
+  },
+  {
+   "id": 42,
+   "grau": 3,
+   "indices": [
+    6,
+    149,
+    189
+   ],
+   "formula": "anterior_primos * volatilidade50_m7 * dia_mes_cos"
+  },
+  {
+   "id": 43,
+   "grau": 3,
+   "indices": [
+    87,
+    115,
+    178
+   ],
+   "formula": "volatilidade5_m18 * volatilidade25_m0 * media100_m14"
+  },
+  {
+   "id": 44,
+   "grau": 3,
+   "indices": [
+    125,
+    134,
+    159
+   ],
+   "formula": "volatilidade25_m7 * media25_m18 * volatilidade50_m18"
+  },
+  {
+   "id": 45,
+   "grau": 3,
+   "indices": [
+    42,
+    123,
+    158
+   ],
+   "formula": "media3_m0 * volatilidade25_m6 * media50_m18"
+  },
+  {
+   "id": 46,
+   "grau": 3,
+   "indices": [
+    19,
+    111,
+    193
+   ],
+   "formula": "anterior_massa_alta * volatilidade13_m18 * dia_ano_cos"
+  },
+  {
+   "id": 47,
+   "grau": 3,
+   "indices": [
+    6,
+    25,
+    26
+   ],
+   "formula": "anterior_primos * aceleracao_massa_9 * velocidade_massa_10"
+  },
+  {
+   "id": 48,
+   "grau": 3,
+   "indices": [
+    37,
+    57,
+    148
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade3_m10 * media50_m7"
+  },
+  {
+   "id": 49,
+   "grau": 3,
+   "indices": [
+    108,
+    174,
+    179
+   ],
+   "formula": "media13_m15 * media100_m9 * volatilidade100_m14"
+  },
+  {
+   "id": 50,
+   "grau": 3,
+   "indices": [
+    2,
+    133,
+    162
+   ],
+   "formula": "anterior_desvio * volatilidade25_m15 * media100_m0"
+  },
+  {
+   "id": 51,
+   "grau": 3,
+   "indices": [
+    57,
+    97,
+    166
+   ],
+   "formula": "volatilidade3_m10 * volatilidade13_m5 * media100_m4"
+  },
+  {
+   "id": 52,
+   "grau": 3,
+   "indices": [
+    9,
+    85,
+    121
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade5_m15 * volatilidade25_m5"
+  },
+  {
+   "id": 53,
+   "grau": 3,
+   "indices": [
+    42,
+    60,
+    157
+   ],
+   "formula": "media3_m0 * media3_m15 * volatilidade50_m15"
+  },
+  {
+   "id": 54,
+   "grau": 3,
+   "indices": [
+    16,
+    136,
+    144
+   ],
+   "formula": "anterior_gap_media * media25_m19 * media50_m5"
+  },
+  {
+   "id": 55,
+   "grau": 3,
+   "indices": [
+    28,
+    101,
+    175
+   ],
+   "formula": "velocidade_massa_11 * volatilidade13_m7 * volatilidade100_m9"
+  },
+  {
+   "id": 56,
+   "grau": 3,
+   "indices": [
+    82,
+    117,
+    153
+   ],
+   "formula": "media5_m14 * volatilidade25_m3 * volatilidade50_m10"
+  },
+  {
+   "id": 57,
+   "grau": 3,
+   "indices": [
+    14,
+    19,
+    154
+   ],
+   "formula": "anterior_inercia * anterior_massa_alta * media50_m14"
+  },
+  {
+   "id": 58,
+   "grau": 3,
+   "indices": [
+    30,
+    101,
+    143
+   ],
+   "formula": "velocidade_massa_12 * volatilidade13_m7 * volatilidade50_m4"
+  },
+  {
+   "id": 59,
+   "grau": 3,
+   "indices": [
+    87,
+    121,
+    167
+   ],
+   "formula": "volatilidade5_m18 * volatilidade25_m5 * volatilidade100_m4"
+  },
+  {
+   "id": 60,
+   "grau": 3,
+   "indices": [
+    67,
+    80,
+    113
+   ],
+   "formula": "volatilidade5_m0 * media5_m10 * volatilidade13_m19"
+  },
+  {
+   "id": 61,
+   "grau": 3,
+   "indices": [
+    27,
+    71,
+    125
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade5_m4 * volatilidade25_m7"
+  },
+  {
+   "id": 62,
+   "grau": 3,
+   "indices": [
+    13,
+    88,
+    106
+   ],
+   "formula": "anterior_helix_z * media5_m19 * media13_m14"
+  },
+  {
+   "id": 63,
+   "grau": 3,
+   "indices": [
+    119,
+    141,
+    153
+   ],
+   "formula": "volatilidade25_m4 * volatilidade50_m3 * volatilidade50_m10"
+  },
+  {
+   "id": 64,
+   "grau": 3,
+   "indices": [
+    116,
+    138,
+    174
+   ],
+   "formula": "media25_m3 * media50_m0 * media100_m9"
+  },
+  {
+   "id": 65,
+   "grau": 3,
+   "indices": [
+    20,
+    50,
+    75
+   ],
+   "formula": "velocidade_massa_0 * media3_m6 * volatilidade5_m6"
+  },
+  {
+   "id": 66,
+   "grau": 3,
+   "indices": [
+    89,
+    99,
+    107
+   ],
+   "formula": "volatilidade5_m19 * volatilidade13_m6 * volatilidade13_m14"
+  },
+  {
+   "id": 67,
+   "grau": 3,
+   "indices": [
+    76,
+    100,
+    114
+   ],
+   "formula": "media5_m7 * media13_m7 * media25_m0"
+  },
+  {
+   "id": 68,
+   "grau": 3,
+   "indices": [
+    95,
+    108,
+    167
+   ],
+   "formula": "volatilidade13_m4 * media13_m15 * volatilidade100_m4"
+  },
+  {
+   "id": 69,
+   "grau": 3,
+   "indices": [
+    9,
+    105,
+    153
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade13_m10 * volatilidade50_m10"
+  },
+  {
+   "id": 70,
+   "grau": 3,
+   "indices": [
+    64,
+    139,
+    170
+   ],
+   "formula": "media3_m19 * volatilidade50_m0 * media100_m6"
+  },
+  {
+   "id": 71,
+   "grau": 3,
+   "indices": [
+    24,
+    144,
+    167
+   ],
+   "formula": "velocidade_massa_9 * media50_m5 * volatilidade100_m4"
+  },
+  {
+   "id": 72,
+   "grau": 3,
+   "indices": [
+    43,
+    67,
+    81
+   ],
+   "formula": "volatilidade3_m0 * volatilidade5_m0 * volatilidade5_m10"
+  },
+  {
+   "id": 73,
+   "grau": 3,
+   "indices": [
+    6,
+    124,
+    148
+   ],
+   "formula": "anterior_primos * media25_m7 * media50_m7"
+  },
+  {
+   "id": 74,
+   "grau": 3,
+   "indices": [
+    15,
+    149,
+    151
+   ],
+   "formula": "anterior_entropia * volatilidade50_m7 * volatilidade50_m9"
+  },
+  {
+   "id": 75,
+   "grau": 3,
+   "indices": [
+    129,
+    158,
+    194
+   ],
+   "formula": "volatilidade25_m10 * media50_m18 * ano_ciclo19_sen"
+  },
+  {
+   "id": 76,
+   "grau": 3,
+   "indices": [
+    65,
+    106,
+    159
+   ],
+   "formula": "volatilidade3_m19 * media13_m14 * volatilidade50_m18"
+  },
+  {
+   "id": 77,
+   "grau": 3,
+   "indices": [
+    82,
+    174,
+    181
+   ],
+   "formula": "media5_m14 * media100_m9 * volatilidade100_m15"
+  },
+  {
+   "id": 78,
+   "grau": 3,
+   "indices": [
+    32,
+    62,
+    188
+   ],
+   "formula": "velocidade_massa_13 * media3_m18 * dia_mes_sen"
+  },
+  {
+   "id": 79,
+   "grau": 3,
+   "indices": [
+    39,
+    69,
+    85
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade5_m3 * volatilidade5_m15"
+  },
+  {
+   "id": 80,
+   "grau": 3,
+   "indices": [
+    20,
+    102,
+    157
+   ],
+   "formula": "velocidade_massa_0 * media13_m9 * volatilidade50_m15"
+  },
+  {
+   "id": 81,
+   "grau": 3,
+   "indices": [
+    67,
+    109,
+    189
+   ],
+   "formula": "volatilidade5_m0 * volatilidade13_m15 * dia_mes_cos"
+  },
+  {
+   "id": 82,
+   "grau": 3,
+   "indices": [
+    35,
+    121,
+    177
+   ],
+   "formula": "aceleracao_massa_14 * volatilidade25_m5 * volatilidade100_m10"
+  },
+  {
+   "id": 83,
+   "grau": 3,
+   "indices": [
+    7,
+    42,
+    88
+   ],
+   "formula": "anterior_repetidas * media3_m0 * media5_m19"
+  },
+  {
+   "id": 84,
+   "grau": 3,
+   "indices": [
+    33,
+    112,
+    120
+   ],
+   "formula": "aceleracao_massa_13 * media13_m19 * media25_m5"
+  },
+  {
+   "id": 85,
+   "grau": 3,
+   "indices": [
+    70,
+    91,
+    178
+   ],
+   "formula": "media5_m4 * volatilidade13_m0 * media100_m14"
+  },
+  {
+   "id": 86,
+   "grau": 3,
+   "indices": [
+    66,
+    168,
+    190
+   ],
+   "formula": "media5_m0 * media100_m5 * mes_sen"
+  },
+  {
+   "id": 87,
+   "grau": 3,
+   "indices": [
+    79,
+    116,
+    153
+   ],
+   "formula": "volatilidade5_m9 * media25_m3 * volatilidade50_m10"
+  },
+  {
+   "id": 88,
+   "grau": 3,
+   "indices": [
+    83,
+    88,
+    154
+   ],
+   "formula": "volatilidade5_m14 * media5_m19 * media50_m14"
+  },
+  {
+   "id": 89,
+   "grau": 3,
+   "indices": [
+    75,
+    104,
+    135
+   ],
+   "formula": "volatilidade5_m6 * media13_m10 * volatilidade25_m18"
+  },
+  {
+   "id": 90,
+   "grau": 3,
+   "indices": [
+    97,
+    173,
+    183
+   ],
+   "formula": "volatilidade13_m5 * volatilidade100_m7 * volatilidade100_m18"
+  },
+  {
+   "id": 91,
+   "grau": 3,
+   "indices": [
+    121,
+    172,
+    175
+   ],
+   "formula": "volatilidade25_m5 * media100_m7 * volatilidade100_m9"
+  },
+  {
+   "id": 92,
+   "grau": 3,
+   "indices": [
+    56,
+    112,
+    155
+   ],
+   "formula": "media3_m10 * media13_m19 * volatilidade50_m14"
+  },
+  {
+   "id": 93,
+   "grau": 3,
+   "indices": [
+    48,
+    61,
+    117
+   ],
+   "formula": "media3_m5 * volatilidade3_m15 * volatilidade25_m3"
+  },
+  {
+   "id": 94,
+   "grau": 3,
+   "indices": [
+    6,
+    40,
+    132
+   ],
+   "formula": "anterior_primos * velocidade_massa_19 * media25_m15"
+  },
+  {
+   "id": 95,
+   "grau": 3,
+   "indices": [
+    59,
+    87,
+    111
+   ],
+   "formula": "volatilidade3_m14 * volatilidade5_m18 * volatilidade13_m18"
+  },
+  {
+   "id": 96,
+   "grau": 3,
+   "indices": [
+    24,
+    71,
+    140
+   ],
+   "formula": "velocidade_massa_9 * volatilidade5_m4 * media50_m3"
+  },
+  {
+   "id": 97,
+   "grau": 3,
+   "indices": [
+    34,
+    141,
+    188
+   ],
+   "formula": "velocidade_massa_14 * volatilidade50_m3 * dia_mes_sen"
+  },
+  {
+   "id": 98,
+   "grau": 3,
+   "indices": [
+    13,
+    144,
+    191
+   ],
+   "formula": "anterior_helix_z * media50_m5 * mes_cos"
+  },
+  {
+   "id": 99,
+   "grau": 3,
+   "indices": [
+    64,
+    159,
+    184
+   ],
+   "formula": "media3_m19 * volatilidade50_m18 * media100_m19"
+  },
+  {
+   "id": 100,
+   "grau": 3,
+   "indices": [
+    24,
+    76,
+    150
+   ],
+   "formula": "velocidade_massa_9 * media5_m7 * media50_m9"
+  },
+  {
+   "id": 101,
+   "grau": 3,
+   "indices": [
+    44,
+    75,
+    167
+   ],
+   "formula": "media3_m3 * volatilidade5_m6 * volatilidade100_m4"
+  },
+  {
+   "id": 102,
+   "grau": 3,
+   "indices": [
+    131,
+    167,
+    175
+   ],
+   "formula": "volatilidade25_m14 * volatilidade100_m4 * volatilidade100_m9"
+  },
+  {
+   "id": 103,
+   "grau": 3,
+   "indices": [
+    4,
+    47,
+    96
+   ],
+   "formula": "anterior_baixas * volatilidade3_m4 * media13_m5"
+  },
+  {
+   "id": 104,
+   "grau": 3,
+   "indices": [
+    43,
+    84,
+    141
+   ],
+   "formula": "volatilidade3_m0 * media5_m15 * volatilidade50_m3"
+  },
+  {
+   "id": 105,
+   "grau": 3,
+   "indices": [
+    9,
+    62,
+    77
+   ],
+   "formula": "anterior_centro_x_grade * media3_m18 * volatilidade5_m7"
+  },
+  {
+   "id": 106,
+   "grau": 3,
+   "indices": [
+    10,
+    156,
+    193
+   ],
+   "formula": "anterior_centro_y_grade * media50_m15 * dia_ano_cos"
+  },
+  {
+   "id": 107,
+   "grau": 3,
+   "indices": [
+    3,
+    157,
+    164
+   ],
+   "formula": "anterior_amplitude * volatilidade50_m15 * media100_m3"
+  },
+  {
+   "id": 108,
+   "grau": 3,
+   "indices": [
+    100,
+    137,
+    145
+   ],
+   "formula": "media13_m7 * volatilidade25_m19 * volatilidade50_m5"
+  },
+  {
+   "id": 109,
+   "grau": 3,
+   "indices": [
+    4,
+    14,
+    146
+   ],
+   "formula": "anterior_baixas * anterior_inercia * media50_m6"
+  },
+  {
+   "id": 110,
+   "grau": 3,
+   "indices": [
+    43,
+    96,
+    172
+   ],
+   "formula": "volatilidade3_m0 * media13_m5 * media100_m7"
+  },
+  {
+   "id": 111,
+   "grau": 3,
+   "indices": [
+    36,
+    56,
+    79
+   ],
+   "formula": "velocidade_massa_15 * media3_m10 * volatilidade5_m9"
+  },
+  {
+   "id": 112,
+   "grau": 3,
+   "indices": [
+    48,
+    58,
+    170
+   ],
+   "formula": "media3_m5 * media3_m14 * media100_m6"
+  },
+  {
+   "id": 113,
+   "grau": 3,
+   "indices": [
+    83,
+    136,
+    185
+   ],
+   "formula": "volatilidade5_m14 * media25_m19 * volatilidade100_m19"
+  },
+  {
+   "id": 114,
+   "grau": 3,
+   "indices": [
+    54,
+    69,
+    106
+   ],
+   "formula": "media3_m9 * volatilidade5_m3 * media13_m14"
+  },
+  {
+   "id": 115,
+   "grau": 3,
+   "indices": [
+    37,
+    56,
+    74
+   ],
+   "formula": "aceleracao_massa_15 * media3_m10 * media5_m6"
+  },
+  {
+   "id": 116,
+   "grau": 3,
+   "indices": [
+    27,
+    61,
+    135
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade3_m15 * volatilidade25_m18"
+  },
+  {
+   "id": 117,
+   "grau": 3,
+   "indices": [
+    22,
+    63,
+    156
+   ],
+   "formula": "velocidade_massa_3 * volatilidade3_m18 * media50_m15"
+  },
+  {
+   "id": 118,
+   "grau": 3,
+   "indices": [
+    58,
+    104,
+    171
+   ],
+   "formula": "media3_m14 * media13_m10 * volatilidade100_m6"
+  },
+  {
+   "id": 119,
+   "grau": 3,
+   "indices": [
+    158,
+    160,
+    172
+   ],
+   "formula": "media50_m18 * media50_m19 * media100_m7"
+  },
+  {
+   "id": 120,
+   "grau": 3,
+   "indices": [
+    72,
+    129,
+    163
+   ],
+   "formula": "media5_m5 * volatilidade25_m10 * volatilidade100_m0"
+  },
+  {
+   "id": 121,
+   "grau": 3,
+   "indices": [
+    35,
+    41,
+    59
+   ],
+   "formula": "aceleracao_massa_14 * aceleracao_massa_19 * volatilidade3_m14"
+  },
+  {
+   "id": 122,
+   "grau": 3,
+   "indices": [
+    139,
+    173,
+    187
+   ],
+   "formula": "volatilidade50_m0 * volatilidade100_m7 * dia_semana_cos"
+  },
+  {
+   "id": 123,
+   "grau": 3,
+   "indices": [
+    35,
+    38,
+    39
+   ],
+   "formula": "aceleracao_massa_14 * velocidade_massa_18 * aceleracao_massa_18"
+  },
+  {
+   "id": 124,
+   "grau": 3,
+   "indices": [
+    8,
+    63,
+    131
+   ],
+   "formula": "anterior_consecutiva * volatilidade3_m18 * volatilidade25_m14"
+  },
+  {
+   "id": 125,
+   "grau": 3,
+   "indices": [
+    1,
+    68,
+    181
+   ],
+   "formula": "anterior_media * media5_m3 * volatilidade100_m15"
+  },
+  {
+   "id": 126,
+   "grau": 3,
+   "indices": [
+    31,
+    57,
+    167
+   ],
+   "formula": "aceleracao_massa_12 * volatilidade3_m10 * volatilidade100_m4"
+  },
+  {
+   "id": 127,
+   "grau": 3,
+   "indices": [
+    13,
+    98,
+    191
+   ],
+   "formula": "anterior_helix_z * media13_m6 * mes_cos"
+  },
+  {
+   "id": 128,
+   "grau": 3,
+   "indices": [
+    41,
+    122,
+    195
+   ],
+   "formula": "aceleracao_massa_19 * media25_m6 * ano_ciclo19_cos"
+  },
+  {
+   "id": 129,
+   "grau": 3,
+   "indices": [
+    19,
+    107,
+    158
+   ],
+   "formula": "anterior_massa_alta * volatilidade13_m14 * media50_m18"
+  },
+  {
+   "id": 130,
+   "grau": 3,
+   "indices": [
+    67,
+    85,
+    159
+   ],
+   "formula": "volatilidade5_m0 * volatilidade5_m15 * volatilidade50_m18"
+  },
+  {
+   "id": 131,
+   "grau": 3,
+   "indices": [
+    144,
+    171,
+    187
+   ],
+   "formula": "media50_m5 * volatilidade100_m6 * dia_semana_cos"
+  },
+  {
+   "id": 132,
+   "grau": 3,
+   "indices": [
+    1,
+    11,
+    93
+   ],
+   "formula": "anterior_media * anterior_helix_x * volatilidade13_m3"
+  },
+  {
+   "id": 133,
+   "grau": 3,
+   "indices": [
+    63,
+    136,
+    179
+   ],
+   "formula": "volatilidade3_m18 * media25_m19 * volatilidade100_m14"
+  },
+  {
+   "id": 134,
+   "grau": 3,
+   "indices": [
+    66,
+    156,
+    196
+   ],
+   "formula": "media5_m0 * media50_m15 * concurso60_sen"
+  },
+  {
+   "id": 135,
+   "grau": 3,
+   "indices": [
+    139,
+    150,
+    165
+   ],
+   "formula": "volatilidade50_m0 * media50_m9 * volatilidade100_m3"
+  },
+  {
+   "id": 136,
+   "grau": 3,
+   "indices": [
+    51,
+    72,
+    174
+   ],
+   "formula": "volatilidade3_m6 * media5_m5 * media100_m9"
+  },
+  {
+   "id": 137,
+   "grau": 3,
+   "indices": [
+    97,
+    120,
+    171
+   ],
+   "formula": "volatilidade13_m5 * media25_m5 * volatilidade100_m6"
+  },
+  {
+   "id": 138,
+   "grau": 3,
+   "indices": [
+    13,
+    74,
+    79
+   ],
+   "formula": "anterior_helix_z * media5_m6 * volatilidade5_m9"
+  },
+  {
+   "id": 139,
+   "grau": 3,
+   "indices": [
+    45,
+    65,
+    74
+   ],
+   "formula": "volatilidade3_m3 * volatilidade3_m19 * media5_m6"
+  },
+  {
+   "id": 140,
+   "grau": 3,
+   "indices": [
+    95,
+    112,
+    148
+   ],
+   "formula": "volatilidade13_m4 * media13_m19 * media50_m7"
+  },
+  {
+   "id": 141,
+   "grau": 3,
+   "indices": [
+    15,
+    64,
+    134
+   ],
+   "formula": "anterior_entropia * media3_m19 * media25_m18"
+  },
+  {
+   "id": 142,
+   "grau": 3,
+   "indices": [
+    25,
+    122,
+    144
+   ],
+   "formula": "aceleracao_massa_9 * media25_m6 * media50_m5"
+  },
+  {
+   "id": 143,
+   "grau": 3,
+   "indices": [
+    63,
+    128,
+    184
+   ],
+   "formula": "volatilidade3_m18 * media25_m10 * media100_m19"
+  },
+  {
+   "id": 144,
+   "grau": 3,
+   "indices": [
+    134,
+    174,
+    189
+   ],
+   "formula": "media25_m18 * media100_m9 * dia_mes_cos"
+  },
+  {
+   "id": 145,
+   "grau": 3,
+   "indices": [
+    18,
+    67,
+    130
+   ],
+   "formula": "anterior_massa_baixa * volatilidade5_m0 * media25_m14"
+  },
+  {
+   "id": 146,
+   "grau": 3,
+   "indices": [
+    84,
+    126,
+    194
+   ],
+   "formula": "media5_m15 * media25_m9 * ano_ciclo19_sen"
+  },
+  {
+   "id": 147,
+   "grau": 3,
+   "indices": [
+    101,
+    120,
+    177
+   ],
+   "formula": "volatilidade13_m7 * media25_m5 * volatilidade100_m10"
+  },
+  {
+   "id": 148,
+   "grau": 3,
+   "indices": [
+    109,
+    113,
+    124
+   ],
+   "formula": "volatilidade13_m15 * volatilidade13_m19 * media25_m7"
+  },
+  {
+   "id": 149,
+   "grau": 3,
+   "indices": [
+    26,
+    45,
+    163
+   ],
+   "formula": "velocidade_massa_10 * volatilidade3_m3 * volatilidade100_m0"
+  },
+  {
+   "id": 150,
+   "grau": 3,
+   "indices": [
+    7,
+    56,
+    154
+   ],
+   "formula": "anterior_repetidas * media3_m10 * media50_m14"
+  },
+  {
+   "id": 151,
+   "grau": 3,
+   "indices": [
+    9,
+    45,
+    180
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade3_m3 * media100_m15"
+  },
+  {
+   "id": 152,
+   "grau": 3,
+   "indices": [
+    110,
+    128,
+    168
+   ],
+   "formula": "media13_m18 * media25_m10 * media100_m5"
+  },
+  {
+   "id": 153,
+   "grau": 3,
+   "indices": [
+    81,
+    129,
+    181
+   ],
+   "formula": "volatilidade5_m10 * volatilidade25_m10 * volatilidade100_m15"
+  },
+  {
+   "id": 154,
+   "grau": 3,
+   "indices": [
+    41,
+    74,
+    87
+   ],
+   "formula": "aceleracao_massa_19 * media5_m6 * volatilidade5_m18"
+  },
+  {
+   "id": 155,
+   "grau": 3,
+   "indices": [
+    57,
+    150,
+    166
+   ],
+   "formula": "volatilidade3_m10 * media50_m9 * media100_m4"
+  },
+  {
+   "id": 156,
+   "grau": 3,
+   "indices": [
+    46,
+    67,
+    151
+   ],
+   "formula": "media3_m4 * volatilidade5_m0 * volatilidade50_m9"
+  },
+  {
+   "id": 157,
+   "grau": 3,
+   "indices": [
+    15,
+    92,
+    125
+   ],
+   "formula": "anterior_entropia * media13_m3 * volatilidade25_m7"
+  },
+  {
+   "id": 158,
+   "grau": 3,
+   "indices": [
+    114,
+    159,
+    180
+   ],
+   "formula": "media25_m0 * volatilidade50_m18 * media100_m15"
+  },
+  {
+   "id": 159,
+   "grau": 3,
+   "indices": [
+    157,
+    161,
+    179
+   ],
+   "formula": "volatilidade50_m15 * volatilidade50_m19 * volatilidade100_m14"
+  },
+  {
+   "id": 160,
+   "grau": 3,
+   "indices": [
+    48,
+    120,
+    147
+   ],
+   "formula": "media3_m5 * media25_m5 * volatilidade50_m6"
+  },
+  {
+   "id": 161,
+   "grau": 3,
+   "indices": [
+    5,
+    127,
+    172
+   ],
+   "formula": "anterior_impares * volatilidade25_m9 * media100_m7"
+  },
+  {
+   "id": 162,
+   "grau": 3,
+   "indices": [
+    6,
+    18,
+    90
+   ],
+   "formula": "anterior_primos * anterior_massa_baixa * media13_m0"
+  },
+  {
+   "id": 163,
+   "grau": 3,
+   "indices": [
+    6,
+    73,
+    177
+   ],
+   "formula": "anterior_primos * volatilidade5_m5 * volatilidade100_m10"
+  },
+  {
+   "id": 164,
+   "grau": 3,
+   "indices": [
+    62,
+    88,
+    153
+   ],
+   "formula": "media3_m18 * media5_m19 * volatilidade50_m10"
+  },
+  {
+   "id": 165,
+   "grau": 3,
+   "indices": [
+    78,
+    109,
+    158
+   ],
+   "formula": "media5_m9 * volatilidade13_m15 * media50_m18"
+  },
+  {
+   "id": 166,
+   "grau": 3,
+   "indices": [
+    39,
+    119,
+    160
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade25_m4 * media50_m19"
+  },
+  {
+   "id": 167,
+   "grau": 3,
+   "indices": [
+    70,
+    125,
+    135
+   ],
+   "formula": "media5_m4 * volatilidade25_m7 * volatilidade25_m18"
+  },
+  {
+   "id": 168,
+   "grau": 3,
+   "indices": [
+    55,
+    148,
+    195
+   ],
+   "formula": "volatilidade3_m9 * media50_m7 * ano_ciclo19_cos"
+  },
+  {
+   "id": 169,
+   "grau": 3,
+   "indices": [
+    45,
+    179,
+    190
+   ],
+   "formula": "volatilidade3_m3 * volatilidade100_m14 * mes_sen"
+  },
+  {
+   "id": 170,
+   "grau": 3,
+   "indices": [
+    29,
+    179,
+    196
+   ],
+   "formula": "aceleracao_massa_11 * volatilidade100_m14 * concurso60_sen"
+  },
+  {
+   "id": 171,
+   "grau": 3,
+   "indices": [
+    49,
+    143,
+    176
+   ],
+   "formula": "volatilidade3_m5 * volatilidade50_m4 * media100_m10"
+  },
+  {
+   "id": 172,
+   "grau": 3,
+   "indices": [
+    55,
+    59,
+    117
+   ],
+   "formula": "volatilidade3_m9 * volatilidade3_m14 * volatilidade25_m3"
+  },
+  {
+   "id": 173,
+   "grau": 3,
+   "indices": [
+    44,
+    112,
+    169
+   ],
+   "formula": "media3_m3 * media13_m19 * volatilidade100_m5"
+  },
+  {
+   "id": 174,
+   "grau": 3,
+   "indices": [
+    99,
+    148,
+    166
+   ],
+   "formula": "volatilidade13_m6 * media50_m7 * media100_m4"
+  },
+  {
+   "id": 175,
+   "grau": 3,
+   "indices": [
+    23,
+    45,
+    76
+   ],
+   "formula": "aceleracao_massa_3 * volatilidade3_m3 * media5_m7"
+  },
+  {
+   "id": 176,
+   "grau": 3,
+   "indices": [
+    52,
+    73,
+    129
+   ],
+   "formula": "media3_m7 * volatilidade5_m5 * volatilidade25_m10"
+  },
+  {
+   "id": 177,
+   "grau": 3,
+   "indices": [
+    46,
+    129,
+    173
+   ],
+   "formula": "media3_m4 * volatilidade25_m10 * volatilidade100_m7"
+  },
+  {
+   "id": 178,
+   "grau": 3,
+   "indices": [
+    116,
+    138,
+    140
+   ],
+   "formula": "media25_m3 * media50_m0 * media50_m3"
+  },
+  {
+   "id": 179,
+   "grau": 3,
+   "indices": [
+    29,
+    55,
+    117
+   ],
+   "formula": "aceleracao_massa_11 * volatilidade3_m9 * volatilidade25_m3"
+  },
+  {
+   "id": 180,
+   "grau": 3,
+   "indices": [
+    98,
+    116,
+    146
+   ],
+   "formula": "media13_m6 * media25_m3 * media50_m6"
+  },
+  {
+   "id": 181,
+   "grau": 3,
+   "indices": [
+    112,
+    124,
+    178
+   ],
+   "formula": "media13_m19 * media25_m7 * media100_m14"
+  },
+  {
+   "id": 182,
+   "grau": 3,
+   "indices": [
+    142,
+    161,
+    176
+   ],
+   "formula": "media50_m4 * volatilidade50_m19 * media100_m10"
+  },
+  {
+   "id": 183,
+   "grau": 3,
+   "indices": [
+    13,
+    91,
+    158
+   ],
+   "formula": "anterior_helix_z * volatilidade13_m0 * media50_m18"
+  },
+  {
+   "id": 184,
+   "grau": 3,
+   "indices": [
+    93,
+    129,
+    179
+   ],
+   "formula": "volatilidade13_m3 * volatilidade25_m10 * volatilidade100_m14"
+  },
+  {
+   "id": 185,
+   "grau": 3,
+   "indices": [
+    84,
+    119,
+    138
+   ],
+   "formula": "media5_m15 * volatilidade25_m4 * media50_m0"
+  },
+  {
+   "id": 186,
+   "grau": 3,
+   "indices": [
+    150,
+    156,
+    164
+   ],
+   "formula": "media50_m9 * media50_m15 * media100_m3"
+  },
+  {
+   "id": 187,
+   "grau": 3,
+   "indices": [
+    42,
+    83,
+    188
+   ],
+   "formula": "media3_m0 * volatilidade5_m14 * dia_mes_sen"
+  },
+  {
+   "id": 188,
+   "grau": 3,
+   "indices": [
+    85,
+    97,
+    187
+   ],
+   "formula": "volatilidade5_m15 * volatilidade13_m5 * dia_semana_cos"
+  },
+  {
+   "id": 189,
+   "grau": 3,
+   "indices": [
+    17,
+    80,
+    150
+   ],
+   "formula": "anterior_gap_desvio * media5_m10 * media50_m9"
+  },
+  {
+   "id": 190,
+   "grau": 3,
+   "indices": [
+    9,
+    88,
+    183
+   ],
+   "formula": "anterior_centro_x_grade * media5_m19 * volatilidade100_m18"
+  },
+  {
+   "id": 191,
+   "grau": 3,
+   "indices": [
+    79,
+    159,
+    187
+   ],
+   "formula": "volatilidade5_m9 * volatilidade50_m18 * dia_semana_cos"
+  },
+  {
+   "id": 192,
+   "grau": 3,
+   "indices": [
+    80,
+    81,
+    170
+   ],
+   "formula": "media5_m10 * volatilidade5_m10 * media100_m6"
+  },
+  {
+   "id": 193,
+   "grau": 3,
+   "indices": [
+    66,
+    152,
+    170
+   ],
+   "formula": "media5_m0 * media50_m10 * media100_m6"
+  },
+  {
+   "id": 194,
+   "grau": 3,
+   "indices": [
+    101,
+    104,
+    136
+   ],
+   "formula": "volatilidade13_m7 * media13_m10 * media25_m19"
+  },
+  {
+   "id": 195,
+   "grau": 3,
+   "indices": [
+    34,
+    84,
+    111
+   ],
+   "formula": "velocidade_massa_14 * media5_m15 * volatilidade13_m18"
+  },
+  {
+   "id": 196,
+   "grau": 3,
+   "indices": [
+    63,
+    135,
+    145
+   ],
+   "formula": "volatilidade3_m18 * volatilidade25_m18 * volatilidade50_m5"
+  },
+  {
+   "id": 197,
+   "grau": 3,
+   "indices": [
+    2,
+    82,
+    165
+   ],
+   "formula": "anterior_desvio * media5_m14 * volatilidade100_m3"
+  },
+  {
+   "id": 198,
+   "grau": 3,
+   "indices": [
+    0,
+    59,
+    111
+   ],
+   "formula": "anterior_soma * volatilidade3_m14 * volatilidade13_m18"
+  },
+  {
+   "id": 199,
+   "grau": 3,
+   "indices": [
+    10,
+    81,
+    162
+   ],
+   "formula": "anterior_centro_y_grade * volatilidade5_m10 * media100_m0"
+  },
+  {
+   "id": 200,
+   "grau": 3,
+   "indices": [
+    24,
+    78,
+    118
+   ],
+   "formula": "velocidade_massa_9 * media5_m9 * media25_m4"
+  },
+  {
+   "id": 201,
+   "grau": 3,
+   "indices": [
+    72,
+    104,
+    135
+   ],
+   "formula": "media5_m5 * media13_m10 * volatilidade25_m18"
+  },
+  {
+   "id": 202,
+   "grau": 3,
+   "indices": [
+    20,
+    72,
+    74
+   ],
+   "formula": "velocidade_massa_0 * media5_m5 * media5_m6"
+  },
+  {
+   "id": 203,
+   "grau": 3,
+   "indices": [
+    3,
+    77,
+    192
+   ],
+   "formula": "anterior_amplitude * volatilidade5_m7 * dia_ano_sen"
+  },
+  {
+   "id": 204,
+   "grau": 3,
+   "indices": [
+    9,
+    120,
+    154
+   ],
+   "formula": "anterior_centro_x_grade * media25_m5 * media50_m14"
+  },
+  {
+   "id": 205,
+   "grau": 3,
+   "indices": [
+    30,
+    138,
+    181
+   ],
+   "formula": "velocidade_massa_12 * media50_m0 * volatilidade100_m15"
+  },
+  {
+   "id": 206,
+   "grau": 3,
+   "indices": [
+    19,
+    27,
+    45
+   ],
+   "formula": "anterior_massa_alta * aceleracao_massa_10 * volatilidade3_m3"
+  },
+  {
+   "id": 207,
+   "grau": 3,
+   "indices": [
+    105,
+    107,
+    144
+   ],
+   "formula": "volatilidade13_m10 * volatilidade13_m14 * media50_m5"
+  },
+  {
+   "id": 208,
+   "grau": 3,
+   "indices": [
+    44,
+    97,
+    163
+   ],
+   "formula": "media3_m3 * volatilidade13_m5 * volatilidade100_m0"
+  },
+  {
+   "id": 209,
+   "grau": 3,
+   "indices": [
+    177,
+    189,
+    191
+   ],
+   "formula": "volatilidade100_m10 * dia_mes_cos * mes_cos"
+  },
+  {
+   "id": 210,
+   "grau": 3,
+   "indices": [
+    13,
+    94,
+    171
+   ],
+   "formula": "anterior_helix_z * media13_m4 * volatilidade100_m6"
+  },
+  {
+   "id": 211,
+   "grau": 3,
+   "indices": [
+    115,
+    160,
+    188
+   ],
+   "formula": "volatilidade25_m0 * media50_m19 * dia_mes_sen"
+  },
+  {
+   "id": 212,
+   "grau": 3,
+   "indices": [
+    37,
+    45,
+    189
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade3_m3 * dia_mes_cos"
+  },
+  {
+   "id": 213,
+   "grau": 3,
+   "indices": [
+    40,
+    109,
+    146
+   ],
+   "formula": "velocidade_massa_19 * volatilidade13_m15 * media50_m6"
+  },
+  {
+   "id": 214,
+   "grau": 3,
+   "indices": [
+    9,
+    20,
+    38
+   ],
+   "formula": "anterior_centro_x_grade * velocidade_massa_0 * velocidade_massa_18"
+  },
+  {
+   "id": 215,
+   "grau": 3,
+   "indices": [
+    20,
+    65,
+    136
+   ],
+   "formula": "velocidade_massa_0 * volatilidade3_m19 * media25_m19"
+  },
+  {
+   "id": 216,
+   "grau": 3,
+   "indices": [
+    22,
+    87,
+    185
+   ],
+   "formula": "velocidade_massa_3 * volatilidade5_m18 * volatilidade100_m19"
+  },
+  {
+   "id": 217,
+   "grau": 3,
+   "indices": [
+    75,
+    106,
+    171
+   ],
+   "formula": "volatilidade5_m6 * media13_m14 * volatilidade100_m6"
+  },
+  {
+   "id": 218,
+   "grau": 3,
+   "indices": [
+    14,
+    157,
+    172
+   ],
+   "formula": "anterior_inercia * volatilidade50_m15 * media100_m7"
+  },
+  {
+   "id": 219,
+   "grau": 3,
+   "indices": [
+    62,
+    63,
+    125
+   ],
+   "formula": "media3_m18 * volatilidade3_m18 * volatilidade25_m7"
+  },
+  {
+   "id": 220,
+   "grau": 3,
+   "indices": [
+    113,
+    152,
+    186
+   ],
+   "formula": "volatilidade13_m19 * media50_m10 * dia_semana_sen"
+  },
+  {
+   "id": 221,
+   "grau": 3,
+   "indices": [
+    46,
+    79,
+    108
+   ],
+   "formula": "media3_m4 * volatilidade5_m9 * media13_m15"
+  },
+  {
+   "id": 222,
+   "grau": 3,
+   "indices": [
+    74,
+    151,
+    172
+   ],
+   "formula": "media5_m6 * volatilidade50_m9 * media100_m7"
+  },
+  {
+   "id": 223,
+   "grau": 3,
+   "indices": [
+    52,
+    143,
+    168
+   ],
+   "formula": "media3_m7 * volatilidade50_m4 * media100_m5"
+  },
+  {
+   "id": 224,
+   "grau": 3,
+   "indices": [
+    1,
+    58,
+    193
+   ],
+   "formula": "anterior_media * media3_m14 * dia_ano_cos"
+  },
+  {
+   "id": 225,
+   "grau": 3,
+   "indices": [
+    110,
+    129,
+    162
+   ],
+   "formula": "media13_m18 * volatilidade25_m10 * media100_m0"
+  },
+  {
+   "id": 226,
+   "grau": 3,
+   "indices": [
+    46,
+    69,
+    100
+   ],
+   "formula": "media3_m4 * volatilidade5_m3 * media13_m7"
+  },
+  {
+   "id": 227,
+   "grau": 3,
+   "indices": [
+    59,
+    92,
+    138
+   ],
+   "formula": "volatilidade3_m14 * media13_m3 * media50_m0"
+  },
+  {
+   "id": 228,
+   "grau": 3,
+   "indices": [
+    16,
+    17,
+    117
+   ],
+   "formula": "anterior_gap_media * anterior_gap_desvio * volatilidade25_m3"
+  },
+  {
+   "id": 229,
+   "grau": 3,
+   "indices": [
+    39,
+    59,
+    140
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade3_m14 * media50_m3"
+  },
+  {
+   "id": 230,
+   "grau": 3,
+   "indices": [
+    25,
+    111,
+    149
+   ],
+   "formula": "aceleracao_massa_9 * volatilidade13_m18 * volatilidade50_m7"
+  },
+  {
+   "id": 231,
+   "grau": 3,
+   "indices": [
+    25,
+    76,
+    149
+   ],
+   "formula": "aceleracao_massa_9 * media5_m7 * volatilidade50_m7"
+  },
+  {
+   "id": 232,
+   "grau": 3,
+   "indices": [
+    18,
+    74,
+    174
+   ],
+   "formula": "anterior_massa_baixa * media5_m6 * media100_m9"
+  },
+  {
+   "id": 233,
+   "grau": 3,
+   "indices": [
+    46,
+    134,
+    154
+   ],
+   "formula": "media3_m4 * media25_m18 * media50_m14"
+  },
+  {
+   "id": 234,
+   "grau": 3,
+   "indices": [
+    6,
+    93,
+    136
+   ],
+   "formula": "anterior_primos * volatilidade13_m3 * media25_m19"
+  },
+  {
+   "id": 235,
+   "grau": 3,
+   "indices": [
+    27,
+    35,
+    158
+   ],
+   "formula": "aceleracao_massa_10 * aceleracao_massa_14 * media50_m18"
+  },
+  {
+   "id": 236,
+   "grau": 3,
+   "indices": [
+    12,
+    24,
+    188
+   ],
+   "formula": "anterior_helix_y * velocidade_massa_9 * dia_mes_sen"
+  },
+  {
+   "id": 237,
+   "grau": 3,
+   "indices": [
+    74,
+    110,
+    144
+   ],
+   "formula": "media5_m6 * media13_m18 * media50_m5"
+  },
+  {
+   "id": 238,
+   "grau": 3,
+   "indices": [
+    15,
+    83,
+    145
+   ],
+   "formula": "anterior_entropia * volatilidade5_m14 * volatilidade50_m5"
+  },
+  {
+   "id": 239,
+   "grau": 3,
+   "indices": [
+    102,
+    104,
+    130
+   ],
+   "formula": "media13_m9 * media13_m10 * media25_m14"
+  },
+  {
+   "id": 240,
+   "grau": 3,
+   "indices": [
+    27,
+    115,
+    125
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade25_m0 * volatilidade25_m7"
+  },
+  {
+   "id": 241,
+   "grau": 3,
+   "indices": [
+    27,
+    74,
+    83
+   ],
+   "formula": "aceleracao_massa_10 * media5_m6 * volatilidade5_m14"
+  },
+  {
+   "id": 242,
+   "grau": 3,
+   "indices": [
+    72,
+    117,
+    120
+   ],
+   "formula": "media5_m5 * volatilidade25_m3 * media25_m5"
+  },
+  {
+   "id": 243,
+   "grau": 3,
+   "indices": [
+    24,
+    138,
+    162
+   ],
+   "formula": "velocidade_massa_9 * media50_m0 * media100_m0"
+  },
+  {
+   "id": 244,
+   "grau": 3,
+   "indices": [
+    37,
+    53,
+    108
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade3_m7 * media13_m15"
+  },
+  {
+   "id": 245,
+   "grau": 3,
+   "indices": [
+    46,
+    52,
+    125
+   ],
+   "formula": "media3_m4 * media3_m7 * volatilidade25_m7"
+  },
+  {
+   "id": 246,
+   "grau": 3,
+   "indices": [
+    64,
+    75,
+    138
+   ],
+   "formula": "media3_m19 * volatilidade5_m6 * media50_m0"
+  },
+  {
+   "id": 247,
+   "grau": 3,
+   "indices": [
+    11,
+    31,
+    84
+   ],
+   "formula": "anterior_helix_x * aceleracao_massa_12 * media5_m15"
+  },
+  {
+   "id": 248,
+   "grau": 3,
+   "indices": [
+    3,
+    121,
+    152
+   ],
+   "formula": "anterior_amplitude * volatilidade25_m5 * media50_m10"
+  },
+  {
+   "id": 249,
+   "grau": 3,
+   "indices": [
+    102,
+    126,
+    155
+   ],
+   "formula": "media13_m9 * media25_m9 * volatilidade50_m14"
+  },
+  {
+   "id": 250,
+   "grau": 3,
+   "indices": [
+    61,
+    113,
+    151
+   ],
+   "formula": "volatilidade3_m15 * volatilidade13_m19 * volatilidade50_m9"
+  },
+  {
+   "id": 251,
+   "grau": 3,
+   "indices": [
+    130,
+    145,
+    154
+   ],
+   "formula": "media25_m14 * volatilidade50_m5 * media50_m14"
+  },
+  {
+   "id": 252,
+   "grau": 3,
+   "indices": [
+    163,
+    168,
+    182
+   ],
+   "formula": "volatilidade100_m0 * media100_m5 * media100_m18"
+  },
+  {
+   "id": 253,
+   "grau": 3,
+   "indices": [
+    61,
+    84,
+    109
+   ],
+   "formula": "volatilidade3_m15 * media5_m15 * volatilidade13_m15"
+  },
+  {
+   "id": 254,
+   "grau": 3,
+   "indices": [
+    36,
+    108,
+    146
+   ],
+   "formula": "velocidade_massa_15 * media13_m15 * media50_m6"
+  },
+  {
+   "id": 255,
+   "grau": 3,
+   "indices": [
+    1,
+    72,
+    194
+   ],
+   "formula": "anterior_media * media5_m5 * ano_ciclo19_sen"
+  }
+ ],
+ "4": [
+  {
+   "id": 0,
+   "grau": 4,
+   "indices": [
+    27,
+    77,
+    142,
+    179
+   ],
+   "formula": "aceleracao_massa_10 * volatilidade5_m7 * media50_m4 * volatilidade100_m14"
+  },
+  {
+   "id": 1,
+   "grau": 4,
+   "indices": [
+    108,
+    147,
+    160,
+    173
+   ],
+   "formula": "media13_m15 * volatilidade50_m6 * media50_m19 * volatilidade100_m7"
+  },
+  {
+   "id": 2,
+   "grau": 4,
+   "indices": [
+    61,
+    131,
+    155,
+    187
+   ],
+   "formula": "volatilidade3_m15 * volatilidade25_m14 * volatilidade50_m14 * dia_semana_cos"
+  },
+  {
+   "id": 3,
+   "grau": 4,
+   "indices": [
+    21,
+    62,
+    70,
+    74
+   ],
+   "formula": "aceleracao_massa_0 * media3_m18 * media5_m4 * media5_m6"
+  },
+  {
+   "id": 4,
+   "grau": 4,
+   "indices": [
+    8,
+    15,
+    60,
+    89
+   ],
+   "formula": "anterior_consecutiva * anterior_entropia * media3_m15 * volatilidade5_m19"
+  },
+  {
+   "id": 5,
+   "grau": 4,
+   "indices": [
+    48,
+    74,
+    109,
+    181
+   ],
+   "formula": "media3_m5 * media5_m6 * volatilidade13_m15 * volatilidade100_m15"
+  },
+  {
+   "id": 6,
+   "grau": 4,
+   "indices": [
+    28,
+    116,
+    124,
+    166
+   ],
+   "formula": "velocidade_massa_11 * media25_m3 * media25_m7 * media100_m4"
+  },
+  {
+   "id": 7,
+   "grau": 4,
+   "indices": [
+    17,
+    97,
+    160,
+    178
+   ],
+   "formula": "anterior_gap_desvio * volatilidade13_m5 * media50_m19 * media100_m14"
+  },
+  {
+   "id": 8,
+   "grau": 4,
+   "indices": [
+    23,
+    42,
+    132,
+    138
+   ],
+   "formula": "aceleracao_massa_3 * media3_m0 * media25_m15 * media50_m0"
+  },
+  {
+   "id": 9,
+   "grau": 4,
+   "indices": [
+    1,
+    33,
+    48,
+    144
+   ],
+   "formula": "anterior_media * aceleracao_massa_13 * media3_m5 * media50_m5"
+  },
+  {
+   "id": 10,
+   "grau": 4,
+   "indices": [
+    55,
+    118,
+    158,
+    161
+   ],
+   "formula": "volatilidade3_m9 * media25_m4 * media50_m18 * volatilidade50_m19"
+  },
+  {
+   "id": 11,
+   "grau": 4,
+   "indices": [
+    86,
+    167,
+    178,
+    189
+   ],
+   "formula": "media5_m18 * volatilidade100_m4 * media100_m14 * dia_mes_cos"
+  },
+  {
+   "id": 12,
+   "grau": 4,
+   "indices": [
+    6,
+    75,
+    159,
+    193
+   ],
+   "formula": "anterior_primos * volatilidade5_m6 * volatilidade50_m18 * dia_ano_cos"
+  },
+  {
+   "id": 13,
+   "grau": 4,
+   "indices": [
+    93,
+    164,
+    172,
+    183
+   ],
+   "formula": "volatilidade13_m3 * media100_m3 * media100_m7 * volatilidade100_m18"
+  },
+  {
+   "id": 14,
+   "grau": 4,
+   "indices": [
+    34,
+    85,
+    181,
+    183
+   ],
+   "formula": "velocidade_massa_14 * volatilidade5_m15 * volatilidade100_m15 * volatilidade100_m18"
+  },
+  {
+   "id": 15,
+   "grau": 4,
+   "indices": [
+    42,
+    81,
+    109,
+    154
+   ],
+   "formula": "media3_m0 * volatilidade5_m10 * volatilidade13_m15 * media50_m14"
+  },
+  {
+   "id": 16,
+   "grau": 4,
+   "indices": [
+    24,
+    56,
+    109,
+    147
+   ],
+   "formula": "velocidade_massa_9 * media3_m10 * volatilidade13_m15 * volatilidade50_m6"
+  },
+  {
+   "id": 17,
+   "grau": 4,
+   "indices": [
+    72,
+    81,
+    166,
+    171
+   ],
+   "formula": "media5_m5 * volatilidade5_m10 * media100_m4 * volatilidade100_m6"
+  },
+  {
+   "id": 18,
+   "grau": 4,
+   "indices": [
+    41,
+    56,
+    74,
+    169
+   ],
+   "formula": "aceleracao_massa_19 * media3_m10 * media5_m6 * volatilidade100_m5"
+  },
+  {
+   "id": 19,
+   "grau": 4,
+   "indices": [
+    85,
+    90,
+    162,
+    174
+   ],
+   "formula": "volatilidade5_m15 * media13_m0 * media100_m0 * media100_m9"
+  },
+  {
+   "id": 20,
+   "grau": 4,
+   "indices": [
+    29,
+    49,
+    98,
+    195
+   ],
+   "formula": "aceleracao_massa_11 * volatilidade3_m5 * media13_m6 * ano_ciclo19_cos"
+  },
+  {
+   "id": 21,
+   "grau": 4,
+   "indices": [
+    51,
+    63,
+    156,
+    191
+   ],
+   "formula": "volatilidade3_m6 * volatilidade3_m18 * media50_m15 * mes_cos"
+  },
+  {
+   "id": 22,
+   "grau": 4,
+   "indices": [
+    2,
+    38,
+    79,
+    115
+   ],
+   "formula": "anterior_desvio * velocidade_massa_18 * volatilidade5_m9 * volatilidade25_m0"
+  },
+  {
+   "id": 23,
+   "grau": 4,
+   "indices": [
+    5,
+    87,
+    99,
+    104
+   ],
+   "formula": "anterior_impares * volatilidade5_m18 * volatilidade13_m6 * media13_m10"
+  },
+  {
+   "id": 24,
+   "grau": 4,
+   "indices": [
+    13,
+    39,
+    68,
+    170
+   ],
+   "formula": "anterior_helix_z * aceleracao_massa_18 * media5_m3 * media100_m6"
+  },
+  {
+   "id": 25,
+   "grau": 4,
+   "indices": [
+    52,
+    69,
+    133,
+    137
+   ],
+   "formula": "media3_m7 * volatilidade5_m3 * volatilidade25_m15 * volatilidade25_m19"
+  },
+  {
+   "id": 26,
+   "grau": 4,
+   "indices": [
+    71,
+    150,
+    156,
+    179
+   ],
+   "formula": "volatilidade5_m4 * media50_m9 * media50_m15 * volatilidade100_m14"
+  },
+  {
+   "id": 27,
+   "grau": 4,
+   "indices": [
+    94,
+    117,
+    141,
+    161
+   ],
+   "formula": "media13_m4 * volatilidade25_m3 * volatilidade50_m3 * volatilidade50_m19"
+  },
+  {
+   "id": 28,
+   "grau": 4,
+   "indices": [
+    39,
+    104,
+    113,
+    189
+   ],
+   "formula": "aceleracao_massa_18 * media13_m10 * volatilidade13_m19 * dia_mes_cos"
+  },
+  {
+   "id": 29,
+   "grau": 4,
+   "indices": [
+    34,
+    63,
+    108,
+    133
+   ],
+   "formula": "velocidade_massa_14 * volatilidade3_m18 * media13_m15 * volatilidade25_m15"
+  },
+  {
+   "id": 30,
+   "grau": 4,
+   "indices": [
+    67,
+    78,
+    87,
+    112
+   ],
+   "formula": "volatilidade5_m0 * media5_m9 * volatilidade5_m18 * media13_m19"
+  },
+  {
+   "id": 31,
+   "grau": 4,
+   "indices": [
+    79,
+    128,
+    138,
+    161
+   ],
+   "formula": "volatilidade5_m9 * media25_m10 * media50_m0 * volatilidade50_m19"
+  },
+  {
+   "id": 32,
+   "grau": 4,
+   "indices": [
+    1,
+    8,
+    104,
+    194
+   ],
+   "formula": "anterior_media * anterior_consecutiva * media13_m10 * ano_ciclo19_sen"
+  },
+  {
+   "id": 33,
+   "grau": 4,
+   "indices": [
+    34,
+    116,
+    140,
+    190
+   ],
+   "formula": "velocidade_massa_14 * media25_m3 * media50_m3 * mes_sen"
+  },
+  {
+   "id": 34,
+   "grau": 4,
+   "indices": [
+    19,
+    107,
+    140,
+    152
+   ],
+   "formula": "anterior_massa_alta * volatilidade13_m14 * media50_m3 * media50_m10"
+  },
+  {
+   "id": 35,
+   "grau": 4,
+   "indices": [
+    53,
+    124,
+    184,
+    187
+   ],
+   "formula": "volatilidade3_m7 * media25_m7 * media100_m19 * dia_semana_cos"
+  },
+  {
+   "id": 36,
+   "grau": 4,
+   "indices": [
+    0,
+    68,
+    71,
+    196
+   ],
+   "formula": "anterior_soma * media5_m3 * volatilidade5_m4 * concurso60_sen"
+  },
+  {
+   "id": 37,
+   "grau": 4,
+   "indices": [
+    57,
+    83,
+    123,
+    194
+   ],
+   "formula": "volatilidade3_m10 * volatilidade5_m14 * volatilidade25_m6 * ano_ciclo19_sen"
+  },
+  {
+   "id": 38,
+   "grau": 4,
+   "indices": [
+    32,
+    42,
+    87,
+    101
+   ],
+   "formula": "velocidade_massa_13 * media3_m0 * volatilidade5_m18 * volatilidade13_m7"
+  },
+  {
+   "id": 39,
+   "grau": 4,
+   "indices": [
+    98,
+    107,
+    134,
+    186
+   ],
+   "formula": "media13_m6 * volatilidade13_m14 * media25_m18 * dia_semana_sen"
+  },
+  {
+   "id": 40,
+   "grau": 4,
+   "indices": [
+    41,
+    67,
+    84,
+    167
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade5_m0 * media5_m15 * volatilidade100_m4"
+  },
+  {
+   "id": 41,
+   "grau": 4,
+   "indices": [
+    53,
+    64,
+    105,
+    169
+   ],
+   "formula": "volatilidade3_m7 * media3_m19 * volatilidade13_m10 * volatilidade100_m5"
+  },
+  {
+   "id": 42,
+   "grau": 4,
+   "indices": [
+    21,
+    58,
+    188,
+    192
+   ],
+   "formula": "aceleracao_massa_0 * media3_m14 * dia_mes_sen * dia_ano_sen"
+  },
+  {
+   "id": 43,
+   "grau": 4,
+   "indices": [
+    34,
+    41,
+    87,
+    147
+   ],
+   "formula": "velocidade_massa_14 * aceleracao_massa_19 * volatilidade5_m18 * volatilidade50_m6"
+  },
+  {
+   "id": 44,
+   "grau": 4,
+   "indices": [
+    5,
+    49,
+    84,
+    159
+   ],
+   "formula": "anterior_impares * volatilidade3_m5 * media5_m15 * volatilidade50_m18"
+  },
+  {
+   "id": 45,
+   "grau": 4,
+   "indices": [
+    1,
+    14,
+    58,
+    162
+   ],
+   "formula": "anterior_media * anterior_inercia * media3_m14 * media100_m0"
+  },
+  {
+   "id": 46,
+   "grau": 4,
+   "indices": [
+    9,
+    50,
+    91,
+    101
+   ],
+   "formula": "anterior_centro_x_grade * media3_m6 * volatilidade13_m0 * volatilidade13_m7"
+  },
+  {
+   "id": 47,
+   "grau": 4,
+   "indices": [
+    14,
+    67,
+    111,
+    191
+   ],
+   "formula": "anterior_inercia * volatilidade5_m0 * volatilidade13_m18 * mes_cos"
+  },
+  {
+   "id": 48,
+   "grau": 4,
+   "indices": [
+    33,
+    52,
+    144,
+    169
+   ],
+   "formula": "aceleracao_massa_13 * media3_m7 * media50_m5 * volatilidade100_m5"
+  },
+  {
+   "id": 49,
+   "grau": 4,
+   "indices": [
+    5,
+    57,
+    154,
+    190
+   ],
+   "formula": "anterior_impares * volatilidade3_m10 * media50_m14 * mes_sen"
+  },
+  {
+   "id": 50,
+   "grau": 4,
+   "indices": [
+    3,
+    109,
+    182,
+    190
+   ],
+   "formula": "anterior_amplitude * volatilidade13_m15 * media100_m18 * mes_sen"
+  },
+  {
+   "id": 51,
+   "grau": 4,
+   "indices": [
+    12,
+    20,
+    103,
+    137
+   ],
+   "formula": "anterior_helix_y * velocidade_massa_0 * volatilidade13_m9 * volatilidade25_m19"
+  },
+  {
+   "id": 52,
+   "grau": 4,
+   "indices": [
+    80,
+    126,
+    179,
+    187
+   ],
+   "formula": "media5_m10 * media25_m9 * volatilidade100_m14 * dia_semana_cos"
+  },
+  {
+   "id": 53,
+   "grau": 4,
+   "indices": [
+    39,
+    79,
+    124,
+    170
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade5_m9 * media25_m7 * media100_m6"
+  },
+  {
+   "id": 54,
+   "grau": 4,
+   "indices": [
+    13,
+    36,
+    150,
+    154
+   ],
+   "formula": "anterior_helix_z * velocidade_massa_15 * media50_m9 * media50_m14"
+  },
+  {
+   "id": 55,
+   "grau": 4,
+   "indices": [
+    11,
+    31,
+    106,
+    197
+   ],
+   "formula": "anterior_helix_x * aceleracao_massa_12 * media13_m14 * concurso60_cos"
+  },
+  {
+   "id": 56,
+   "grau": 4,
+   "indices": [
+    29,
+    52,
+    85,
+    159
+   ],
+   "formula": "aceleracao_massa_11 * media3_m7 * volatilidade5_m15 * volatilidade50_m18"
+  },
+  {
+   "id": 57,
+   "grau": 4,
+   "indices": [
+    40,
+    62,
+    76,
+    143
+   ],
+   "formula": "velocidade_massa_19 * media3_m18 * media5_m7 * volatilidade50_m4"
+  },
+  {
+   "id": 58,
+   "grau": 4,
+   "indices": [
+    47,
+    77,
+    108,
+    167
+   ],
+   "formula": "volatilidade3_m4 * volatilidade5_m7 * media13_m15 * volatilidade100_m4"
+  },
+  {
+   "id": 59,
+   "grau": 4,
+   "indices": [
+    16,
+    85,
+    99,
+    156
+   ],
+   "formula": "anterior_gap_media * volatilidade5_m15 * volatilidade13_m6 * media50_m15"
+  },
+  {
+   "id": 60,
+   "grau": 4,
+   "indices": [
+    76,
+    77,
+    119,
+    166
+   ],
+   "formula": "media5_m7 * volatilidade5_m7 * volatilidade25_m4 * media100_m4"
+  },
+  {
+   "id": 61,
+   "grau": 4,
+   "indices": [
+    38,
+    62,
+    143,
+    157
+   ],
+   "formula": "velocidade_massa_18 * media3_m18 * volatilidade50_m4 * volatilidade50_m15"
+  },
+  {
+   "id": 62,
+   "grau": 4,
+   "indices": [
+    20,
+    80,
+    86,
+    128
+   ],
+   "formula": "velocidade_massa_0 * media5_m10 * media5_m18 * media25_m10"
+  },
+  {
+   "id": 63,
+   "grau": 4,
+   "indices": [
+    2,
+    162,
+    185,
+    188
+   ],
+   "formula": "anterior_desvio * media100_m0 * volatilidade100_m19 * dia_mes_sen"
+  },
+  {
+   "id": 64,
+   "grau": 4,
+   "indices": [
+    61,
+    113,
+    146,
+    179
+   ],
+   "formula": "volatilidade3_m15 * volatilidade13_m19 * media50_m6 * volatilidade100_m14"
+  },
+  {
+   "id": 65,
+   "grau": 4,
+   "indices": [
+    44,
+    156,
+    188,
+    189
+   ],
+   "formula": "media3_m3 * media50_m15 * dia_mes_sen * dia_mes_cos"
+  },
+  {
+   "id": 66,
+   "grau": 4,
+   "indices": [
+    26,
+    70,
+    98,
+    187
+   ],
+   "formula": "velocidade_massa_10 * media5_m4 * media13_m6 * dia_semana_cos"
+  },
+  {
+   "id": 67,
+   "grau": 4,
+   "indices": [
+    10,
+    43,
+    102,
+    114
+   ],
+   "formula": "anterior_centro_y_grade * volatilidade3_m0 * media13_m9 * media25_m0"
+  },
+  {
+   "id": 68,
+   "grau": 4,
+   "indices": [
+    36,
+    93,
+    121,
+    164
+   ],
+   "formula": "velocidade_massa_15 * volatilidade13_m3 * volatilidade25_m5 * media100_m3"
+  },
+  {
+   "id": 69,
+   "grau": 4,
+   "indices": [
+    15,
+    67,
+    99,
+    196
+   ],
+   "formula": "anterior_entropia * volatilidade5_m0 * volatilidade13_m6 * concurso60_sen"
+  },
+  {
+   "id": 70,
+   "grau": 4,
+   "indices": [
+    36,
+    65,
+    97,
+    173
+   ],
+   "formula": "velocidade_massa_15 * volatilidade3_m19 * volatilidade13_m5 * volatilidade100_m7"
+  },
+  {
+   "id": 71,
+   "grau": 4,
+   "indices": [
+    0,
+    66,
+    108,
+    118
+   ],
+   "formula": "anterior_soma * media5_m0 * media13_m15 * media25_m4"
+  },
+  {
+   "id": 72,
+   "grau": 4,
+   "indices": [
+    42,
+    44,
+    75,
+    175
+   ],
+   "formula": "media3_m0 * media3_m3 * volatilidade5_m6 * volatilidade100_m9"
+  },
+  {
+   "id": 73,
+   "grau": 4,
+   "indices": [
+    7,
+    54,
+    150,
+    189
+   ],
+   "formula": "anterior_repetidas * media3_m9 * media50_m9 * dia_mes_cos"
+  },
+  {
+   "id": 74,
+   "grau": 4,
+   "indices": [
+    17,
+    50,
+    62,
+    81
+   ],
+   "formula": "anterior_gap_desvio * media3_m6 * media3_m18 * volatilidade5_m10"
+  },
+  {
+   "id": 75,
+   "grau": 4,
+   "indices": [
+    37,
+    68,
+    101,
+    192
+   ],
+   "formula": "aceleracao_massa_15 * media5_m3 * volatilidade13_m7 * dia_ano_sen"
+  },
+  {
+   "id": 76,
+   "grau": 4,
+   "indices": [
+    26,
+    92,
+    158,
+    174
+   ],
+   "formula": "velocidade_massa_10 * media13_m3 * media50_m18 * media100_m9"
+  },
+  {
+   "id": 77,
+   "grau": 4,
+   "indices": [
+    23,
+    35,
+    92,
+    166
+   ],
+   "formula": "aceleracao_massa_3 * aceleracao_massa_14 * media13_m3 * media100_m4"
+  },
+  {
+   "id": 78,
+   "grau": 4,
+   "indices": [
+    6,
+    61,
+    64,
+    113
+   ],
+   "formula": "anterior_primos * volatilidade3_m15 * media3_m19 * volatilidade13_m19"
+  },
+  {
+   "id": 79,
+   "grau": 4,
+   "indices": [
+    36,
+    62,
+    88,
+    162
+   ],
+   "formula": "velocidade_massa_15 * media3_m18 * media5_m19 * media100_m0"
+  },
+  {
+   "id": 80,
+   "grau": 4,
+   "indices": [
+    7,
+    98,
+    152,
+    192
+   ],
+   "formula": "anterior_repetidas * media13_m6 * media50_m10 * dia_ano_sen"
+  },
+  {
+   "id": 81,
+   "grau": 4,
+   "indices": [
+    14,
+    108,
+    159,
+    173
+   ],
+   "formula": "anterior_inercia * media13_m15 * volatilidade50_m18 * volatilidade100_m7"
+  },
+  {
+   "id": 82,
+   "grau": 4,
+   "indices": [
+    15,
+    26,
+    58,
+    161
+   ],
+   "formula": "anterior_entropia * velocidade_massa_10 * media3_m14 * volatilidade50_m19"
+  },
+  {
+   "id": 83,
+   "grau": 4,
+   "indices": [
+    43,
+    67,
+    113,
+    142
+   ],
+   "formula": "volatilidade3_m0 * volatilidade5_m0 * volatilidade13_m19 * media50_m4"
+  },
+  {
+   "id": 84,
+   "grau": 4,
+   "indices": [
+    17,
+    63,
+    79,
+    160
+   ],
+   "formula": "anterior_gap_desvio * volatilidade3_m18 * volatilidade5_m9 * media50_m19"
+  },
+  {
+   "id": 85,
+   "grau": 4,
+   "indices": [
+    13,
+    116,
+    145,
+    180
+   ],
+   "formula": "anterior_helix_z * media25_m3 * volatilidade50_m5 * media100_m15"
+  },
+  {
+   "id": 86,
+   "grau": 4,
+   "indices": [
+    19,
+    27,
+    52,
+    152
+   ],
+   "formula": "anterior_massa_alta * aceleracao_massa_10 * media3_m7 * media50_m10"
+  },
+  {
+   "id": 87,
+   "grau": 4,
+   "indices": [
+    25,
+    71,
+    119,
+    165
+   ],
+   "formula": "aceleracao_massa_9 * volatilidade5_m4 * volatilidade25_m4 * volatilidade100_m3"
+  },
+  {
+   "id": 88,
+   "grau": 4,
+   "indices": [
+    94,
+    102,
+    158,
+    186
+   ],
+   "formula": "media13_m4 * media13_m9 * media50_m18 * dia_semana_sen"
+  },
+  {
+   "id": 89,
+   "grau": 4,
+   "indices": [
+    53,
+    75,
+    136,
+    137
+   ],
+   "formula": "volatilidade3_m7 * volatilidade5_m6 * media25_m19 * volatilidade25_m19"
+  },
+  {
+   "id": 90,
+   "grau": 4,
+   "indices": [
+    66,
+    115,
+    147,
+    162
+   ],
+   "formula": "media5_m0 * volatilidade25_m0 * volatilidade50_m6 * media100_m0"
+  },
+  {
+   "id": 91,
+   "grau": 4,
+   "indices": [
+    64,
+    147,
+    154,
+    180
+   ],
+   "formula": "media3_m19 * volatilidade50_m6 * media50_m14 * media100_m15"
+  },
+  {
+   "id": 92,
+   "grau": 4,
+   "indices": [
+    28,
+    142,
+    170,
+    179
+   ],
+   "formula": "velocidade_massa_11 * media50_m4 * media100_m6 * volatilidade100_m14"
+  },
+  {
+   "id": 93,
+   "grau": 4,
+   "indices": [
+    19,
+    159,
+    191,
+    196
+   ],
+   "formula": "anterior_massa_alta * volatilidade50_m18 * mes_cos * concurso60_sen"
+  },
+  {
+   "id": 94,
+   "grau": 4,
+   "indices": [
+    6,
+    18,
+    49,
+    140
+   ],
+   "formula": "anterior_primos * anterior_massa_baixa * volatilidade3_m5 * media50_m3"
+  },
+  {
+   "id": 95,
+   "grau": 4,
+   "indices": [
+    73,
+    124,
+    145,
+    158
+   ],
+   "formula": "volatilidade5_m5 * media25_m7 * volatilidade50_m5 * media50_m18"
+  },
+  {
+   "id": 96,
+   "grau": 4,
+   "indices": [
+    16,
+    163,
+    165,
+    171
+   ],
+   "formula": "anterior_gap_media * volatilidade100_m0 * volatilidade100_m3 * volatilidade100_m6"
+  },
+  {
+   "id": 97,
+   "grau": 4,
+   "indices": [
+    53,
+    102,
+    127,
+    171
+   ],
+   "formula": "volatilidade3_m7 * media13_m9 * volatilidade25_m9 * volatilidade100_m6"
+  },
+  {
+   "id": 98,
+   "grau": 4,
+   "indices": [
+    80,
+    97,
+    150,
+    173
+   ],
+   "formula": "media5_m10 * volatilidade13_m5 * media50_m9 * volatilidade100_m7"
+  },
+  {
+   "id": 99,
+   "grau": 4,
+   "indices": [
+    45,
+    117,
+    145,
+    150
+   ],
+   "formula": "volatilidade3_m3 * volatilidade25_m3 * volatilidade50_m5 * media50_m9"
+  },
+  {
+   "id": 100,
+   "grau": 4,
+   "indices": [
+    9,
+    139,
+    147,
+    149
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade50_m0 * volatilidade50_m6 * volatilidade50_m7"
+  },
+  {
+   "id": 101,
+   "grau": 4,
+   "indices": [
+    15,
+    33,
+    45,
+    192
+   ],
+   "formula": "anterior_entropia * aceleracao_massa_13 * volatilidade3_m3 * dia_ano_sen"
+  },
+  {
+   "id": 102,
+   "grau": 4,
+   "indices": [
+    39,
+    67,
+    107,
+    134
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade5_m0 * volatilidade13_m14 * media25_m18"
+  },
+  {
+   "id": 103,
+   "grau": 4,
+   "indices": [
+    79,
+    100,
+    123,
+    161
+   ],
+   "formula": "volatilidade5_m9 * media13_m7 * volatilidade25_m6 * volatilidade50_m19"
+  },
+  {
+   "id": 104,
+   "grau": 4,
+   "indices": [
+    147,
+    169,
+    184,
+    197
+   ],
+   "formula": "volatilidade50_m6 * volatilidade100_m5 * media100_m19 * concurso60_cos"
+  },
+  {
+   "id": 105,
+   "grau": 4,
+   "indices": [
+    10,
+    31,
+    47,
+    87
+   ],
+   "formula": "anterior_centro_y_grade * aceleracao_massa_12 * volatilidade3_m4 * volatilidade5_m18"
+  },
+  {
+   "id": 106,
+   "grau": 4,
+   "indices": [
+    16,
+    95,
+    129,
+    189
+   ],
+   "formula": "anterior_gap_media * volatilidade13_m4 * volatilidade25_m10 * dia_mes_cos"
+  },
+  {
+   "id": 107,
+   "grau": 4,
+   "indices": [
+    11,
+    77,
+    82,
+    149
+   ],
+   "formula": "anterior_helix_x * volatilidade5_m7 * media5_m14 * volatilidade50_m7"
+  },
+  {
+   "id": 108,
+   "grau": 4,
+   "indices": [
+    40,
+    104,
+    130,
+    171
+   ],
+   "formula": "velocidade_massa_19 * media13_m10 * media25_m14 * volatilidade100_m6"
+  },
+  {
+   "id": 109,
+   "grau": 4,
+   "indices": [
+    14,
+    16,
+    163,
+    176
+   ],
+   "formula": "anterior_inercia * anterior_gap_media * volatilidade100_m0 * media100_m10"
+  },
+  {
+   "id": 110,
+   "grau": 4,
+   "indices": [
+    15,
+    56,
+    85,
+    181
+   ],
+   "formula": "anterior_entropia * media3_m10 * volatilidade5_m15 * volatilidade100_m15"
+  },
+  {
+   "id": 111,
+   "grau": 4,
+   "indices": [
+    89,
+    136,
+    157,
+    187
+   ],
+   "formula": "volatilidade5_m19 * media25_m19 * volatilidade50_m15 * dia_semana_cos"
+  },
+  {
+   "id": 112,
+   "grau": 4,
+   "indices": [
+    37,
+    43,
+    70,
+    196
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade3_m0 * media5_m4 * concurso60_sen"
+  },
+  {
+   "id": 113,
+   "grau": 4,
+   "indices": [
+    37,
+    46,
+    84,
+    190
+   ],
+   "formula": "aceleracao_massa_15 * media3_m4 * media5_m15 * mes_sen"
+  },
+  {
+   "id": 114,
+   "grau": 4,
+   "indices": [
+    38,
+    105,
+    168,
+    178
+   ],
+   "formula": "velocidade_massa_18 * volatilidade13_m10 * media100_m5 * media100_m14"
+  },
+  {
+   "id": 115,
+   "grau": 4,
+   "indices": [
+    14,
+    44,
+    120,
+    128
+   ],
+   "formula": "anterior_inercia * media3_m3 * media25_m5 * media25_m10"
+  },
+  {
+   "id": 116,
+   "grau": 4,
+   "indices": [
+    7,
+    111,
+    120,
+    177
+   ],
+   "formula": "anterior_repetidas * volatilidade13_m18 * media25_m5 * volatilidade100_m10"
+  },
+  {
+   "id": 117,
+   "grau": 4,
+   "indices": [
+    110,
+    122,
+    156,
+    160
+   ],
+   "formula": "media13_m18 * media25_m6 * media50_m15 * media50_m19"
+  },
+  {
+   "id": 118,
+   "grau": 4,
+   "indices": [
+    25,
+    63,
+    89,
+    179
+   ],
+   "formula": "aceleracao_massa_9 * volatilidade3_m18 * volatilidade5_m19 * volatilidade100_m14"
+  },
+  {
+   "id": 119,
+   "grau": 4,
+   "indices": [
+    73,
+    152,
+    158,
+    160
+   ],
+   "formula": "volatilidade5_m5 * media50_m10 * media50_m18 * media50_m19"
+  },
+  {
+   "id": 120,
+   "grau": 4,
+   "indices": [
+    25,
+    101,
+    137,
+    167
+   ],
+   "formula": "aceleracao_massa_9 * volatilidade13_m7 * volatilidade25_m19 * volatilidade100_m4"
+  },
+  {
+   "id": 121,
+   "grau": 4,
+   "indices": [
+    24,
+    33,
+    97,
+    139
+   ],
+   "formula": "velocidade_massa_9 * aceleracao_massa_13 * volatilidade13_m5 * volatilidade50_m0"
+  },
+  {
+   "id": 122,
+   "grau": 4,
+   "indices": [
+    81,
+    88,
+    133,
+    176
+   ],
+   "formula": "volatilidade5_m10 * media5_m19 * volatilidade25_m15 * media100_m10"
+  },
+  {
+   "id": 123,
+   "grau": 4,
+   "indices": [
+    22,
+    29,
+    58,
+    105
+   ],
+   "formula": "velocidade_massa_3 * aceleracao_massa_11 * media3_m14 * volatilidade13_m10"
+  },
+  {
+   "id": 124,
+   "grau": 4,
+   "indices": [
+    41,
+    50,
+    96,
+    133
+   ],
+   "formula": "aceleracao_massa_19 * media3_m6 * media13_m5 * volatilidade25_m15"
+  },
+  {
+   "id": 125,
+   "grau": 4,
+   "indices": [
+    17,
+    24,
+    86,
+    92
+   ],
+   "formula": "anterior_gap_desvio * velocidade_massa_9 * media5_m18 * media13_m3"
+  },
+  {
+   "id": 126,
+   "grau": 4,
+   "indices": [
+    111,
+    114,
+    121,
+    137
+   ],
+   "formula": "volatilidade13_m18 * media25_m0 * volatilidade25_m5 * volatilidade25_m19"
+  },
+  {
+   "id": 127,
+   "grau": 4,
+   "indices": [
+    64,
+    114,
+    180,
+    186
+   ],
+   "formula": "media3_m19 * media25_m0 * media100_m15 * dia_semana_sen"
+  },
+  {
+   "id": 128,
+   "grau": 4,
+   "indices": [
+    10,
+    33,
+    51,
+    68
+   ],
+   "formula": "anterior_centro_y_grade * aceleracao_massa_13 * volatilidade3_m6 * media5_m3"
+  },
+  {
+   "id": 129,
+   "grau": 4,
+   "indices": [
+    27,
+    46,
+    121,
+    193
+   ],
+   "formula": "aceleracao_massa_10 * media3_m4 * volatilidade25_m5 * dia_ano_cos"
+  },
+  {
+   "id": 130,
+   "grau": 4,
+   "indices": [
+    29,
+    86,
+    172,
+    197
+   ],
+   "formula": "aceleracao_massa_11 * media5_m18 * media100_m7 * concurso60_cos"
+  },
+  {
+   "id": 131,
+   "grau": 4,
+   "indices": [
+    75,
+    83,
+    86,
+    159
+   ],
+   "formula": "volatilidade5_m6 * volatilidade5_m14 * media5_m18 * volatilidade50_m18"
+  },
+  {
+   "id": 132,
+   "grau": 4,
+   "indices": [
+    62,
+    153,
+    163,
+    186
+   ],
+   "formula": "media3_m18 * volatilidade50_m10 * volatilidade100_m0 * dia_semana_sen"
+  },
+  {
+   "id": 133,
+   "grau": 4,
+   "indices": [
+    17,
+    77,
+    106,
+    176
+   ],
+   "formula": "anterior_gap_desvio * volatilidade5_m7 * media13_m14 * media100_m10"
+  },
+  {
+   "id": 134,
+   "grau": 4,
+   "indices": [
+    16,
+    37,
+    154,
+    182
+   ],
+   "formula": "anterior_gap_media * aceleracao_massa_15 * media50_m14 * media100_m18"
+  },
+  {
+   "id": 135,
+   "grau": 4,
+   "indices": [
+    24,
+    33,
+    124,
+    184
+   ],
+   "formula": "velocidade_massa_9 * aceleracao_massa_13 * media25_m7 * media100_m19"
+  },
+  {
+   "id": 136,
+   "grau": 4,
+   "indices": [
+    97,
+    119,
+    127,
+    143
+   ],
+   "formula": "volatilidade13_m5 * volatilidade25_m4 * volatilidade25_m9 * volatilidade50_m4"
+  },
+  {
+   "id": 137,
+   "grau": 4,
+   "indices": [
+    2,
+    47,
+    109,
+    195
+   ],
+   "formula": "anterior_desvio * volatilidade3_m4 * volatilidade13_m15 * ano_ciclo19_cos"
+  },
+  {
+   "id": 138,
+   "grau": 4,
+   "indices": [
+    17,
+    23,
+    70,
+    172
+   ],
+   "formula": "anterior_gap_desvio * aceleracao_massa_3 * media5_m4 * media100_m7"
+  },
+  {
+   "id": 139,
+   "grau": 4,
+   "indices": [
+    24,
+    144,
+    149,
+    185
+   ],
+   "formula": "velocidade_massa_9 * media50_m5 * volatilidade50_m7 * volatilidade100_m19"
+  },
+  {
+   "id": 140,
+   "grau": 4,
+   "indices": [
+    16,
+    17,
+    88,
+    90
+   ],
+   "formula": "anterior_gap_media * anterior_gap_desvio * media5_m19 * media13_m0"
+  },
+  {
+   "id": 141,
+   "grau": 4,
+   "indices": [
+    43,
+    114,
+    115,
+    166
+   ],
+   "formula": "volatilidade3_m0 * media25_m0 * volatilidade25_m0 * media100_m4"
+  },
+  {
+   "id": 142,
+   "grau": 4,
+   "indices": [
+    13,
+    70,
+    121,
+    141
+   ],
+   "formula": "anterior_helix_z * media5_m4 * volatilidade25_m5 * volatilidade50_m3"
+  },
+  {
+   "id": 143,
+   "grau": 4,
+   "indices": [
+    7,
+    22,
+    96,
+    139
+   ],
+   "formula": "anterior_repetidas * velocidade_massa_3 * media13_m5 * volatilidade50_m0"
+  },
+  {
+   "id": 144,
+   "grau": 4,
+   "indices": [
+    9,
+    22,
+    91,
+    173
+   ],
+   "formula": "anterior_centro_x_grade * velocidade_massa_3 * volatilidade13_m0 * volatilidade100_m7"
+  },
+  {
+   "id": 145,
+   "grau": 4,
+   "indices": [
+    64,
+    86,
+    182,
+    195
+   ],
+   "formula": "media3_m19 * media5_m18 * media100_m18 * ano_ciclo19_cos"
+  },
+  {
+   "id": 146,
+   "grau": 4,
+   "indices": [
+    19,
+    58,
+    136,
+    173
+   ],
+   "formula": "anterior_massa_alta * media3_m14 * media25_m19 * volatilidade100_m7"
+  },
+  {
+   "id": 147,
+   "grau": 4,
+   "indices": [
+    1,
+    7,
+    125,
+    136
+   ],
+   "formula": "anterior_media * anterior_repetidas * volatilidade25_m7 * media25_m19"
+  },
+  {
+   "id": 148,
+   "grau": 4,
+   "indices": [
+    72,
+    76,
+    163,
+    175
+   ],
+   "formula": "media5_m5 * media5_m7 * volatilidade100_m0 * volatilidade100_m9"
+  },
+  {
+   "id": 149,
+   "grau": 4,
+   "indices": [
+    3,
+    19,
+    33,
+    132
+   ],
+   "formula": "anterior_amplitude * anterior_massa_alta * aceleracao_massa_13 * media25_m15"
+  },
+  {
+   "id": 150,
+   "grau": 4,
+   "indices": [
+    6,
+    59,
+    144,
+    176
+   ],
+   "formula": "anterior_primos * volatilidade3_m14 * media50_m5 * media100_m10"
+  },
+  {
+   "id": 151,
+   "grau": 4,
+   "indices": [
+    8,
+    30,
+    110,
+    170
+   ],
+   "formula": "anterior_consecutiva * velocidade_massa_12 * media13_m18 * media100_m6"
+  },
+  {
+   "id": 152,
+   "grau": 4,
+   "indices": [
+    12,
+    29,
+    75,
+    144
+   ],
+   "formula": "anterior_helix_y * aceleracao_massa_11 * volatilidade5_m6 * media50_m5"
+  },
+  {
+   "id": 153,
+   "grau": 4,
+   "indices": [
+    6,
+    72,
+    183,
+    195
+   ],
+   "formula": "anterior_primos * media5_m5 * volatilidade100_m18 * ano_ciclo19_cos"
+  },
+  {
+   "id": 154,
+   "grau": 4,
+   "indices": [
+    41,
+    123,
+    187,
+    195
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade25_m6 * dia_semana_cos * ano_ciclo19_cos"
+  },
+  {
+   "id": 155,
+   "grau": 4,
+   "indices": [
+    54,
+    92,
+    109,
+    169
+   ],
+   "formula": "media3_m9 * media13_m3 * volatilidade13_m15 * volatilidade100_m5"
+  },
+  {
+   "id": 156,
+   "grau": 4,
+   "indices": [
+    7,
+    25,
+    70,
+    178
+   ],
+   "formula": "anterior_repetidas * aceleracao_massa_9 * media5_m4 * media100_m14"
+  },
+  {
+   "id": 157,
+   "grau": 4,
+   "indices": [
+    48,
+    160,
+    165,
+    180
+   ],
+   "formula": "media3_m5 * media50_m19 * volatilidade100_m3 * media100_m15"
+  },
+  {
+   "id": 158,
+   "grau": 4,
+   "indices": [
+    32,
+    115,
+    135,
+    146
+   ],
+   "formula": "velocidade_massa_13 * volatilidade25_m0 * volatilidade25_m18 * media50_m6"
+  },
+  {
+   "id": 159,
+   "grau": 4,
+   "indices": [
+    18,
+    22,
+    98,
+    123
+   ],
+   "formula": "anterior_massa_baixa * velocidade_massa_3 * media13_m6 * volatilidade25_m6"
+  },
+  {
+   "id": 160,
+   "grau": 4,
+   "indices": [
+    25,
+    33,
+    128,
+    196
+   ],
+   "formula": "aceleracao_massa_9 * aceleracao_massa_13 * media25_m10 * concurso60_sen"
+  },
+  {
+   "id": 161,
+   "grau": 4,
+   "indices": [
+    12,
+    16,
+    36,
+    96
+   ],
+   "formula": "anterior_helix_y * anterior_gap_media * velocidade_massa_15 * media13_m5"
+  },
+  {
+   "id": 162,
+   "grau": 4,
+   "indices": [
+    70,
+    157,
+    173,
+    185
+   ],
+   "formula": "media5_m4 * volatilidade50_m15 * volatilidade100_m7 * volatilidade100_m19"
+  },
+  {
+   "id": 163,
+   "grau": 4,
+   "indices": [
+    28,
+    38,
+    63,
+    85
+   ],
+   "formula": "velocidade_massa_11 * velocidade_massa_18 * volatilidade3_m18 * volatilidade5_m15"
+  },
+  {
+   "id": 164,
+   "grau": 4,
+   "indices": [
+    44,
+    67,
+    105,
+    108
+   ],
+   "formula": "media3_m3 * volatilidade5_m0 * volatilidade13_m10 * media13_m15"
+  },
+  {
+   "id": 165,
+   "grau": 4,
+   "indices": [
+    96,
+    105,
+    167,
+    171
+   ],
+   "formula": "media13_m5 * volatilidade13_m10 * volatilidade100_m4 * volatilidade100_m6"
+  },
+  {
+   "id": 166,
+   "grau": 4,
+   "indices": [
+    9,
+    79,
+    122,
+    180
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade5_m9 * media25_m6 * media100_m15"
+  },
+  {
+   "id": 167,
+   "grau": 4,
+   "indices": [
+    113,
+    122,
+    186,
+    189
+   ],
+   "formula": "volatilidade13_m19 * media25_m6 * dia_semana_sen * dia_mes_cos"
+  },
+  {
+   "id": 168,
+   "grau": 4,
+   "indices": [
+    0,
+    42,
+    83,
+    183
+   ],
+   "formula": "anterior_soma * media3_m0 * volatilidade5_m14 * volatilidade100_m18"
+  },
+  {
+   "id": 169,
+   "grau": 4,
+   "indices": [
+    15,
+    30,
+    121,
+    195
+   ],
+   "formula": "anterior_entropia * velocidade_massa_12 * volatilidade25_m5 * ano_ciclo19_cos"
+  },
+  {
+   "id": 170,
+   "grau": 4,
+   "indices": [
+    1,
+    6,
+    61,
+    193
+   ],
+   "formula": "anterior_media * anterior_primos * volatilidade3_m15 * dia_ano_cos"
+  },
+  {
+   "id": 171,
+   "grau": 4,
+   "indices": [
+    96,
+    137,
+    150,
+    189
+   ],
+   "formula": "media13_m5 * volatilidade25_m19 * media50_m9 * dia_mes_cos"
+  },
+  {
+   "id": 172,
+   "grau": 4,
+   "indices": [
+    3,
+    60,
+    106,
+    108
+   ],
+   "formula": "anterior_amplitude * media3_m15 * media13_m14 * media13_m15"
+  },
+  {
+   "id": 173,
+   "grau": 4,
+   "indices": [
+    4,
+    158,
+    175,
+    197
+   ],
+   "formula": "anterior_baixas * media50_m18 * volatilidade100_m9 * concurso60_cos"
+  },
+  {
+   "id": 174,
+   "grau": 4,
+   "indices": [
+    6,
+    74,
+    141,
+    163
+   ],
+   "formula": "anterior_primos * media5_m6 * volatilidade50_m3 * volatilidade100_m0"
+  },
+  {
+   "id": 175,
+   "grau": 4,
+   "indices": [
+    19,
+    147,
+    188,
+    189
+   ],
+   "formula": "anterior_massa_alta * volatilidade50_m6 * dia_mes_sen * dia_mes_cos"
+  },
+  {
+   "id": 176,
+   "grau": 4,
+   "indices": [
+    30,
+    46,
+    116,
+    137
+   ],
+   "formula": "velocidade_massa_12 * media3_m4 * media25_m3 * volatilidade25_m19"
+  },
+  {
+   "id": 177,
+   "grau": 4,
+   "indices": [
+    22,
+    86,
+    155,
+    164
+   ],
+   "formula": "velocidade_massa_3 * media5_m18 * volatilidade50_m14 * media100_m3"
+  },
+  {
+   "id": 178,
+   "grau": 4,
+   "indices": [
+    5,
+    145,
+    176,
+    190
+   ],
+   "formula": "anterior_impares * volatilidade50_m5 * media100_m10 * mes_sen"
+  },
+  {
+   "id": 179,
+   "grau": 4,
+   "indices": [
+    20,
+    72,
+    182,
+    196
+   ],
+   "formula": "velocidade_massa_0 * media5_m5 * media100_m18 * concurso60_sen"
+  },
+  {
+   "id": 180,
+   "grau": 4,
+   "indices": [
+    7,
+    17,
+    25,
+    90
+   ],
+   "formula": "anterior_repetidas * anterior_gap_desvio * aceleracao_massa_9 * media13_m0"
+  },
+  {
+   "id": 181,
+   "grau": 4,
+   "indices": [
+    9,
+    141,
+    184,
+    188
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade50_m3 * media100_m19 * dia_mes_sen"
+  },
+  {
+   "id": 182,
+   "grau": 4,
+   "indices": [
+    68,
+    116,
+    161,
+    197
+   ],
+   "formula": "media5_m3 * media25_m3 * volatilidade50_m19 * concurso60_cos"
+  },
+  {
+   "id": 183,
+   "grau": 4,
+   "indices": [
+    41,
+    45,
+    117,
+    153
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade3_m3 * volatilidade25_m3 * volatilidade50_m10"
+  },
+  {
+   "id": 184,
+   "grau": 4,
+   "indices": [
+    24,
+    137,
+    163,
+    175
+   ],
+   "formula": "velocidade_massa_9 * volatilidade25_m19 * volatilidade100_m0 * volatilidade100_m9"
+  },
+  {
+   "id": 185,
+   "grau": 4,
+   "indices": [
+    15,
+    30,
+    131,
+    163
+   ],
+   "formula": "anterior_entropia * velocidade_massa_12 * volatilidade25_m14 * volatilidade100_m0"
+  },
+  {
+   "id": 186,
+   "grau": 4,
+   "indices": [
+    116,
+    124,
+    154,
+    165
+   ],
+   "formula": "media25_m3 * media25_m7 * media50_m14 * volatilidade100_m3"
+  },
+  {
+   "id": 187,
+   "grau": 4,
+   "indices": [
+    50,
+    88,
+    89,
+    104
+   ],
+   "formula": "media3_m6 * media5_m19 * volatilidade5_m19 * media13_m10"
+  },
+  {
+   "id": 188,
+   "grau": 4,
+   "indices": [
+    14,
+    70,
+    139,
+    192
+   ],
+   "formula": "anterior_inercia * media5_m4 * volatilidade50_m0 * dia_ano_sen"
+  },
+  {
+   "id": 189,
+   "grau": 4,
+   "indices": [
+    110,
+    113,
+    120,
+    178
+   ],
+   "formula": "media13_m18 * volatilidade13_m19 * media25_m5 * media100_m14"
+  },
+  {
+   "id": 190,
+   "grau": 4,
+   "indices": [
+    2,
+    20,
+    89,
+    106
+   ],
+   "formula": "anterior_desvio * velocidade_massa_0 * volatilidade5_m19 * media13_m14"
+  },
+  {
+   "id": 191,
+   "grau": 4,
+   "indices": [
+    2,
+    89,
+    129,
+    179
+   ],
+   "formula": "anterior_desvio * volatilidade5_m19 * volatilidade25_m10 * volatilidade100_m14"
+  },
+  {
+   "id": 192,
+   "grau": 4,
+   "indices": [
+    41,
+    73,
+    143,
+    146
+   ],
+   "formula": "aceleracao_massa_19 * volatilidade5_m5 * volatilidade50_m4 * media50_m6"
+  },
+  {
+   "id": 193,
+   "grau": 4,
+   "indices": [
+    21,
+    65,
+    117,
+    136
+   ],
+   "formula": "aceleracao_massa_0 * volatilidade3_m19 * volatilidade25_m3 * media25_m19"
+  },
+  {
+   "id": 194,
+   "grau": 4,
+   "indices": [
+    131,
+    139,
+    155,
+    196
+   ],
+   "formula": "volatilidade25_m14 * volatilidade50_m0 * volatilidade50_m14 * concurso60_sen"
+  },
+  {
+   "id": 195,
+   "grau": 4,
+   "indices": [
+    27,
+    90,
+    125,
+    178
+   ],
+   "formula": "aceleracao_massa_10 * media13_m0 * volatilidade25_m7 * media100_m14"
+  },
+  {
+   "id": 196,
+   "grau": 4,
+   "indices": [
+    2,
+    54,
+    72,
+    107
+   ],
+   "formula": "anterior_desvio * media3_m9 * media5_m5 * volatilidade13_m14"
+  },
+  {
+   "id": 197,
+   "grau": 4,
+   "indices": [
+    95,
+    121,
+    126,
+    154
+   ],
+   "formula": "volatilidade13_m4 * volatilidade25_m5 * media25_m9 * media50_m14"
+  },
+  {
+   "id": 198,
+   "grau": 4,
+   "indices": [
+    0,
+    42,
+    107,
+    191
+   ],
+   "formula": "anterior_soma * media3_m0 * volatilidade13_m14 * mes_cos"
+  },
+  {
+   "id": 199,
+   "grau": 4,
+   "indices": [
+    53,
+    61,
+    142,
+    192
+   ],
+   "formula": "volatilidade3_m7 * volatilidade3_m15 * media50_m4 * dia_ano_sen"
+  },
+  {
+   "id": 200,
+   "grau": 4,
+   "indices": [
+    84,
+    140,
+    185,
+    186
+   ],
+   "formula": "media5_m15 * media50_m3 * volatilidade100_m19 * dia_semana_sen"
+  },
+  {
+   "id": 201,
+   "grau": 4,
+   "indices": [
+    7,
+    67,
+    119,
+    187
+   ],
+   "formula": "anterior_repetidas * volatilidade5_m0 * volatilidade25_m4 * dia_semana_cos"
+  },
+  {
+   "id": 202,
+   "grau": 4,
+   "indices": [
+    21,
+    26,
+    98,
+    137
+   ],
+   "formula": "aceleracao_massa_0 * velocidade_massa_10 * media13_m6 * volatilidade25_m19"
+  },
+  {
+   "id": 203,
+   "grau": 4,
+   "indices": [
+    60,
+    162,
+    187,
+    197
+   ],
+   "formula": "media3_m15 * media100_m0 * dia_semana_cos * concurso60_cos"
+  },
+  {
+   "id": 204,
+   "grau": 4,
+   "indices": [
+    26,
+    79,
+    80,
+    184
+   ],
+   "formula": "velocidade_massa_10 * volatilidade5_m9 * media5_m10 * media100_m19"
+  },
+  {
+   "id": 205,
+   "grau": 4,
+   "indices": [
+    15,
+    67,
+    82,
+    188
+   ],
+   "formula": "anterior_entropia * volatilidade5_m0 * media5_m14 * dia_mes_sen"
+  },
+  {
+   "id": 206,
+   "grau": 4,
+   "indices": [
+    10,
+    72,
+    152,
+    192
+   ],
+   "formula": "anterior_centro_y_grade * media5_m5 * media50_m10 * dia_ano_sen"
+  },
+  {
+   "id": 207,
+   "grau": 4,
+   "indices": [
+    70,
+    136,
+    170,
+    189
+   ],
+   "formula": "media5_m4 * media25_m19 * media100_m6 * dia_mes_cos"
+  },
+  {
+   "id": 208,
+   "grau": 4,
+   "indices": [
+    10,
+    30,
+    59,
+    130
+   ],
+   "formula": "anterior_centro_y_grade * velocidade_massa_12 * volatilidade3_m14 * media25_m14"
+  },
+  {
+   "id": 209,
+   "grau": 4,
+   "indices": [
+    2,
+    29,
+    36,
+    139
+   ],
+   "formula": "anterior_desvio * aceleracao_massa_11 * velocidade_massa_15 * volatilidade50_m0"
+  },
+  {
+   "id": 210,
+   "grau": 4,
+   "indices": [
+    29,
+    35,
+    79,
+    101
+   ],
+   "formula": "aceleracao_massa_11 * aceleracao_massa_14 * volatilidade5_m9 * volatilidade13_m7"
+  },
+  {
+   "id": 211,
+   "grau": 4,
+   "indices": [
+    10,
+    45,
+    66,
+    132
+   ],
+   "formula": "anterior_centro_y_grade * volatilidade3_m3 * media5_m0 * media25_m15"
+  },
+  {
+   "id": 212,
+   "grau": 4,
+   "indices": [
+    85,
+    93,
+    123,
+    146
+   ],
+   "formula": "volatilidade5_m15 * volatilidade13_m3 * volatilidade25_m6 * media50_m6"
+  },
+  {
+   "id": 213,
+   "grau": 4,
+   "indices": [
+    0,
+    76,
+    99,
+    169
+   ],
+   "formula": "anterior_soma * media5_m7 * volatilidade13_m6 * volatilidade100_m5"
+  },
+  {
+   "id": 214,
+   "grau": 4,
+   "indices": [
+    16,
+    24,
+    166,
+    187
+   ],
+   "formula": "anterior_gap_media * velocidade_massa_9 * media100_m4 * dia_semana_cos"
+  },
+  {
+   "id": 215,
+   "grau": 4,
+   "indices": [
+    8,
+    33,
+    114,
+    153
+   ],
+   "formula": "anterior_consecutiva * aceleracao_massa_13 * media25_m0 * volatilidade50_m10"
+  },
+  {
+   "id": 216,
+   "grau": 4,
+   "indices": [
+    53,
+    109,
+    173,
+    183
+   ],
+   "formula": "volatilidade3_m7 * volatilidade13_m15 * volatilidade100_m7 * volatilidade100_m18"
+  },
+  {
+   "id": 217,
+   "grau": 4,
+   "indices": [
+    48,
+    57,
+    68,
+    174
+   ],
+   "formula": "media3_m5 * volatilidade3_m10 * media5_m3 * media100_m9"
+  },
+  {
+   "id": 218,
+   "grau": 4,
+   "indices": [
+    27,
+    44,
+    65,
+    89
+   ],
+   "formula": "aceleracao_massa_10 * media3_m3 * volatilidade3_m19 * volatilidade5_m19"
+  },
+  {
+   "id": 219,
+   "grau": 4,
+   "indices": [
+    54,
+    116,
+    142,
+    148
+   ],
+   "formula": "media3_m9 * media25_m3 * media50_m4 * media50_m7"
+  },
+  {
+   "id": 220,
+   "grau": 4,
+   "indices": [
+    14,
+    121,
+    141,
+    156
+   ],
+   "formula": "anterior_inercia * volatilidade25_m5 * volatilidade50_m3 * media50_m15"
+  },
+  {
+   "id": 221,
+   "grau": 4,
+   "indices": [
+    0,
+    177,
+    183,
+    194
+   ],
+   "formula": "anterior_soma * volatilidade100_m10 * volatilidade100_m18 * ano_ciclo19_sen"
+  },
+  {
+   "id": 222,
+   "grau": 4,
+   "indices": [
+    87,
+    136,
+    170,
+    179
+   ],
+   "formula": "volatilidade5_m18 * media25_m19 * media100_m6 * volatilidade100_m14"
+  },
+  {
+   "id": 223,
+   "grau": 4,
+   "indices": [
+    88,
+    134,
+    145,
+    150
+   ],
+   "formula": "media5_m19 * media25_m18 * volatilidade50_m5 * media50_m9"
+  },
+  {
+   "id": 224,
+   "grau": 4,
+   "indices": [
+    39,
+    81,
+    104,
+    146
+   ],
+   "formula": "aceleracao_massa_18 * volatilidade5_m10 * media13_m10 * media50_m6"
+  },
+  {
+   "id": 225,
+   "grau": 4,
+   "indices": [
+    27,
+    41,
+    56,
+    81
+   ],
+   "formula": "aceleracao_massa_10 * aceleracao_massa_19 * media3_m10 * volatilidade5_m10"
+  },
+  {
+   "id": 226,
+   "grau": 4,
+   "indices": [
+    43,
+    83,
+    105,
+    128
+   ],
+   "formula": "volatilidade3_m0 * volatilidade5_m14 * volatilidade13_m10 * media25_m10"
+  },
+  {
+   "id": 227,
+   "grau": 4,
+   "indices": [
+    150,
+    155,
+    162,
+    186
+   ],
+   "formula": "media50_m9 * volatilidade50_m14 * media100_m0 * dia_semana_sen"
+  },
+  {
+   "id": 228,
+   "grau": 4,
+   "indices": [
+    14,
+    51,
+    83,
+    160
+   ],
+   "formula": "anterior_inercia * volatilidade3_m6 * volatilidade5_m14 * media50_m19"
+  },
+  {
+   "id": 229,
+   "grau": 4,
+   "indices": [
+    17,
+    66,
+    76,
+    110
+   ],
+   "formula": "anterior_gap_desvio * media5_m0 * media5_m7 * media13_m18"
+  },
+  {
+   "id": 230,
+   "grau": 4,
+   "indices": [
+    16,
+    17,
+    34,
+    93
+   ],
+   "formula": "anterior_gap_media * anterior_gap_desvio * velocidade_massa_14 * volatilidade13_m3"
+  },
+  {
+   "id": 231,
+   "grau": 4,
+   "indices": [
+    105,
+    123,
+    142,
+    155
+   ],
+   "formula": "volatilidade13_m10 * volatilidade25_m6 * media50_m4 * volatilidade50_m14"
+  },
+  {
+   "id": 232,
+   "grau": 4,
+   "indices": [
+    37,
+    48,
+    109,
+    126
+   ],
+   "formula": "aceleracao_massa_15 * media3_m5 * volatilidade13_m15 * media25_m9"
+  },
+  {
+   "id": 233,
+   "grau": 4,
+   "indices": [
+    87,
+    145,
+    172,
+    189
+   ],
+   "formula": "volatilidade5_m18 * volatilidade50_m5 * media100_m7 * dia_mes_cos"
+  },
+  {
+   "id": 234,
+   "grau": 4,
+   "indices": [
+    13,
+    45,
+    96,
+    144
+   ],
+   "formula": "anterior_helix_z * volatilidade3_m3 * media13_m5 * media50_m5"
+  },
+  {
+   "id": 235,
+   "grau": 4,
+   "indices": [
+    111,
+    131,
+    140,
+    180
+   ],
+   "formula": "volatilidade13_m18 * volatilidade25_m14 * media50_m3 * media100_m15"
+  },
+  {
+   "id": 236,
+   "grau": 4,
+   "indices": [
+    148,
+    179,
+    191,
+    193
+   ],
+   "formula": "media50_m7 * volatilidade100_m14 * mes_cos * dia_ano_cos"
+  },
+  {
+   "id": 237,
+   "grau": 4,
+   "indices": [
+    15,
+    59,
+    93,
+    117
+   ],
+   "formula": "anterior_entropia * volatilidade3_m14 * volatilidade13_m3 * volatilidade25_m3"
+  },
+  {
+   "id": 238,
+   "grau": 4,
+   "indices": [
+    9,
+    67,
+    88,
+    185
+   ],
+   "formula": "anterior_centro_x_grade * volatilidade5_m0 * media5_m19 * volatilidade100_m19"
+  },
+  {
+   "id": 239,
+   "grau": 4,
+   "indices": [
+    20,
+    118,
+    150,
+    180
+   ],
+   "formula": "velocidade_massa_0 * media25_m4 * media50_m9 * media100_m15"
+  },
+  {
+   "id": 240,
+   "grau": 4,
+   "indices": [
+    37,
+    55,
+    88,
+    120
+   ],
+   "formula": "aceleracao_massa_15 * volatilidade3_m9 * media5_m19 * media25_m5"
+  },
+  {
+   "id": 241,
+   "grau": 4,
+   "indices": [
+    0,
+    22,
+    76,
+    78
+   ],
+   "formula": "anterior_soma * velocidade_massa_3 * media5_m7 * media5_m9"
+  },
+  {
+   "id": 242,
+   "grau": 4,
+   "indices": [
+    11,
+    50,
+    124,
+    178
+   ],
+   "formula": "anterior_helix_x * media3_m6 * media25_m7 * media100_m14"
+  },
+  {
+   "id": 243,
+   "grau": 4,
+   "indices": [
+    63,
+    104,
+    133,
+    193
+   ],
+   "formula": "volatilidade3_m18 * media13_m10 * volatilidade25_m15 * dia_ano_cos"
+  },
+  {
+   "id": 244,
+   "grau": 4,
+   "indices": [
+    28,
+    80,
+    125,
+    179
+   ],
+   "formula": "velocidade_massa_11 * media5_m10 * volatilidade25_m7 * volatilidade100_m14"
+  },
+  {
+   "id": 245,
+   "grau": 4,
+   "indices": [
+    65,
+    70,
+    128,
+    197
+   ],
+   "formula": "volatilidade3_m19 * media5_m4 * media25_m10 * concurso60_cos"
+  },
+  {
+   "id": 246,
+   "grau": 4,
+   "indices": [
+    17,
+    59,
+    107,
+    111
+   ],
+   "formula": "anterior_gap_desvio * volatilidade3_m14 * volatilidade13_m14 * volatilidade13_m18"
+  },
+  {
+   "id": 247,
+   "grau": 4,
+   "indices": [
+    76,
+    112,
+    123,
+    162
+   ],
+   "formula": "media5_m7 * media13_m19 * volatilidade25_m6 * media100_m0"
+  },
+  {
+   "id": 248,
+   "grau": 4,
+   "indices": [
+    88,
+    106,
+    127,
+    186
+   ],
+   "formula": "media5_m19 * media13_m14 * volatilidade25_m9 * dia_semana_sen"
+  },
+  {
+   "id": 249,
+   "grau": 4,
+   "indices": [
+    102,
+    115,
+    134,
+    174
+   ],
+   "formula": "media13_m9 * volatilidade25_m0 * media25_m18 * media100_m9"
+  },
+  {
+   "id": 250,
+   "grau": 4,
+   "indices": [
+    7,
+    146,
+    193,
+    196
+   ],
+   "formula": "anterior_repetidas * media50_m6 * dia_ano_cos * concurso60_sen"
+  },
+  {
+   "id": 251,
+   "grau": 4,
+   "indices": [
+    14,
+    34,
+    136,
+    137
+   ],
+   "formula": "anterior_inercia * velocidade_massa_14 * media25_m19 * volatilidade25_m19"
+  },
+  {
+   "id": 252,
+   "grau": 4,
+   "indices": [
+    75,
+    109,
+    158,
+    187
+   ],
+   "formula": "volatilidade5_m6 * volatilidade13_m15 * media50_m18 * dia_semana_cos"
+  },
+  {
+   "id": 253,
+   "grau": 4,
+   "indices": [
+    32,
+    37,
+    163,
+    180
+   ],
+   "formula": "velocidade_massa_13 * aceleracao_massa_15 * volatilidade100_m0 * media100_m15"
+  },
+  {
+   "id": 254,
+   "grau": 4,
+   "indices": [
+    46,
+    60,
+    114,
+    140
+   ],
+   "formula": "media3_m4 * media3_m15 * media25_m0 * media50_m3"
+  },
+  {
+   "id": 255,
+   "grau": 4,
+   "indices": [
+    6,
+    98,
+    110,
+    126
+   ],
+   "formula": "anterior_primos * media13_m6 * media13_m18 * media25_m9"
+  }
+ ]
+}

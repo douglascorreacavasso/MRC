@@ -1,0 +1,20 @@
+{
+  "id": "objetivo_projeto_mega_v1",
+  "projeto": "Mega",
+  "objetivo_primario": "conter as seis dezenas futuras",
+  "hierarquia": [
+    {"nivel": 1, "nome": "jogo_6", "tamanho_maximo": 6, "alvo": 6},
+    {"nivel": 2, "nome": "grupo_20", "tamanho_maximo": 20, "alvo": 6},
+    {"nivel": 3, "nome": "grupo_36", "tamanho_maximo": 36, "alvo": 6}
+  ],
+  "desempate": ["menor grupo", "mais acertos", "regra congelada antes do resultado", "estabilidade temporal"],
+  "saidas_obrigatorias": ["jogo_6", "nucleo_consenso", "grupo_20_principal", "cobertura_divergente_ate_36"],
+  "proibicoes": ["alterar previsão depois do resultado", "contar grupo 60 como fechamento", "promover explicação retrospectiva como previsão"],
+  "protocolo_prospectivo": {
+    "snapshot_obrigatorio": "guardar pesos, índices, base e grupos antes de cada resultado",
+    "avaliacao": "walk-forward: cada concurso só pode usar versões existentes antes dele",
+    "promocao": "três concursos futuros de regimes diferentes",
+    "auditoria": "comparar com grupo aleatório do mesmo tamanho e registrar contribuição exclusiva de cada motor"
+  },
+  "aplicacao": "Este objetivo pertence ao projeto Mega, não ao núcleo universal do MRC."
+}

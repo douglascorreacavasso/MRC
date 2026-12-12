@@ -1,0 +1,14 @@
+{
+  "versao": "1.0",
+  "regra_permanente": "Nenhuma melhora observada pode ser descartada automaticamente por um rótulo de acaso ou por não atingir um limiar estatístico.",
+  "controle_estatistico": "Mede magnitude, estabilidade e risco; não manda apagar nem encerrar uma hipótese.",
+  "fluxo_obrigatorio": [
+    "preservar a receita principal e sua previsão congelada",
+    "registrar cada número faltante como resíduo-fantasma",
+    "procurar interações diretas, opostas, pares e cascatas",
+    "testar a camada fantasma sem substituir uma receita principal que performou melhor",
+    "promover a interação somente se melhorar validação ou futuro prospectivo"
+  ],
+  "estados": ["nova", "promissora", "fantasma_pendente", "confirmada", "contradita_sem_apagar"],
+  "proibido": "apagar, esquecer ou finalizar automaticamente uma pista somente por p-valor, simulação ou comparação com acaso"
+}

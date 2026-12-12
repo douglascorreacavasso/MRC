@@ -1,0 +1,545 @@
+{
+ "mega_natal": {
+  "data": "1996-03-11 20:00 (Brasília; horário assumido)",
+  "lon": [
+   351.66,
+   251.78,
+   337.4,
+   36.5,
+   350.08,
+   283.46,
+   356.75,
+   303.25,
+   297.12,
+   243.1
+  ],
+  "asc": 200.85
+ },
+ "sinastria_estatica": {
+  "Áries": -3.3,
+  "Touro": -5.12,
+  "Gêmeos": -7.71,
+  "Câncer": 0.7,
+  "Leão": -1.48,
+  "Virgem": -2.33,
+  "Libra": -0.72,
+  "Escorpião": -1.67,
+  "Sagitário": -2.75,
+  "Capricórnio": -8.49,
+  "Aquário": -4.12,
+  "Peixes": -4.28
+ },
+ "hipoteses": 2636,
+ "formulas": 2625,
+ "conjuntos": 11,
+ "concursos": 3094,
+ "maximo": {
+  "z": 3.69,
+  "nulo_media": 3.75,
+  "nulo_p95": 4.29,
+  "chance": 0.455
+ },
+ "andada_positiva": {
+  "z": 1.06,
+  "janelas": 129,
+  "nulo_media": -0.06,
+  "nulo_dp": 1.01,
+  "chance": 0.188,
+  "acertos": 140,
+  "esperado": 128.6
+ },
+ "andada_com_sentido_z": 0.74,
+ "ultimos_10": {
+  "regra": "D_sol×num_mes",
+  "z_no_passado": 3.76,
+  "concursos": [
+   3085,
+   3086,
+   3087,
+   3088,
+   3089,
+   3090,
+   3091,
+   3092,
+   3093,
+   3094
+  ],
+  "acertos": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "esperado": 1.0,
+  "z": -1.05
+ },
+ "top": [
+  {
+   "nome": "D_sol×num_mes",
+   "z_total": 3.69,
+   "z_treino": 3.15,
+   "z_teste": 1.99,
+   "media": 0.1199,
+   "esperado": 0.1
+  },
+  {
+   "nome": "|A_idx−dia_sol|",
+   "z_total": 3.59,
+   "z_treino": 2.57,
+   "z_teste": 2.52,
+   "media": 0.1176,
+   "esperado": 0.0984
+  },
+  {
+   "nome": "mega_sol×mega_asc",
+   "z_total": -3.56,
+   "z_treino": -2.59,
+   "z_teste": -2.45,
+   "media": 0.0808,
+   "esperado": 0.1
+  },
+  {
+   "nome": "A_cjup+mega_asc",
+   "z_total": -3.56,
+   "z_treino": -3.37,
+   "z_teste": -1.53,
+   "media": 0.0808,
+   "esperado": 0.1
+  },
+  {
+   "nome": "|D_sol−dia_mc|",
+   "z_total": 3.37,
+   "z_treino": 2.42,
+   "z_teste": 2.36,
+   "media": 0.1167,
+   "esperado": 0.0986
+  },
+  {
+   "nome": "|A_idx−C_jup|",
+   "z_total": 3.33,
+   "z_treino": 1.66,
+   "z_teste": 3.2,
+   "media": 0.118,
+   "esperado": 0.1
+  },
+  {
+   "nome": "A_jup+mega_asc",
+   "z_total": -3.32,
+   "z_treino": -3.06,
+   "z_teste": -1.53,
+   "media": 0.0821,
+   "esperado": 0.1
+  },
+  {
+   "nome": "C_sol×C_cven",
+   "z_total": 3.27,
+   "z_treino": 1.89,
+   "z_teste": 2.83,
+   "media": 0.1176,
+   "esperado": 0.1
+  },
+  {
+   "nome": "C_cjup+mega_asc",
+   "z_total": -3.2,
+   "z_treino": -2.59,
+   "z_teste": -1.9,
+   "media": 0.0827,
+   "esperado": 0.1
+  },
+  {
+   "nome": "|D_idx−dia_lua|",
+   "z_total": 3.11,
+   "z_treino": 2.74,
+   "z_teste": 1.58,
+   "media": 0.1154,
+   "esperado": 0.0987
+  },
+  {
+   "nome": "D_ven×dia_sat",
+   "z_total": 3.09,
+   "z_treino": 2.37,
+   "z_teste": 1.99,
+   "media": 0.1167,
+   "esperado": 0.1
+  },
+  {
+   "nome": "D_sol+D_lua",
+   "z_total": 3.09,
+   "z_treino": 2.29,
+   "z_teste": 2.08,
+   "media": 0.1167,
+   "esperado": 0.1
+  }
+ ],
+ "conjuntos_diretos": [
+  {
+   "nome": "conj_A",
+   "z_total": -0.53,
+   "z_teste": -2.69,
+   "media": 0.486,
+   "esperado": 0.492
+  },
+  {
+   "nome": "conj_B",
+   "z_total": 0.32,
+   "z_teste": 0.13,
+   "media": 0.508,
+   "esperado": 0.505
+  },
+  {
+   "nome": "conj_C",
+   "z_total": 0.8,
+   "z_teste": 0.52,
+   "media": 0.538,
+   "esperado": 0.529
+  },
+  {
+   "nome": "conj_D",
+   "z_total": -1.33,
+   "z_teste": 0.13,
+   "media": 0.497,
+   "esperado": 0.512
+  },
+  {
+   "nome": "conj_A∪B",
+   "z_total": -0.02,
+   "z_teste": -1.09,
+   "media": 0.865,
+   "esperado": 0.865
+  },
+  {
+   "nome": "conj_A∪C",
+   "z_total": 0.48,
+   "z_teste": -1.29,
+   "media": 0.936,
+   "esperado": 0.928
+  },
+  {
+   "nome": "conj_A∪D",
+   "z_total": -0.9,
+   "z_teste": -1.34,
+   "media": 0.904,
+   "esperado": 0.917
+  },
+  {
+   "nome": "conj_B∪C",
+   "z_total": 1.38,
+   "z_teste": 0.64,
+   "media": 0.926,
+   "esperado": 0.905
+  },
+  {
+   "nome": "conj_B∪D",
+   "z_total": -0.52,
+   "z_teste": 0.38,
+   "media": 0.929,
+   "esperado": 0.937
+  },
+  {
+   "nome": "conj_C∪D",
+   "z_total": -0.08,
+   "z_teste": 0.6,
+   "media": 0.892,
+   "esperado": 0.893
+  },
+  {
+   "nome": "conj_A∪B∪C∪D",
+   "z_total": 0.47,
+   "z_teste": -0.01,
+   "media": 1.518,
+   "esperado": 1.51
+  }
+ ],
+ "por_papel": [
+  {
+   "papel": "A",
+   "nome": "|A_idx−dia_sol|",
+   "z_total": 3.59,
+   "z_teste": 2.52,
+   "receitas": 810
+  },
+  {
+   "papel": "B",
+   "nome": "|B_sol−C_sol|",
+   "z_total": 2.94,
+   "z_teste": 1.74,
+   "receitas": 810
+  },
+  {
+   "papel": "C",
+   "nome": "|A_idx−C_jup|",
+   "z_total": 3.33,
+   "z_teste": 3.2,
+   "receitas": 810
+  },
+  {
+   "papel": "D",
+   "nome": "D_sol×num_mes",
+   "z_total": 3.69,
+   "z_teste": 1.99,
+   "receitas": 810
+  },
+  {
+   "papel": "sem signos (só céu do dia e numerologia)",
+   "nome": "mega_sol×mega_asc",
+   "z_total": -3.56,
+   "z_teste": -2.45,
+   "receitas": 287
+  }
+ ],
+ "periodos": {
+  "maior_forca": 13.91,
+  "receita": "D_sol×mega_sol",
+  "periodo": 2,
+  "nulo_media": 14.177,
+  "nulo_p95": 18.852,
+  "chance": 0.465,
+  "periodos_testados": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   25,
+   100,
+   125
+  ]
+ },
+ "exemplos": {
+  "2926": {
+   "A": {
+    "signo": "Câncer",
+    "dezenas_diretas": [
+     18,
+     1,
+     48,
+     13,
+     48,
+     10
+    ]
+   },
+   "B": {
+    "signo": "Aquário",
+    "dezenas_diretas": [
+     53,
+     23,
+     47,
+     60,
+     47,
+     3
+    ]
+   },
+   "C": {
+    "signo": "Gêmeos",
+    "dezenas_diretas": [
+     13,
+     52,
+     48,
+     14,
+     48,
+     10
+    ]
+   },
+   "D": {
+    "signo": "Áries",
+    "dezenas_diretas": [
+     3,
+     34,
+     48,
+     11,
+     48,
+     9
+    ]
+   },
+   "sorteadas": [
+    3,
+    4,
+    14,
+    35,
+    45,
+    49
+   ]
+  },
+  "2927": {
+   "A": {
+    "signo": "Câncer",
+    "dezenas_diretas": [
+     18,
+     1,
+     48,
+     13,
+     48,
+     10
+    ]
+   },
+   "B": {
+    "signo": "Aquário",
+    "dezenas_diretas": [
+     53,
+     23,
+     47,
+     60,
+     47,
+     3
+    ]
+   },
+   "C": {
+    "signo": "Gêmeos",
+    "dezenas_diretas": [
+     13,
+     52,
+     48,
+     14,
+     48,
+     10
+    ]
+   },
+   "D": {
+    "signo": "Sagitário",
+    "dezenas_diretas": [
+     43,
+     34,
+     49,
+     38,
+     48,
+     52
+    ]
+   },
+   "sorteadas": [
+    11,
+    27,
+    34,
+    55,
+    56,
+    58
+   ]
+  },
+  "3094": {
+   "A": {
+    "signo": "Libra",
+    "dezenas_diretas": [
+     33,
+     24,
+     47,
+     26,
+     47,
+     16
+    ]
+   },
+   "B": {
+    "signo": "Capricórnio",
+    "dezenas_diretas": [
+     48,
+     17,
+     46,
+     54,
+     47,
+     60
+    ]
+   },
+   "C": {
+    "signo": "Leão",
+    "dezenas_diretas": [
+     23,
+     11,
+     47,
+     16,
+     47,
+     11
+    ]
+   },
+   "D": {
+    "signo": "Áries",
+    "dezenas_diretas": [
+     3,
+     34,
+     48,
+     11,
+     48,
+     9
+    ]
+   },
+   "sorteadas": [
+    1,
+    9,
+    17,
+    22,
+    28,
+    53
+   ]
+  },
+  "3095": {
+   "A": {
+    "signo": "Câncer",
+    "dezenas_diretas": [
+     18,
+     1,
+     48,
+     13,
+     48,
+     10
+    ]
+   },
+   "B": {
+    "signo": "Capricórnio",
+    "dezenas_diretas": [
+     48,
+     17,
+     46,
+     54,
+     47,
+     60
+    ]
+   },
+   "C": {
+    "signo": "Leão",
+    "dezenas_diretas": [
+     23,
+     11,
+     47,
+     16,
+     47,
+     11
+    ]
+   },
+   "D": {
+    "signo": "Áries",
+    "dezenas_diretas": [
+     3,
+     34,
+     48,
+     11,
+     48,
+     9
+    ]
+   },
+   "sorteadas": null
+  }
+ },
+ "congelado_3095": {
+  "regra": "D_sol×num_mes",
+  "z_no_passado": 3.69,
+  "dezenas": [
+   36
+  ]
+ },
+ "papel_mais_frequente": {
+  "A": "Câncer",
+  "B": "Leão",
+  "C": "Capricórnio",
+  "D": "Aquário"
+ }
+}

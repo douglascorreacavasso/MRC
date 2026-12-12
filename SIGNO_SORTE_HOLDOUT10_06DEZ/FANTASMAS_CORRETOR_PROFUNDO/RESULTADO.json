@@ -1,0 +1,452 @@
+{
+  "metodo": "receita principal + corretor residual fantasma",
+  "selecao": {
+    "lambda": 10000,
+    "alpha": 0.2,
+    "validacao_top6": 0.71,
+    "validacao_top20": 2.025
+  },
+  "holdout": {
+    "principal_total": 9,
+    "corrigido_total": 9,
+    "principal20_total": 24,
+    "corrigido20_total": 24,
+    "linhas": [
+      {
+        "concurso": 3085,
+        "real": [
+          10,
+          27,
+          29,
+          37,
+          39,
+          59
+        ],
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "corrigido": [
+          5,
+          10,
+          29,
+          33,
+          49,
+          53
+        ],
+        "acertos_principal": 2,
+        "acertos_corrigido": 2,
+        "acertos20_corrigido": 3
+      },
+      {
+        "concurso": 3086,
+        "real": [
+          3,
+          20,
+          35,
+          38,
+          43,
+          46
+        ],
+        "principal": [
+          32,
+          33,
+          38,
+          44,
+          49,
+          56
+        ],
+        "corrigido": [
+          32,
+          33,
+          38,
+          44,
+          49,
+          56
+        ],
+        "acertos_principal": 1,
+        "acertos_corrigido": 1,
+        "acertos20_corrigido": 2
+      },
+      {
+        "concurso": 3087,
+        "real": [
+          6,
+          10,
+          23,
+          25,
+          48,
+          50
+        ],
+        "principal": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          56
+        ],
+        "corrigido": [
+          32,
+          33,
+          37,
+          38,
+          44,
+          56
+        ],
+        "acertos_principal": 0,
+        "acertos_corrigido": 0,
+        "acertos20_corrigido": 3
+      },
+      {
+        "concurso": 3088,
+        "real": [
+          10,
+          21,
+          24,
+          28,
+          34,
+          44
+        ],
+        "principal": [
+          5,
+          10,
+          29,
+          33,
+          36,
+          53
+        ],
+        "corrigido": [
+          5,
+          10,
+          29,
+          33,
+          49,
+          53
+        ],
+        "acertos_principal": 1,
+        "acertos_corrigido": 1,
+        "acertos20_corrigido": 1
+      },
+      {
+        "concurso": 3089,
+        "real": [
+          17,
+          18,
+          27,
+          36,
+          58,
+          59
+        ],
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "corrigido": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 1,
+        "acertos_corrigido": 1,
+        "acertos20_corrigido": 2
+      },
+      {
+        "concurso": 3090,
+        "real": [
+          10,
+          14,
+          27,
+          28,
+          47,
+          57
+        ],
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "corrigido": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 1,
+        "acertos_corrigido": 1,
+        "acertos20_corrigido": 3
+      },
+      {
+        "concurso": 3091,
+        "real": [
+          4,
+          19,
+          22,
+          23,
+          28,
+          37
+        ],
+        "principal": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "corrigido": [
+          10,
+          32,
+          34,
+          36,
+          46,
+          49
+        ],
+        "acertos_principal": 0,
+        "acertos_corrigido": 0,
+        "acertos20_corrigido": 3
+      },
+      {
+        "concurso": 3092,
+        "real": [
+          3,
+          29,
+          30,
+          39,
+          44,
+          51
+        ],
+        "principal": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          42
+        ],
+        "corrigido": [
+          6,
+          10,
+          27,
+          30,
+          32,
+          42
+        ],
+        "acertos_principal": 1,
+        "acertos_corrigido": 1,
+        "acertos20_corrigido": 2
+      },
+      {
+        "concurso": 3093,
+        "real": [
+          9,
+          11,
+          20,
+          32,
+          40,
+          49
+        ],
+        "principal": [
+          8,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "corrigido": [
+          5,
+          10,
+          32,
+          34,
+          46,
+          49
+        ],
+        "acertos_principal": 2,
+        "acertos_corrigido": 2,
+        "acertos20_corrigido": 3
+      },
+      {
+        "concurso": 3094,
+        "real": [
+          1,
+          9,
+          17,
+          22,
+          28,
+          53
+        ],
+        "principal": [
+          10,
+          27,
+          32,
+          39,
+          40,
+          51
+        ],
+        "corrigido": [
+          10,
+          27,
+          32,
+          39,
+          40,
+          51
+        ],
+        "acertos_principal": 0,
+        "acertos_corrigido": 0,
+        "acertos20_corrigido": 2
+      }
+    ]
+  },
+  "interacoes_fantasma": [
+    {
+      "interacao": "lua_nod_meio_oposto",
+      "peso": 0.006681750984424047
+    },
+    {
+      "interacao": "sol_asc_diferenca",
+      "peso": -0.004732481003752512
+    },
+    {
+      "interacao": "mc_nod_meio",
+      "peso": -0.004279935380058236
+    },
+    {
+      "interacao": "asc_nod_diferenca",
+      "peso": -0.0040961110872491015
+    },
+    {
+      "interacao": "ven_direto_azul",
+      "peso": -0.004026477353957041
+    },
+    {
+      "interacao": "sol_mc_diferenca_oposto",
+      "peso": 0.004005225836514799
+    },
+    {
+      "interacao": "jup_oposto_azul",
+      "peso": 0.0038212182571027704
+    },
+    {
+      "interacao": "asc_parte_fortuna_soma_oposto",
+      "peso": 0.003800425157171707
+    },
+    {
+      "interacao": "mc_asc_soma_oposto",
+      "peso": -0.003752092113326177
+    },
+    {
+      "interacao": "nod_oposto_azul",
+      "peso": 0.003701251653729149
+    },
+    {
+      "interacao": "mc_ven_diferenca_oposto",
+      "peso": -0.003620680210150105
+    },
+    {
+      "interacao": "sol_nod_soma",
+      "peso": -0.003613164092316761
+    },
+    {
+      "interacao": "jup_direto_azul",
+      "peso": 0.0034932837337134518
+    },
+    {
+      "interacao": "mc_asc_soma",
+      "peso": -0.0032665720892671936
+    },
+    {
+      "interacao": "mc_jup_diferenca_oposto",
+      "peso": 0.0030906346333530784
+    },
+    {
+      "interacao": "sol_mc_diferenca",
+      "peso": 0.0030181587753590274
+    },
+    {
+      "interacao": "mc_asc_diferenca",
+      "peso": 0.0029793902044097527
+    },
+    {
+      "interacao": "mc_ven_soma",
+      "peso": 0.002820509255037198
+    },
+    {
+      "interacao": "mc_nod_diferenca_oposto",
+      "peso": 0.002727673716913752
+    },
+    {
+      "interacao": "asc_ven_diferenca_oposto",
+      "peso": 0.0027116796101201543
+    },
+    {
+      "interacao": "lua_parte_fortuna_diferenca_oposto",
+      "peso": 0.0026939163664452884
+    },
+    {
+      "interacao": "sol_direto_azul",
+      "peso": -0.002629358575785088
+    },
+    {
+      "interacao": "lua_ven_soma",
+      "peso": -0.002580968745736983
+    },
+    {
+      "interacao": "lua_mc_meio",
+      "peso": -0.002566128632225716
+    },
+    {
+      "interacao": "cascata_sol_lua_mc_oposto",
+      "peso": -0.002519663950016055
+    }
+  ],
+  "proximo_3095": {
+    "jogo6": [
+      10,
+      11,
+      19,
+      23,
+      35,
+      47
+    ],
+    "grupo20": [
+      1,
+      5,
+      10,
+      11,
+      19,
+      23,
+      28,
+      30,
+      32,
+      33,
+      34,
+      35,
+      36,
+      40,
+      41,
+      45,
+      46,
+      47,
+      49,
+      56
+    ],
+    "congelado_sem_resultado": true
+  }
+}

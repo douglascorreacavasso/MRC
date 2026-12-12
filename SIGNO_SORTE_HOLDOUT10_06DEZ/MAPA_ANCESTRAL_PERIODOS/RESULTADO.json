@@ -1,0 +1,393 @@
+{
+  "hipotese": "astrogenealogia convertida em atributos IV/VIII/XII, IV-X, Nodo Sul e geracionais",
+  "concursos": 3095,
+  "holdout": 10,
+  "resumo": {
+    "global": {
+      "media_top6": 0.8,
+      "media_top20": 2.3,
+      "media_top36": 3.8,
+      "fechamentos_top6": 0,
+      "fechamentos_top20": 0,
+      "fechamentos_top36": 0
+    },
+    "ancestral_generalizado": {
+      "media_top6": 0.7,
+      "media_top20": 1.5,
+      "media_top36": 3.8,
+      "fechamentos_top6": 0,
+      "fechamentos_top20": 0,
+      "fechamentos_top36": 0
+    },
+    "ancestral_periodos": {
+      "media_top6": 0.6,
+      "media_top20": 2.0,
+      "media_top36": 4.1,
+      "fechamentos_top6": 0,
+      "fechamentos_top20": 0,
+      "fechamentos_top36": 0
+    },
+    "hibrido": {
+      "media_top6": 0.6,
+      "media_top20": 1.6,
+      "media_top36": 4.1,
+      "fechamentos_top6": 0,
+      "fechamentos_top20": 0,
+      "fechamentos_top36": 1
+    }
+  },
+  "detalhes": [
+    {
+      "concurso": 3086,
+      "resultado": [
+        3,
+        20,
+        35,
+        38,
+        43,
+        46
+      ],
+      "n_exatos_anteriores": 6,
+      "n_generalizados": 357,
+      "n_medio": 17,
+      "n_micro": 12,
+      "global": {
+        "6": 1,
+        "20": 3,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 0,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_periodos": {
+        "6": 0,
+        "20": 1,
+        "36": 4
+      },
+      "hibrido": {
+        "6": 0,
+        "20": 1,
+        "36": 3
+      }
+    },
+    {
+      "concurso": 3087,
+      "resultado": [
+        6,
+        10,
+        23,
+        25,
+        48,
+        50
+      ],
+      "n_exatos_anteriores": 2,
+      "n_generalizados": 994,
+      "n_medio": 18,
+      "n_micro": 13,
+      "global": {
+        "6": 1,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 2,
+        "36": 4
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      }
+    },
+    {
+      "concurso": 3088,
+      "resultado": [
+        10,
+        21,
+        24,
+        28,
+        34,
+        44
+      ],
+      "n_exatos_anteriores": 3,
+      "n_generalizados": 1241,
+      "n_medio": 19,
+      "n_micro": 14,
+      "global": {
+        "6": 1,
+        "20": 3,
+        "36": 5
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      }
+    },
+    {
+      "concurso": 3089,
+      "resultado": [
+        17,
+        18,
+        27,
+        36,
+        58,
+        59
+      ],
+      "n_exatos_anteriores": 0,
+      "n_generalizados": 87,
+      "n_medio": 20,
+      "n_micro": 0,
+      "global": {
+        "6": 1,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 3,
+        "36": 4
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 3,
+        "36": 4
+      }
+    },
+    {
+      "concurso": 3090,
+      "resultado": [
+        10,
+        14,
+        27,
+        28,
+        47,
+        57
+      ],
+      "n_exatos_anteriores": 1,
+      "n_generalizados": 9,
+      "n_medio": 21,
+      "n_micro": 1,
+      "global": {
+        "6": 2,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 4,
+        "36": 5
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 3,
+        "36": 4
+      }
+    },
+    {
+      "concurso": 3091,
+      "resultado": [
+        4,
+        19,
+        22,
+        23,
+        28,
+        37
+      ],
+      "n_exatos_anteriores": 2,
+      "n_generalizados": 10,
+      "n_medio": 22,
+      "n_micro": 2,
+      "global": {
+        "6": 1,
+        "20": 3,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 1,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 5,
+        "36": 5
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 4,
+        "36": 5
+      }
+    },
+    {
+      "concurso": 3092,
+      "resultado": [
+        3,
+        29,
+        30,
+        39,
+        44,
+        51
+      ],
+      "n_exatos_anteriores": 3,
+      "n_generalizados": 111,
+      "n_medio": 23,
+      "n_micro": 3,
+      "global": {
+        "6": 0,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 0,
+        "20": 1,
+        "36": 5
+      },
+      "ancestral_periodos": {
+        "6": 0,
+        "20": 2,
+        "36": 3
+      },
+      "hibrido": {
+        "6": 0,
+        "20": 1,
+        "36": 4
+      }
+    },
+    {
+      "concurso": 3093,
+      "resultado": [
+        9,
+        11,
+        20,
+        32,
+        40,
+        49
+      ],
+      "n_exatos_anteriores": 0,
+      "n_generalizados": 371,
+      "n_medio": 12,
+      "n_micro": 4,
+      "global": {
+        "6": 0,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_periodos": {
+        "6": 0,
+        "20": 0,
+        "36": 2
+      },
+      "hibrido": {
+        "6": 0,
+        "20": 0,
+        "36": 2
+      }
+    },
+    {
+      "concurso": 3094,
+      "resultado": [
+        1,
+        9,
+        17,
+        22,
+        28,
+        53
+      ],
+      "n_exatos_anteriores": 0,
+      "n_generalizados": 1333,
+      "n_medio": 13,
+      "n_micro": 5,
+      "global": {
+        "6": 1,
+        "20": 2,
+        "36": 3
+      },
+      "ancestral_generalizado": {
+        "6": 1,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 1,
+        "20": 2,
+        "36": 5
+      },
+      "hibrido": {
+        "6": 1,
+        "20": 2,
+        "36": 6
+      }
+    },
+    {
+      "concurso": 3095,
+      "resultado": [
+        33,
+        36,
+        44,
+        46,
+        47,
+        60
+      ],
+      "n_exatos_anteriores": 1,
+      "n_generalizados": 997,
+      "n_medio": 14,
+      "n_micro": 6,
+      "global": {
+        "6": 0,
+        "20": 2,
+        "36": 4
+      },
+      "ancestral_generalizado": {
+        "6": 0,
+        "20": 1,
+        "36": 4
+      },
+      "ancestral_periodos": {
+        "6": 0,
+        "20": 0,
+        "36": 5
+      },
+      "hibrido": {
+        "6": 0,
+        "20": 0,
+        "36": 5
+      }
+    }
+  ],
+  "controle": "global histórico calculado no mesmo corte temporal",
+  "aviso": "resultado exploratório simbólico; não implica causalidade nem previsão garantida"
+}

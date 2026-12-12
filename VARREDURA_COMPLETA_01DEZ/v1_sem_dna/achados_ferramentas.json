@@ -1,0 +1,291 @@
+{
+ "colunas_cheia": 176,
+ "colunas_cruz": 334,
+ "concursos_cheia": 3079,
+ "concursos_cruz": 2971,
+ "achados": {
+  "grupos (M_cruz)": [
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_jup_lon, ceu_jup_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9826467390051756,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_ven_lon, ceu_ven_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9685322517675083,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_mar_lon, ceu_mar_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9592246931845617,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 3 colunas que andam juntas: ceu_sol_lon, ceu_sol_signo, ceu_taro_sol",
+    "p": 0.0033333333333333335,
+    "escore": 0.9722547166670358,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: ceu_sol_lon_sen, ceu_ura_lon_sen (e contra elas, no sentido oposto: ceu_sol_vel, ceu_plu_vel)",
+    "p": 0.0033333333333333335,
+    "escore": 0.8941967499052413,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 5 colunas que andam juntas: ceu_sol_lon_cos, ceu_ura_vel, ceu_net_vel, ceu_plu_lon, ceu_plu_lon_cos",
+    "p": 0.0033333333333333335,
+    "escore": 0.8758546040434878,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_sat_lon, ceu_sat_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9726221679866046,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_ura_lon, ceu_ura_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9880982951858228,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_lua_fase, ceu_tithi",
+    "p": 0.0033333333333333335,
+    "escore": 0.9991531784527412,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_lua_lon, ceu_lua_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9946515365389647,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_mer_lon, ceu_mer_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9654656758541873,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_net_lon, ceu_net_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9918767079859848,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 4 colunas que andam juntas: repete_do_anterior, caixa_repetidas_do_anterior, acertos_TEC_Particula_Direcional, acertos_VET_Repetidos",
+    "p": 0.0033333333333333335,
+    "escore": 0.9005075599817567,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: acertos_TEC_CLASSES_FELIZES, acertos_TEC_Quentes",
+    "p": 0.0033333333333333335,
+    "escore": 0.8283797310378012,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: acertos_VET_Media_Movel, acertos_VET_Soma_Alvo",
+    "p": 0.0033333333333333335,
+    "escore": 0.8246535625708433,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: caixa_fibonacci, acertos_VET_Fibonacci",
+    "p": 0.0033333333333333335,
+    "escore": 0.7946472950592153,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: amplitude, caixa_desvio",
+    "p": 0.0033333333333333335,
+    "escore": 0.922184773759143,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: caixa_premio_5, caixa_premio_4",
+    "p": 0.0033333333333333335,
+    "escore": 0.8345314985335441,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: soma (e contra elas, no sentido oposto: caixa_baixas_1a30)",
+    "p": 0.0033333333333333335,
+    "escore": 0.8548559615114221,
+    "tipo": "grupo"
+   },
+   {
+    "descricao": "grupo de 2 colunas que andam juntas: ceu_nod_lon, ceu_nod_signo",
+    "p": 0.0033333333333333335,
+    "escore": 0.9671778589784615,
+    "tipo": "grupo"
+   }
+  ],
+  "fatores_latentes (M_cruz)": [
+   {
+    "descricao": "fator oculto nº 1: move juntas 1 colunas (lab_soma_acertos); explica 3% da variação (acaso: 1%)",
+    "p": 1e-06,
+    "escore": 10.53989755795611,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 2: move juntas 92 colunas (lab_data_e_hex_concurso__mesma_terminacao, lab_data_e_mes_dia__mesma_terminacao, lab_data_e_semana__mesma_terminacao, lab_mes_dia_e_hex_concurso__mesma_terminacao, lab_data_e_semana__mesma_raiz, lab_mes_dia_e_semana__mesma_terminacao, lab_concurso_e_semana__mesma_raiz, lab_semana_e_hex_concurso__mesma_terminacao); explica 3% da variação (acaso: 1%)",
+    "p": 1e-06,
+    "escore": 8.563765284326255,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 3: move juntas 14 colunas (ceu_net_vel, ceu_sol_lon_cos, ceu_plu_lon, ceu_plu_lon_cos, ceu_ura_vel, ceu_ven_lon_cos, ceu_sol_vel, ceu_mer_lon_cos); explica 2% da variação (acaso: 1%)",
+    "p": 1e-06,
+    "escore": 8.246583707902577,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 4: move juntas 11 colunas (tecnicas_soma_acertos, acertos_TEC_IA_COMBINADA, acertos_TEC_CLASSES_FELIZES, acertos_TEC_Quentes, acertos_TEC_Pendulo_Quente, acertos_TEC_EVIL_ODIOUS, acertos_VET_Grafos, acertos_TEC_Caos_Modular); explica 2% da variação (acaso: 1%)",
+    "p": 1e-06,
+    "escore": 7.506532901367665,
+    "tipo": "fator_oculto"
+   },
+   {
+    "descricao": "fator oculto nº 5: move juntas 14 colunas (ceu_net_lon_sen, ceu_net_lon_cos, ceu_sol_lon_sen, ceu_ura_lon_sen, ceu_plu_vel, ceu_sol_vel, ceu_ven_lon_sen, ceu_mer_lon_sen); explica 2% da variação (acaso: 1%)",
+    "p": 1e-06,
+    "escore": 7.410397966947682,
+    "tipo": "fator_oculto"
+   }
+  ],
+  "direcao_causal (M_cruz)": [],
+  "ciclos_multiescala (M_cruz)": [],
+  "mic_relacoes dirigido (sorteio x outras fontes)": [
+   {
+    "descricao": "amplitude × caixa_desvio: relação de qualquer forma (MIC 0.56; correlação comum só 0.91)",
+    "p": 1e-06,
+    "escore": 0.5550797787620978,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "soma × caixa_baixas_1a30: relação de qualquer forma (MIC 0.45; correlação comum só 0.82)",
+    "p": 1e-06,
+    "escore": 0.44944923661220354,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "maior_salto × caixa_desvio: relação de qualquer forma (MIC 0.21; correlação comum só 0.67)",
+    "p": 1e-06,
+    "escore": 0.21441841837848832,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "menor_dezena × caixa_desvio: relação de qualquer forma (MIC 0.17; correlação comum só 0.57)",
+    "p": 1e-06,
+    "escore": 0.17360344853991508,
+    "tipo": "relacao"
+   },
+   {
+    "descricao": "maior_dezena × caixa_desvio: relação de qualquer forma (MIC 0.17; correlação comum só 0.56)",
+    "p": 1e-06,
+    "escore": 0.17152226046090868,
+    "tipo": "relacao"
+   }
+  ],
+  "episodios (M_cheia: sorteio + técnicas + Laboratório)": [],
+  "Laboratório: técnica contra o acaso (z da média de acertos)": [
+   {
+    "descricao": "data_e_semana__mesma_raiz: média 1.307 contra 0.600 esperado (z +38.97); 1ª metade +0.712, 2ª metade +0.701",
+    "p": 0.0,
+    "escore": 38.97079623737699,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "semana_e_hex_data__mesma_raiz: média 1.285 contra 0.600 esperado (z +38.31); 1ª metade +0.717, 2ª metade +0.652",
+    "p": 4.34e-321,
+    "escore": 38.3090181838391,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "data_e_hex_data__mesma_raiz: média 1.271 contra 0.600 esperado (z +37.37); 1ª metade +0.697, 2ª metade +0.645",
+    "p": 1.1226142899520867e-305,
+    "escore": 37.371790724426184,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_hex_data__mesma_terminacao: média 1.171 contra 0.600 esperado (z +34.35); 1ª metade +0.564, 2ª metade +0.579",
+    "p": 1.2339874563493658e-258,
+    "escore": 34.35384555995555,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "data_e_semana__mesma_terminacao: média 1.129 contra 0.600 esperado (z +31.99); 1ª metade +0.500, 2ª metade +0.557",
+    "p": 1.3445580586841817e-224,
+    "escore": 31.993458645421057,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "semana_e_hex_concurso__mesma_terminacao: média 1.135 contra 0.600 esperado (z +31.64); 1ª metade +0.525, 2ª metade +0.546",
+    "p": 1.0447486246051712e-219,
+    "escore": 31.639884727068395,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "data_e_hex_concurso__mesma_terminacao: média 1.121 contra 0.600 esperado (z +31.57); 1ª metade +0.503, 2ª metade +0.540",
+    "p": 1.1032632889639979e-218,
+    "escore": 31.565374213023677,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_dia__mesma_raiz: média 1.269 contra 1.400 esperado (z -7.43); 1ª metade -0.132, 2ª metade -0.130",
+    "p": 1.0666737751262234e-13,
+    "escore": -7.432371911693111,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "semana__mesma_raiz: média 0.702 contra 0.600 esperado (z +7.40); 1ª metade +0.107, 2ª metade +0.096",
+    "p": 1.3804686349781376e-13,
+    "escore": 7.398196125997036,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_runa_data__mesma_raiz: média 1.285 contra 1.400 esperado (z -6.47); 1ª metade -0.112, 2ª metade -0.118",
+    "p": 9.5634993333215e-11,
+    "escore": -6.4736947770320326,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "dia_e_runa_data__mesma_raiz: média 1.287 contra 1.400 esperado (z -6.45); 1ª metade -0.114, 2ª metade -0.111",
+    "p": 1.1126029000461189e-10,
+    "escore": -6.450801308902247,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_e_mes_dia__mesma_raiz: média 1.290 contra 1.400 esperado (z -6.10); 1ª metade -0.074, 2ª metade -0.146",
+    "p": 1.0608045536808943e-09,
+    "escore": -6.099981932087583,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "data__mesma_raiz: média 0.678 contra 0.600 esperado (z +5.77); 1ª metade +0.074, 2ª metade +0.082",
+    "p": 7.752476039664399e-09,
+    "escore": 5.773753644925796,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_data__mesma_raiz: média 0.676 contra 0.600 esperado (z +5.71); 1ª metade +0.053, 2ª metade +0.098",
+    "p": 1.1139037302828384e-08,
+    "escore": 5.712405349928357,
+    "tipo": "lab"
+   },
+   {
+    "descricao": "concurso_data_e_semana__mesma_raiz: média 1.300 contra 1.200 esperado (z +5.63); 1ª metade +0.096, 2ª metade +0.104",
+    "p": 1.7691681212095847e-08,
+    "escore": 5.633179825701178,
+    "tipo": "lab"
+   }
+  ],
+  "previsao_conformal (M_cheia)": []
+ },
+ "segundos": 499
+}

@@ -1,0 +1,401 @@
+|r|,atraso,coluna_A (no concurso t),coluna_B (no concurso t+atraso),r com sinal,z aprox,acima do acaso?,fontes,r_no_mesmo_instante,lenta_ou_calendario
+0.4192,1,ceu_ura_vel,caixa_mes,-0.4192,22.84,SIM,ASTRAL -> calculos da Caixa,0.255,SIM
+0.3597,1,ceu_sat_lon_cos,caixa_mes,-0.3597,19.6,SIM,ASTRAL -> calculos da Caixa,0.277,SIM
+0.3547,6,ceu_mes_ramo,caixa_mes,0.3547,19.33,SIM,ASTRAL -> calculos da Caixa,0.024,SIM
+0.3543,1,ceu_plu_lon_cos,caixa_mes,-0.3543,19.31,SIM,ASTRAL -> calculos da Caixa,0.136,SIM
+0.3495,1,ceu_net_lon_sen,caixa_mes,-0.3495,19.05,SIM,ASTRAL -> calculos da Caixa,0.194,SIM
+0.3391,1,ceu_plu_lon,caixa_mes,-0.3391,18.48,SIM,ASTRAL -> calculos da Caixa,0.114,SIM
+0.3282,1,ceu_net_lon_cos,caixa_mes,-0.3282,17.88,SIM,ASTRAL -> calculos da Caixa,0.129,SIM
+0.302,1,caixa_ganhadores_4,ceu_sat_lon_cos,-0.302,16.46,SIM,calculos da Caixa -> ASTRAL,0.424,SIM
+0.2991,1,caixa_ganhadores_4,ceu_ura_vel,-0.2991,16.3,SIM,calculos da Caixa -> ASTRAL,0.432,SIM
+0.2623,5,ceu_mes_ramo,caixa_ganhadores_4,-0.2623,14.29,SIM,ASTRAL -> calculos da Caixa,-0.006,SIM
+0.2459,1,caixa_ganhadores_6,ceu_sat_lon_cos,-0.2459,13.4,SIM,calculos da Caixa -> ASTRAL,0.304,SIM
+0.214,8,ceu_mes_ramo,caixa_mes,0.214,11.66,SIM,ASTRAL -> calculos da Caixa,0.024,SIM
+0.2119,7,ceu_asp_plu_nod,caixa_ganhadores_6,0.2119,11.55,SIM,ASTRAL -> calculos da Caixa,-0.009,não
+0.2101,1,caixa_ganhadores_5,ceu_sat_lon_cos,-0.2101,11.45,SIM,calculos da Caixa -> ASTRAL,0.268,SIM
+0.2073,4,caixa_ganhadores_4,ceu_nod_lon,0.2073,11.3,SIM,calculos da Caixa -> ASTRAL,-0.008,SIM
+0.2038,1,caixa_ganhadores_4,ceu_plu_lon_cos,-0.2038,11.11,SIM,calculos da Caixa -> ASTRAL,0.344,SIM
+0.2019,2,soma,caixa_premio_4,-0.2019,11.0,SIM,sorteio -> calculos da Caixa,0.461,não
+0.2013,4,caixa_ganhadores_4,ceu_nod_signo,0.2013,10.97,SIM,calculos da Caixa -> ASTRAL,-0.008,SIM
+0.2003,1,soma,caixa_premio_4,-0.2003,10.91,SIM,sorteio -> calculos da Caixa,0.461,não
+0.1985,1,caixa_ganhadores_4,ceu_jup_lon_cos,-0.1985,10.82,SIM,calculos da Caixa -> ASTRAL,0.255,SIM
+0.1949,1,caixa_ganhadores_6,ceu_ura_vel,-0.1949,10.62,SIM,calculos da Caixa -> ASTRAL,0.246,SIM
+0.192,1,caixa_ganhadores_4,ceu_plu_lon,-0.192,10.46,SIM,calculos da Caixa -> ASTRAL,0.335,SIM
+0.1885,7,ceu_mes_ramo,caixa_mes,0.1885,10.27,SIM,ASTRAL -> calculos da Caixa,0.024,SIM
+0.1865,1,caixa_ganhadores_5,ceu_ura_vel,-0.1865,10.16,SIM,calculos da Caixa -> ASTRAL,0.247,SIM
+0.1856,5,ceu_mes_ramo,caixa_ganhadores_6,-0.1856,10.12,SIM,ASTRAL -> calculos da Caixa,0.005,SIM
+0.1836,4,ceu_mes_ramo,caixa_mes,0.1836,10.01,SIM,ASTRAL -> calculos da Caixa,0.024,SIM
+0.1824,1,caixa_ganhadores_6,ceu_mar_lon,-0.1824,9.94,SIM,calculos da Caixa -> ASTRAL,0.017,não
+0.1769,1,caixa_ganhadores_6,ceu_mar_signo,-0.1769,9.64,SIM,calculos da Caixa -> ASTRAL,0.009,não
+0.1765,1,caixa_ganhadores_6,ceu_jup_lon_cos,-0.1765,9.61,SIM,calculos da Caixa -> ASTRAL,0.199,SIM
+0.1752,1,caixa_ganhadores_4,ceu_net_lon_sen,-0.1752,9.54,SIM,calculos da Caixa -> ASTRAL,0.294,SIM
+0.1697,11,caixa_mes,ceu_sol_lon,0.1697,9.25,SIM,calculos da Caixa -> ASTRAL,-0.008,SIM
+0.1687,11,caixa_mes,ceu_sol_signo,0.1687,9.19,SIM,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.168,11,caixa_mes,ceu_taro_sol,0.168,9.16,SIM,calculos da Caixa -> ASTRAL,-0.004,SIM
+0.1566,1,ceu_sat_lon_sen,caixa_mes,-0.1566,8.54,SIM,ASTRAL -> calculos da Caixa,0.042,SIM
+0.1522,5,ceu_mes_ramo,caixa_ganhadores_5,-0.1522,8.29,SIM,ASTRAL -> calculos da Caixa,-0.0,SIM
+0.1493,1,soma_digitos,tecnicas_uniao_tamanho,0.1493,8.14,SIM,sorteio -> técnicas (47),0.017,não
+0.1489,1,soma,tecnicas_uniao_tamanho,0.1489,8.12,SIM,sorteio -> técnicas (47),0.03,não
+0.1438,1,caixa_ganhadores_4,ceu_sol_lon_cos,-0.1438,7.84,SIM,calculos da Caixa -> ASTRAL,0.279,SIM
+0.1389,1,decada_0,caixa_premio_4,0.1389,7.57,SIM,sorteio -> calculos da Caixa,-0.313,não
+0.1371,2,soma,caixa_premio_5,-0.1371,7.47,SIM,sorteio -> calculos da Caixa,0.405,não
+0.1364,1,ceu_ven_vel,caixa_mes,0.1364,7.43,SIM,ASTRAL -> calculos da Caixa,-0.108,SIM
+0.1364,2,maior_dezena,caixa_premio_4,-0.1364,7.43,SIM,sorteio -> calculos da Caixa,0.24,não
+0.1359,1,caixa_ganhadores_6,ceu_plu_lon_cos,-0.1359,7.4,SIM,calculos da Caixa -> ASTRAL,0.191,SIM
+0.1358,7,ceu_asp_plu_nod,caixa_ganhadores_4,0.1358,7.4,SIM,ASTRAL -> calculos da Caixa,-0.045,não
+0.135,2,decada_0,caixa_premio_4,0.135,7.36,SIM,sorteio -> calculos da Caixa,-0.313,não
+0.1339,1,caixa_ganhadores_5,ceu_jup_lon_cos,-0.1339,7.3,SIM,calculos da Caixa -> ASTRAL,0.162,SIM
+0.1337,2,caixa_dia_semana,ceu_net_lon_sen,-0.1337,7.29,SIM,calculos da Caixa -> ASTRAL,0.024,SIM
+0.1335,8,caixa_dia_semana,ceu_nod_lon_sen,0.1335,7.28,SIM,calculos da Caixa -> ASTRAL,0.092,SIM
+0.1326,5,caixa_mes,ceu_sol_dign,0.1326,7.22,SIM,calculos da Caixa -> ASTRAL,-0.002,SIM
+0.1315,1,soma,caixa_premio_5,-0.1315,7.17,SIM,sorteio -> calculos da Caixa,0.405,não
+0.13,3,ceu_sol_grau,caixa_mes,-0.13,7.08,SIM,ASTRAL -> calculos da Caixa,-0.023,SIM
+0.13,5,ceu_mes_tronco,caixa_ganhadores_6,-0.13,7.08,SIM,ASTRAL -> calculos da Caixa,0.008,SIM
+0.1269,5,caixa_mes,ceu_sol_grau,0.1269,6.92,SIM,calculos da Caixa -> ASTRAL,-0.023,SIM
+0.1266,5,caixa_mes,ceu_jup_lon,0.1266,6.9,SIM,calculos da Caixa -> ASTRAL,0.004,SIM
+0.1265,1,caixa_ganhadores_5,ceu_plu_lon_cos,-0.1265,6.89,SIM,calculos da Caixa -> ASTRAL,0.193,SIM
+0.1262,3,caixa_ganhadores_5,ceu_jup_dign,-0.1262,6.88,SIM,calculos da Caixa -> ASTRAL,-0.001,SIM
+0.1262,2,caixa_dia_semana,ceu_sat_lon_cos,-0.1262,6.87,SIM,calculos da Caixa -> ASTRAL,0.006,SIM
+0.1254,1,menor_dezena,caixa_premio_4,-0.1254,6.83,SIM,sorteio -> calculos da Caixa,0.281,não
+0.1253,11,ceu_asp_sat_ura,caixa_ganhadores_6,-0.1253,6.83,SIM,ASTRAL -> calculos da Caixa,-0.008,não
+0.1236,2,caixa_mes,ceu_natal_sext,-0.1236,6.73,SIM,calculos da Caixa -> ASTRAL,-0.016,SIM
+0.1233,3,caixa_mes,ceu_nod_lon,-0.1233,6.72,SIM,calculos da Caixa -> ASTRAL,-0.002,SIM
+0.123,3,caixa_ganhadores_5,ceu_jup_grau,0.123,6.7,SIM,calculos da Caixa -> ASTRAL,-0.045,não
+0.1217,12,ceu_nod_lon_sen,caixa_dia_semana,0.1217,6.63,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.1207,2,menor_dezena,caixa_premio_4,-0.1207,6.58,SIM,sorteio -> calculos da Caixa,0.281,não
+0.1202,2,caixa_dia_semana,ceu_plu_lon_cos,-0.1202,6.55,SIM,calculos da Caixa -> ASTRAL,0.013,SIM
+0.1195,1,caixa_baixas_1a30,tecnicas_uniao_tamanho,-0.1195,6.51,SIM,calculos da Caixa -> técnicas (47),-0.026,não
+0.1193,1,caixa_ganhadores_5,ceu_plu_lon,-0.1193,6.5,SIM,calculos da Caixa -> ASTRAL,0.186,SIM
+0.119,2,decada_5,caixa_premio_4,-0.119,6.49,SIM,sorteio -> calculos da Caixa,0.221,não
+0.117,11,caixa_dia_semana,ceu_nod_lon_sen,0.117,6.38,SIM,calculos da Caixa -> ASTRAL,0.092,SIM
+0.1168,7,ceu_asp_plu_nod,caixa_ganhadores_5,0.1168,6.36,SIM,ASTRAL -> calculos da Caixa,-0.018,não
+0.1156,11,ceu_sat_lon,lab_semana__mesma_raiz,-0.1156,6.3,SIM,ASTRAL -> Laboratório Esotérico (99),-0.018,SIM
+0.1156,1,caixa_ganhadores_5,ceu_net_lon_sen,-0.1156,6.3,SIM,calculos da Caixa -> ASTRAL,0.165,SIM
+0.1149,5,caixa_mes,ceu_jup_signo,0.1149,6.26,SIM,calculos da Caixa -> ASTRAL,0.006,SIM
+0.1148,4,ceu_nod_lon_sen,caixa_dia_semana,0.1148,6.25,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.1143,11,ceu_sat_signo,lab_semana__mesma_raiz,-0.1143,6.23,SIM,ASTRAL -> Laboratório Esotérico (99),-0.017,SIM
+0.114,2,caixa_dia_semana,ceu_plu_lon,-0.114,6.21,SIM,calculos da Caixa -> ASTRAL,0.011,SIM
+0.1121,6,ceu_nod_lon_sen,caixa_dia_semana,0.1121,6.11,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.1115,3,caixa_mes,ceu_nod_signo,-0.1115,6.08,SIM,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.1096,6,caixa_ganhadores_6,ceu_ano_tronco,-0.1096,5.97,SIM,calculos da Caixa -> ASTRAL,0.003,SIM
+0.1091,5,ceu_mes_tronco,caixa_ganhadores_4,-0.1091,5.95,SIM,ASTRAL -> calculos da Caixa,-0.024,SIM
+0.1088,10,ceu_nod_lon_sen,caixa_dia_semana,0.1088,5.93,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.1084,1,maior_dezena,caixa_premio_4,-0.1084,5.9,SIM,sorteio -> calculos da Caixa,0.24,não
+0.1073,1,caixa_mes,ceu_sol_vel,0.1073,5.84,SIM,calculos da Caixa -> ASTRAL,0.011,SIM
+0.1067,5,caixa_mes,ceu_jup_grau,0.1067,5.82,SIM,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.1062,2,ceu_sat_grau,caixa_mes,0.1062,5.79,SIM,ASTRAL -> calculos da Caixa,-0.001,SIM
+0.1061,1,caixa_mes,ceu_plu_vel,0.1061,5.78,SIM,calculos da Caixa -> ASTRAL,0.003,SIM
+0.1041,9,caixa_mes,ceu_net_grau,0.1041,5.67,SIM,calculos da Caixa -> ASTRAL,-0.015,SIM
+0.1037,2,ceu_nod_lon_cos,caixa_premio_5,0.1037,5.65,SIM,ASTRAL -> calculos da Caixa,-0.034,SIM
+0.103,2,caixa_dia_semana,ceu_plu_lon_sen,-0.103,5.61,SIM,calculos da Caixa -> ASTRAL,-0.054,SIM
+0.1025,2,caixa_dia_semana,ceu_net_lon_cos,-0.1025,5.59,SIM,calculos da Caixa -> ASTRAL,0.034,SIM
+0.1024,1,decada_0,tecnicas_uniao_tamanho,-0.1024,5.58,SIM,sorteio -> técnicas (47),-0.008,não
+0.1022,1,ceu_sat_grau,caixa_ganhadores_4,-0.1022,5.57,SIM,ASTRAL -> calculos da Caixa,0.025,não
+0.1018,8,ceu_asp_plu_nod,caixa_premio_5,0.1018,5.55,SIM,ASTRAL -> calculos da Caixa,0.011,não
+0.1016,9,ceu_nod_lon_sen,caixa_dia_semana,0.1016,5.54,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.1007,5,caixa_dia_semana,ceu_nod_lon_sen,0.1007,5.49,SIM,calculos da Caixa -> ASTRAL,0.092,SIM
+0.1007,1,caixa_mes,ceu_ven_lon_sen,-0.1007,5.48,SIM,calculos da Caixa -> ASTRAL,0.043,SIM
+0.1005,11,ceu_ano_tronco,caixa_premio_6,-0.1005,5.48,SIM,ASTRAL -> calculos da Caixa,0.002,SIM
+0.0999,7,ceu_nod_lon_sen,caixa_dia_semana,0.0999,5.44,SIM,ASTRAL -> calculos da Caixa,0.092,SIM
+0.0992,4,caixa_dia_semana,ceu_sat_lon_sen,0.0992,5.41,SIM,calculos da Caixa -> ASTRAL,0.067,SIM
+0.0974,12,tecnicas_uniao_cobre,ceu_ano_tronco,0.0974,5.31,SIM,técnicas (47) -> ASTRAL,-0.015,SIM
+0.097,12,caixa_dia_semana,ceu_nod_lon_sen,0.097,5.29,SIM,calculos da Caixa -> ASTRAL,0.092,SIM
+0.0966,1,maior_dezena,tecnicas_uniao_tamanho,0.0966,5.26,SIM,sorteio -> técnicas (47),0.045,não
+0.0965,12,caixa_dia_semana,ceu_sat_lon_sen,0.0965,5.26,SIM,calculos da Caixa -> ASTRAL,0.067,SIM
+0.096,1,decada_4,tecnicas_uniao_tamanho,0.096,5.23,SIM,sorteio -> técnicas (47),0.001,não
+0.0958,1,decada_4,caixa_premio_4,-0.0958,5.22,SIM,sorteio -> calculos da Caixa,0.218,não
+0.0948,2,terminacao_0,caixa_premio_4,-0.0948,5.17,não,sorteio -> calculos da Caixa,0.186,não
+0.0944,11,caixa_mes,ceu_ven_signo,0.0944,5.15,não,calculos da Caixa -> ASTRAL,-0.031,SIM
+0.0943,9,caixa_mes,ceu_net_lon,0.0943,5.14,não,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.094,3,lab_runa_data__unica,ceu_ano_tronco,-0.094,5.12,não,Laboratório Esotérico (99) -> ASTRAL,0.005,SIM
+0.094,12,ceu_plu_grau,caixa_ganhadores_4,-0.094,5.12,não,ASTRAL -> calculos da Caixa,0.008,SIM
+0.0928,10,caixa_dia_semana,ceu_ura_lon_cos,0.0928,5.06,não,calculos da Caixa -> ASTRAL,0.036,SIM
+0.0927,11,caixa_mes,ceu_ven_lon,0.0927,5.05,não,calculos da Caixa -> ASTRAL,-0.025,SIM
+0.092,1,caixa_mes,ceu_sol_lon_sen,-0.092,5.01,não,calculos da Caixa -> ASTRAL,0.042,SIM
+0.0919,5,ceu_asp_mer_nod,lab_data_e_hex_concurso__mesma_terminacao,0.0919,5.01,não,ASTRAL -> Laboratório Esotérico (99),-0.007,SIM
+0.0918,11,caixa_premio_5,ceu_plu_lon_sen,0.0918,5.0,não,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.0908,2,ceu_nod_lon_cos,caixa_premio_4,0.0908,4.95,não,ASTRAL -> calculos da Caixa,-0.041,SIM
+0.0908,3,caixa_dia_semana,ceu_nod_lon_sen,0.0908,4.95,não,calculos da Caixa -> ASTRAL,0.092,SIM
+0.0906,1,caixa_mes,ceu_plu_lon_cos,0.0906,4.94,não,calculos da Caixa -> ASTRAL,0.136,SIM
+0.0905,11,ceu_asp_plu_nod,caixa_mes,0.0905,4.93,não,ASTRAL -> calculos da Caixa,-0.006,SIM
+0.0905,5,caixa_mes,ceu_taro_sol,-0.0905,4.93,não,calculos da Caixa -> ASTRAL,-0.004,SIM
+0.0901,2,decada_0,caixa_premio_5,0.0901,4.91,não,sorteio -> calculos da Caixa,-0.264,não
+0.0898,12,ceu_ura_lon_cos,caixa_premio_6,-0.0898,4.89,não,ASTRAL -> calculos da Caixa,-0.001,SIM
+0.0898,3,ceu_nod_lon_sen,caixa_dia_semana,0.0898,4.89,não,ASTRAL -> calculos da Caixa,0.092,SIM
+0.0896,2,maior_dezena,caixa_premio_5,-0.0896,4.88,não,sorteio -> calculos da Caixa,0.2,não
+0.0895,5,acertos_VET_Massas,lab_semana__mesma_raiz,0.0895,4.88,não,técnicas (47) -> Laboratório Esotérico (99),0.008,SIM
+0.0892,2,caixa_dia_semana,ceu_nod_lon_sen,0.0892,4.86,não,calculos da Caixa -> ASTRAL,0.092,SIM
+0.0892,11,ceu_sat_signo,lab_data_e_semana__mesma_raiz,-0.0892,4.86,não,ASTRAL -> Laboratório Esotérico (99),-0.006,SIM
+0.089,11,lab_dia_e_hex_data__mesma_raiz,ceu_ano_ramo,-0.089,4.85,não,Laboratório Esotérico (99) -> ASTRAL,-0.004,SIM
+0.089,6,acertos_TEC_Molas_Geometrica,ceu_asp_mer_ura,-0.089,4.85,não,técnicas (47) -> ASTRAL,0.025,não
+0.0886,1,decada_5,caixa_premio_4,-0.0886,4.83,não,sorteio -> calculos da Caixa,0.221,não
+0.0886,11,caixa_dia_semana,ceu_plu_lon_sen,-0.0886,4.83,não,calculos da Caixa -> ASTRAL,-0.054,SIM
+0.0883,1,decada_4,caixa_premio_5,-0.0883,4.81,não,sorteio -> calculos da Caixa,0.197,não
+0.0881,10,lab_runa_data__unica,ceu_natal_opos,-0.0881,4.8,não,Laboratório Esotérico (99) -> ASTRAL,-0.01,não
+0.0879,6,caixa_dia_semana,ceu_nod_lon_sen,0.0879,4.79,não,calculos da Caixa -> ASTRAL,0.092,SIM
+0.0877,1,caixa_mes,ceu_plu_lon,0.0877,4.78,não,calculos da Caixa -> ASTRAL,0.114,SIM
+0.0877,10,caixa_dia_semana,ceu_sat_lon_sen,0.0877,4.78,não,calculos da Caixa -> ASTRAL,0.067,SIM
+0.0877,5,ceu_asp_jup_net,caixa_ganhadores_6,0.0877,4.78,não,ASTRAL -> calculos da Caixa,-0.006,não
+0.0874,1,lab_concurso_e_concurso_data__mesma_raiz,ceu_dia_pessoal_mega,-0.0874,4.76,não,Laboratório Esotérico (99) -> ASTRAL,0.012,SIM
+0.0871,1,caixa_dia_semana,ceu_net_lon_sen,0.0871,4.75,não,calculos da Caixa -> ASTRAL,0.024,SIM
+0.0869,9,caixa_ganhadores_4,ceu_plu_grau,-0.0869,4.74,não,calculos da Caixa -> ASTRAL,0.008,SIM
+0.0863,7,ceu_ano_ramo,caixa_premio_5,-0.0863,4.7,não,ASTRAL -> calculos da Caixa,-0.0,SIM
+0.086,1,ceu_sat_dign,caixa_ganhadores_5,0.086,4.69,não,ASTRAL -> calculos da Caixa,0.007,SIM
+0.0858,10,lab_mes_dia__unica,ceu_ano_ramo,-0.0858,4.68,não,Laboratório Esotérico (99) -> ASTRAL,0.011,SIM
+0.0857,9,caixa_mes,ceu_net_signo,0.0857,4.67,não,calculos da Caixa -> ASTRAL,-0.003,SIM
+0.0857,11,lab_hex_data__mesma_raiz,ceu_ano_ramo,-0.0857,4.67,não,Laboratório Esotérico (99) -> ASTRAL,0.007,SIM
+0.0854,8,ceu_ven_signo,lab_mes_dia_e_concurso_data__mesma_raiz,-0.0854,4.66,não,ASTRAL -> Laboratório Esotérico (99),0.033,SIM
+0.0849,1,ceu_sat_dign,caixa_ganhadores_4,0.0849,4.63,não,ASTRAL -> calculos da Caixa,-0.004,SIM
+0.0849,11,ceu_sat_signo,lab_dia_e_semana__mesma_raiz,-0.0849,4.63,não,ASTRAL -> Laboratório Esotérico (99),-0.013,SIM
+0.0848,2,decada_5,caixa_premio_5,-0.0848,4.62,não,sorteio -> calculos da Caixa,0.191,não
+0.0847,4,ceu_asp_sat_net,caixa_ganhadores_6,0.0847,4.62,não,ASTRAL -> calculos da Caixa,0.017,não
+0.0847,2,decada_4,caixa_premio_4,-0.0847,4.61,não,sorteio -> calculos da Caixa,0.218,não
+0.0843,11,caixa_premio_4,ceu_plu_lon_sen,0.0843,4.59,não,calculos da Caixa -> ASTRAL,-0.022,SIM
+0.084,8,ceu_ven_lon,lab_mes_dia_e_concurso_data__mesma_raiz,-0.084,4.58,não,ASTRAL -> Laboratório Esotérico (99),0.029,SIM
+0.0839,1,caixa_dia_semana,ceu_plu_lon_cos,0.0839,4.57,não,calculos da Caixa -> ASTRAL,0.013,SIM
+0.0839,1,caixa_mes,ceu_net_vel,0.0839,4.57,não,calculos da Caixa -> ASTRAL,0.041,SIM
+0.0837,1,terminacao_3,caixa_premio_4,0.0837,4.56,não,sorteio -> calculos da Caixa,-0.138,não
+0.0837,1,caixa_dia_semana,ceu_plu_lon,0.0837,4.56,não,calculos da Caixa -> ASTRAL,0.011,SIM
+0.0835,11,ceu_sat_lon,lab_mes_dia_e_semana__mesma_raiz,-0.0835,4.55,não,ASTRAL -> Laboratório Esotérico (99),-0.02,SIM
+0.0834,11,caixa_dia_semana,ceu_sat_lon_cos,-0.0834,4.55,não,calculos da Caixa -> ASTRAL,0.006,SIM
+0.0829,5,acertos_VET_Grafos,lab_concurso_e_semana__mesma_raiz,0.0829,4.52,não,técnicas (47) -> Laboratório Esotérico (99),-0.01,SIM
+0.0827,11,ceu_sat_lon,lab_dia_e_semana__mesma_raiz,-0.0827,4.51,não,ASTRAL -> Laboratório Esotérico (99),-0.008,SIM
+0.0827,1,ceu_sat_grau,caixa_ganhadores_5,-0.0827,4.51,não,ASTRAL -> calculos da Caixa,0.003,não
+0.0826,11,ceu_ura_lon_cos,caixa_dia_semana,0.0826,4.5,não,ASTRAL -> calculos da Caixa,0.036,SIM
+0.0825,1,caixa_mes,ceu_sat_vel,0.0825,4.5,não,calculos da Caixa -> ASTRAL,-0.117,SIM
+0.0824,2,menor_dezena,caixa_premio_5,-0.0824,4.49,não,sorteio -> calculos da Caixa,0.229,não
+0.0823,5,ceu_mes_tronco,caixa_ganhadores_5,-0.0823,4.48,não,ASTRAL -> calculos da Caixa,-0.013,SIM
+0.0822,9,lab_dia_e_semana__mesma_terminacao,ceu_jup_lon_cos,-0.0822,4.48,não,Laboratório Esotérico (99) -> ASTRAL,-0.019,SIM
+0.082,2,acertos_VET_Fibonacci,caixa_premio_4,0.082,4.47,não,técnicas (47) -> calculos da Caixa,-0.155,não
+0.0819,7,ceu_ano_tronco,repete_de_2_antes,-0.0819,4.46,não,ASTRAL -> sorteio,0.005,SIM
+0.0819,11,ceu_sat_lon,lab_semana_e_runa_data__mesma_raiz,-0.0819,4.46,não,ASTRAL -> Laboratório Esotérico (99),-0.007,SIM
+0.0818,11,ceu_asp_plu_nod,caixa_ganhadores_4,0.0818,4.46,não,ASTRAL -> calculos da Caixa,-0.045,não
+0.0816,11,ceu_asp_sat_ura,caixa_ganhadores_4,-0.0816,4.45,não,ASTRAL -> calculos da Caixa,-0.035,não
+0.0815,1,terminacao_0,caixa_premio_4,-0.0815,4.44,não,sorteio -> calculos da Caixa,0.186,não
+0.0815,11,caixa_ganhadores_5,ceu_asp_mar_net,0.0815,4.44,não,calculos da Caixa -> ASTRAL,0.022,não
+0.0815,1,ceu_asp_ven_ura,caixa_mes,0.0815,4.44,não,ASTRAL -> calculos da Caixa,0.013,SIM
+0.0814,1,decada_0,caixa_premio_5,0.0814,4.43,não,sorteio -> calculos da Caixa,-0.264,não
+0.0812,2,ceu_ura_lon_cos,caixa_premio_4,-0.0812,4.43,não,ASTRAL -> calculos da Caixa,-0.008,SIM
+0.0812,1,caixa_premio_6,ceu_ura_vel,-0.0812,4.42,não,calculos da Caixa -> ASTRAL,0.12,SIM
+0.0811,1,decada_5,tecnicas_uniao_tamanho,0.0811,4.42,não,sorteio -> técnicas (47),0.023,não
+0.0808,11,ceu_sat_lon,lab_data_e_semana__mesma_raiz,-0.0808,4.4,não,ASTRAL -> Laboratório Esotérico (99),-0.007,SIM
+0.0808,4,caixa_ganhadores_5,ceu_nod_lon,0.0808,4.4,não,calculos da Caixa -> ASTRAL,-0.005,SIM
+0.0806,4,ceu_net_lon,caixa_premio_6,-0.0806,4.39,não,ASTRAL -> calculos da Caixa,0.002,SIM
+0.0806,6,ceu_sat_signo,caixa_premio_6,-0.0806,4.39,não,ASTRAL -> calculos da Caixa,0.008,SIM
+0.0805,9,ceu_asp_ven_mar,lab_hex_concurso_e_runa_data__mesma_terminacao,0.0805,4.39,não,ASTRAL -> Laboratório Esotérico (99),0.016,SIM
+0.0805,11,terminacao_2,ceu_asp_lua_ven,0.0805,4.39,não,sorteio -> ASTRAL,0.002,não
+0.0802,5,caixa_dia_semana,ceu_plu_lon_sen,-0.0802,4.37,não,calculos da Caixa -> ASTRAL,-0.054,SIM
+0.08,5,ceu_asp_net_nod,caixa_mult3,-0.08,4.36,não,ASTRAL -> calculos da Caixa,-0.014,não
+0.0799,2,ceu_ura_lon_cos,caixa_dia_semana,0.0799,4.35,não,ASTRAL -> calculos da Caixa,0.036,SIM
+0.0797,1,ceu_dia_pessoal_mega,lab_concurso_e_concurso_data__mesma_terminacao,0.0797,4.34,não,ASTRAL -> Laboratório Esotérico (99),0.026,SIM
+0.0796,6,ceu_sat_lon,caixa_premio_6,-0.0796,4.34,não,ASTRAL -> calculos da Caixa,0.011,SIM
+0.0795,4,ceu_plu_lon_sen,caixa_dia_semana,-0.0795,4.33,não,ASTRAL -> calculos da Caixa,-0.054,SIM
+0.0792,3,lab_data_e_concurso_data__mesma_terminacao,acertos_VET_Centroide,-0.0792,4.31,não,Laboratório Esotérico (99) -> técnicas (47),0.079,SIM
+0.079,5,caixa_ganhadores_5,ceu_asp_ven_net,0.079,4.31,não,calculos da Caixa -> ASTRAL,-0.001,não
+0.079,11,caixa_ganhadores_4,ceu_mes_tronco,-0.079,4.31,não,calculos da Caixa -> ASTRAL,-0.024,SIM
+0.079,1,soma_digitos,caixa_premio_4,-0.079,4.31,não,sorteio -> calculos da Caixa,0.177,não
+0.0789,1,ceu_ano_tronco,acertos_VET_Vizinhos,-0.0789,4.3,não,ASTRAL -> técnicas (47),-0.032,SIM
+0.0788,3,ceu_lua_lon,acertos_VET_Diagonais,-0.0788,4.29,não,ASTRAL -> técnicas (47),0.0,não
+0.0787,4,caixa_ganhadores_5,ceu_nod_signo,0.0787,4.29,não,calculos da Caixa -> ASTRAL,-0.006,SIM
+0.0786,4,ceu_net_signo,caixa_premio_6,-0.0786,4.28,não,ASTRAL -> calculos da Caixa,0.0,SIM
+0.0783,10,caixa_dia_semana,ceu_ura_lon_sen,-0.0783,4.27,não,calculos da Caixa -> ASTRAL,0.004,SIM
+0.0783,12,ceu_sat_vel,caixa_premio_6,-0.0783,4.27,não,ASTRAL -> calculos da Caixa,0.015,SIM
+0.0783,11,ceu_sat_signo,lab_semana_e_runa_data__mesma_raiz,-0.0783,4.26,não,ASTRAL -> Laboratório Esotérico (99),-0.002,SIM
+0.0781,5,acertos_VET_Massas,lab_concurso_e_semana__mesma_raiz,0.0781,4.25,não,técnicas (47) -> Laboratório Esotérico (99),0.02,SIM
+0.0781,10,acertos_TEC_ESPELHO,lab_mes_dia_e_hex_data__mesma_raiz,0.0781,4.25,não,técnicas (47) -> Laboratório Esotérico (99),0.022,SIM
+0.0781,1,ceu_sat_dign,caixa_ganhadores_6,0.0781,4.25,não,ASTRAL -> calculos da Caixa,-0.003,SIM
+0.0777,7,ceu_ura_grau,lab_data__unica,0.0777,4.24,não,ASTRAL -> Laboratório Esotérico (99),-0.009,não
+0.0777,7,terminacao_2,caixa_mes,-0.0777,4.23,não,sorteio -> calculos da Caixa,0.013,SIM
+0.0776,9,ceu_sat_lon_sen,caixa_dia_semana,-0.0776,4.23,não,ASTRAL -> calculos da Caixa,0.067,SIM
+0.0776,8,ceu_sol_lon_cos,caixa_mes,-0.0776,4.23,não,ASTRAL -> calculos da Caixa,0.022,SIM
+0.0774,7,lab_hex_concurso__unica,ceu_nod_signo,0.0774,4.22,não,Laboratório Esotérico (99) -> ASTRAL,-0.006,SIM
+0.0774,7,lab_hex_concurso__unica,ceu_nod_lon,0.0774,4.22,não,Laboratório Esotérico (99) -> ASTRAL,-0.009,SIM
+0.0773,5,lab_mes_dia__unica,ceu_nod_lon,0.0773,4.21,não,Laboratório Esotérico (99) -> ASTRAL,-0.008,SIM
+0.0772,3,ceu_lua_signo,acertos_VET_Diagonais,-0.0772,4.21,não,ASTRAL -> técnicas (47),0.001,não
+0.0772,5,acertos_TEC_ESPELHO,ceu_dia_pessoal_mega,-0.0772,4.2,não,técnicas (47) -> ASTRAL,0.044,não
+0.0772,11,ceu_sat_signo,lab_mes_dia_e_semana__mesma_raiz,-0.0772,4.2,não,ASTRAL -> Laboratório Esotérico (99),-0.024,SIM
+0.0771,2,caixa_dia_semana,ceu_ura_vel,-0.0771,4.2,não,calculos da Caixa -> ASTRAL,0.039,SIM
+0.0771,1,tecnicas_uniao_cobre,ceu_lua_lon_sen,0.0771,4.2,não,técnicas (47) -> ASTRAL,-0.014,não
+0.0769,10,caixa_ganhadores_4,ceu_ano_tronco,0.0769,4.19,não,calculos da Caixa -> ASTRAL,0.005,SIM
+0.0769,9,ceu_asp_mar_sat,caixa_ganhadores_5,0.0769,4.19,não,ASTRAL -> calculos da Caixa,0.007,não
+0.0769,4,caixa_ganhadores_6,ceu_nod_lon,0.0769,4.19,não,calculos da Caixa -> ASTRAL,-0.008,SIM
+0.0768,6,acertos_VET_Quadrantes,lab_concurso_data_e_runa_data__mesma_terminacao,0.0768,4.19,não,técnicas (47) -> Laboratório Esotérico (99),-0.04,SIM
+0.0767,10,pares,lab_data_e_concurso_data__mesma_raiz,0.0767,4.18,não,sorteio -> Laboratório Esotérico (99),-0.019,SIM
+0.0767,2,ceu_nod_signo,lab_runa_data__unica,0.0767,4.18,não,ASTRAL -> Laboratório Esotérico (99),-0.014,SIM
+0.0764,7,ceu_asp_lua_plu,terminacao_0,0.0764,4.16,não,ASTRAL -> sorteio,0.006,não
+0.0763,2,decada_2,ceu_sol_lon,0.0763,4.16,não,sorteio -> ASTRAL,-0.004,não
+0.0763,12,acertos_VET_Diagonais,ceu_sat_dign,0.0763,4.16,não,técnicas (47) -> ASTRAL,-0.03,SIM
+0.0762,2,decada_2,ceu_sol_signo,0.0762,4.15,não,sorteio -> ASTRAL,-0.001,não
+0.0762,5,acertos_TEC_CLASSES_FELIZES,lab_concurso_e_semana__mesma_raiz,0.0762,4.15,não,técnicas (47) -> Laboratório Esotérico (99),-0.036,SIM
+0.0761,12,ceu_mar_lon_cos,caixa_premio_6,-0.0761,4.15,não,ASTRAL -> calculos da Caixa,0.044,SIM
+0.0761,7,caixa_dia_semana,ceu_ura_lon_cos,0.0761,4.15,não,calculos da Caixa -> ASTRAL,0.036,SIM
+0.0761,1,ceu_dia_pessoal_mega,lab_concurso_e_concurso_data__mesma_raiz,0.0761,4.15,não,ASTRAL -> Laboratório Esotérico (99),0.012,SIM
+0.076,11,caixa_premio_6,ceu_nod_signo,0.076,4.14,não,calculos da Caixa -> ASTRAL,-0.01,SIM
+0.076,2,ceu_jup_lon,lab_concurso_e_mes_dia__mesma_terminacao,-0.076,4.14,não,ASTRAL -> Laboratório Esotérico (99),0.011,SIM
+0.0759,4,lab_mes_dia_e_concurso_data__mesma_terminacao,ceu_natal_trig,0.0759,4.14,não,Laboratório Esotérico (99) -> ASTRAL,0.01,SIM
+0.0759,12,lab_concurso_data_e_semana__mesma_raiz,ceu_mer_vel,-0.0759,4.14,não,Laboratório Esotérico (99) -> ASTRAL,0.051,SIM
+0.0759,12,lab_dia_e_hex_data__mesma_raiz,acertos_VET_Hash_Deterministico,-0.0759,4.14,não,Laboratório Esotérico (99) -> técnicas (47),-0.015,SIM
+0.0759,8,ceu_asp_jup_nod,caixa_ganhadores_6,-0.0759,4.14,não,ASTRAL -> calculos da Caixa,-0.006,não
+0.0759,7,ceu_asp_jup_nod,acertos_TEC_Pendulo_Quente,0.0759,4.14,não,ASTRAL -> técnicas (47),-0.039,não
+0.0758,2,ceu_nod_lon,lab_runa_data__unica,0.0758,4.13,não,ASTRAL -> Laboratório Esotérico (99),-0.009,SIM
+0.0758,8,caixa_dia_semana,ceu_plu_lon_sen,-0.0758,4.13,não,calculos da Caixa -> ASTRAL,-0.054,SIM
+0.0758,3,caixa_ganhadores_4,ceu_natal_sext,0.0758,4.13,não,calculos da Caixa -> ASTRAL,-0.001,não
+0.0757,2,decada_1,acertos_TEC_CLASSES_FELIZES,0.0757,4.13,não,sorteio -> técnicas (47),-0.004,não
+0.0756,12,ceu_asp_mer_nod,acertos_TEC_Osciladores,0.0756,4.12,não,ASTRAL -> técnicas (47),0.018,não
+0.0756,5,tecnicas_soma_acertos,lab_concurso_e_semana__mesma_raiz,0.0756,4.12,não,técnicas (47) -> Laboratório Esotérico (99),-0.025,SIM
+0.0756,5,ceu_asp_mer_nod,lab_data__mesma_terminacao,0.0756,4.12,não,ASTRAL -> Laboratório Esotérico (99),-0.004,SIM
+0.0755,11,ceu_natal_trig,caixa_mes,0.0755,4.11,não,ASTRAL -> calculos da Caixa,0.009,SIM
+0.0753,7,acertos_VET_Centroide,ceu_nod_grau,0.0753,4.1,não,técnicas (47) -> ASTRAL,0.046,não
+0.0753,7,soma_digitos,ceu_sol_grau,-0.0753,4.1,não,sorteio -> ASTRAL,-0.004,não
+0.0753,9,lab_concurso__unica,ceu_nod_lon,0.0753,4.1,não,Laboratório Esotérico (99) -> ASTRAL,-0.009,SIM
+0.0753,10,caixa_dia_semana,ceu_mar_lon_cos,0.0753,4.1,não,calculos da Caixa -> ASTRAL,0.004,SIM
+0.0751,2,ceu_jup_dign,lab_concurso__unica,-0.0751,4.09,não,ASTRAL -> Laboratório Esotérico (99),-0.016,SIM
+0.0751,9,caixa_dia_semana,ceu_nod_lon_sen,0.0751,4.09,não,calculos da Caixa -> ASTRAL,0.092,SIM
+0.075,2,decada_2,ceu_taro_sol,0.075,4.09,não,sorteio -> ASTRAL,-0.002,não
+0.0749,1,ceu_jup_lon,caixa_mes,0.0749,4.08,não,ASTRAL -> calculos da Caixa,0.004,SIM
+0.0748,3,terminacao_5,ceu_asp_sol_plu,-0.0748,4.08,não,sorteio -> ASTRAL,0.014,não
+0.0748,9,lab_concurso_data_e_runa_data__mesma_terminacao,decada_4,0.0748,4.08,não,Laboratório Esotérico (99) -> sorteio,-0.011,SIM
+0.0748,4,lab_data__mesma_raiz,tecnicas_uniao_cobre,-0.0748,4.08,não,Laboratório Esotérico (99) -> técnicas (47),-0.002,SIM
+0.0748,3,lab_data_e_hex_data__mesma_raiz,ceu_asp_mer_mar,0.0748,4.07,não,Laboratório Esotérico (99) -> ASTRAL,0.018,SIM
+0.0748,4,lab_runa_data__unica,acertos_TEC_Molas_Geometrica,-0.0748,4.07,não,Laboratório Esotérico (99) -> técnicas (47),0.002,não
+0.0746,4,caixa_moldura,ceu_asp_sol_nod,-0.0746,4.07,não,calculos da Caixa -> ASTRAL,0.057,não
+0.0746,2,acertos_TEC_Vizinhanca,ceu_natal_trig,0.0746,4.07,não,técnicas (47) -> ASTRAL,0.008,não
+0.0746,5,ceu_ura_lon_cos,caixa_dia_semana,0.0746,4.06,não,ASTRAL -> calculos da Caixa,0.036,SIM
+0.0746,7,caixa_desvio,ceu_sat_lon_sen,0.0746,4.06,não,calculos da Caixa -> ASTRAL,0.007,SIM
+0.0745,5,ceu_mar_grau,acertos_VET_Diagonais,0.0745,4.06,não,ASTRAL -> técnicas (47),-0.019,não
+0.0745,8,ceu_asp_mer_mar,lab_concurso_data_e_semana__mesma_raiz,0.0745,4.06,não,ASTRAL -> Laboratório Esotérico (99),0.009,SIM
+0.0745,2,acertos_VET_Hash_Deterministico,lab_concurso_e_dia__mesma_terminacao,-0.0745,4.06,não,técnicas (47) -> Laboratório Esotérico (99),0.022,SIM
+0.0744,11,ceu_asp_mer_jup,caixa_premio_6,0.0744,4.06,não,ASTRAL -> calculos da Caixa,-0.014,não
+0.0744,7,soma_digitos,lab_dia_e_runa_data__mesma_terminacao,0.0744,4.06,não,sorteio -> Laboratório Esotérico (99),0.016,SIM
+0.0744,6,ceu_mes_ramo,caixa_ganhadores_4,-0.0744,4.05,não,ASTRAL -> calculos da Caixa,-0.006,SIM
+0.0744,2,lab_hex_concurso__mesma_terminacao,ceu_asp_jup_plu,-0.0744,4.05,não,Laboratório Esotérico (99) -> ASTRAL,0.005,SIM
+0.0743,9,caixa_ganhadores_5,ceu_asp_lua_ura,0.0743,4.05,não,calculos da Caixa -> ASTRAL,-0.006,não
+0.0743,2,ceu_ura_lon,menor_salto,-0.0743,4.05,não,ASTRAL -> sorteio,-0.021,SIM
+0.0743,2,ceu_ura_signo,menor_salto,-0.0743,4.05,não,ASTRAL -> sorteio,-0.021,SIM
+0.0742,5,acertos_VET_Quadrantes,terminacao_8,-0.0742,4.05,não,técnicas (47) -> sorteio,-0.026,não
+0.0741,9,lab_concurso_e_semana__mesma_raiz,ceu_sat_dign,-0.0741,4.04,não,Laboratório Esotérico (99) -> ASTRAL,-0.012,SIM
+0.074,9,ceu_asp_lua_nod,acertos_VET_Vizinhos,0.074,4.03,não,ASTRAL -> técnicas (47),0.033,não
+0.074,1,lab_data__unica,ceu_ano_ramo,-0.074,4.03,não,Laboratório Esotérico (99) -> ASTRAL,0.003,SIM
+0.074,3,caixa_ganhadores_5,acertos_VET_Diagonais,0.074,4.03,não,calculos da Caixa -> técnicas (47),0.021,não
+0.074,10,lab_mes_dia_e_hex_concurso__mesma_terminacao,ceu_jup_dign,-0.074,4.03,não,Laboratório Esotérico (99) -> ASTRAL,0.029,SIM
+0.0738,5,lab_mes_dia__unica,ceu_nod_signo,0.0738,4.02,não,Laboratório Esotérico (99) -> ASTRAL,-0.005,SIM
+0.0737,8,acertos_TEC_Particula_Direcional,ceu_asp_sol_sat,0.0737,4.02,não,técnicas (47) -> ASTRAL,0.013,não
+0.0736,10,lab_runa_data__unica,ceu_natal_total,-0.0736,4.01,não,Laboratório Esotérico (99) -> ASTRAL,0.004,não
+0.0736,11,caixa_dia_semana,ceu_net_vel,-0.0736,4.01,não,calculos da Caixa -> ASTRAL,0.0,SIM
+0.0734,11,caixa_premio_6,ceu_nod_lon,0.0734,4.0,não,calculos da Caixa -> ASTRAL,-0.008,SIM
+0.0734,11,ceu_net_grau,lab_data__unica,-0.0734,4.0,não,ASTRAL -> Laboratório Esotérico (99),-0.035,SIM
+0.0733,1,decada_5,ceu_asp_mer_net,-0.0733,3.99,não,sorteio -> ASTRAL,-0.029,não
+0.0733,2,tecnicas_uniao_cobre,ceu_lua_lon_cos,-0.0733,3.99,não,técnicas (47) -> ASTRAL,0.056,não
+0.0732,4,caixa_dia_semana,ceu_ura_lon_cos,0.0732,3.99,não,calculos da Caixa -> ASTRAL,0.036,SIM
+0.0732,8,ceu_asp_mar_plu,lab_mes_dia_e_hex_data__mesma_raiz,0.0732,3.99,não,ASTRAL -> Laboratório Esotérico (99),-0.017,SIM
+0.0732,6,caixa_ganhadores_4,ceu_sol_dign,-0.0732,3.99,não,calculos da Caixa -> ASTRAL,-0.001,não
+0.0732,5,caixa_ganhadores_4,ceu_sol_grau,0.0732,3.99,não,calculos da Caixa -> ASTRAL,-0.038,não
+0.0731,8,ceu_jup_dign,caixa_mes,0.0731,3.98,não,ASTRAL -> calculos da Caixa,-0.01,SIM
+0.0731,12,ceu_ven_lon_cos,caixa_premio_6,-0.0731,3.98,não,ASTRAL -> calculos da Caixa,0.037,SIM
+0.0731,1,maior_dezena,caixa_premio_5,-0.0731,3.98,não,sorteio -> calculos da Caixa,0.2,não
+0.0729,6,lab_mes_dia_e_hex_concurso__mesma_raiz,caixa_premio_5,-0.0729,3.97,não,Laboratório Esotérico (99) -> calculos da Caixa,-0.054,SIM
+0.0728,3,ceu_mer_grau,menor_salto,0.0728,3.97,não,ASTRAL -> sorteio,-0.01,não
+0.0728,3,ceu_asp_lua_mer,lab_mes_dia_e_concurso_data__mesma_terminacao,-0.0728,3.97,não,ASTRAL -> Laboratório Esotérico (99),0.009,SIM
+0.0728,2,acertos_VET_Moldura_Centro,lab_mes_dia_e_concurso_data__mesma_terminacao,-0.0728,3.97,não,técnicas (47) -> Laboratório Esotérico (99),-0.002,SIM
+0.0727,2,decada_1,caixa_premio_4,0.0727,3.96,não,sorteio -> calculos da Caixa,-0.202,não
+0.0727,8,ceu_ano_ramo,acertos_VET_Terminacao,-0.0727,3.96,não,ASTRAL -> técnicas (47),0.015,SIM
+0.0726,4,caixa_ganhadores_6,ceu_nod_signo,0.0726,3.96,não,calculos da Caixa -> ASTRAL,-0.004,SIM
+0.0726,11,ceu_sat_signo,lab_semana_e_hex_data__mesma_raiz,-0.0726,3.96,não,ASTRAL -> Laboratório Esotérico (99),-0.004,SIM
+0.0726,11,ceu_nod_signo,lab_mes_dia__mesma_terminacao,0.0726,3.95,não,ASTRAL -> Laboratório Esotérico (99),-0.025,SIM
+0.0726,4,lab_dia_e_semana__mesma_raiz,ceu_sat_signo,-0.0726,3.95,não,Laboratório Esotérico (99) -> ASTRAL,-0.013,SIM
+0.0726,11,ceu_sat_lon,lab_semana_e_hex_data__mesma_raiz,-0.0726,3.95,não,ASTRAL -> Laboratório Esotérico (99),-0.008,SIM
+0.0724,7,ceu_mar_dign,acertos_TEC_CLASSES_FELIZES,-0.0724,3.94,não,ASTRAL -> técnicas (47),-0.012,não
+0.0724,11,ceu_net_signo,acertos_TEC_Massas_ZonaFria,-0.0724,3.94,não,ASTRAL -> técnicas (47),0.01,SIM
+0.0724,10,ceu_ano_ramo,lab_hex_concurso__unica,-0.0724,3.94,não,ASTRAL -> Laboratório Esotérico (99),0.013,SIM
+0.0723,3,acertos_VET_Vizinhos,primos,-0.0723,3.94,não,técnicas (47) -> sorteio,0.036,não
+0.0723,4,ceu_asp_sol_mar,acertos_TEC_Molas_Geometrica,-0.0723,3.94,não,ASTRAL -> técnicas (47),-0.016,não
+0.0723,7,ceu_ano_ramo,caixa_premio_4,-0.0723,3.94,não,ASTRAL -> calculos da Caixa,0.001,SIM
+0.0723,10,consecutivos,lab_concurso_e_runa_data__mesma_terminacao,0.0723,3.94,não,sorteio -> Laboratório Esotérico (99),0.008,SIM
+0.0722,1,acertos_VET_Primos,lab_mes_dia__unica,-0.0722,3.93,não,técnicas (47) -> Laboratório Esotérico (99),0.06,SIM
+0.0721,12,caixa_premio_5,ceu_nod_signo,0.0721,3.93,não,calculos da Caixa -> ASTRAL,-0.012,SIM
+0.0721,6,ceu_asp_sat_net,caixa_mes,0.0721,3.93,não,ASTRAL -> calculos da Caixa,-0.024,SIM
+0.072,1,acertos_VET_Massas,caixa_premio_5,0.072,3.93,não,técnicas (47) -> calculos da Caixa,-0.087,não
+0.072,3,ceu_asp_sol_lua,lab_semana__unica,0.072,3.92,não,ASTRAL -> Laboratório Esotérico (99),0.022,não
+0.072,9,lab_data_e_mes_dia__mesma_terminacao,ceu_asp_ven_ura,0.072,3.92,não,Laboratório Esotérico (99) -> ASTRAL,-0.013,SIM
+0.072,4,caixa_mes,ceu_natal_conj,-0.072,3.92,não,calculos da Caixa -> ASTRAL,-0.15,SIM
+0.0719,9,lab_concurso__unica,ceu_nod_signo,0.0719,3.92,não,Laboratório Esotérico (99) -> ASTRAL,-0.009,SIM
+0.0717,11,ceu_asp_lua_net,lab_hex_concurso__unica,0.0717,3.91,não,ASTRAL -> Laboratório Esotérico (99),0.001,não
+0.0717,7,decada_5,ceu_sol_vel,-0.0717,3.91,não,sorteio -> ASTRAL,-0.015,SIM
+0.0717,1,acertos_TEC_Molas_Geometrica,ceu_jup_dign,-0.0717,3.91,não,técnicas (47) -> ASTRAL,-0.03,SIM
+0.0717,9,acertos_VET_Amplitude_Extremos,terminacao_2,-0.0717,3.91,não,técnicas (47) -> sorteio,0.037,não
+0.0716,11,lab_runa_data__unica,ceu_plu_grau,0.0716,3.9,não,Laboratório Esotérico (99) -> ASTRAL,0.007,SIM
+0.0716,10,caixa_ganhadores_5,ceu_ven_dign,0.0716,3.9,não,calculos da Caixa -> ASTRAL,0.008,não
+0.0716,4,ceu_nod_grau,acertos_VET_Frios,0.0716,3.9,não,ASTRAL -> técnicas (47),-0.02,não
+0.0716,5,acertos_TEC_Caos_Modular,lab_mes_dia_e_semana__mesma_raiz,0.0716,3.9,não,técnicas (47) -> Laboratório Esotérico (99),-0.006,SIM
+0.0715,6,acertos_TEC_Pendulo_Quente,ceu_mar_lon,-0.0715,3.9,não,técnicas (47) -> ASTRAL,-0.005,não
+0.0715,6,acertos_TEC_Ancora_Temporal,ceu_ano_pessoal_mega,-0.0715,3.89,não,técnicas (47) -> ASTRAL,-0.014,SIM
+0.0714,5,acertos_VET_Grafos,lab_concurso__mesma_raiz,0.0714,3.89,não,técnicas (47) -> Laboratório Esotérico (99),-0.004,SIM
+0.0714,6,acertos_VET_Quadrantes,lab_runa_data__mesma_terminacao,0.0714,3.89,não,técnicas (47) -> Laboratório Esotérico (99),-0.016,SIM
+0.0714,5,ceu_dia_pessoal_mega,lab_concurso_e_semana__mesma_raiz,-0.0714,3.89,não,ASTRAL -> Laboratório Esotérico (99),-0.004,SIM
+0.0713,8,lab_dia_e_hex_data__mesma_terminacao,ceu_asp_sat_plu,0.0713,3.89,não,Laboratório Esotérico (99) -> ASTRAL,0.022,SIM
+0.0713,9,ceu_asp_sol_ura,acertos_VET_Quadrantes,-0.0713,3.89,não,ASTRAL -> técnicas (47),-0.017,não
+0.0713,12,ceu_jup_dign,caixa_fibonacci,0.0713,3.88,não,ASTRAL -> calculos da Caixa,-0.008,SIM
+0.0713,9,decada_1,lab_data_e_dia__mesma_terminacao,0.0713,3.88,não,sorteio -> Laboratório Esotérico (99),-0.029,SIM
+0.0712,5,ceu_dia_universal,acertos_TEC_CLASSES_FELIZES,-0.0712,3.88,não,ASTRAL -> técnicas (47),0.001,não
+0.0712,2,terminacao_0,caixa_premio_5,-0.0712,3.88,não,sorteio -> calculos da Caixa,0.16,não
+0.0712,10,acertos_VET_Hash_Deterministico,lab_semana_e_runa_data__mesma_terminacao,-0.0712,3.88,não,técnicas (47) -> Laboratório Esotérico (99),0.006,SIM
+0.0712,4,caixa_premio_5,ceu_natal_sext,0.0712,3.88,não,calculos da Caixa -> ASTRAL,0.053,não
+0.0711,9,lab_dia_e_semana__mesma_raiz,ceu_sat_dign,-0.0711,3.88,não,Laboratório Esotérico (99) -> ASTRAL,-0.018,SIM
+0.0711,1,ceu_jup_signo,caixa_mes,0.0711,3.87,não,ASTRAL -> calculos da Caixa,0.006,SIM
+0.0711,12,lab_semana__mesma_terminacao,acertos_VET_Frequencia,0.0711,3.87,não,Laboratório Esotérico (99) -> técnicas (47),-0.001,SIM
+0.071,6,caixa_ganhadores_5,lab_mes_dia__unica,0.071,3.87,não,calculos da Caixa -> Laboratório Esotérico (99),-0.006,SIM
+0.071,6,acertos_VET_Grafos,ceu_ura_lon_cos,0.071,3.87,não,técnicas (47) -> ASTRAL,-0.019,SIM
+0.071,1,acertos_VET_Massas,caixa_premio_4,0.071,3.87,não,técnicas (47) -> calculos da Caixa,-0.114,não
+0.0709,2,lab_hex_concurso_e_hex_data__mesma_terminacao,ceu_asp_jup_plu,-0.0709,3.87,não,Laboratório Esotérico (99) -> ASTRAL,0.002,SIM
+0.0709,10,caixa_dia_semana,ceu_sol_lon_cos,0.0709,3.86,não,calculos da Caixa -> ASTRAL,0.017,SIM
+0.0709,11,ceu_asp_sat_ura,caixa_ganhadores_5,-0.0709,3.86,não,ASTRAL -> calculos da Caixa,-0.044,não
+0.0709,8,lab_concurso_data_e_runa_data__mesma_raiz,acertos_VET_Centroide,-0.0709,3.86,não,Laboratório Esotérico (99) -> técnicas (47),0.007,SIM
+0.0707,8,lab_semana__mesma_raiz,ceu_jup_dign,-0.0707,3.85,não,Laboratório Esotérico (99) -> ASTRAL,0.005,SIM
+0.0707,3,lab_concurso_e_hex_data__mesma_raiz,ceu_asp_mer_mar,0.0707,3.85,não,Laboratório Esotérico (99) -> ASTRAL,0.024,SIM
+0.0706,8,lab_data_e_hex_concurso__mesma_terminacao,caixa_premio_6,0.0706,3.85,não,Laboratório Esotérico (99) -> calculos da Caixa,0.012,SIM
+0.0706,8,caixa_dia_semana,ceu_mar_vel,-0.0706,3.85,não,calculos da Caixa -> ASTRAL,0.036,SIM
+0.0705,4,lab_concurso_data__unica,ceu_ven_vel,-0.0705,3.84,não,Laboratório Esotérico (99) -> ASTRAL,0.016,SIM
+0.0705,2,lab_dia_e_mes_dia__mesma_terminacao,ceu_sol_dign,0.0705,3.84,não,Laboratório Esotérico (99) -> ASTRAL,0.029,SIM
+0.0704,11,decada_4,acertos_TEC_Geometria_M,0.0704,3.84,não,sorteio -> técnicas (47),0.022,não
+0.0704,5,maior_salto,ceu_asp_lua_net,0.0704,3.83,não,sorteio -> ASTRAL,-0.011,não
+0.0703,8,lab_data_e_mes_dia__mesma_terminacao,ceu_ano_pessoal_mega,-0.0703,3.83,não,Laboratório Esotérico (99) -> ASTRAL,0.001,SIM
+0.0703,1,ceu_sat_grau,caixa_ganhadores_6,-0.0703,3.83,não,ASTRAL -> calculos da Caixa,0.013,não
+0.0703,7,acertos_TEC_ESPELHO,ceu_asp_jup_plu,-0.0703,3.83,não,técnicas (47) -> ASTRAL,-0.02,não
+0.0703,9,ceu_asp_ven_mar,lab_concurso_e_hex_concurso__mesma_terminacao,0.0703,3.83,não,ASTRAL -> Laboratório Esotérico (99),0.001,SIM
+0.0702,3,soma_digitos,ceu_asp_mer_ura,0.0702,3.83,não,sorteio -> ASTRAL,0.004,não
+0.0702,10,caixa_premio_6,ceu_sat_lon_cos,0.0702,3.83,não,calculos da Caixa -> ASTRAL,0.111,SIM
+0.0702,6,acertos_VET_Grafos,ceu_sat_vel,0.0702,3.83,não,técnicas (47) -> ASTRAL,-0.028,SIM
+0.0702,7,lab_concurso_data__unica,acertos_VET_Hash_Deterministico,0.0702,3.83,não,Laboratório Esotérico (99) -> técnicas (47),-0.018,não
+0.0702,11,ceu_sat_dign,lab_semana__mesma_raiz,-0.0702,3.82,não,ASTRAL -> Laboratório Esotérico (99),-0.02,SIM
+0.0702,11,lab_concurso_e_mes_dia__mesma_terminacao,decada_0,0.0702,3.82,não,Laboratório Esotérico (99) -> sorteio,-0.027,SIM
+0.0701,5,acertos_TEC_Caos_Modular,lab_semana__unica,0.0701,3.82,não,técnicas (47) -> Laboratório Esotérico (99),-0.018,não
+0.0701,7,lab_data__unica,ceu_nod_lon_sen,-0.0701,3.82,não,Laboratório Esotérico (99) -> ASTRAL,0.012,SIM
+0.0701,9,ceu_asp_ven_mar,lab_hex_concurso__mesma_terminacao,0.0701,3.82,não,ASTRAL -> Laboratório Esotérico (99),0.021,SIM
+0.07,6,ceu_mer_lon,acertos_TEC_Caos_Modular,-0.07,3.82,não,ASTRAL -> técnicas (47),0.003,não
+0.07,10,ceu_plu_lon_sen,caixa_dia_semana,-0.07,3.82,não,ASTRAL -> calculos da Caixa,-0.054,SIM
+0.07,4,caixa_premio_6,ceu_sat_lon,-0.07,3.82,não,calculos da Caixa -> ASTRAL,0.011,SIM
+0.07,9,lab_mes_dia_e_hex_concurso__mesma_raiz,acertos_VET_Matriz_Modular,0.07,3.81,não,Laboratório Esotérico (99) -> técnicas (47),0.007,SIM
+0.0699,9,ceu_nod_lon,terminacao_7,0.0699,3.81,não,ASTRAL -> sorteio,0.032,SIM
+0.0698,5,repete_de_2_antes,caixa_dia_semana,-0.0698,3.8,não,sorteio -> calculos da Caixa,0.015,não
+0.0698,3,lab_data_e_mes_dia__mesma_raiz,acertos_VET_Onda_Senoidal,0.0698,3.8,não,Laboratório Esotérico (99) -> técnicas (47),0.021,SIM
+0.0698,5,acertos_TEC_CLASSES_FELIZES,lab_data_e_semana__mesma_raiz,0.0698,3.8,não,técnicas (47) -> Laboratório Esotérico (99),-0.03,SIM
+0.0697,8,acertos_VET_Soma_Alvo,ceu_asp_sat_net,-0.0697,3.8,não,técnicas (47) -> ASTRAL,-0.019,não
+0.0697,4,lab_data_e_runa_data__mesma_raiz,tecnicas_uniao_cobre,-0.0697,3.8,não,Laboratório Esotérico (99) -> técnicas (47),-0.012,SIM
+0.0697,11,ceu_nod_lon,lab_mes_dia__mesma_terminacao,0.0697,3.8,não,ASTRAL -> Laboratório Esotérico (99),-0.023,SIM
+0.0696,6,lab_mes_dia_e_hex_data__mesma_terminacao,ceu_natal_quad,-0.0696,3.79,não,Laboratório Esotérico (99) -> ASTRAL,-0.016,SIM
+0.0696,1,ceu_asp_mer_mar,terminacao_0,-0.0696,3.79,não,ASTRAL -> sorteio,0.016,não
+0.0696,11,caixa_premio_5,ceu_plu_lon,0.0696,3.79,não,calculos da Caixa -> ASTRAL,-0.036,SIM
+0.0696,1,lab_data_e_hex_concurso__mesma_terminacao,ceu_nod_grau,0.0696,3.79,não,Laboratório Esotérico (99) -> ASTRAL,0.01,SIM
+0.0695,4,lab_dia__mesma_raiz,ceu_sat_signo,-0.0695,3.79,não,Laboratório Esotérico (99) -> ASTRAL,0.004,SIM
+0.0695,4,lab_dia_e_hex_concurso__mesma_raiz,ceu_asp_mar_nod,0.0695,3.79,não,Laboratório Esotérico (99) -> ASTRAL,-0.014,SIM
+0.0695,8,caixa_premio_4,ceu_net_signo,-0.0695,3.78,não,calculos da Caixa -> ASTRAL,0.011,SIM
+0.0694,12,acertos_TEC_GRADIENTE_CAMPO,lab_dia_e_semana__mesma_raiz,0.0694,3.78,não,técnicas (47) -> Laboratório Esotérico (99),0.02,SIM
+0.0694,12,lab_dia__unica,ceu_natal_trig,0.0694,3.78,não,Laboratório Esotérico (99) -> ASTRAL,0.022,não
+0.0694,5,tecnicas_soma_acertos,lab_data_e_semana__mesma_raiz,0.0694,3.78,não,técnicas (47) -> Laboratório Esotérico (99),-0.001,SIM
+0.0694,7,decada_4,lab_semana_e_hex_concurso__mesma_raiz,0.0694,3.78,não,sorteio -> Laboratório Esotérico (99),-0.018,SIM
+0.0694,12,ceu_asp_mer_ura,lab_dia_e_runa_data__mesma_raiz,0.0694,3.78,não,ASTRAL -> Laboratório Esotérico (99),0.027,SIM
+0.0694,11,ceu_sat_signo,lab_concurso_data_e_semana__mesma_raiz,-0.0694,3.78,não,ASTRAL -> Laboratório Esotérico (99),0.016,SIM
+0.0693,10,ceu_asp_lua_net,lab_data__unica,0.0693,3.78,não,ASTRAL -> Laboratório Esotérico (99),0.011,não
+0.0693,4,lab_dia__mesma_terminacao,ceu_asp_sol_lua,-0.0693,3.78,não,Laboratório Esotérico (99) -> ASTRAL,0.016,SIM
+0.0693,9,lab_mes_dia__unica,ceu_asp_lua_ven,0.0693,3.78,não,Laboratório Esotérico (99) -> ASTRAL,0.015,SIM
+0.0693,3,caixa_mes,ceu_nod_grau,-0.0693,3.78,não,calculos da Caixa -> ASTRAL,0.01,SIM

@@ -1,0 +1,509 @@
+{
+  "ultimo_concurso": 3097,
+  "resultados": {
+    "60/frequencia/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1404,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "60/frequencia/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4565,
+      "5_ou_mais": 28,
+      "6_de_6": 3,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "60/frequencia/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8145,
+      "5_ou_mais": 498,
+      "6_de_6": 72,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "60/frequencia/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9083,
+      "5_ou_mais": 787,
+      "6_de_6": 166,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "60/transicao/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1428,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "60/transicao/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4613,
+      "5_ou_mais": 25,
+      "6_de_6": 1,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "60/transicao/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8141,
+      "5_ou_mais": 494,
+      "6_de_6": 73,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "60/transicao/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9055,
+      "5_ou_mais": 778,
+      "6_de_6": 164,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "60/hibrido/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1425,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "60/hibrido/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4561,
+      "5_ou_mais": 23,
+      "6_de_6": 1,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "60/hibrido/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8160,
+      "5_ou_mais": 504,
+      "6_de_6": 77,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "60/hibrido/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9077,
+      "5_ou_mais": 802,
+      "6_de_6": 167,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "60/frequencia/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 376,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "60/frequencia/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1238,
+      "5_ou_mais": 8,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "60/frequencia/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2230,
+      "5_ou_mais": 142,
+      "6_de_6": 29,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "60/frequencia/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2478,
+      "5_ou_mais": 225,
+      "6_de_6": 56,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "60/transicao/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 368,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "60/transicao/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1211,
+      "5_ou_mais": 7,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "60/transicao/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2212,
+      "5_ou_mais": 146,
+      "6_de_6": 25,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "60/transicao/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2446,
+      "5_ou_mais": 205,
+      "6_de_6": 51,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "60/hibrido/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 380,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "60/hibrido/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1220,
+      "5_ou_mais": 9,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "60/hibrido/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2217,
+      "5_ou_mais": 146,
+      "6_de_6": 22,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "60/hibrido/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2451,
+      "5_ou_mais": 212,
+      "6_de_6": 50,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "120/frequencia/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1393,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "120/frequencia/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4607,
+      "5_ou_mais": 27,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "120/frequencia/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8163,
+      "5_ou_mais": 490,
+      "6_de_6": 85,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "120/frequencia/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9123,
+      "5_ou_mais": 797,
+      "6_de_6": 165,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "120/transicao/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1436,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "120/transicao/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4660,
+      "5_ou_mais": 25,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "120/transicao/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8225,
+      "5_ou_mais": 514,
+      "6_de_6": 90,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "120/transicao/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9112,
+      "5_ou_mais": 766,
+      "6_de_6": 179,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "120/hibrido/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1408,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "120/hibrido/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4588,
+      "5_ou_mais": 29,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "120/hibrido/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8187,
+      "5_ou_mais": 503,
+      "6_de_6": 84,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "120/hibrido/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9148,
+      "5_ou_mais": 815,
+      "6_de_6": 177,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "120/frequencia/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 368,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "120/frequencia/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1223,
+      "5_ou_mais": 5,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "120/frequencia/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2235,
+      "5_ou_mais": 138,
+      "6_de_6": 27,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "120/frequencia/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2479,
+      "5_ou_mais": 213,
+      "6_de_6": 56,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "120/transicao/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 371,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "120/transicao/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1196,
+      "5_ou_mais": 6,
+      "6_de_6": 1,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "120/transicao/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2212,
+      "5_ou_mais": 135,
+      "6_de_6": 29,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "120/transicao/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2474,
+      "5_ou_mais": 218,
+      "6_de_6": 55,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "120/hibrido/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 366,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "120/hibrido/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1179,
+      "5_ou_mais": 5,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "120/hibrido/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2219,
+      "5_ou_mais": 137,
+      "6_de_6": 27,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "120/hibrido/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2481,
+      "5_ou_mais": 229,
+      "6_de_6": 48,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "240/frequencia/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1366,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "240/frequencia/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4510,
+      "5_ou_mais": 31,
+      "6_de_6": 1,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "240/frequencia/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8115,
+      "5_ou_mais": 482,
+      "6_de_6": 98,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "240/frequencia/40/ate_2484": {
+      "n": 2244,
+      "acertos": 8977,
+      "5_ou_mais": 736,
+      "6_de_6": 185,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "240/transicao/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1367,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "240/transicao/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4566,
+      "5_ou_mais": 27,
+      "6_de_6": 1,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "240/transicao/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8177,
+      "5_ou_mais": 507,
+      "6_de_6": 90,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "240/transicao/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9043,
+      "5_ou_mais": 752,
+      "6_de_6": 170,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "240/hibrido/6/ate_2484": {
+      "n": 2244,
+      "acertos": 1379,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 4.482275238065942e-05
+    },
+    "240/hibrido/20/ate_2484": {
+      "n": 2244,
+      "acertos": 4582,
+      "5_ou_mais": 33,
+      "6_de_6": 3,
+      "esperados_6_de_6": 1.7373298822743592
+    },
+    "240/hibrido/36/ate_2484": {
+      "n": 2244,
+      "acertos": 8140,
+      "5_ou_mais": 479,
+      "6_de_6": 92,
+      "esperados_6_de_6": 87.30539850502937
+    },
+    "240/hibrido/40/ate_2484": {
+      "n": 2244,
+      "acertos": 9034,
+      "5_ou_mais": 745,
+      "6_de_6": 171,
+      "esperados_6_de_6": 172.04675628287552
+    },
+    "240/frequencia/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 366,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "240/frequencia/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1234,
+      "5_ou_mais": 6,
+      "6_de_6": 0,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "240/frequencia/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2220,
+      "5_ou_mais": 150,
+      "6_de_6": 29,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "240/frequencia/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2479,
+      "5_ou_mais": 214,
+      "6_de_6": 60,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "240/transicao/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 351,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "240/transicao/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1206,
+      "5_ou_mais": 9,
+      "6_de_6": 1,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "240/transicao/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2194,
+      "5_ou_mais": 149,
+      "6_de_6": 22,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "240/transicao/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2449,
+      "5_ou_mais": 219,
+      "6_de_6": 52,
+      "esperados_6_de_6": 46.998512300090326
+    },
+    "240/hibrido/6/2485_em_diante": {
+      "n": 613,
+      "acertos": 360,
+      "5_ou_mais": 0,
+      "6_de_6": 0,
+      "esperados_6_de_6": 1.2244361501490297e-05
+    },
+    "240/hibrido/20/2485_em_diante": {
+      "n": 613,
+      "acertos": 1196,
+      "5_ou_mais": 9,
+      "6_de_6": 2,
+      "esperados_6_de_6": 0.4745914517977639
+    },
+    "240/hibrido/36/2485_em_diante": {
+      "n": 613,
+      "acertos": 2213,
+      "5_ou_mais": 154,
+      "6_de_6": 26,
+      "esperados_6_de_6": 23.849469377710786
+    },
+    "240/hibrido/40/2485_em_diante": {
+      "n": 613,
+      "acertos": 2456,
+      "5_ou_mais": 222,
+      "6_de_6": 46,
+      "esperados_6_de_6": 46.998512300090326
+    }
+  }
+}

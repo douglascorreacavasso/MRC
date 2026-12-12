@@ -1,0 +1,1048 @@
+{
+  "features": [
+    "votos",
+    "voto_confiavel",
+    "membro20",
+    "membro36",
+    "vizinho_base",
+    "espelho_base",
+    "mesma_decada",
+    "mesma_terminacao",
+    "distancia_base",
+    "numero",
+    "par",
+    "primo",
+    "signo_positivo",
+    "signo_oposto",
+    "repetiu_anterior",
+    "tecnicas_fortes",
+    "indicou_TEC_Ancora_Temporal",
+    "indicou_TEC_CLASSES_FELIZES",
+    "indicou_TEC_Caos_Modular",
+    "indicou_TEC_ESPELHO",
+    "indicou_TEC_EVIL_ODIOUS",
+    "indicou_TEC_GRADIENTE_CAMPO",
+    "indicou_TEC_Geometria_M",
+    "indicou_TEC_IA_COMBINADA",
+    "indicou_TEC_LAPLACIANO",
+    "indicou_TEC_Massas_ZonaFria",
+    "indicou_TEC_Molas_Geometrica",
+    "indicou_TEC_Ondulacao",
+    "indicou_TEC_Osciladores",
+    "indicou_TEC_Particula_Direcional",
+    "indicou_TEC_Pendulo_Quente",
+    "indicou_TEC_Quentes",
+    "indicou_TEC_Vizinhanca",
+    "indicou_VET_Amplitude_Extremos",
+    "indicou_VET_Atraso",
+    "indicou_VET_Caos",
+    "indicou_VET_Centroide",
+    "indicou_VET_Consecutivos_Historicos",
+    "indicou_VET_Coocorrencia_Ultimo",
+    "indicou_VET_Diagonais",
+    "indicou_VET_Espelhos",
+    "indicou_VET_Excentricidade",
+    "indicou_VET_FFT",
+    "indicou_VET_Fibonacci",
+    "indicou_VET_Frequencia",
+    "indicou_VET_Frios",
+    "indicou_VET_Grafos",
+    "indicou_VET_Hash_Deterministico",
+    "indicou_VET_Massas",
+    "indicou_VET_Matriz_Modular",
+    "indicou_VET_Media_Movel",
+    "indicou_VET_Moldura_Centro",
+    "indicou_VET_Onda_Senoidal",
+    "indicou_VET_Paridade",
+    "indicou_VET_Periodos",
+    "indicou_VET_Primos",
+    "indicou_VET_Quadrantes",
+    "indicou_VET_Repetidos",
+    "indicou_VET_Sequencia_Aritmetica",
+    "indicou_VET_Soma_Alvo",
+    "indicou_VET_Terminacao",
+    "indicou_VET_Triangulares",
+    "indicou_VET_Vizinhos",
+    "peso_TEC_Ancora_Temporal",
+    "peso_TEC_CLASSES_FELIZES",
+    "peso_TEC_Caos_Modular",
+    "peso_TEC_ESPELHO",
+    "peso_TEC_EVIL_ODIOUS",
+    "peso_TEC_GRADIENTE_CAMPO",
+    "peso_TEC_Geometria_M",
+    "peso_TEC_IA_COMBINADA",
+    "peso_TEC_LAPLACIANO",
+    "peso_TEC_Massas_ZonaFria",
+    "peso_TEC_Molas_Geometrica",
+    "peso_TEC_Ondulacao",
+    "peso_TEC_Osciladores",
+    "peso_TEC_Particula_Direcional",
+    "peso_TEC_Pendulo_Quente",
+    "peso_TEC_Quentes",
+    "peso_TEC_Vizinhanca",
+    "peso_VET_Amplitude_Extremos",
+    "peso_VET_Atraso",
+    "peso_VET_Caos",
+    "peso_VET_Centroide",
+    "peso_VET_Consecutivos_Historicos",
+    "peso_VET_Coocorrencia_Ultimo",
+    "peso_VET_Diagonais",
+    "peso_VET_Espelhos",
+    "peso_VET_Excentricidade",
+    "peso_VET_FFT",
+    "peso_VET_Fibonacci",
+    "peso_VET_Frequencia",
+    "peso_VET_Frios",
+    "peso_VET_Grafos",
+    "peso_VET_Hash_Deterministico",
+    "peso_VET_Massas",
+    "peso_VET_Matriz_Modular",
+    "peso_VET_Media_Movel",
+    "peso_VET_Moldura_Centro",
+    "peso_VET_Onda_Senoidal",
+    "peso_VET_Paridade",
+    "peso_VET_Periodos",
+    "peso_VET_Primos",
+    "peso_VET_Quadrantes",
+    "peso_VET_Repetidos",
+    "peso_VET_Sequencia_Aritmetica",
+    "peso_VET_Soma_Alvo",
+    "peso_VET_Terminacao",
+    "peso_VET_Triangulares",
+    "peso_VET_Vizinhos"
+  ],
+  "casos": {
+    "20": {
+      "total_5de6": 35,
+      "treino": 27,
+      "validacao": 8,
+      "holdout": 0,
+      "lambda": 10000,
+      "validacao_top1": 0,
+      "validacao_top3": 0,
+      "validacao_top5": 0,
+      "holdout_top1": 0,
+      "holdout_top3": 0,
+      "holdout_top5": 0,
+      "holdout_fechou_troca": 0,
+      "detalhes": [],
+      "pesos": [
+        {
+          "feature": "signo_oposto",
+          "peso": -0.0009448356989021799
+        },
+        {
+          "feature": "peso_TEC_LAPLACIANO",
+          "peso": 0.0008573176637753689
+        },
+        {
+          "feature": "indicou_TEC_LAPLACIANO",
+          "peso": 0.0008394093268961732
+        },
+        {
+          "feature": "peso_TEC_Ondulacao",
+          "peso": -0.0008301260702971544
+        },
+        {
+          "feature": "indicou_TEC_Ondulacao",
+          "peso": -0.0008216123200728168
+        },
+        {
+          "feature": "peso_VET_Massas",
+          "peso": -0.0007705934595162988
+        },
+        {
+          "feature": "indicou_VET_Massas",
+          "peso": -0.0007685208418866457
+        },
+        {
+          "feature": "peso_TEC_Ancora_Temporal",
+          "peso": -0.000763417533706493
+        },
+        {
+          "feature": "peso_TEC_ESPELHO",
+          "peso": 0.0007628207440089701
+        },
+        {
+          "feature": "indicou_TEC_Ancora_Temporal",
+          "peso": -0.0007614210385226987
+        },
+        {
+          "feature": "indicou_TEC_ESPELHO",
+          "peso": 0.0007560491450810484
+        },
+        {
+          "feature": "peso_TEC_EVIL_ODIOUS",
+          "peso": 0.0007310609575395351
+        },
+        {
+          "feature": "indicou_TEC_EVIL_ODIOUS",
+          "peso": 0.0007161652569004477
+        },
+        {
+          "feature": "peso_VET_Diagonais",
+          "peso": -0.0007022726178555477
+        },
+        {
+          "feature": "indicou_VET_Diagonais",
+          "peso": -0.0007012806722169166
+        },
+        {
+          "feature": "numero",
+          "peso": 0.0006747937909649089
+        },
+        {
+          "feature": "indicou_VET_Atraso",
+          "peso": -0.0006733205702628952
+        },
+        {
+          "feature": "indicou_VET_Paridade",
+          "peso": -0.000670090760352285
+        },
+        {
+          "feature": "peso_VET_Paridade",
+          "peso": -0.0006679171225067031
+        },
+        {
+          "feature": "peso_VET_Atraso",
+          "peso": -0.0006613668032081404
+        },
+        {
+          "feature": "indicou_VET_FFT",
+          "peso": -0.0006421430465792104
+        },
+        {
+          "feature": "peso_VET_FFT",
+          "peso": -0.000640938944920127
+        },
+        {
+          "feature": "indicou_VET_Excentricidade",
+          "peso": 0.0006157465150460697
+        },
+        {
+          "feature": "peso_VET_Excentricidade",
+          "peso": 0.0005977432539597224
+        },
+        {
+          "feature": "vizinho_base",
+          "peso": -0.0005694510704463511
+        },
+        {
+          "feature": "peso_TEC_Osciladores",
+          "peso": -0.0005626145733745838
+        },
+        {
+          "feature": "indicou_TEC_Osciladores",
+          "peso": -0.0005592526256367675
+        },
+        {
+          "feature": "indicou_TEC_Vizinhanca",
+          "peso": 0.0005508551730899517
+        },
+        {
+          "feature": "peso_TEC_Vizinhanca",
+          "peso": 0.0005433440885924488
+        },
+        {
+          "feature": "peso_TEC_Massas_ZonaFria",
+          "peso": -0.0005303437460406902
+        },
+        {
+          "feature": "indicou_TEC_Massas_ZonaFria",
+          "peso": -0.0005301902798591105
+        },
+        {
+          "feature": "indicou_VET_Grafos",
+          "peso": 0.0005248597292826699
+        },
+        {
+          "feature": "peso_VET_Grafos",
+          "peso": 0.0005234297880001502
+        },
+        {
+          "feature": "peso_VET_Matriz_Modular",
+          "peso": -0.000520827615068112
+        },
+        {
+          "feature": "indicou_VET_Matriz_Modular",
+          "peso": -0.0005159993256105015
+        },
+        {
+          "feature": "indicou_VET_Media_Movel",
+          "peso": -0.0004590539007002874
+        },
+        {
+          "feature": "mesma_decada",
+          "peso": -0.0004511962098830935
+        },
+        {
+          "feature": "peso_VET_Media_Movel",
+          "peso": -0.00045052706699308045
+        },
+        {
+          "feature": "indicou_TEC_Particula_Direcional",
+          "peso": 0.0004498015744675507
+        },
+        {
+          "feature": "indicou_VET_Quadrantes",
+          "peso": 0.000445414860713688
+        },
+        {
+          "feature": "repetiu_anterior",
+          "peso": 0.00043214054263937285
+        },
+        {
+          "feature": "indicou_VET_Repetidos",
+          "peso": 0.00043214054263937285
+        },
+        {
+          "feature": "peso_TEC_Particula_Direcional",
+          "peso": 0.00042872649826734474
+        },
+        {
+          "feature": "peso_VET_Quadrantes",
+          "peso": 0.00042236048669853205
+        },
+        {
+          "feature": "peso_VET_Repetidos",
+          "peso": 0.0004071821512772946
+        },
+        {
+          "feature": "indicou_TEC_IA_COMBINADA",
+          "peso": -0.00039895781865713283
+        },
+        {
+          "feature": "peso_TEC_IA_COMBINADA",
+          "peso": -0.0003974327612575671
+        },
+        {
+          "feature": "indicou_VET_Soma_Alvo",
+          "peso": -0.0003875177452233772
+        },
+        {
+          "feature": "peso_VET_Soma_Alvo",
+          "peso": -0.0003775561107798149
+        },
+        {
+          "feature": "espelho_base",
+          "peso": 0.0003773500869339704
+        },
+        {
+          "feature": "peso_VET_Fibonacci",
+          "peso": 0.0003763635111631073
+        },
+        {
+          "feature": "indicou_TEC_Quentes",
+          "peso": -0.00037156779054992636
+        },
+        {
+          "feature": "peso_TEC_Quentes",
+          "peso": -0.00036991838601638276
+        },
+        {
+          "feature": "indicou_VET_Frequencia",
+          "peso": -0.00036762947615758993
+        },
+        {
+          "feature": "indicou_VET_Fibonacci",
+          "peso": 0.0003653888500297754
+        },
+        {
+          "feature": "indicou_VET_Espelhos",
+          "peso": -0.00036117420657369594
+        },
+        {
+          "feature": "peso_VET_Frequencia",
+          "peso": -0.000361024541950028
+        },
+        {
+          "feature": "indicou_VET_Terminacao",
+          "peso": 0.00036065871111145095
+        },
+        {
+          "feature": "peso_VET_Espelhos",
+          "peso": -0.0003534437651818426
+        },
+        {
+          "feature": "indicou_TEC_GRADIENTE_CAMPO",
+          "peso": 0.00035040646304616076
+        },
+        {
+          "feature": "peso_VET_Triangulares",
+          "peso": -0.00034003800571454816
+        },
+        {
+          "feature": "voto_confiavel",
+          "peso": -0.00033321965058927445
+        },
+        {
+          "feature": "peso_VET_Terminacao",
+          "peso": 0.00033010997987246516
+        },
+        {
+          "feature": "indicou_VET_Triangulares",
+          "peso": -0.00031809520083628923
+        },
+        {
+          "feature": "votos",
+          "peso": -0.00030757799650184134
+        },
+        {
+          "feature": "peso_TEC_GRADIENTE_CAMPO",
+          "peso": 0.00029694152901961094
+        },
+        {
+          "feature": "primo",
+          "peso": -0.0002782768231004595
+        },
+        {
+          "feature": "par",
+          "peso": -0.00024800162020732855
+        },
+        {
+          "feature": "indicou_VET_Hash_Deterministico",
+          "peso": 0.00024256218930086807
+        },
+        {
+          "feature": "peso_VET_Hash_Deterministico",
+          "peso": 0.0002313201077521156
+        },
+        {
+          "feature": "indicou_TEC_Caos_Modular",
+          "peso": -0.00022884407646461214
+        },
+        {
+          "feature": "peso_TEC_Caos_Modular",
+          "peso": -0.00022552418401696318
+        },
+        {
+          "feature": "peso_TEC_CLASSES_FELIZES",
+          "peso": -0.00022179626291360404
+        },
+        {
+          "feature": "indicou_TEC_CLASSES_FELIZES",
+          "peso": -0.00022008394646313965
+        },
+        {
+          "feature": "indicou_TEC_Geometria_M",
+          "peso": 0.00020415763062741956
+        },
+        {
+          "feature": "peso_TEC_Geometria_M",
+          "peso": 0.00019803862514748436
+        },
+        {
+          "feature": "indicou_VET_Sequencia_Aritmetica",
+          "peso": 0.00019005533454575862
+        },
+        {
+          "feature": "peso_VET_Sequencia_Aritmetica",
+          "peso": 0.00017561596462690448
+        },
+        {
+          "feature": "indicou_TEC_Pendulo_Quente",
+          "peso": 0.00016931818388068608
+        },
+        {
+          "feature": "peso_TEC_Molas_Geometrica",
+          "peso": -0.00015873417879300457
+        },
+        {
+          "feature": "peso_TEC_Pendulo_Quente",
+          "peso": 0.00015503507883802748
+        },
+        {
+          "feature": "membro20",
+          "peso": -0.00015093160177596793
+        },
+        {
+          "feature": "peso_VET_Periodos",
+          "peso": -0.00013904213893535124
+        },
+        {
+          "feature": "indicou_VET_Periodos",
+          "peso": -0.0001376379901805989
+        },
+        {
+          "feature": "indicou_TEC_Molas_Geometrica",
+          "peso": -0.00013452777460984887
+        },
+        {
+          "feature": "indicou_VET_Coocorrencia_Ultimo",
+          "peso": 0.0001304052820297947
+        },
+        {
+          "feature": "indicou_VET_Primos",
+          "peso": -0.00012996655793016333
+        },
+        {
+          "feature": "peso_VET_Coocorrencia_Ultimo",
+          "peso": 0.0001285171763140962
+        },
+        {
+          "feature": "indicou_VET_Caos",
+          "peso": -0.00012488412463115204
+        },
+        {
+          "feature": "membro36",
+          "peso": -0.00012269175036505137
+        },
+        {
+          "feature": "peso_VET_Caos",
+          "peso": -0.00011993456174918935
+        },
+        {
+          "feature": "peso_VET_Primos",
+          "peso": -0.00010695033272451956
+        },
+        {
+          "feature": "tecnicas_fortes",
+          "peso": -9.832472041679436e-05
+        },
+        {
+          "feature": "distancia_base",
+          "peso": -9.693159177389872e-05
+        },
+        {
+          "feature": "peso_VET_Vizinhos",
+          "peso": -9.491648366242574e-05
+        },
+        {
+          "feature": "indicou_VET_Vizinhos",
+          "peso": -8.907558178896356e-05
+        },
+        {
+          "feature": "indicou_VET_Frios",
+          "peso": -8.723565119557845e-05
+        },
+        {
+          "feature": "peso_VET_Frios",
+          "peso": -8.578118564023423e-05
+        },
+        {
+          "feature": "mesma_terminacao",
+          "peso": -8.058851691821852e-05
+        },
+        {
+          "feature": "indicou_VET_Moldura_Centro",
+          "peso": 7.099647587244813e-05
+        },
+        {
+          "feature": "indicou_VET_Amplitude_Extremos",
+          "peso": -6.950290555010598e-05
+        },
+        {
+          "feature": "peso_VET_Amplitude_Extremos",
+          "peso": -6.811520587788326e-05
+        },
+        {
+          "feature": "indicou_VET_Centroide",
+          "peso": 6.803518501540414e-05
+        },
+        {
+          "feature": "peso_VET_Centroide",
+          "peso": 5.744184830696161e-05
+        },
+        {
+          "feature": "signo_positivo",
+          "peso": 5.463285100056445e-05
+        },
+        {
+          "feature": "indicou_VET_Onda_Senoidal",
+          "peso": 5.327992021453456e-05
+        },
+        {
+          "feature": "peso_VET_Moldura_Centro",
+          "peso": 5.010296573349907e-05
+        },
+        {
+          "feature": "peso_VET_Consecutivos_Historicos",
+          "peso": 2.4392868466272387e-05
+        },
+        {
+          "feature": "indicou_VET_Consecutivos_Historicos",
+          "peso": 8.77799189205798e-06
+        },
+        {
+          "feature": "peso_VET_Onda_Senoidal",
+          "peso": -7.283877597557435e-06
+        }
+      ]
+    },
+    "36": {
+      "total_5de6": 586,
+      "treino": 430,
+      "validacao": 154,
+      "holdout": 2,
+      "lambda": 1000,
+      "validacao_top1": 7,
+      "validacao_top3": 20,
+      "validacao_top5": 30,
+      "holdout_top1": 0,
+      "holdout_top3": 0,
+      "holdout_top5": 0,
+      "holdout_fechou_troca": 0,
+      "detalhes": [
+        {
+          "concurso": 3092,
+          "missing": 39,
+          "rank": 14,
+          "sugerido": 38,
+          "removido": 48,
+          "fechou_apos_troca": false
+        },
+        {
+          "concurso": 3094,
+          "missing": 17,
+          "rank": 23,
+          "sugerido": 41,
+          "removido": 53,
+          "fechou_apos_troca": false
+        }
+      ],
+      "pesos": [
+        {
+          "feature": "tecnicas_fortes",
+          "peso": 0.006046737214530211
+        },
+        {
+          "feature": "mesma_decada",
+          "peso": -0.00313312214308923
+        },
+        {
+          "feature": "membro20",
+          "peso": 0.003093247467053449
+        },
+        {
+          "feature": "signo_positivo",
+          "peso": -0.0029522285021438355
+        },
+        {
+          "feature": "espelho_base",
+          "peso": 0.0023251290637419345
+        },
+        {
+          "feature": "distancia_base",
+          "peso": -0.002263378831308272
+        },
+        {
+          "feature": "peso_VET_Repetidos",
+          "peso": -0.0020795893223483934
+        },
+        {
+          "feature": "indicou_VET_Repetidos",
+          "peso": -0.0020003714041427526
+        },
+        {
+          "feature": "repetiu_anterior",
+          "peso": -0.0020003714041427504
+        },
+        {
+          "feature": "peso_VET_Grafos",
+          "peso": 0.0019960402687885788
+        },
+        {
+          "feature": "peso_TEC_Pendulo_Quente",
+          "peso": -0.0019417792851435358
+        },
+        {
+          "feature": "indicou_TEC_Pendulo_Quente",
+          "peso": -0.0018983664680178264
+        },
+        {
+          "feature": "indicou_VET_Onda_Senoidal",
+          "peso": 0.0018949811387032546
+        },
+        {
+          "feature": "indicou_VET_Centroide",
+          "peso": 0.0017734894958130682
+        },
+        {
+          "feature": "par",
+          "peso": -0.0017665919661659717
+        },
+        {
+          "feature": "indicou_VET_Grafos",
+          "peso": 0.0016487907583548544
+        },
+        {
+          "feature": "indicou_VET_Vizinhos",
+          "peso": -0.0014582703375027254
+        },
+        {
+          "feature": "indicou_TEC_GRADIENTE_CAMPO",
+          "peso": 0.0014446701420934144
+        },
+        {
+          "feature": "peso_VET_Paridade",
+          "peso": 0.0014125560802825529
+        },
+        {
+          "feature": "indicou_VET_Frios",
+          "peso": 0.0014006459351287033
+        },
+        {
+          "feature": "indicou_VET_Moldura_Centro",
+          "peso": 0.0013979261120512928
+        },
+        {
+          "feature": "peso_VET_Vizinhos",
+          "peso": -0.0013751115937622046
+        },
+        {
+          "feature": "indicou_VET_Quadrantes",
+          "peso": 0.001355981270987235
+        },
+        {
+          "feature": "peso_TEC_Massas_ZonaFria",
+          "peso": 0.001332947269451826
+        },
+        {
+          "feature": "indicou_TEC_Quentes",
+          "peso": -0.0013298351282678448
+        },
+        {
+          "feature": "indicou_VET_Paridade",
+          "peso": 0.0013236592917868833
+        },
+        {
+          "feature": "indicou_VET_Triangulares",
+          "peso": -0.0013055178744444704
+        },
+        {
+          "feature": "peso_VET_Espelhos",
+          "peso": 0.0013038065937828087
+        },
+        {
+          "feature": "indicou_TEC_EVIL_ODIOUS",
+          "peso": -0.0012635353691793124
+        },
+        {
+          "feature": "indicou_VET_Terminacao",
+          "peso": -0.0012599428404881457
+        },
+        {
+          "feature": "peso_VET_Triangulares",
+          "peso": -0.0012504222000850633
+        },
+        {
+          "feature": "indicou_VET_Frequencia",
+          "peso": -0.0012421314274290347
+        },
+        {
+          "feature": "peso_VET_Coocorrencia_Ultimo",
+          "peso": -0.0011977786979674397
+        },
+        {
+          "feature": "indicou_VET_Periodos",
+          "peso": 0.0011781880790795473
+        },
+        {
+          "feature": "peso_TEC_GRADIENTE_CAMPO",
+          "peso": 0.0011309260875635027
+        },
+        {
+          "feature": "membro36",
+          "peso": -0.0011270520794931856
+        },
+        {
+          "feature": "peso_VET_Moldura_Centro",
+          "peso": 0.001123235493672523
+        },
+        {
+          "feature": "indicou_TEC_Massas_ZonaFria",
+          "peso": 0.0011029433322543281
+        },
+        {
+          "feature": "peso_VET_Atraso",
+          "peso": -0.001074618620697384
+        },
+        {
+          "feature": "indicou_VET_Coocorrencia_Ultimo",
+          "peso": -0.0010460396486139483
+        },
+        {
+          "feature": "peso_VET_Excentricidade",
+          "peso": 0.0010411908329437329
+        },
+        {
+          "feature": "indicou_VET_Amplitude_Extremos",
+          "peso": -0.0010227737324676304
+        },
+        {
+          "feature": "peso_VET_Frequencia",
+          "peso": -0.0009932343525128234
+        },
+        {
+          "feature": "peso_VET_Frios",
+          "peso": 0.0009806020014885063
+        },
+        {
+          "feature": "indicou_TEC_Particula_Direcional",
+          "peso": 0.0009465873928205107
+        },
+        {
+          "feature": "peso_VET_Diagonais",
+          "peso": -0.0009157249093933552
+        },
+        {
+          "feature": "peso_TEC_Ancora_Temporal",
+          "peso": -0.0008965505871312838
+        },
+        {
+          "feature": "indicou_TEC_ESPELHO",
+          "peso": 0.0008905929005772742
+        },
+        {
+          "feature": "peso_TEC_Particula_Direcional",
+          "peso": 0.0008566001017758997
+        },
+        {
+          "feature": "peso_VET_Quadrantes",
+          "peso": 0.0008461323768793319
+        },
+        {
+          "feature": "peso_VET_Massas",
+          "peso": 0.0008339271474960495
+        },
+        {
+          "feature": "indicou_VET_Massas",
+          "peso": 0.0008289866260785317
+        },
+        {
+          "feature": "indicou_VET_FFT",
+          "peso": -0.0007985461296946349
+        },
+        {
+          "feature": "indicou_VET_Media_Movel",
+          "peso": -0.0007740005383757853
+        },
+        {
+          "feature": "vizinho_base",
+          "peso": -0.0007706235047927808
+        },
+        {
+          "feature": "peso_TEC_EVIL_ODIOUS",
+          "peso": -0.0007704595911261404
+        },
+        {
+          "feature": "indicou_TEC_Caos_Modular",
+          "peso": -0.0007688006456505453
+        },
+        {
+          "feature": "peso_TEC_Osciladores",
+          "peso": 0.000725919518805714
+        },
+        {
+          "feature": "indicou_VET_Excentricidade",
+          "peso": 0.0007129764446577085
+        },
+        {
+          "feature": "peso_VET_Amplitude_Extremos",
+          "peso": -0.0007003306888562889
+        },
+        {
+          "feature": "indicou_VET_Espelhos",
+          "peso": 0.0006955994979555443
+        },
+        {
+          "feature": "peso_TEC_Quentes",
+          "peso": -0.0006919625134591429
+        },
+        {
+          "feature": "peso_VET_Terminacao",
+          "peso": -0.0006769228150058005
+        },
+        {
+          "feature": "indicou_TEC_IA_COMBINADA",
+          "peso": -0.0006701066831331698
+        },
+        {
+          "feature": "peso_VET_Media_Movel",
+          "peso": -0.0006697528364460486
+        },
+        {
+          "feature": "peso_TEC_Ondulacao",
+          "peso": -0.0006253076413151599
+        },
+        {
+          "feature": "indicou_TEC_Ondulacao",
+          "peso": -0.000614901604405195
+        },
+        {
+          "feature": "indicou_VET_Diagonais",
+          "peso": -0.0006005526370147018
+        },
+        {
+          "feature": "indicou_VET_Sequencia_Aritmetica",
+          "peso": -0.0005989901280262535
+        },
+        {
+          "feature": "indicou_TEC_Vizinhanca",
+          "peso": -0.000587436129598724
+        },
+        {
+          "feature": "peso_VET_Centroide",
+          "peso": 0.0005550416238188771
+        },
+        {
+          "feature": "peso_TEC_Caos_Modular",
+          "peso": -0.0005499061042029954
+        },
+        {
+          "feature": "indicou_TEC_Osciladores",
+          "peso": 0.0005398046780313364
+        },
+        {
+          "feature": "indicou_VET_Fibonacci",
+          "peso": 0.0005394846891652452
+        },
+        {
+          "feature": "indicou_TEC_CLASSES_FELIZES",
+          "peso": 0.0005174926888019032
+        },
+        {
+          "feature": "indicou_TEC_Molas_Geometrica",
+          "peso": 0.0004965366380975026
+        },
+        {
+          "feature": "peso_TEC_Molas_Geometrica",
+          "peso": -0.0004846047717781211
+        },
+        {
+          "feature": "indicou_VET_Consecutivos_Historicos",
+          "peso": -0.00048423783770642375
+        },
+        {
+          "feature": "peso_TEC_LAPLACIANO",
+          "peso": 0.00047406344136824137
+        },
+        {
+          "feature": "peso_VET_Fibonacci",
+          "peso": 0.00039873220984818614
+        },
+        {
+          "feature": "indicou_VET_Caos",
+          "peso": -0.0003939590272893589
+        },
+        {
+          "feature": "peso_VET_Sequencia_Aritmetica",
+          "peso": -0.0003811628707198042
+        },
+        {
+          "feature": "primo",
+          "peso": -0.000372404595074589
+        },
+        {
+          "feature": "peso_VET_Periodos",
+          "peso": -0.00035527492246068503
+        },
+        {
+          "feature": "numero",
+          "peso": 0.000335793131824958
+        },
+        {
+          "feature": "voto_confiavel",
+          "peso": -0.0003153386528822732
+        },
+        {
+          "feature": "indicou_VET_Primos",
+          "peso": -0.00030792996730750176
+        },
+        {
+          "feature": "peso_VET_Primos",
+          "peso": -0.00029433042092419837
+        },
+        {
+          "feature": "indicou_VET_Matriz_Modular",
+          "peso": 0.0002795779297673734
+        },
+        {
+          "feature": "indicou_VET_Hash_Deterministico",
+          "peso": -0.0002790077271973973
+        },
+        {
+          "feature": "peso_VET_Hash_Deterministico",
+          "peso": -0.0002697979426406128
+        },
+        {
+          "feature": "indicou_TEC_Geometria_M",
+          "peso": -0.00026554381563546013
+        },
+        {
+          "feature": "peso_TEC_IA_COMBINADA",
+          "peso": 0.00026551645242472717
+        },
+        {
+          "feature": "signo_oposto",
+          "peso": -0.00026051447374445604
+        },
+        {
+          "feature": "peso_TEC_ESPELHO",
+          "peso": -0.0002481511358246619
+        },
+        {
+          "feature": "peso_VET_Matriz_Modular",
+          "peso": 0.00023929939745889102
+        },
+        {
+          "feature": "peso_VET_Caos",
+          "peso": -0.00021446937381694816
+        },
+        {
+          "feature": "peso_VET_Onda_Senoidal",
+          "peso": 0.000187224476965686
+        },
+        {
+          "feature": "mesma_terminacao",
+          "peso": -0.00017491015119628698
+        },
+        {
+          "feature": "peso_TEC_Geometria_M",
+          "peso": 0.00017446619703043577
+        },
+        {
+          "feature": "indicou_TEC_Ancora_Temporal",
+          "peso": 0.00015859484991975477
+        },
+        {
+          "feature": "votos",
+          "peso": 0.00015122596827416381
+        },
+        {
+          "feature": "peso_VET_Soma_Alvo",
+          "peso": 0.00015062111820912525
+        },
+        {
+          "feature": "indicou_TEC_LAPLACIANO",
+          "peso": 9.750450547215793e-05
+        },
+        {
+          "feature": "peso_TEC_CLASSES_FELIZES",
+          "peso": -9.387122075356408e-05
+        },
+        {
+          "feature": "peso_VET_Consecutivos_Historicos",
+          "peso": -7.55547420668516e-05
+        },
+        {
+          "feature": "indicou_VET_Atraso",
+          "peso": 6.895982684738947e-05
+        },
+        {
+          "feature": "peso_VET_FFT",
+          "peso": -5.103904443487704e-05
+        },
+        {
+          "feature": "indicou_VET_Soma_Alvo",
+          "peso": 5.0297557500126524e-05
+        },
+        {
+          "feature": "peso_TEC_Vizinhanca",
+          "peso": -4.5111392208980024e-05
+        }
+      ]
+    }
+  },
+  "proximo_3095": {}
+}

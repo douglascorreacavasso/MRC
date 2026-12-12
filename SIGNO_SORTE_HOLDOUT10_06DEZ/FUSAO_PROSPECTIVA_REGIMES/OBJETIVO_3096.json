@@ -1,0 +1,126 @@
+{
+  "objetivo": "6/6 com prioridade 6 -> 20 -> até 36",
+  "concurso": 3096,
+  "hash_previsao": "06AE8F755A35EA28AD0EBDAA48509380A98EC535FDAA47D88DFCAB0AEAC794EF",
+  "jogo_6": [
+    10,
+    11,
+    23,
+    35,
+    46,
+    47
+  ],
+  "nucleo_consenso": [
+    1,
+    11,
+    23,
+    32,
+    33,
+    35,
+    36,
+    46,
+    47,
+    49,
+    56
+  ],
+  "grupo_20_principal": [
+    1,
+    5,
+    6,
+    10,
+    11,
+    19,
+    23,
+    28,
+    32,
+    33,
+    34,
+    35,
+    36,
+    40,
+    41,
+    45,
+    46,
+    47,
+    49,
+    56
+  ],
+  "cobertura_divergente_ate_36": [
+    1,
+    5,
+    6,
+    8,
+    10,
+    11,
+    15,
+    19,
+    21,
+    23,
+    28,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    47,
+    49,
+    53,
+    55,
+    56,
+    60
+  ],
+  "tamanho_cobertura": 29,
+  "estado": "conferido",
+  "resultado": [
+    28,
+    30,
+    36,
+    44,
+    53,
+    59
+  ],
+  "placar": {
+    "jogo_6": {
+      "tamanho": 6,
+      "acertos": 0,
+      "dezenas": [],
+      "fechou": false
+    },
+    "nucleo_consenso": {
+      "tamanho": 11,
+      "acertos": 1,
+      "dezenas": [
+        36
+      ],
+      "fechou": false
+    },
+    "grupo_20_principal": {
+      "tamanho": 20,
+      "acertos": 2,
+      "dezenas": [
+        28,
+        36
+      ],
+      "fechou": false
+    },
+    "cobertura_divergente_ate_36": {
+      "tamanho": 29,
+      "acertos": 5,
+      "dezenas": [
+        28,
+        30,
+        36,
+        44,
+        53
+      ],
+      "fechou": false
+    }
+  }
+}

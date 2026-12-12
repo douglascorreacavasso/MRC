@@ -1,0 +1,104 @@
+{
+ "resumo": {
+  "pasta": "E:\\PROJETOS NERAEL\\15 - padro de dados massivos\\MEGA_REAL\\entradas\\real",
+  "arquivos": [
+   "calculos.csv",
+   "sorteios.csv"
+  ],
+  "colunas": 29,
+  "linhas": 3033,
+  "sorteios": 3033,
+  "limite_z_varredura": 5.8,
+  "testes_varredura": 102602,
+  "segundos": 167.5
+ },
+ "achados": {
+  "ondas": [],
+  "atraso": [
+   {
+    "origem": "calculos.csv › ganhadores_5",
+    "destino": "calculos.csv › ganhadores_6",
+    "atraso": 57,
+    "tipo": "x²",
+    "r": 0.7224145616625247,
+    "z": 39.40968421000762
+   },
+   {
+    "origem": "calculos.csv › premio_6",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 46,
+    "tipo": "x²",
+    "r": 0.4182401609944273,
+    "z": 22.85826926926973
+   },
+   {
+    "origem": "calculos.csv › ganhadores_4",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 34,
+    "tipo": "x²",
+    "r": 0.20067428897208459,
+    "z": 10.989551428202184
+   },
+   {
+    "origem": "calculos.csv › primeira_dezena",
+    "destino": "calculos.csv › ganhadores_6",
+    "atraso": 55,
+    "tipo": "x²",
+    "r": 0.15172266778046253,
+    "z": 8.279665987288169
+   },
+   {
+    "origem": "calculos.csv › primeira_dezena",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 47,
+    "tipo": "x²",
+    "r": 0.1431678847016377,
+    "z": 7.823309467538983
+   },
+   {
+    "origem": "calculos.csv › consecutivos",
+    "destino": "calculos.csv › ganhadores_6",
+    "atraso": 1,
+    "tipo": "x²",
+    "r": 0.1277603081126863,
+    "z": 7.034942449634905
+   },
+   {
+    "origem": "calculos.csv › fibonacci",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 25,
+    "tipo": "x²",
+    "r": 0.11621077128371632,
+    "z": 6.373607270138907
+   },
+   {
+    "origem": "calculos.csv › consecutivos",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 28,
+    "tipo": "x²",
+    "r": 0.11432273427547152,
+    "z": 6.266929962471362
+   },
+   {
+    "origem": "calculos.csv › dia_semana",
+    "destino": "calculos.csv › ganhadores_5",
+    "atraso": 8,
+    "tipo": "x²",
+    "r": 0.1074890450712542,
+    "z": 5.9118974789189815
+   }
+  ],
+  "formulas": [],
+  "fantasmas": [],
+  "gatilhos": [],
+  "motivos": [],
+  "sorteios": {
+   "condicionadas": [],
+   "marginais": [],
+   "testes": 39600,
+   "z_limite": 5.101431168069902,
+   "contas": [],
+   "combinados": []
+  }
+ }
+}

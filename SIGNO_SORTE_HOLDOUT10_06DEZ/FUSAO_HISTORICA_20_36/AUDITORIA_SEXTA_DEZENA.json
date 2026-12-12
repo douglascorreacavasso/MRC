@@ -1,0 +1,5050 @@
+{
+  "faixa": [
+    11,
+    3094
+  ],
+  "sha256_origem": "43d2840b599e160f20e25eb3f84953a3e95179b14f2f7e44f95926985251229f",
+  "rastreio": {
+    "20": [
+      {
+        "concurso": 79,
+        "faltante": 2,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 111,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 146,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 181,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 309,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 517,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 577,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 754,
+        "faltante": 4,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 968,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1125,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1262,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1298,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1329,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1390,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1459,
+        "faltante": 34,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1486,
+        "faltante": 34,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1556,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1595,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1666,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1672,
+        "faltante": 3,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1679,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1680,
+        "faltante": 37,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1730,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1929,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2125,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2141,
+        "faltante": 17,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2400,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2411,
+        "faltante": 7,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2467,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2549,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2552,
+        "faltante": 24,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2558,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2672,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2706,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2780,
+        "faltante": 7,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3020,
+        "faltante": 45,
+        "no_36_base": true,
+        "em_algum_36": true,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      }
+    ],
+    "36": [
+      {
+        "concurso": 12,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "contraste"
+        ],
+        "variantes_que_fecham": [
+          "contraste"
+        ]
+      },
+      {
+        "concurso": 14,
+        "faltante": 2,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 20,
+        "faltante": 11,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 27,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 35,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 43,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 66,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 67,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 68,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 76,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 84,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 88,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 91,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 98,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 111,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 112,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 114,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 115,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 132,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 134,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "contraste"
+        ],
+        "variantes_que_fecham": [
+          "contraste"
+        ]
+      },
+      {
+        "concurso": 146,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 150,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 153,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 155,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 168,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 169,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 181,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 182,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 188,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 189,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 190,
+        "faltante": 5,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 192,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 194,
+        "faltante": 32,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 198,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 201,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 220,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 225,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 230,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 233,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 234,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 246,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 248,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 250,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 254,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 264,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 268,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 280,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 293,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 305,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 309,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 316,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 318,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 320,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 324,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 326,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 332,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 337,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 343,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 346,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 379,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 381,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 390,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 391,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 392,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 393,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 397,
+        "faltante": 2,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 405,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 410,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 411,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 413,
+        "faltante": 2,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 426,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 435,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 437,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 443,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 446,
+        "faltante": 11,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 449,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 457,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 461,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 468,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 474,
+        "faltante": 34,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 480,
+        "faltante": 33,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 491,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 496,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 504,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 512,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 517,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 518,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 531,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 536,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 544,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 553,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 555,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 559,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 560,
+        "faltante": 30,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 565,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 567,
+        "faltante": 11,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 570,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 571,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 577,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 578,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 580,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 581,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 586,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 589,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 593,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 606,
+        "faltante": 41,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 609,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 613,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 619,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 620,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 622,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 623,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 631,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 646,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 648,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 650,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 651,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 657,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 660,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 665,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 672,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 676,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 691,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 695,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 701,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 703,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 706,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 712,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 719,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 725,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 731,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 732,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 741,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "contraste"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 755,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 762,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 764,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 768,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 774,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 785,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 792,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 799,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 803,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 804,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 805,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 810,
+        "faltante": 33,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 837,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 841,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 850,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 854,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 855,
+        "faltante": 53,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 864,
+        "faltante": 11,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 874,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 885,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 890,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 894,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 895,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 908,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 910,
+        "faltante": 29,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 949,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 955,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 959,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 965,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 968,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 970,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 979,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 987,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 992,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1010,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1015,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1018,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1021,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1024,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1042,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1049,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1060,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1070,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1075,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1092,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1102,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1107,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1110,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1112,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1114,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1119,
+        "faltante": 34,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1124,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1125,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1131,
+        "faltante": 34,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1134,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1138,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1139,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1148,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1153,
+        "faltante": 34,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1159,
+        "faltante": 34,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1171,
+        "faltante": 3,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1174,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1176,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1191,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1193,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1194,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1196,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1201,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1203,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1211,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1214,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1217,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1227,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1234,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1236,
+        "faltante": 53,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1247,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1262,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1263,
+        "faltante": 41,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1280,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1286,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1293,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1294,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1295,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1298,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1310,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1312,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1313,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1317,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1329,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1340,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1341,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1345,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1360,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1370,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1372,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1377,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1384,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1390,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1420,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1423,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1425,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1443,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1446,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1447,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1449,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1451,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1453,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1454,
+        "faltante": 41,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1455,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1456,
+        "faltante": 26,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1462,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1463,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1466,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1474,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1485,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1491,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1494,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1501,
+        "faltante": 29,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1505,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1517,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1524,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1525,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1530,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1534,
+        "faltante": 1,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1537,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1544,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1553,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1556,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1558,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1563,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1575,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1579,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1589,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1595,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1596,
+        "faltante": 10,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1600,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1602,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1606,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1607,
+        "faltante": 41,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1610,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1613,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1615,
+        "faltante": 26,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1619,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1631,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1633,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1641,
+        "faltante": 29,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1642,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1657,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1665,
+        "faltante": 1,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1666,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1667,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1670,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1672,
+        "faltante": 3,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1673,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1679,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1681,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1688,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1691,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1705,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1708,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1714,
+        "faltante": 8,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1716,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1718,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1725,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1728,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1730,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1739,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1743,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1749,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1751,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1753,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1755,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1761,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1770,
+        "faltante": 26,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1772,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1785,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1791,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1805,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1806,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1808,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1814,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1818,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1830,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1840,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1843,
+        "faltante": 26,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1846,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1847,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1849,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1852,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1861,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1868,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1873,
+        "faltante": 53,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1874,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo"
+        ],
+        "variantes_que_fecham": [
+          "nucleo"
+        ]
+      },
+      {
+        "concurso": 1881,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1884,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1887,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1889,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1890,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1895,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1903,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1921,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1927,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 1929,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1935,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1937,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1949,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1955,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1959,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1968,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1969,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1979,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1981,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1985,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1992,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 1995,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2004,
+        "faltante": 1,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2006,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2019,
+        "faltante": 41,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2025,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2033,
+        "faltante": 33,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2037,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2051,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2055,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2057,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2059,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2063,
+        "faltante": 29,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2079,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2090,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2091,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2098,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2104,
+        "faltante": 45,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2110,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2121,
+        "faltante": 8,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2125,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2127,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2129,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2132,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2135,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2137,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2138,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2139,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2155,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2158,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2179,
+        "faltante": 13,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2184,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2186,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2191,
+        "faltante": 53,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2194,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2198,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2200,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2204,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2206,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2215,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2224,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2227,
+        "faltante": 12,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2239,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2246,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2247,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2249,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2256,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2260,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2266,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2269,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2271,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2276,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2277,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2280,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2286,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2290,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2299,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2324,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2326,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2331,
+        "faltante": 13,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2336,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2337,
+        "faltante": 2,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2341,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2342,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2349,
+        "faltante": 25,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2351,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2360,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2361,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2362,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2364,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2367,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "contraste"
+        ],
+        "variantes_que_fecham": [
+          "contraste"
+        ]
+      },
+      {
+        "concurso": 2384,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2386,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2396,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2399,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2400,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2402,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2405,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2409,
+        "faltante": 2,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2417,
+        "faltante": 46,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2420,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2424,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2431,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2432,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2435,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2436,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2438,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2446,
+        "faltante": 51,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2460,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2461,
+        "faltante": 8,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2467,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2468,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2472,
+        "faltante": 5,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2477,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2478,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2489,
+        "faltante": 13,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2493,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2495,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2517,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2521,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2529,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2533,
+        "faltante": 20,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2539,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2541,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2543,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2547,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2549,
+        "faltante": 6,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2558,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2563,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2573,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2576,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2581,
+        "faltante": 14,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2584,
+        "faltante": 55,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2586,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2587,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2592,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2593,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2599,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2602,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2616,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2619,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2622,
+        "faltante": 19,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2624,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2637,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2640,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2643,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2644,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2652,
+        "faltante": 13,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2655,
+        "faltante": 31,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "contraste"
+        ],
+        "variantes_que_fecham": [
+          "contraste"
+        ]
+      },
+      {
+        "concurso": 2665,
+        "faltante": 22,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2672,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2688,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2690,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2695,
+        "faltante": 15,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2702,
+        "faltante": 40,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2706,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2715,
+        "faltante": 50,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2719,
+        "faltante": 16,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2721,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2730,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 2737,
+        "faltante": 30,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2743,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2744,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2745,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2749,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2751,
+        "faltante": 4,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2756,
+        "faltante": 43,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2763,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2766,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2773,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2783,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2796,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2803,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2805,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2806,
+        "faltante": 13,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2808,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2821,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2828,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2830,
+        "faltante": 28,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2838,
+        "faltante": 7,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2839,
+        "faltante": 27,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2843,
+        "faltante": 59,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2857,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2858,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2860,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2864,
+        "faltante": 17,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2871,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2876,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2881,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2885,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2887,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2889,
+        "faltante": 36,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2891,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2904,
+        "faltante": 52,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2907,
+        "faltante": 30,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2908,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2923,
+        "faltante": 18,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2927,
+        "faltante": 58,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2938,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2945,
+        "faltante": 33,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2951,
+        "faltante": 8,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2953,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2957,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2967,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2971,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2972,
+        "faltante": 49,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2975,
+        "faltante": 44,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2984,
+        "faltante": 42,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 2996,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3014,
+        "faltante": 35,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3018,
+        "faltante": 57,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3027,
+        "faltante": 24,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3030,
+        "faltante": 48,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3035,
+        "faltante": 56,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3037,
+        "faltante": 54,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3039,
+        "faltante": 21,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3043,
+        "faltante": 37,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3048,
+        "faltante": 39,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3052,
+        "faltante": 60,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3060,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3072,
+        "faltante": 9,
+        "no_36_base": false,
+        "em_algum_36": true,
+        "variantes_com_faltante": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ],
+        "variantes_que_fecham": [
+          "nucleo",
+          "ponte",
+          "consenso"
+        ]
+      },
+      {
+        "concurso": 3073,
+        "faltante": 23,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3080,
+        "faltante": 29,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3082,
+        "faltante": 38,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      },
+      {
+        "concurso": 3090,
+        "faltante": 47,
+        "no_36_base": false,
+        "em_algum_36": false,
+        "variantes_com_faltante": [],
+        "variantes_que_fecham": []
+      }
+    ]
+  },
+  "seletores": {
+    "20": {
+      "fixo": {
+        "media": 2.0281084656084656,
+        "fechamentos": 0,
+        "conversoes_5_para_6": 0,
+        "fechamentos_perdidos": 0,
+        "acertos_expulsos": 0
+      },
+      "recente": {
+        "media": 2.0281084656084656,
+        "fechamentos": 0,
+        "conversoes_5_para_6": 0,
+        "fechamentos_perdidos": 0,
+        "acertos_expulsos": 4
+      },
+      "concordancia": {
+        "media": 2.0281084656084656,
+        "fechamentos": 0,
+        "conversoes_5_para_6": 0,
+        "fechamentos_perdidos": 0,
+        "acertos_expulsos": 0
+      },
+      "referencia": {
+        "media": 2.0,
+        "fechamentos_esperados": 2.3412146007119707,
+        "n": 3024
+      }
+    },
+    "36": {
+      "fixo": {
+        "media": 3.5929232804232805,
+        "fechamentos": 112,
+        "conversoes_5_para_6": 0,
+        "fechamentos_perdidos": 0,
+        "acertos_expulsos": 0
+      },
+      "recente": {
+        "media": 3.5972222222222223,
+        "fechamentos": 110,
+        "conversoes_5_para_6": 8,
+        "fechamentos_perdidos": 11,
+        "acertos_expulsos": 144
+      },
+      "concordancia": {
+        "media": 3.5992063492063493,
+        "fechamentos": 112,
+        "conversoes_5_para_6": 15,
+        "fechamentos_perdidos": 16,
+        "acertos_expulsos": 211
+      },
+      "referencia": {
+        "media": 3.6,
+        "fechamentos_esperados": 117.65219477683104,
+        "n": 3024
+      }
+    }
+  },
+  "controle_sintetico_36": {
+    "semente": 3096,
+    "rodadas_por_etapa": 60,
+    "limiar_ganho_fechamentos": 6,
+    "alarmes_falsos": 5,
+    "deteccoes": 60,
+    "fracao_media_regime_recuperado": 0.8816192680776015
+  },
+  "troca_por_apoio_36": {
+    "20": {
+      "total": {
+        "n": 3084,
+        "trocas": 0,
+        "acertos_inseridos": 0,
+        "acertos_expulsos": 0,
+        "fechamentos_base": 0,
+        "fechamentos_com_troca": 0,
+        "conversoes_5_para_6": [],
+        "fechamentos_perdidos": 0
+      },
+      "ate_2484": {
+        "n": 2474,
+        "trocas": 0,
+        "acertos_inseridos": 0,
+        "acertos_expulsos": 0,
+        "fechamentos_base": 0,
+        "fechamentos_com_troca": 0,
+        "conversoes_5_para_6": [],
+        "fechamentos_perdidos": 0
+      },
+      "2485_a_3084": {
+        "n": 600,
+        "trocas": 0,
+        "acertos_inseridos": 0,
+        "acertos_expulsos": 0,
+        "fechamentos_base": 0,
+        "fechamentos_com_troca": 0,
+        "conversoes_5_para_6": [],
+        "fechamentos_perdidos": 0
+      },
+      "3085_a_3094": {
+        "n": 10,
+        "trocas": 0,
+        "acertos_inseridos": 0,
+        "acertos_expulsos": 0,
+        "fechamentos_base": 0,
+        "fechamentos_com_troca": 0,
+        "conversoes_5_para_6": [],
+        "fechamentos_perdidos": 0
+      }
+    },
+    "36": {
+      "total": {
+        "n": 3084,
+        "trocas": 1504,
+        "acertos_inseridos": 168,
+        "acertos_expulsos": 150,
+        "fechamentos_base": 113,
+        "fechamentos_com_troca": 111,
+        "conversoes_5_para_6": [
+          35,
+          703,
+          1534,
+          1665,
+          1691,
+          1995,
+          2121,
+          2592,
+          2730
+        ],
+        "fechamentos_perdidos": 11
+      },
+      "ate_2484": {
+        "n": 2474,
+        "trocas": 1213,
+        "acertos_inseridos": 127,
+        "acertos_expulsos": 119,
+        "fechamentos_base": 92,
+        "fechamentos_com_troca": 91,
+        "conversoes_5_para_6": [
+          35,
+          703,
+          1534,
+          1665,
+          1691,
+          1995,
+          2121
+        ],
+        "fechamentos_perdidos": 8
+      },
+      "2485_a_3084": {
+        "n": 600,
+        "trocas": 287,
+        "acertos_inseridos": 40,
+        "acertos_expulsos": 31,
+        "fechamentos_base": 21,
+        "fechamentos_com_troca": 20,
+        "conversoes_5_para_6": [
+          2592,
+          2730
+        ],
+        "fechamentos_perdidos": 3
+      },
+      "3085_a_3094": {
+        "n": 10,
+        "trocas": 4,
+        "acertos_inseridos": 1,
+        "acertos_expulsos": 0,
+        "fechamentos_base": 0,
+        "fechamentos_com_troca": 0,
+        "conversoes_5_para_6": [],
+        "fechamentos_perdidos": 0
+      }
+    }
+  }
+}
