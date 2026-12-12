@@ -14,6 +14,16 @@ def main():
     parser.add_argument("saida", type=Path)
     parser.add_argument("--fila", type=Path, help="Arquivo SQLite persistente das 500 mil ideias")
     args = parser.parse_args()
+    db = sqlite3.connect(args.fila) if args.fila else None
+    reports = {}
+    if db is not None:
+        with db:
+            db.execute("CREATE TABLE IF NOT EXISTS ideias (id INTEGER PRIMARY KEY, resultado TEXT)")
+            db.executemany("INSERT OR IGNORE INTO ideias(id) VALUES (?)",
+                           ((idea,) for idea in range(1, 500_001)))
+        reports = {str(idea): json.loads(result) for idea, result in
+                   db.execute("SELECT id, resultado FROM ideias WHERE resultado IS NOT NULL")}
+    ja_executadas = len(reports)
     rows = sorted(json.loads(args.historico.read_bytes()), key=lambda r: r["concurso"])
     ids = np.array([r["concurso"] for r in rows])
     eye = np.eye(60, dtype=bool)
@@ -29,7 +39,6 @@ def main():
     blocks = [ids // 200 == b for b in sorted(set(ids[240:] // 200))]
     valid = i >= 240
     rng = np.random.default_rng(3097)
-    reports = {}
     for stress in (0, 1, 4):
         fontes = coverage[:, :-1] if stress == 0 else coverage
         last = np.full(fontes.shape[1:], -1)
@@ -41,11 +50,16 @@ def main():
             ages[t] = t - 1 - last
         raw = ages.mean(axis=1)
         transformed = {}
-        for treatment in (2, 3, 5):
+        for treatment in (0, 1, 2, 3, 5):
             score = np.zeros_like(raw)
             for t in i[240:]:
                 past = raw[max(0, t - (120 if stress == 4 else 240)):t]
-                if treatment == 2:
+                if treatment == 0:
+                    score[t] = (past <= raw[t]).mean(axis=0)
+                elif treatment == 1:
+                    peso = len(past) / (len(past) + 60)
+                    score[t] = peso * raw[t] + (1 - peso) * past.mean()
+                elif treatment == 2:
                     score[t] = past[-30:].mean(axis=0) - past.mean(axis=0)
                 elif treatment == 3:
                     x = freq[t - len(past):t]
@@ -65,6 +79,13 @@ def main():
             random_score = (np.random.default_rng(3097 + application).random(score.shape)
                             if control == 4 else rng.random(score.shape))
             reference = {0: random_score, 2: freq, 4: random_score, 5: raw}[control]
+            ids_receita = {
+                metric: str(1 + (((((control * 10 + stress) * 5 + metric) * 10 + treatment)
+                                * 10) * 10 + application))
+                for metric in (0, 1, 2)
+            }
+            if all(idea in reports for idea in ids_receita.values()):
+                continue
 
             def group(values, extend):
                 if extend:
@@ -80,6 +101,7 @@ def main():
             ref_close = ref_hits == 6
             inserted = int((chosen & ~comparison & truth)[valid].sum())
             expelled = int((comparison & ~chosen & truth)[valid].sum())
+            novos = {}
             for metric, result in {
                 0: {"ganhos": int((valid & close & ~ref_close).sum()),
                     "perdas": int((valid & ~close & ref_close).sum())},
@@ -87,10 +109,16 @@ def main():
                     "acertos_inseridos": inserted, "acertos_expulsos": expelled},
                 2: [int((hits - ref_hits)[block & valid].sum()) for block in blocks],
             }.items():
-                idea = 1 + (((((control * 10 + stress) * 5 + metric) * 10 + treatment)
-                             * 10 + 0) * 10 + application)
-                reports[str(idea)] = {"medicao": result, "fechamentos": int(close[valid].sum()),
-                                      "fechamentos_controle": int(ref_close[valid].sum())}
+                idea = ids_receita[metric]
+                if idea not in reports:
+                    novos[idea] = {"medicao": result, "fechamentos": int(close[valid].sum()),
+                                   "fechamentos_controle": int(ref_close[valid].sum())}
+            if db is not None:
+                with db:
+                    db.executemany("UPDATE ideias SET resultado = ? WHERE id = ? AND resultado IS NULL",
+                                   ((json.dumps(result, ensure_ascii=False), int(idea))
+                                    for idea, result in novos.items()))
+            reports.update(novos)
     document = {
         "origem": str(args.historico), "concursos_avaliados": int(valid.sum()),
         "executadas": len(reports), "pendentes": 500_000 - len(reports), "resultados": reports,
@@ -98,16 +126,10 @@ def main():
                    "As variantes que exigem proveniência, versões ou séries adicionais seguem pendentes.",
     }
     args.saida.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
-    if args.fila:
-        with sqlite3.connect(args.fila) as db:
-            db.execute("CREATE TABLE IF NOT EXISTS ideias (id INTEGER PRIMARY KEY, resultado TEXT)")
-            db.executemany("INSERT OR IGNORE INTO ideias(id) VALUES (?)",
-                           ((idea,) for idea in range(1, 500_001)))
-            db.executemany("UPDATE ideias SET resultado = ? WHERE id = ?",
-                           ((json.dumps(result, ensure_ascii=False), int(idea))
-                            for idea, result in reports.items()))
-            print(db.execute("SELECT count(*), count(resultado) FROM ideias").fetchone())
-    print(f"{len(reports)} ideias executadas em {valid.sum()} concursos.")
+    if db is not None:
+        db.close()
+    print(f"{len(reports) - ja_executadas} novas, {len(reports)} com resultado em "
+          f"{valid.sum()} concursos, {document['pendentes']} sem receita habilitada.")
 
 
 if __name__ == "__main__":
