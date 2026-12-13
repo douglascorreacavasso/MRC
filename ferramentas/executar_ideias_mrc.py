@@ -12,6 +12,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from MCR_V4.perfis_recorrentes import auditar_recorrencia
 
 
+def id_receita(control, stress, metric, treatment, application):
+    """Identificador fixo de cada receita da fila."""
+    return str(1 + (((((control * 10 + stress) * 5 + metric) * 10 + treatment) * 10) * 10 + application))
+
+
+UNIVERSO = len({id_receita(control, stress, metric, treatment, application)
+                for control in (0, 2, 5, 4) for stress in (0, 1, 4)
+                for metric in (0, 1, 2) for treatment in (0, 1, 2, 3, 5)
+                for application in (0, 2, 7)})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("historico", type=Path)
@@ -87,11 +98,8 @@ def main():
             random_score = (np.random.default_rng(3097 + application).random(score.shape)
                             if control == 4 else rng.random(score.shape))
             reference = {0: random_score, 2: freq, 4: random_score, 5: raw}[control]
-            ids_receita = {
-                metric: str(1 + (((((control * 10 + stress) * 5 + metric) * 10 + treatment)
-                                * 10) * 10 + application))
-                for metric in (0, 1, 2)
-            }
+            ids_receita = {metric: id_receita(control, stress, metric, treatment, application)
+                           for metric in (0, 1, 2)}
             if all(idea in reports and "perfis" in reports[idea] for idea in ids_receita.values()):
                 continue
 
@@ -135,13 +143,14 @@ def main():
             reports.update(novos)
     document = {
         "origem": str(args.historico), "concursos_avaliados": int(valid.sum()),
-        "executadas": len(reports), "pendentes": 500_000 - len(reports), "resultados": reports,
+        "executadas": len(reports), "universo": UNIVERSO, "pendentes": 500_000 - len(reports), "sem_receita": 500_000 - UNIVERSO, "resultados": reports,
         "limites": "Bancada externa ao núcleo. Os grupos de origem são históricos. "
                    "As variantes que exigem proveniência, versões ou séries adicionais seguem pendentes.",
     }
     args.saida.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
     if db is not None:
         db.close()
+    print(f"Universo do executor: {UNIVERSO} receitas; {500_000 - UNIVERSO} IDs da fila sem receita.")
     print(f"{len(reports) - ja_executadas} novas, {len(reports)} com resultado em "
           f"{valid.sum()} concursos, {document['pendentes']} sem receita habilitada.")
 

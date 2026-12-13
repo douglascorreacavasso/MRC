@@ -1,7 +1,14 @@
-"""Processa as levas locais na ordem e persiste os pontos de retomada."""
+"""Processa as levas locais em sequência, com retomada e sem paradas.
+
+A primeira leva são as receitas do executor legado (universo finito, lido do
+resumo que ele grava). A segunda e a terceira são catálogos determinísticos de
+1.000.000 e 5.000.000 de receitas. Cada resultado é persistido na hora; se o
+processo cair, a próxima execução continua exatamente de onde parou.
+"""
 import csv
 import hashlib
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -12,10 +19,10 @@ from pathlib import Path
 
 import numpy as np
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from MCR_V4.perfis_recorrentes import auditar_recorrencia
+from MCR_V4.perfis_recorrentes import auditar_recorrencia  # noqa: E402
+
 DATA = ROOT / "MEGA_REAL"
 FIRST = DATA / "fila_ideias.sqlite"
 SECOND = DATA / "fila_ideias_leva2.sqlite"
@@ -23,24 +30,79 @@ THIRD = DATA / "fila_ideias_leva3.sqlite"
 HIST = ROOT / "SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json"
 DRAWS = DATA / "entradas/real/sorteios.csv"
 REPORT = DATA / "RELATORIO_DUAS_LEVAS.md"
+STATUS = DATA / "duas_levas_status.json"
+LOG = DATA / "duas_levas.log"
 AXES = (range(2, 12), range(24, 64, 4), range(120, 320, 20),
         range(5, 55, 5), range(1, 11), (6, 12, 16, 20, 24, 28, 32, 36, 40, 44))
 TOTAL = 1_000_000
+CHAVES_POR_PAGINA = 200
+SEGUNDOS_ENTRE_RELATORIOS = 20
+
+PROGRESSO = {"primeira": (0, 0), "segunda": (0, 0), "terceira": (0, 0)}
 
 
-def write_report(first, second, state, final_details=""):
-    temporary = REPORT.with_suffix(".tmp")
-    temporary.write_text(
-        f"# MRC — Relatório das duas levas\n\n"
-        f"- Primeira leva: {first:,} de 500.000 com resultado.\n"
-        f"- Segunda leva: {second:,} de 1.000.000 com resultado.\n"
-        f"- Estado: {state}\n"
+def registrar(mensagem):
+    carimbo = time.strftime("%Y-%m-%d %H:%M:%S")
+    with LOG.open("a", encoding="utf-8") as arquivo:
+        arquivo.write(f"{carimbo} {mensagem}\n")
+
+
+def escrever_atomico(caminho, texto):
+    temporario = caminho.with_suffix(caminho.suffix + ".tmp")
+    temporario.write_text(texto, encoding="utf-8")
+    temporario.replace(caminho)
+
+
+def escrever_status(leva, feitas, total, iniciado, concluido=False):
+    decorrido = max(time.time() - iniciado, 1e-9)
+    ritmo = feitas / decorrido
+    escrever_atomico(STATUS, json.dumps({
+        "leva": leva,
+        "feitas": feitas,
+        "total": total,
+        "por_segundo": round(ritmo, 4),
+        "faltam_segundos": int((total - feitas) / ritmo) if ritmo > 0 else None,
+        "atualizado_em": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "pid": os.getpid(),
+        "concluido": concluido,
+    }, ensure_ascii=False, indent=2))
+
+
+def escrever_relatorio(estado, ritmo="", detalhes=""):
+    linhas = [
+        "# MRC — Relatório das levas",
+        "",
+        f"- Primeira leva (receitas do executor): {PROGRESSO['primeira'][0]:,} "
+        f"de {PROGRESSO['primeira'][1]:,} com resultado.",
+        f"- Segunda leva (perfis por ausência): {PROGRESSO['segunda'][0]:,} "
+        f"de {TOTAL:,} com resultado.",
+        f"- Terceira leva (perfis mistos): {PROGRESSO['terceira'][0]:,} "
+        f"de {5 * TOTAL:,} com resultado.",
+        f"- Estado: {estado}",
+    ]
+    if ritmo:
+        linhas.append(f"- Ritmo: {ritmo}")
+    linhas.append(
         "- Catálogo da segunda leva: incidência após sequências de ausência por dezena, "
-        "contrastada com frequência de longo prazo, com IDs fixos por produto cartesiano.\n"
-        f"{final_details}",
-        encoding="utf-8",
+        "contrastada com frequência de longo prazo, com IDs fixos por produto cartesiano."
     )
-    temporary.replace(REPORT)
+    if detalhes:
+        linhas.append(detalhes)
+    linhas.append(f"- Atualizado em {time.strftime('%Y-%m-%d %H:%M:%S')}.")
+    escrever_atomico(REPORT, "\n".join(linhas) + "\n")
+
+
+def formato_duracao(segundos):
+    if segundos is None:
+        return "—"
+    segundos = int(segundos)
+    horas, resto = divmod(segundos, 3600)
+    minutos, segundos = divmod(resto, 60)
+    if horas:
+        return f"{horas} h {minutos} min"
+    if minutos:
+        return f"{minutos} min"
+    return f"{segundos} s"
 
 
 def create_catalog(db, third=False):
@@ -65,111 +127,214 @@ def cumulative(matrix, window):
     return prefix[i] - prefix[np.maximum(i - window, 0)]
 
 
-def run_second(db, third=False):
-    content = DRAWS.read_bytes()
-    digest = hashlib.sha256(content).hexdigest()
-    db.execute("CREATE TABLE IF NOT EXISTS fonte (sha256 TEXT PRIMARY KEY)")
-    origin = db.execute("SELECT sha256 FROM fonte").fetchone()
-    if origin and origin[0] != digest:
-        raise RuntimeError("A base mudou durante a segunda leva. A retomada exige a base original.")
-    db.execute("INSERT OR IGNORE INTO fonte VALUES (?)", (digest,))
-    db.commit()
-    rows = list(csv.DictReader(content.decode("utf-8-sig").splitlines(), delimiter=";"))
-    numbers = np.array([[int(row[f"d{i}"]) - 1 for i in range(1, 7)] for row in rows])
-    draws = np.eye(60, dtype=bool)[numbers].any(axis=1)
+def preparar_perfis(perfis):
+    """Segmentos contíguos por perfil, na mesma ordem de auditar_recorrencia."""
+    segmentos = []
+    inicio = 0
+    for i in range(1, len(perfis) + 1):
+        if i == len(perfis) or perfis[i] != perfis[inicio]:
+            segmentos.append((perfis[inicio], inicio, i))
+            inicio = i
+    return segmentos
+
+
+def auditar_rapido(segmentos, sucessos, referencia):
+    """Mesmo resultado de auditar_recorrencia, sem varrer a série por receita."""
+    resultado = {}
+    for perfil, inicio, fim in segmentos:
+        fatia = sucessos[inicio:fim]
+        controle = referencia[inicio:fim]
+        acertos = int(fatia.sum())
+        item = resultado.setdefault(str(perfil), {
+            "periodos": 0,
+            "primeiro_periodo_com_acerto": None,
+            "recorrencias_avaliadas": 0,
+            "recorrencias_com_acerto": 0,
+            "ganhos_posteriores": 0,
+            "perdas_posteriores": 0,
+        })
+        item["periodos"] += 1
+        if item["primeiro_periodo_com_acerto"] is None:
+            if acertos:
+                item["primeiro_periodo_com_acerto"] = inicio
+        else:
+            item["recorrencias_avaliadas"] += 1
+            item["recorrencias_com_acerto"] += int(acertos > 0)
+            item["ganhos_posteriores"] += int((fatia & ~controle).sum())
+            item["perdas_posteriores"] += int((controle & ~fatia).sum())
+    return resultado
+
+
+def preparar_draws():
+    conteudo = DRAWS.read_bytes()
+    digest = hashlib.sha256(conteudo).hexdigest()
+    linhas = list(csv.DictReader(conteudo.decode("utf-8-sig").splitlines(), delimiter=";"))
+    numeros = np.array([[int(linha[f"d{i}"]) - 1 for i in range(1, 7)] for linha in linhas])
+    draws = np.eye(60, dtype=bool)[numeros].any(axis=1)
     ages = np.zeros_like(draws, dtype=np.int32)
     for i in range(1, len(draws)):
         ages[i] = np.where(draws[i - 1], 0, ages[i - 1] + 1)
-    sizes = AXES[-1]
-    # Estados reconhecíveis antes do concurso, a partir do histórico numérico.
+    return digest, draws, ages
+
+
+def pontuar(draws, ages, atrasadas, ausencia, curta, longa, shrink, peso, third, bases):
+    condition = ages >= ausencia
+    contagem = cumulative(condition, curta)
+    acertos_cond = cumulative(condition & draws, curta)
+    if longa not in bases:
+        bases[longa] = cumulative(draws, longa) / longa
+    base = bases[longa]
+    condicional = (acertos_cond + shrink * base) / (contagem + shrink)
+    peso_local = peso / 11
+    if third:
+        familia, forca = divmod(peso - 11, 10)
+        pertenca = np.clip((atrasadas - 14) / 12, 0, 1)
+        # Perfis mistos recebem pesos intermediários.
+        fatores = (pertenca, 1 - pertenca, 4 * pertenca * (1 - pertenca),
+                   pertenca ** 2, (1 - pertenca) ** 2)
+        peso_local = ((forca + 1) / 11 * fatores[familia])[:, None]
+    return base + peso_local * condition * (condicional - base), base
+
+
+def rodar_segunda(db, third=False):
+    rotulo = "Terceira" if third else "Segunda"
+    nome = rotulo.lower()
+    inicio = time.time()
+    digest, draws, ages = preparar_draws()
+    db.execute("CREATE TABLE IF NOT EXISTS fonte (sha256 TEXT PRIMARY KEY)")
+    origem = db.execute("SELECT sha256 FROM fonte").fetchone()
+    if origem and origem[0] != digest:
+        raise RuntimeError("A base mudou durante a leva. A retomada exige a base original.")
+    db.execute("INSERT OR IGNORE INTO fonte VALUES (?)", (digest,))
+    db.commit()
     atrasadas = (ages >= 10).sum(axis=1)
     perfis = [(int(n >= 17), int(n >= 23)) for n in atrasadas[300:]]
-    completed = db.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
-    while True:
-        batch = db.execute("SELECT id, ausencia, janela_curta, janela_longa, regularizacao, peso, grupo "
-                           "FROM catalogo WHERE resultado IS NULL ORDER BY id LIMIT 200").fetchall()
-        if not batch:
-            break
-        output = []
-        cache = {}
-        for idea, absence, short, long, shrink, weight, size in batch:
-            key = (absence, short, long, shrink, weight)
-            if key not in cache:
-                condition = ages >= absence
-                count = cumulative(condition, short)
-                hit = cumulative(condition & draws, short)
-                baseline = cumulative(draws, long) / long
-                conditional = (hit + shrink * baseline) / (count + shrink)
-                blend = weight / 11
-                if third:
-                    family, strength = divmod(weight - 11, 10)
-                    memberships = np.clip((atrasadas - 14) / 12, 0, 1)
-                    # Perfis mistos recebem pesos intermediários.
-                    factors = (memberships, 1 - memberships, 4 * memberships * (1 - memberships),
-                               memberships ** 2, (1 - memberships) ** 2)
-                    blend = ((strength + 1) / 11 * factors[family])[:, None]
-                score = baseline + blend * condition * (conditional - baseline)
-                order = np.argsort(-score[300:], axis=1, kind="stable")[:, :max(sizes)]
-                index_base = np.argsort(-baseline[300:], axis=1, kind="stable")[:, :max(sizes)]
-                cache[key] = (
-                    np.take_along_axis(draws[300:], order, axis=1).cumsum(axis=1),
-                    np.take_along_axis(draws[300:], index_base, axis=1).cumsum(axis=1),
-                )
-            hits, controls = (array[:, size - 1] for array in cache[key])
-            result = {"n": len(hits), "acertos": int(hits.sum()),
-                      "fechamentos": int((hits == 6).sum()),
-                      "perfis": auditar_recorrencia(perfis, hits == 6, controls == 6)}
-            output.append((json.dumps(result), idea))
-        with db:
-            db.executemany("UPDATE catalogo SET resultado = ? WHERE id = ? AND resultado IS NULL", output)
-        completed += len(output)
-        if third:
-            write_report(500_000, TOTAL, f"Terceira leva em execução: {completed:,} de 5.000.000.")
-        else:
-            write_report(500_000, completed, "Segunda leva em execução.")
-    details = "\n## Melhor resultado por tamanho de grupo\n\n"
-    for size in sizes:
-        best = db.execute(
+    segmentos = preparar_perfis(perfis)
+    tamanhos = AXES[-1]
+    chaves = (*AXES[:4], range(11, 61)) if third else AXES[:5]
+    base_id = 1_500_001 if third else 500_001
+    total = 5 * TOTAL if third else TOTAL
+    feitas = db.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
+    PROGRESSO[nome] = (feitas, total)
+    bases = {}
+    desenhos = draws[300:]
+    novas = 0
+    ultimo_relatorio = 0.0
+    pendentes = set()
+    registrar(f"{rotulo} leva começando: {feitas:,} de {total:,} já prontos.")
+    escrever_relatorio(f"{rotulo} leva em execução.")
+    for indice, chave in enumerate(product(*chaves)):
+        if indice % CHAVES_POR_PAGINA == 0:
+            baixo = base_id + indice * len(tamanhos)
+            alto = base_id + (indice + CHAVES_POR_PAGINA) * len(tamanhos) - 1
+            pendentes = {linha[0] for linha in db.execute(
+                "SELECT id FROM catalogo WHERE id BETWEEN ? AND ? AND resultado IS NULL",
+                (baixo, alto))}
+            if not pendentes:
+                continue
+        ids = [base_id + indice * len(tamanhos) + j for j in range(len(tamanhos))]
+        if not any(idea in pendentes for idea in ids):
+            continue
+        ausencia, curta, longa, shrink, peso = chave
+        score, base = pontuar(draws, ages, atrasadas, ausencia, curta, longa,
+                              shrink, peso, third, bases)
+        ordem = np.argsort(-score[300:], axis=1, kind="stable")[:, :tamanhos[-1]]
+        ordem_base = np.argsort(-base[300:], axis=1, kind="stable")[:, :tamanhos[-1]]
+        saida = []
+        for posicao, tamanho in enumerate(tamanhos):
+            idea = ids[posicao]
+            if idea not in pendentes:
+                continue
+            acertos = np.take_along_axis(desenhos, ordem[:, :tamanho], axis=1).sum(axis=1)
+            controle = np.take_along_axis(desenhos, ordem_base[:, :tamanho], axis=1).sum(axis=1)
+            fechamentos = acertos == 6
+            resultado = {
+                "n": int(len(acertos)),
+                "acertos": int(acertos.sum()),
+                "fechamentos": int(fechamentos.sum()),
+                "perfis": auditar_rapido(segmentos, fechamentos, controle == 6),
+            }
+            saida.append((json.dumps(resultado, ensure_ascii=False), idea))
+        if saida:
+            with db:
+                db.executemany("UPDATE catalogo SET resultado = ? WHERE id = ? AND resultado IS NULL", saida)
+            feitas += len(saida)
+            novas += len(saida)
+        agora = time.time()
+        if agora - ultimo_relatorio >= SEGUNDOS_ENTRE_RELATORIOS:
+            ritmo = novas / max(agora - inicio, 1e-9)
+            faltam = formato_duracao((total - feitas) / ritmo if ritmo > 0 else None)
+            PROGRESSO[nome] = (feitas, total)
+            escrever_status(f"{nome} leva", feitas, total, inicio)
+            escrever_relatorio(
+                f"{rotulo} leva em execução: {feitas:,} de {total:,} receitas com resultado.",
+                ritmo=f"{ritmo:.2f} receitas/s, faltam cerca de {faltam}")
+            ultimo_relatorio = agora
+    if feitas < total:
+        raise RuntimeError(f"{rotulo} leva parou em {feitas:,} de {total:,} sem nada novo para calcular.")
+    PROGRESSO[nome] = (feitas, total)
+    registrar(f"{rotulo} leva concluída: {feitas:,} de {total:,}.")
+    return feitas
+
+
+def melhores(db):
+    linhas = ["## Melhor resultado por tamanho de grupo", ""]
+    for tamanho in AXES[-1]:
+        achado = db.execute(
             "SELECT id, resultado FROM catalogo WHERE grupo = ? "
-            "ORDER BY json_extract(resultado, '$.fechamentos') DESC, id LIMIT 1", (size,)
+            "ORDER BY json_extract(resultado, '$.fechamentos') DESC, id LIMIT 1", (tamanho,)
         ).fetchone()
-        details += (f"- Grupo {size}: ideia {best[0]}, "
-                    f"{json.loads(best[1])['fechamentos']} fechamentos retrospectivos.\n")
-    state = "Três levas concluídas." if third else "Duas levas concluídas. Preparando terceira leva."
-    write_report(500_000, TOTAL, state, details)
+        if achado:
+            linhas.append(f"- Grupo {tamanho}: ideia {achado[0]}, "
+                          f"{json.loads(achado[1])['fechamentos']} fechamentos retrospectivos.")
+    return "\n".join(linhas)
 
 
-def run_first():
+def executar_primeira():
     subprocess.run([sys.executable, str(Path(__file__).with_name("executar_ideias_mrc.py")),
                     str(HIST), str(DATA / "EXECUCAO_IDEIAS_LOCAL.json"), "--fila", str(FIRST)],
-                   check=True, cwd=ROOT)
+                   cwd=ROOT)
+    universo = 0
+    try:
+        documento = json.loads((DATA / "EXECUCAO_IDEIAS_LOCAL.json").read_text(encoding="utf-8"))
+        universo = int(documento.get("universo") or 0)
+    except (OSError, ValueError):
+        registrar("Resumo da primeira leva ilegível; uso a contagem da fila como universo.")
+    with sqlite3.connect(FIRST) as fila:
+        executadas = fila.execute("SELECT count(resultado) FROM ideias").fetchone()[0]
+    return (universo or max(executadas, 540)), executadas
 
 
-def process():
-    run_first()
-    executor = Path(__file__).with_name("executar_ideias_mrc.py")
-    version = executor.stat().st_mtime_ns
-    with sqlite3.connect(FIRST) as first, sqlite3.connect(SECOND) as second:
-        create_catalog(second)
-        while True:
-            done = first.execute("SELECT count(resultado) FROM ideias").fetchone()[0]
-            done_second = second.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
-            if done == 500_000:
-                run_second(second)
-                with sqlite3.connect(THIRD) as third:
-                    create_catalog(third, third=True)
-                    run_second(third, third=True)
-                return
-            write_report(done, done_second,
-                         f"Aguardando implementação ou dados para {500_000-done:,} receitas da primeira leva. "
-                         "A segunda começa após a conclusão da primeira.")
-            if "--verificar" in sys.argv:
-                return
-            time.sleep(300)
-            current = executor.stat().st_mtime_ns
-            if version != current:
-                run_first()
-                version = current
+def processar():
+    inicio = time.time()
+    registrar(f"Trabalhador iniciado (pid {os.getpid()}).")
+    escrever_status("primeira leva", 0, 1, inicio)
+    universo, executadas = 0, 0
+    for tentativa in range(1, 3):
+        universo, executadas = executar_primeira()
+        PROGRESSO["primeira"] = (executadas, universo)
+        if executadas >= universo:
+            break
+        registrar(f"Primeira leva em {executadas}/{universo}; nova tentativa ({tentativa} de 2).")
+    if executadas < universo:
+        registrar(f"Primeira leva parou em {executadas}/{universo}; sigo para a segunda leva.")
+    else:
+        registrar(f"Primeira leva concluída: {executadas}/{universo}.")
+    escrever_relatorio("Primeira leva concluída. Preparando a segunda leva.")
+
+    with sqlite3.connect(SECOND) as segunda:
+        create_catalog(segunda)
+        total_segunda = rodar_segunda(segunda)
+    with sqlite3.connect(THIRD) as terceira:
+        create_catalog(terceira, third=True)
+        total_terceira = rodar_segunda(terceira, third=True)
+        detalhes = melhores(terceira)
+
+    PROGRESSO["segunda"] = (total_segunda, TOTAL)
+    PROGRESSO["terceira"] = (total_terceira, 5 * TOTAL)
+    escrever_relatorio("Todas as levas concluídas.", detalhes=detalhes)
+    escrever_status("levas", total_terceira, 5 * TOTAL, inicio, concluido=True)
+    registrar("Pipeline concluído.")
 
 
 def main():
@@ -180,7 +345,7 @@ def main():
         except OSError:
             print("O trabalhador da fila já está em execução.")
             return
-        process()
+        processar()
 
 
 if __name__ == "__main__":
