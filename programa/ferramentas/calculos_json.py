@@ -374,7 +374,7 @@ def audit_duplicates(project):
                 index.execute("CREATE TABLE sig(hash TEXT PRIMARY KEY, job TEXT NOT NULL, task INTEGER NOT NULL)")
                 for row in rows:
                     jid=row["id"]
-                    if row.get("kind") in ("perfis","ideias"):
+                    if row.get("kind") in ("perfis","ideias","periodos_astrais"):
                         excluded.append({"id":jid,"arquivo":row.get("filename",jid[:12]),"tipo":row["kind"],"total":row["total"]})
                         continue
                     count=repeat=0
@@ -557,6 +557,12 @@ def process_core(job):
     initial = status(job)
     if initial.get("kind") == "ideias":
         raise ValueError("hipóteses textuais precisam de fórmula declarativa ou adaptador")
+    if initial.get("kind") == "periodos_astrais":
+        try:
+            from . import periodos_mega as periodos
+        except ImportError:
+            import periodos_mega as periodos
+        return periodos.process(sys.modules[__name__],job)
     if initial.get("kind") == "perfis":
         try:
             from . import catalogos_mrc as catalogos

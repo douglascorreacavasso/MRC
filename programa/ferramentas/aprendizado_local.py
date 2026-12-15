@@ -45,6 +45,11 @@ def update(m,x,y,hold):
 
 def extract(spec,result):
     op=spec.get("operacao")
+    if op=="periodos_astrais_mega":
+        n=result.get("n",0)
+        if not n:return None
+        x=[spec["perfil_base"]/100000,["sol","lua","mer","ven","mar","jup","sat","ura","net","plu"].index(spec["astro"])/9,spec["periodo"]/300,spec["microperiodo"]/40,spec["intensidade"]/10,spec["grupo"]/60]
+        return "mega:ganho_fechamentos_contexto",op,x,(result["fechamentos"]-result["fechamentos_controle"])/n
     if op=="perfis_mega":
         n=result.get("n",0)
         if not n or "acertos_controle" not in result:return None
@@ -64,6 +69,12 @@ def extract(spec,result):
     return None
 
 def read_batch(e,j,last):
+    if j.get("kind")=="periodos_astrais":
+        try:
+            from . import periodos_mega as periodos
+        except ImportError:
+            import periodos_mega as periodos
+        return periodos.sample(e,j,last,LIMIT)
     if j.get("kind")=="ideias":return []
     if j.get("kind")=="perfis":
         lea=int(j["leva"]);path=e.MEGA_DATA/f"fila_ideias_leva{lea}.sqlite"

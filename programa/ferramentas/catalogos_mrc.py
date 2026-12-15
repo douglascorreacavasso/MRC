@@ -62,6 +62,12 @@ def init_job(e,project,doc,total,kind,extra=None):
     return job
 
 def submit_manifest(e,project,doc):
+    if doc.get('tipo')=='catalogo_periodos_astrais':
+        try:
+            from . import periodos_mega as periodos
+        except ImportError:
+            import periodos_mega as periodos
+        return periodos.submit(e,project,doc)
     lea=doc.get("leva")
     if doc != manifest(lea):
         raise ValueError("manifesto incompatível com o catálogo oficial; confira eixos e IDs")
