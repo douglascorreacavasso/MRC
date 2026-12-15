@@ -1,0 +1,72 @@
+(function(){
+"use strict";
+const E=(tag,t)=>{const x=document.createElement(tag);if(t!==undefined)x.textContent=t;return x;};
+const button=(t,fn,id)=>{let b=E("button",t);b.className="bt";b.type="button";b.onclick=fn;if(id)b.id=id;b.title=t;return b;};
+const block=(title)=>{const d=E("section");d.className="vidro painel";d.append(E("h3",title));return d;};
+const mega={id:"mega",name:"Mega — pesquisa de valores",types:["valores"],objective:"Histórico de cruzamentos numéricos"};
+let current=null, pendingNew=false;
+window.MRC_PROJECTS={
+  createNew(){pendingNew=true;window.MCR.mostrarApp("projetos");},
+  openMega(){current=mega;window.MCR.mostrarApp("projetos");},
+  current(){return current;}
+};
+window.MCR_TELA_PROJETOS=function(c,H){
+  const api=window.MRC_API;
+  const top=block("Seus projetos");const status=E("p");status.setAttribute("role","status");
+  const list=E("div");list.id="pj-seus";list.className="g2";
+  const detail=E("div");detail.id="pj-detalhe";
+  const form=block("Novo projeto de pesquisa");form.id="pj-form";form.hidden=true;
+  const name=E("input");name.placeholder="Nome do projeto";name.maxLength=120;name.setAttribute("aria-label","Nome do projeto");
+  const obj=E("textarea");obj.placeholder="O que deseja investigar?";obj.maxLength=2000;obj.setAttribute("aria-label","Objetivo");
+  const kinds=E("div");const choices={valores:"Valores / Excel / CSV / TXT",textos:"Textos",imagens:"Imagens",codigo:"Código de programação"};
+  for(const [id,label] of Object.entries(choices)){const l=E("label");l.style.display="block";const ck=E("input");ck.type="checkbox";ck.value=id;l.append(ck,document.createTextNode(" "+label));kinds.append(l);}
+  const create=button("Criar projeto",async()=>{try{
+    const types=[...kinds.querySelectorAll("input:checked")].map(x=>x.value);
+    const r=await api("create-project",{name:name.value,types,objective:obj.value});
+    current={id:r.id,name:name.value.trim(),types,objective:obj.value};form.hidden=true;name.value="";obj.value="";await reload();show(current);
+  }catch(e){status.textContent=e.message;}},"pj-criar");
+  form.append(name,obj,kinds,create,button("Cancelar",()=>{form.hidden=true;}));
+  const add=button("+ Novo projeto",()=>{form.hidden=false;name.focus();},"pj-novo");add.classList.add("prim");
+  top.append(add,status,list);c.append(top,form,detail);
+  if(pendingNew){form.hidden=false;pendingNew=false;name.focus();}
+  function renderList(rows){
+    list.replaceChildren();
+    for(const p of rows){const b=button(p.name,()=>{current=p;show(p);},p.id==="mega"?"pj-mega":undefined);b.className="cartao";b.append(E("span",p.types.join(" · ")+" · "+(p.id==="mega"?"Histórico preservado":"Projeto local")));list.append(b);}
+    for(const old of (window.MCR_PROJETOS?.projetos||[]).filter(x=>x.id!=="mega")){const b=button(old.nome,()=>{current=null;detail.replaceChildren();window.MCR.setProjectScope(false,old.nome);const d=block("Histórico de "+old.nome);d.append(E("p","Registro legado preservado. Para novas pesquisas, crie um projeto local."));detail.append(d);window.MRC_HISTORICO_LEGADO(detail,H,old.id);});b.className="cartao";b.append(E("span","Histórico legado"));list.append(b);}
+  }
+  async function reload(){renderList([mega]);try{const rows=await api("projects");if(!c.contains(top))return;renderList(rows);}catch(e){status.textContent="Modo histórico: "+e.message;}}
+  async function show(p){
+    current=p;detail.replaceChildren();window.MCR.setProjectScope(p.id==="mega",p.name);
+    const head=block(p.name);head.append(E("p",p.objective||"Projeto de pesquisa"),button("Voltar a todos os projetos",()=>{current=null;detail.replaceChildren();window.MCR.setProjectScope(false);},"pj-voltar"));
+    const importShortcut=button("Importar padrões / executar",()=>{detail.querySelector("#pj-instrucoes")?.scrollIntoView({block:"start"});detail.querySelector("#pj-arquivo-padroes")?.focus();},"pj-atalho-padroes");importShortcut.classList.add("prim");head.append(importShortcut);
+    detail.append(head);
+    const source=block("1 · Fontes de pesquisa");source.id="pj-fontes";
+    source.append(E("p","Selecione os arquivos do projeto. O MRC guarda cópias locais identificadas por SHA-256; nunca modifica os originais. Valores, texto, imagem e código são modalidades distintas."));
+    const file=E("input");file.type="file";file.multiple=true;file.setAttribute("aria-label","Arquivos de pesquisa");
+    file.accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.png,.jpg,.jpeg,.bmp,.webp,.py,.js,.ts,.sql,.java,.cs,.cpp,.c,.h,.md,.html,.css,.log,.go,.rs,.php,.rb";
+    const msg=E("p");msg.setAttribute("role","status");const files=E("ul");
+    async function refreshSources(){try{const rows=await api("sources?project="+encodeURIComponent(p.id));files.replaceChildren();for(const r of rows)files.append(E("li",r.name+" · "+r.size.toLocaleString("pt-BR")+" bytes"));if(!rows.length)files.append(E("li","Nenhuma nova fonte vinculada."));}catch(e){msg.textContent=e.message;}}
+    const upload=button("Vincular arquivos",async()=>{upload.disabled=true;try{for(const f of file.files){msg.textContent="Importando "+f.name;await window.MRC_UPLOAD_SOURCE(p.id,f);}msg.textContent="Fontes vinculadas.";await refreshSources();}catch(e){msg.textContent=e.message;}finally{upload.disabled=false;}});
+    const analyze=button("Preparar análise das fontes",async()=>{analyze.disabled=true;try{const r=await api("analyze-project",{project:p.id});msg.textContent="Fila "+r.id.slice(0,12)+" criada. Clique Executar / retomar na seção 2.";}catch(e){msg.textContent=e.message;}finally{analyze.disabled=false;}});
+    source.append(file,upload,analyze);
+    if(p.types.includes("valores")){const key=E("input");key.placeholder="Coluna chave comum (ex.: ID, concurso, data)";key.setAttribute("aria-label","Coluna chave comum");key.maxLength=120;const cross=button("Cruzar arquivos por chave",async()=>{cross.disabled=true;try{const r=await api("cross-project",{project:p.id,key:key.value});msg.textContent="Fila de cruzamento "+r.id.slice(0,12)+" criada. Execute na seção 2.";}catch(e){msg.textContent=e.message;}finally{cross.disabled=false;}});source.append(E("p","Cruzamento entre planilhas e textos tabulares: informe a mesma coluna identificadora em todos os arquivos. Não são cruzados registros sem chave em comum."),key,cross);}
+    source.append(msg,files);detail.append(source);refreshSources();
+    if(!document.body.classList.contains("em-aula"))window.MRC_CALCULOS(detail,p.id);
+    const knowledge=block("3 · Aprendizado e evidências deste projeto");
+    const out=E("div");
+    function drawGraph(g){out.replaceChildren();out.append(E("p",g.modelo+" · "+g.limites));const nodes=new Map(g.nos.map(n=>[n.id,n]));const root=g.nos[0];const rootCard=E("div",root.nome);rootCard.className="vidro painel";out.append(rootCard);for(const edge of g.arestas.filter(x=>x.de===root.id)){const n=nodes.get(edge.para);const row=E("details");row.className="vidro painel";const summary=E("summary","↳ Experimento "+n.id.slice(0,12)+" · "+n.nome+" · "+n.concluidos+"/"+n.total);row.append(summary);for(const ev of g.arestas.filter(x=>x.de===n.id)){const v=nodes.get(ev.para);const d=E("details");d.append(E("summary","↳ Evidência · "+v.nome));const pre=E("pre",JSON.stringify(v.resultado,null,2));pre.style.whiteSpace="pre-wrap";d.append(pre);row.append(d);}out.append(row);}}
+    knowledge.append(E("p","Grafo local de proveniência: projetos, filas e resultados reais. Não é a rede neural do Nerael."),button("Consultar grafo de conhecimento",async()=>{try{const g=await api("knowledge?project="+encodeURIComponent(p.id));drawGraph(g);}catch(e){out.textContent=e.message;}}),out);
+    detail.append(knowledge);
+    if(p.id==="mega"){
+      const hist=block("4 · Histórico Mega — resultados e cruzamentos já realizados");
+      hist.append(E("p","Estas telas pertencem somente à Mega, não a novos projetos."));
+      for(const [id,label] of [["painel","Painel Mega"],["fontes","Fontes e cruzamentos"],["cinza","Tons de cinza"],["hipoteses","Hipóteses"],["mesa","Mesa de atacantes"],["acaso","Prova do acaso"],["fantasmas","Fantasmas — aplicação Mega"],["varredura","Varredura"],["garantia","Garantia"],["grafo","Grafo histórico Mega"],["tempo","Linha do tempo"],["dobro","Dobro 07/12"]]) hist.append(button(label,()=>H.irPara(id)));
+      detail.append(hist);
+      if(window.MCR_PROJETOS&&window.MRC_HISTORICO_LEGADO){const legacy=E("div");detail.append(legacy);window.MRC_HISTORICO_LEGADO(legacy,H);}
+      else hist.append(E("p","Inventário privado de Excel não carregado. Os resultados publicados continuam nas telas acima. Vincule a pasta original para recuperar o inventário, se existente."));
+    }
+  }
+  reload();
+  if(current)show(current);else window.MCR.setProjectScope(false);
+};
+})();

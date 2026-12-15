@@ -1,0 +1,136 @@
+(function(){
+  "use strict";
+  const E=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+  const num=n=>Number(n||0).toLocaleString("pt-BR");
+  let session;
+  async function api(path,body){
+    if((location.protocol!=="http:"||location.hostname!=="127.0.0.1"))throw Error("Abra o MRC com o motor local integrado.");
+    if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+    const r=await fetch("/api/"+path,{method:body===undefined?"GET":"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+    if(!r.ok){let a=await r.json();if(r.status===403)session=null;throw Error(a.erro||r.statusText);}
+    return r.json();
+  }
+  window.MRC_API=api;
+  window.MRC_UPLOAD_SOURCE=async function(project,file){
+    if((location.protocol!=="http:"||location.hostname!=="127.0.0.1"))throw Error("Abra o aplicativo local.");
+    if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+    const r=await fetch("/api/source?project="+encodeURIComponent(project)+"&name="+encodeURIComponent(file.name),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/octet-stream"},body:file});
+    const obj=await r.json();if(!r.ok){if(r.status===403)session=null;throw Error(obj.erro||r.statusText);}return obj;
+  };
+  window.MRC_CALCULOS=function(host,project){
+    const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
+    panel.id="pj-instrucoes";panel.append(E("h3","2 · Importar arquivo de padrões e executar"));
+    panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
+    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);panel.append(label);
+    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.title="Selecione JSON executável ou TXT de hipóteses";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
+    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Cria a fila de cálculos deste projeto; depois clique Executar / retomar";importBtn.className="bt prim";panel.append(importBtn);
+    const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
+    const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
+    if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}panel.append(quick);}
+    const list=E("div");panel.append(list);
+    const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
+    const preview=E("div");panel.append(preview);
+    const query=E("input");query.type="search";query.placeholder="Pesquisar técnicas e hipóteses";query.maxLength=200;panel.insertBefore(query,library);
+    let nextCursor=null;
+    const more=E("button","Próxima página");more.className="bt";more.hidden=true;panel.append(more);
+    library.onclick=()=>showIdeas(0);
+    more.onclick=()=>{if(nextCursor!==null)showIdeas(nextCursor);};
+    query.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();showIdeas(0);}};
+    async function showIdeas(cursor){try{
+      const projectId=input.value.trim();const term=query.value;
+      const result=await api("pesquisar?project="+encodeURIComponent(projectId)+"&q="+encodeURIComponent(term)+"&cursor="+cursor);
+      if(term!==query.value)return;
+      const rows=result.itens;
+      if(projectId!==input.value.trim())return;
+      nextCursor=result.proximo;more.hidden=nextCursor===null;
+      preview.replaceChildren(E("h4","Hipóteses e técnicas registradas"));
+      for(const row of rows){
+        const box=E("div");box.append(E("p",(row.id||"")+" · "+row.descricao+" · "+row.estado));
+        const attach=E("button","Vincular JSON de cálculo selecionado");attach.className="bt";
+        attach.onclick=async()=>{try{
+          if(projectId!==input.value.trim())throw Error("Projeto alterado.");
+          if(!file.files[0]||!file.files[0].name.toLowerCase().endsWith(".json")||file.files[0].size>32*1024**2)throw Error("Selecione um JSON executável versão 1 no campo acima.");
+          const doc=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
+          const v=await api("formalizar",{project:projectId,chave:row.chave,document:doc});
+          notice.textContent="Hipótese vinculada à fila "+v.id.slice(0,12)+"; execute e avalie os resultados.";
+          await refresh();await library.onclick();
+        }catch(e){notice.textContent=e.message;}};
+        const ev=E("button","Consultar evidências");ev.className="bt";
+        const info=E("pre");info.style.whiteSpace="pre-wrap";
+        ev.onclick=async()=>{try{const r=await api("evidencias?project="+encodeURIComponent(projectId)+"&chave="+encodeURIComponent(row.chave));info.textContent=r.length?JSON.stringify(r,null,2):"Ainda não há cálculo vinculado.";}catch(e){notice.textContent=e.message;}};
+        box.append(attach,ev,info);preview.append(box);
+      }
+      if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
+    }catch(e){notice.textContent=e.message;}}
+    host.append(panel);
+    let busy=false,refreshing=false;
+    async function refresh(){
+      if(refreshing||!panel.isConnected)return;
+      refreshing=true;
+      try{
+        const projectId=input.value.trim();
+        const rows=await api("jobs?project="+encodeURIComponent(projectId));
+        if(projectId!==input.value.trim()||!panel.isConnected)return;
+        list.replaceChildren();
+        for(const j of rows){
+          const card=E("div");card.style.cssText="border-top:1px solid var(--borda);padding:12px 0";
+          card.append(E("strong",j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
+          card.append(E("small","Última gravação: "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));
+          const progress=E("progress");progress.max=j.total;progress.value=j.finished;progress.style.cssText="display:block;width:100%;margin:8px 0";card.append(progress);
+          card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
+          if(j.current_target)card.append(E("p","Cálculo "+j.current_id+" · "+num(j.current_samples)+" / "+num(j.current_target)+" amostras"));
+          if(j.fase)card.append(E("p","Fase: "+j.fase));
+          if(j.error)card.append(E("p",j.error));
+          if(j.kind==="ideias")card.append(E("p",num(j.novas)+" hipóteses novas · "+num(j.duplicadas)+" duplicadas · aguardam formalização; não são resultados."));
+          if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
+          for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
+            const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.title=route==="run"?"Executa a fila local até concluir ou pausar":"Salva o checkpoint e pausa";b.style.marginRight="8px";
+            b.disabled=j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
+            b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
+            card.append(b);
+          }
+          const out=E("button","Exportar resultados JSONL");out.className="bt";
+          out.disabled=!j.finished;
+          out.onclick=async()=>{try{
+            // Download em fluxo pelo navegador, sem materializar toda a resposta em memória quando suportado.
+            if(!window.showSaveFilePicker){const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket);a.download="mrc-"+j.id.slice(0,12)+".jsonl";document.body.append(a);a.click();a.remove();notice.textContent="Download solicitado; confira o diálogo de salvamento.";return;}
+            const handle=await window.showSaveFilePicker({suggestedName:"mrc-"+j.id.slice(0,12)+".jsonl"});
+            const r=await fetch("/api/results?id="+encodeURIComponent(j.id),{headers:{"X-MRC-Token":session}});
+            if(!r.ok||!r.body)throw Error("Exportação indisponível");
+            await r.body.pipeTo(await handle.createWritable());
+            notice.textContent="Exportação concluída.";
+          }catch(e){notice.textContent=e.message;}};
+          card.append(out);list.append(card);
+        }
+        if(!rows.length)list.append(E("p","Nenhum trabalho importado neste projeto."));
+      }catch(e){notice.textContent=e.message;}finally{refreshing=false;}
+    }
+    importBtn.onclick=async()=>{
+      if(busy)return;
+      if(!file.files[0]){notice.textContent="Selecione um arquivo JSON ou TXT.";return;}
+      const isTxt=/\.txt$/i.test(file.files[0].name);
+      if(file.files[0].size>(isTxt?3*1024**3:32*1024**2)){notice.textContent="Arquivo acima do limite.";return;}
+      busy=true;importBtn.disabled=true;
+      try{
+        const projectId=input.value.trim();
+        notice.textContent="Validando e criando a fila local...";
+        let result;
+        if(isTxt){
+          if((location.protocol!=="http:"||location.hostname!=="127.0.0.1"))throw Error("Abra o MRC com o motor local integrado.");
+          if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+          const r=await fetch("/api/import-text?project="+encodeURIComponent(projectId),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"text/plain"},body:file.files[0]});
+          result=await r.json();if(!r.ok)throw Error(result.erro||r.statusText);
+        }else{
+          const document=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
+          result=await api("import",{project:projectId,document});
+        }
+        notice.textContent="Importado: "+result.id.slice(0,12)+". Confira a fila ou a biblioteca.";
+        await refresh();
+      }catch(e){notice.textContent=e.message;}
+      finally{busy=false;importBtn.disabled=false;}
+    };
+    input.onchange=()=>{preview.replaceChildren();nextCursor=null;more.hidden=true;refresh();};
+    refresh();
+    const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
+  };
+})();

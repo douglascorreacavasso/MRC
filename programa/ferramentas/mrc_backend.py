@@ -1,0 +1,43 @@
+"""Motor interno: servidor local ou trabalhador independente, sem navegador."""
+import argparse
+import contextlib
+import ctypes
+import os
+import sys
+import traceback
+import calculos_json as engine
+import calculos_servidor as server
+import catalogos_mrc
+import mrc_duas_levas
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--worker")
+    args=ap.parse_args()
+    handle=None
+    if os.name=="nt":
+        create=ctypes.windll.kernel32.CreateMutexW
+        create.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_wchar_p]
+        create.restype=ctypes.c_void_p
+        handle=create(None,False,"MRC.Desktop.Active.v1")
+        if not handle: raise OSError("Trava de atualização indisponível")
+    try:
+        engine.HOME.mkdir(parents=True,exist_ok=True)
+        path=engine.job_path(args.worker)/"desktop-worker.log" if args.worker else engine.HOME/"desktop-server.log"
+        with path.open("a",encoding="utf8") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
+            try:
+                if args.worker: engine.process(args.worker)
+                else:
+                    sys.argv.append("--sem-navegador")
+                    server.main()
+            except Exception:
+                traceback.print_exc(file=f)
+                raise
+    finally:
+        if handle:
+            close=ctypes.windll.kernel32.CloseHandle
+            close.argtypes=[ctypes.c_void_p]
+            close(handle)
+
+if __name__=="__main__":
+    main()

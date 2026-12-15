@@ -1,5 +1,5 @@
 #ifndef PackageVersion
-  #define PackageVersion "0.1.0"
+  #define PackageVersion "0.1.2"
 #endif
 #ifndef OutputFile
   #define OutputFile "Instalar_Windows"
@@ -20,7 +20,8 @@ DisableProgramGroupPage=yes
 WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
-CloseApplications=yes
+CloseApplications=no
+AppMutex=MRC.Desktop.Active.v1
 RestartApplications=no
 UninstallDisplayIcon={app}\MRC.exe
 SetupIconFile=desktop\MRC.ico
@@ -35,6 +36,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\dist\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
 Name: "{group}\MRC"; Filename: "{app}\MRC.exe"
+Name: "{group}\Vincular projeto existente"; Filename: "{app}\MRC.exe"; Parameters: "--vincular-projeto"
 Name: "{userdesktop}\MRC"; Filename: "{app}\MRC.exe"; Tasks: desktopicon
 [Run]
 Filename: "{app}\MRC.exe"; Description: "{cm:LaunchProgram,MRC}"; Flags: nowait postinstall skipifsilent

@@ -1,0 +1,250 @@
+"""Servidor exclusivo do computador local. Fecha a interface sem fechar o trabalhador."""
+import contextlib
+import json
+import os
+import secrets
+import sqlite3
+import subprocess
+import sys
+import threading
+import tempfile
+import shutil
+import time
+import webbrowser
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlsplit, parse_qs
+from pathlib import Path
+
+try:
+    from . import calculos_json as engine, catalogos_mrc as catalogos, projetos_locais as projetos
+except ImportError:
+    import calculos_json as engine
+    import catalogos_mrc as catalogos
+    import projetos_locais as projetos
+
+APP = Path(os.environ.get("MRC_INTERFACE_DIR",str(engine.ROOT/"interface"))).resolve()
+PORT = int(os.environ.get("MRC_PORT","8765"))
+ORIGIN = f"http://127.0.0.1:{PORT}"
+TOKEN = secrets.token_hex(32)
+START_LOCK = threading.Lock()
+TICKETS = {}
+TICKET_LOCK = threading.Lock()
+
+def launch(job):
+    folder = engine.job_path(job)
+    s = engine.status(job)
+    if s.get("kind") == "ideias":
+        raise ValueError("formalize as hipóteses em JSON executável antes de iniciar")
+    if s["state"] == "concluido":
+        return
+    if s["state"] == "iniciando" and time.time()-float(s["updated"]) < 10:
+        return
+    lockdir=engine.HOME/".executor"
+    lockdir.mkdir(parents=True,exist_ok=True)
+    with engine.worker_lock(lockdir) as free:
+        if not free:
+            raise ValueError("Já há uma fila pesada ativa; pause ou aguarde a conclusão antes de iniciar outra.")
+    with engine.worker_lock(folder) as owned:
+        if not owned:
+            return
+        with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+            engine.put(db,pause="0",state="iniciando",updated=time.time())
+    # Release the check lock BEFORE spawning: otherwise the child can lose the race.
+    options = {"cwd": str(engine.ROOT), "stdin": subprocess.DEVNULL, "close_fds": True}
+    if os.name == "nt":
+        options["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        options["start_new_session"] = True
+    try:
+        with (folder/"worker.log").open("ab") as log:
+            cmd = [sys.executable,"--worker",job] if getattr(sys,"frozen",False) else [sys.executable,"-u",str(Path(engine.__file__)),"--worker",job]
+            subprocess.Popen(cmd,
+                             stdout=log, stderr=log, **options)
+    except OSError as e:
+        with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+            engine.put(db,state="erro",error=str(e),updated=time.time())
+        raise
+
+
+def pause(job):
+    folder = engine.job_path(job)
+    s = engine.status(job)
+    if s["state"] == "concluido":
+        return
+    with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+        engine.put(db,pause="1")
+
+def observed(job):
+    s = engine.status(job)
+    if s["state"] in ("executando","iniciando") and time.time()-float(s["updated"]) > 10:
+        # A trava é mais confiável que um PID reaproveitado pelo sistema.
+        with engine.worker_lock(engine.job_path(job)) as owned:
+            if owned:
+                s["state"] = "interrompido"
+    return s
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kw):
+        super().__init__(*args,directory=str(APP),**kw)
+
+    def translate_path(self,path):
+        # O inventário privado é lido da pasta escolhida, nunca incluído no kit público.
+        if urlsplit(path).path=="/dados_projetos.js" and os.environ.get("MRC_PROJECT_ROOT"):
+            root=Path(os.environ["MRC_PROJECT_ROOT"])
+            for relative in ("programa/interface/dados_projetos.js","APP_V3/dados_projetos.js","interface/dados_projetos.js"):
+                f=root/relative
+                if f.is_file(): return str(f)
+        return super().translate_path(path)
+
+    def reply(self,obj,code=200):
+        data = json.dumps(obj,ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type","application/json; charset=utf-8")
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Content-Length",str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def safe_host(self):
+        return self.headers.get("Host") == f"127.0.0.1:{PORT}"
+
+    def do_GET(self):
+        if not self.safe_host():
+            self.reply({"erro":"Host inválido"},403); return
+        u = urlsplit(self.path)
+        q = parse_qs(u.query)
+        if not u.path.startswith("/api/"):
+            return super().do_GET()
+        try:
+            if u.path == "/api/session":
+                self.reply({"token":TOKEN,"instance":os.environ.get("MRC_INSTANCE","")}); return
+            authorized = self.headers.get("X-MRC-Token")==TOKEN
+            if u.path=="/api/results" and not authorized:
+                with TICKET_LOCK:
+                    ticket=TICKETS.pop(q.get("ticket",[""])[0],None)
+                authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
+            if not authorized:
+                self.reply({"erro":"Sessão inválida"},403); return
+            if u.path == "/api/jobs":
+                self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/projects":
+                self.reply(projetos.list_projects(engine))
+            elif u.path == "/api/sources":
+                self.reply(projetos.sources(engine,q["project"][0]))
+            elif u.path == "/api/knowledge":
+                self.reply(projetos.evidence(engine,q["project"][0]))
+            elif u.path == "/api/ideas":
+                self.reply(catalogos.list_ideas(engine,q["project"][0]))
+            elif u.path == "/api/pesquisar":
+                self.reply(catalogos.pesquisar(engine,q["project"][0],q.get("q",[""])[0],int(q.get("cursor",["0"])[0])))
+            elif u.path == "/api/evidencias":
+                self.reply(catalogos.evidencias(engine,q["project"][0],q["chave"][0]))
+            elif u.path == "/api/results":
+                job = q["id"][0]
+                folder = engine.job_path(job)
+                s = engine.status(job)
+                if not s["finished"]:
+                    self.reply({"erro":"Nenhum resultado concluído"},400); return
+                # Exportação NDJSON em fluxo, sem carregar um milhão de resultados na RAM.
+                self.send_response(200)
+                self.send_header("Content-Type","application/x-ndjson; charset=utf-8")
+                self.send_header("Content-Disposition",f'attachment; filename="mrc-{job[:12]}.jsonl"')
+                self.end_headers()
+                if s.get("kind") == "perfis":
+                    for result in catalogos.results(engine,int(s["leva"])):
+                        self.wfile.write((engine.canonical(result)+"\n").encode())
+                    return
+                with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
+                    for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
+                        self.wfile.write((engine.canonical({"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])})+"\n").encode())
+            else:
+                self.reply({"erro":"Rota inexistente"},404)
+        except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
+            self.reply({"erro":str(e)},400)
+
+    def do_POST(self):
+        if not self.safe_host() or self.headers.get("Origin") != ORIGIN or self.headers.get("X-MRC-Token") != TOKEN:
+            self.reply({"erro":"Origem ou sessão inválida"},403); return
+        try:
+            n = int(self.headers.get("Content-Length","0"))
+            u = urlsplit(self.path)
+            if u.path == "/api/source":
+                if not 0<n<=projetos.MAX_FILE: raise ValueError("Fonte vazia ou acima de 64 MiB")
+                q=parse_qs(u.query); pid=q["project"][0]; name=q["name"][0]
+                projetos.require(engine,pid)
+                engine.HOME.mkdir(parents=True,exist_ok=True)
+                if shutil.disk_usage(engine.HOME).free<n+engine.RESERVE_BYTES: raise ValueError("Pouco espaço livre")
+                fd,temp=tempfile.mkstemp(dir=engine.HOME)
+                try:
+                    with os.fdopen(fd,"wb") as out:
+                        remaining=n
+                        while remaining:
+                            block=self.rfile.read(min(remaining,1024*1024))
+                            if not block: raise ValueError("Envio interrompido")
+                            out.write(block); remaining-=len(block)
+                    self.reply({"digest":projetos.add_source(engine,pid,name,Path(temp))}); return
+                finally: Path(temp).unlink(missing_ok=True)
+            if u.path == "/api/import-text":
+                if not 0 < n <= catalogos.MAX_TEXT: raise ValueError("TXT vazio ou acima de 3 GiB")
+                project = parse_qs(u.query)["project"][0]
+                engine.HOME.mkdir(parents=True,exist_ok=True)
+                if shutil.disk_usage(engine.HOME).free < n*2 + 256*1024**2:
+                    raise ValueError("espaço livre insuficiente para importar e indexar o TXT")
+                fd, name = tempfile.mkstemp(dir=engine.HOME,suffix=".upload")
+                try:
+                    with os.fdopen(fd,"wb") as out:
+                        remaining=n
+                        while remaining:
+                            part=self.rfile.read(min(remaining,1024*1024))
+                            if not part: raise ValueError("envio interrompido")
+                            out.write(part); remaining-=len(part)
+                    job=catalogos.submit_text(engine,project,Path(name))
+                    self.reply({"id":job}); return
+                finally:
+                    Path(name).unlink(missing_ok=True)
+            if not 0 < n <= engine.MAX_BYTES:
+                raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
+            obj = json.loads(self.rfile.read(n))
+            if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
+            if self.path == "/api/create-project":
+                self.reply({"id":projetos.create(engine,obj)})
+            elif self.path == "/api/cross-project":
+                self.reply({"id":projetos.prepare_cross(engine,obj["project"],obj["key"])})
+            elif self.path == "/api/analyze-project":
+                self.reply({"id":projetos.prepare(engine,obj["project"])})
+            elif self.path == "/api/import":
+                job = engine.submit(obj["project"],obj["document"])
+                self.reply({"id":job})
+            elif self.path == "/api/export-ticket":
+                s=engine.status(obj["id"])
+                if not s["finished"]: raise ValueError("nenhum resultado concluído")
+                ticket=secrets.token_urlsafe(32)
+                with TICKET_LOCK:
+                    for key in list(TICKETS):
+                        if TICKETS[key][1]<time.monotonic(): del TICKETS[key]
+                    if len(TICKETS)>=100: raise ValueError("muitos downloads pendentes")
+                    TICKETS[ticket]=(s["id"],time.monotonic()+60)
+                self.reply({"ticket":ticket})
+            elif self.path == "/api/formalizar":
+                self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
+            elif self.path == "/api/run":
+                with START_LOCK:
+                    launch(obj["id"])
+                self.reply({"ok":True})
+            elif self.path == "/api/pause":
+                pause(obj["id"]); self.reply({"ok":True})
+            else:
+                self.reply({"erro":"Rota inexistente"},404)
+        except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
+            self.reply({"erro":str(e)},400)
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1",PORT),Handler)
+    print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
+    if "--sem-navegador" not in sys.argv:
+        webbrowser.open(ORIGIN+"/index.html")
+    server.serve_forever()
+
+if __name__ == "__main__":
+    main()

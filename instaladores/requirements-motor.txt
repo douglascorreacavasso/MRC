@@ -1,0 +1,6 @@
+numpy==2.2.6
+scipy==1.15.3
+Pillow==11.2.1
+openpyxl==3.1.5
+pyinstaller==6.12.0
+playwright==1.51.0

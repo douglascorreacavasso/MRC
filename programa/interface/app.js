@@ -151,15 +151,18 @@
     { id: "config", nome: "Configurações", ico: "config", dica: "Aparência, régua do acaso, leitura, grafo, exportação, privacidade" },
     { id: "ajuda", nome: "Ajuda e manual", ico: "ajuda", dica: "Manual curto, atalhos, passo a passo e aulas" }
   ];
-  let telaAtual = ler("tela", "projetos");
+  const MEGA_TELAS=new Set(["painel","fontes","cinza","hipoteses","mesa","acaso","fantasmas","varredura","garantia","grafo","tempo","dobro"]);
+  let megaScope=false, projectTitle="";
+  const visibleTabs=()=>TELAS.filter(t=>emAula||megaScope||!MEGA_TELAS.has(t.id));
+  let telaAtual = "projetos";
   const R = {};   // render de cada tela
 
   function montarAbas() {
-    $("#abas").innerHTML = TELAS.map(t => `<button data-tela="${t.id}" data-dica="${esc(t.dica)}" data-dica-tit="${esc(t.nome)}">${ico(t.ico)}<span>${t.nome}</span></button>`).join("");
+    $("#abas").innerHTML = visibleTabs().map(t => `<button data-tela="${t.id}" data-dica="${esc(t.dica)}" data-dica-tit="${esc(t.nome)}">${ico(t.ico)}<span>${t.nome}</span></button>`).join("");
     $$("#abas button").forEach(b => b.onclick = () => irPara(b.dataset.tela));
   }
   function irPara(id) {
-    if (!R[id]) id = "painel";
+    if (!R[id] || (!emAula&&!megaScope&&MEGA_TELAS.has(id))) id = "projetos";
     telaAtual = id; guardar("tela", id);
     $$("#abas button").forEach(b => b.classList.toggle("on", b.dataset.tela === id));
     fecharGaveta();
@@ -168,7 +171,7 @@
     aplicarCfg();
     document.dispatchEvent(new CustomEvent("mcr:tela", { detail: id }));
   }
-  window.MCR = { irPara, abrirGaveta, D, get emAula() { return emAula; }, cauda, pmf, C, nf, esc };
+  window.MCR = { setProjectScope(isMega,title=""){megaScope=!!isMega;projectTitle=title;montarAbas();$$("#abas button").forEach(b=>b.classList.toggle("on",b.dataset.tela===telaAtual));$("#topo-estudo").textContent=emAula?"MODO AULA · dados de treino":title?"Projeto: "+title:"Procurador universal de padrões";}, irPara, abrirGaveta, D, get emAula() { return emAula; }, cauda, pmf, C, nf, esc };
 
   function cabecalho(c, tit, intro, extra = "") {
     c.insertAdjacentHTML("beforeend", `<div class="tela-tit"><h2>${tit}</h2>${emAula ? '<span class="tag candidato">dados de treino</span>' : ""}${extra}</div><p class="tela-intro">${intro}</p>`);
@@ -370,8 +373,9 @@
 
   // --- Projetos (lista de projetos e histórico do aprendizado)
   R.projetos = c => {
-    cabecalho(c, "Projetos", "O MCR procura padrões numéricos e estatísticos em qualquer tipo de arquivo. Cada uso dele é um projeto, com o que procurou, achou e melhorou. O projeto atual é a Mega, usada só como treino por ser a maior base numérica.");
-    window.MCR_TELA_PROJETOS && window.MCR_TELA_PROJETOS(c, { $, $$, esc, nf, pct, linha, abrirGaveta, irPara });
+    cabecalho(c, "Projetos", "Crie um projeto, vincule fontes, importe instruções e execute pesquisas. Cada projeto tem seus próprios dados e resultados.");
+    if(emAula){c.append(document.createTextNode("Modo aula: os projetos reais e as filas estão protegidos. Saia da aula para criar projetos ou importar arquivos."));return;}
+    window.MCR_TELA_PROJETOS && window.MCR_TELA_PROJETOS(c, { $: (s,r=c)=>$(s,r), $$: (s,r=c)=>$$(s,r), esc, nf, pct, linha, abrirGaveta, irPara });
   };
 
   // --- Dobro 07/12 (técnicas B, fórmulas afins, receitas novas, calculadoras ao vivo)
@@ -511,7 +515,7 @@
   R.ajuda = c => {
     cabecalho(c, "Ajuda e manual", "O MCR procura padrões em dados grandes e mede cada um contra o acaso do mesmo tamanho. Nada é «achado» antes de passar da régua.");
     c.insertAdjacentHTML("beforeend", `<div class="g2"><div class="vidro painel"><h3>Primeiros passos</h3><ol>
-      <li>Na tela de início escolha um <b>novo projeto</b> (pasta, Excel e textos, tabela ou mídia), abra a <b>lista de projetos</b> ou <b>continue o último</b>.</li>
+      <li>Abra <b>Projetos → + Novo projeto</b>, dê nome, objetivo e marque valores, textos, imagens ou código. Mega já está em Seus projetos.</li><li>Dentro do projeto, em <b>1 · Fontes de pesquisa</b>, vincule arquivos. Prepare uma análise ou, em <b>2 · Importar arquivo de padrões e executar</b>, selecione JSON/TXT, clique Importar padrões e depois Executar / retomar. TXT desconhecido precisa de formalização. Os resultados e evidências permanecem no projeto.</li><li>Para acessar as telas históricas abaixo, abra especificamente o projeto Mega. Nenhum novo projeto recebe os dados da Mega.</li>
       <li>Em <b>Fontes</b> confira o que foi lido (tudo só leitura) e o que a trava de vazamento tirou.</li>
       <li>Em <b>Tons de cinza</b> veja cada combinação de grupos nos níveis 2 a 6; clique numa linha para ver concurso a concurso.</li>
       <li>Em <b>Prova do acaso</b> veja se o conjunto inteiro passa do acaso (Higher Criticism) e se o escolhido no treino se repete no teste.</li>
@@ -534,16 +538,15 @@
       { alvo: "#bt-inicio-aula", titulo: "Modo aula", texto: "Aulas estilo jogo, com dados de treino. Você mexe à vontade e nada vale de verdade." },
       { alvo: "#bt-continuar", titulo: "Agora entre no estudo", texto: "Clique em Próximo para abrir o projeto atual (Mega, treino) e conhecer as telas." }],
       aoSair: ok => { if (ok) { mostrarApp(); setTimeout(() => Tour.iniciar("principal"), 400); } else exigirTour(); } });
-    Tour.registrar({ nome: "principal", titulo: "As telas do MCR", passos: [
-      { alvo: "#abas", titulo: "As telas", texto: "Cada tela é uma etapa: fontes, tons de cinza, hipóteses, a mesa de atacantes, a prova do acaso e o grafo. Passe o mouse em qualquer botão para ver o que ele faz." , antes: () => irPara("painel") },
-      { alvo: "#conteudo .g4", titulo: "Os números do estudo", texto: "Tudo aqui é clicável: clique num número para ver de onde ele vem." },
-      { alvo: '#abas [data-tela="cinza"]', titulo: "Tons de cinza", texto: "Cada combinação de grupos nos níveis 2 a 6, com a chance exata. Clique numa linha para ver concurso a concurso.", antes: () => irPara("cinza") },
-      { alvo: "#cz-corpo tr", titulo: "Clique numa linha", texto: "Abre o detalhe da combinação à direita: os acertos em cada concurso e a distribuição real contra a esperada." },
-      { alvo: '#abas [data-tela="acaso"]', titulo: "Prova do acaso", texto: "Aqui o conjunto inteiro é medido contra o acaso, e o que foi escolhido no treino é medido uma vez no teste.", antes: () => irPara("acaso") },
-      { alvo: '#abas [data-tela="grafo"]', titulo: "Grafo de aprendizado", texto: "Tudo o que o MCR aprendeu, ligado. Arraste, aproxime e clique num nó.", antes: () => irPara("grafo") },
-      { alvo: "#bt-aula", titulo: "Modo aula", texto: "Quando quiser treinar, entre aqui. Ao sair você volta aos dados reais, e ao voltar a aula continua de onde parou." },
-      { alvo: "#bt-tour", titulo: "Pronto", texto: "Este passo a passo fica sempre aqui. Bom estudo!", antes: () => irPara("painel") }],
-      aoSair: ok => { if (ok) guardar("tour_ok", true); else exigirTour(); } });
+    Tour.registrar({ nome:"principal",titulo:"Projetos e pesquisa local",passos:[
+      {alvo:'#abas [data-tela="projetos"]',titulo:"Projetos",texto:"Comece sempre em Projetos. A Mega é um projeto já existente.",antes:()=>irPara("projetos")},
+      {alvo:"#pj-novo",titulo:"Novo projeto",texto:"Crie um projeto com nome, objetivo e modalidades de dados."},
+      {alvo:"#pj-mega",titulo:"Seus projetos",texto:"Abra a Mega para ver os resultados históricos; os demais projetos não recebem esses dados."},
+      {alvo:"#pj-fontes",titulo:"Vincular fontes",texto:"Adicione arquivos de valores, textos, imagens ou código. Prepare a análise para criar uma fila.",antes:()=>window.MRC_PROJECTS.openMega()},
+      {alvo:"#pj-arquivo-padroes",titulo:"Importar arquivo de padrões",texto:"Selecione o JSON de instruções (ou TXT de hipóteses). O projeto é fixo; nada será misturado."},
+      {alvo:"#pj-importar-padroes",titulo:"Importar e executar",texto:"Clique Importar padrões. Na fila, clique Executar / retomar. Pode fechar a tela; os checkpoints permanecem. TXT sem fórmula fica na biblioteca."},
+      {alvo:"#pj-instrucoes",titulo:"Monitor e resultados",texto:"Aqui ficam progresso, pausa, retomada, exportação e hipóteses."}
+    ],aoSair:ok=>{if(ok)guardar("tour_ok",true);}});
   }
   function exigirTour() {
     if (ler("tour_ok", false)) return;
@@ -561,26 +564,23 @@
     $$("[data-ico-app]").forEach(e => e.innerHTML = svgAppTag());
     const h = REAL.historico.slice(-6).reverse();
     $("#ini-recentes").innerHTML = h.map((x, i) => `<li data-rec="${REAL.historico.length - 1 - i}" data-dica="${esc(x.texto.slice(0, 220))}"><b>${esc(x.quando.slice(0, 22))}</b>${esc(x.texto.slice(0, 80))}…</li>`).join("");
-    $$("#ini-recentes li").forEach(li => li.onclick = () => { mostrarApp("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
+     $$("#ini-recentes li").forEach(li => li.onclick = () => { window.MRC_PROJECTS.openMega(); irPara("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
     $("#ini-cont-resumo").textContent = `última tela: ${(TELAS.find(t => t.id === telaAtual) || TELAS[0]).nome}`;
-    $("#bt-continuar").onclick = () => mostrarApp();
-    $$("[data-modo]").forEach(b => b.onclick = () => {
-      if (b.dataset.modo === "projetos") { mostrarApp("projetos"); return; }
-      abrirAviso({ pasta: "Escolha a pasta no próximo passo. O MCR lê só para consultar e descobre o tipo de cada arquivo (sorteios, linhas de chute, números, ângulos, mídia).", tabela: "Escolha a tabela: cada linha um momento, cada coluna uma medida. O MCR monta as famílias que servem para esse tipo de dado.", midia: "Escolha imagem, áudio ou vídeo: o MCR tira as medidas e procura ritmo e desenho que se repete, com régua própria para cada mídia.", excel: "Escolha planilhas e arquivos de texto: o MCR lê cada um só para consultar, extrai as tabelas e os dados, cruza uns com os outros e procura padrões numéricos." }[b.dataset.modo] + " (Nesta versão da tela o projeto aberto é o de treino: Mega.)", () => mostrarApp("projetos"));
-    });
-    $$("[data-ir]").forEach(b => b.onclick = () => mostrarApp(b.dataset.ir));
+    $("#bt-continuar").onclick = () => window.MRC_PROJECTS.openMega();
+    $$("[data-modo]").forEach(b=>b.onclick=()=>{if(b.dataset.modo==="projetos")mostrarApp("projetos");else window.MRC_PROJECTS.createNew();});
+    $$("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();irPara(b.dataset.ir);});
     $("#bt-inicio-tour").onclick = () => Tour.iniciar("inicio");
     $("#bt-inicio-aula").onclick = () => { mostrarApp(); window.MCR_AULAS && window.MCR_AULAS.entrar(); };
   }
   function mostrarInicio() { $("#app").hidden = true; $("#inicio").hidden = false; fecharGaveta(); }
   function mostrarApp(tela) { $("#inicio").hidden = true; $("#app").hidden = false; irPara(tela || telaAtual); }
   window.MCR.mostrarApp = mostrarApp; window.MCR.mostrarInicio = mostrarInicio;
-  window.MCR.definirAula = v => { emAula = v; document.body.classList.toggle("em-aula", v); $("#topo-estudo").textContent = v ? "MODO AULA · dados de treino · nada aqui é real" : "procurador de padrões em qualquer arquivo · somente leitura"; if (!$("#app").hidden) irPara(telaAtual); };
+  window.MCR.definirAula = v => { emAula = v; document.body.classList.toggle("em-aula", v); montarAbas(); $("#topo-estudo").textContent = v ? "MODO AULA · dados de treino · nada aqui é real" : "procurador de padrões em qualquer arquivo · somente leitura"; if (!$("#app").hidden) irPara(v?telaAtual:"projetos"); };
 
   // ------------------------------------------------------------------ barra de estado, botões do topo, atalhos
   function estado() {
     const g = REAL.grafo;
-    $("#estado").innerHTML = `<span>pasta de trabalho ${esc(CFG.pasta)}</span><span>origem: só leitura</span><span>grafo: ${nf(g.nos.length)} nós · ${nf(g.arestas.length)} ligações</span><span>régua: ${CFG.regua}</span><span style="margin-left:auto">dados medidos até 02/12/2026</span>`;
+    $("#estado").innerHTML = `<span>Projetos locais · fontes preservadas</span><span>Originais: somente leitura</span><span>Resultados por projeto</span>`;
   }
   $("#bt-casa").onclick = mostrarInicio;
   $("#bt-tour").onclick = iniciarTour;
@@ -590,7 +590,7 @@
   document.addEventListener("keydown", e => {
     if (e.target.matches("input,select,textarea") || document.querySelector(".tour-balao")) return;
     if (e.key === "Escape") fecharGaveta();
-    else if (/^[1-9]$/.test(e.key) && !$("#app").hidden) irPara(TELAS[+e.key - 1].id);
+    else if (/^[1-9]$/.test(e.key) && !$("#app").hidden) {const tab=visibleTabs()[+e.key-1];if(tab)irPara(tab.id);}
     else if (e.key === "?") iniciarTour();
     else if (e.key.toLowerCase() === "t") $("#bt-tema").click();
     else if (e.key === "+") $("#bt-texto").click();
@@ -601,7 +601,7 @@
   // ------------------------------------------------------------------ abertura animada
   function abertura() {
     const sv = $("#splash-ico"), bar = $("#splash-barra"), txt = $("#splash-txt"), t0 = performance.now(), dur = CFG.anim === "nao" ? 300 : 1900;
-    const passos = ["carregando os resultados medidos", "montando a grade de 511 combinações", "lendo a mesa de atacantes", "ligando o grafo de aprendizado"];
+    const passos = ["carregando o laboratório", "preparando projetos", "carregando histórico", "preparando ferramentas"];
     function f(t) {
       const p = Math.min(1, (t - t0) / dur);
       sv.innerHTML = svgApp(p); bar.style.width = (p * 100).toFixed(0) + "%"; txt.textContent = `${passos[Math.min(3, Math.floor(p * 4))]}… ${(p * 100).toFixed(0)}%`;
@@ -615,7 +615,7 @@
     if (!ler("tour_ok", false)) setTimeout(() => Tour.iniciar("inicio"), 300);
   }
 
-  aplicarCfg(); montarAbas(); montarInicio(); registrarTours(); estado();
-  if (!REAL) { $("#splash-txt").textContent = "dados.js não foi encontrado: rode montar_dados.py"; return; }
-  abertura();
+  if (!REAL) { $("#splash-txt").textContent = "Histórico indisponível. Consulte a opção de recuperação abaixo."; return; }
+  try { aplicarCfg(); montarAbas(); montarInicio(); registrarTours(); estado(); abertura(); }
+  catch (err) { console.error(err); $("#splash-txt").textContent = "Falha na abertura: " + err.message + ". O importador de recuperação continua acessível abaixo."; throw err; }
 })();

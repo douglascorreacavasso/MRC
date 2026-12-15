@@ -1,0 +1,72 @@
+"""Teste real de navegação Chromium com API local e dados isolados; não é WebView2."""
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+PRINTS=ROOT/"dist"/"prints-projetos"
+PRINTS.mkdir(parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory() as tmp:
+    env=dict(os.environ,LOCALAPPDATA=tmp)
+    server=subprocess.Popen([sys.executable,str(ROOT/"programa/ferramentas/calculos_servidor.py"),"--sem-navegador"],cwd=ROOT,env=env)
+    try:
+        for _ in range(100):
+            if server.poll() is not None:raise RuntimeError("Servidor encerrou")
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:8765/api/session",timeout=.3) as r:
+                    if r.status==200:break
+            except OSError:time.sleep(.1)
+        else:raise RuntimeError("Servidor não iniciou")
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            page=browser.new_page(viewport={"width":1360,"height":850})
+            errors=[]
+            page.on("pageerror",lambda e:(errors.append(str(e)),print("ERRO JAVASCRIPT:",str(e),flush=True)))
+            page.add_init_script("localStorage.setItem('mcr3_tour_ok','true')")
+            page.goto("http://127.0.0.1:8765/index.html")
+            try:
+                expect(page.locator("#inicio")).to_be_visible(timeout=15000)
+            except AssertionError:
+                page.screenshot(path=str(PRINTS/"erro-abertura.png"))
+                raise AssertionError(f"Falha na abertura: {errors}")
+            page.locator('[data-modo="projetos"]').click()
+            expect(page.locator("#pj-novo")).to_be_visible()
+            expect(page.locator("#pj-mega")).to_be_visible()
+            page.screenshot(path=str(PRINTS/"01-projetos.png"))
+            expect(page.locator('#abas [data-tela="cinza"]')).to_have_count(0)
+            page.locator("#pj-novo").click()
+            page.get_by_label("Nome do projeto").fill("Pesquisa isolada")
+            page.locator('#pj-form input[value="valores"]').check()
+            page.locator("#pj-criar").click()
+            expect(page.locator("#pj-instrucoes")).to_be_visible()
+            expect(page.locator('#abas [data-tela="cinza"]')).to_have_count(0)
+            page.locator("#pj-arquivo-padroes").set_input_files({"name":"teste.json","mimeType":"application/json","buffer":b'{"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":2,"p":0.5,"minimo":1}]}'})
+            page.locator("#pj-importar-padroes").click()
+            expect(page.locator('[data-executar="1"]')).to_be_visible()
+            page.locator('[data-executar="1"]').click()
+            expect(page.locator("#pj-instrucoes")).to_contain_text("1 / 1",timeout=20000)
+            page.locator("#pj-instrucoes").scroll_into_view_if_needed()
+            page.screenshot(path=str(PRINTS/"02-execucao-projeto-teste.png"))
+            page.locator("#pj-mega").click()
+            expect(page.locator('#abas [data-tela="cinza"]')).to_be_visible()
+            expect(page.get_by_role("button",name="Carregar 1 milhão")).to_be_visible()
+            page.locator("#pj-atalho-padroes").scroll_into_view_if_needed()
+            page.screenshot(path=str(PRINTS/"03-mega-atalho.png"))
+            page.locator("#pj-atalho-padroes").click()
+            page.screenshot(path=str(PRINTS/"04-mega-importar-padroes.png"))
+            expect(page.locator("#pj-instrucoes")).not_to_contain_text("1 / 1")
+            page.locator('#abas [data-tela="cinza"]').click()
+            expect(page.get_by_role("heading",name="Tons de cinza")).to_be_visible()
+            page.locator('#abas [data-tela="projetos"]').click()
+            page.locator("#pj-voltar").click()
+            expect(page.locator('#abas [data-tela="cinza"]')).to_have_count(0)
+            assert not errors,errors
+            browser.close()
+        print("Navegacao Chromium: OK; criação, isolamento, importação e execução local verificadas.")
+    finally:
+        server.terminate();server.wait(timeout=10)

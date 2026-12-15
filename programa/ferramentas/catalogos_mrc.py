@@ -1,0 +1,291 @@
+"""Catálogos declarativos de pesquisa e adaptador das levas históricas Mega."""
+import contextlib
+import hashlib
+import itertools
+import json
+import os
+import re
+import sqlite3
+import time
+import unicodedata
+from pathlib import Path
+
+AXES = {"ausencia":list(range(2,12)), "janela_curta":list(range(24,64,4)),
+        "janela_longa":list(range(120,320,20)), "regularizacao":list(range(5,55,5)),
+        "peso":list(range(1,11)), "grupo":[6,12,16,20,24,28,32,36,40,44]}
+FAMILIAS = ["pertinencia","complemento","intermediario","pertinencia_quadratica","complemento_quadratico"]
+MAX_TEXT = 3 * 1024**3
+MAX_LINES = 6500000
+
+def manifest(lea):
+    if type(lea) is not int or lea not in (2,3):
+        raise ValueError("leva deve ser 2 ou 3")
+    axes = dict(AXES)
+    if lea == 3:
+        axes["peso"] = list(range(11,61))
+    return {"versao":2,"tipo":"catalogo_perfis","leva":lea,
+            "inicio":500001 if lea==2 else 1500001,
+            "total":1000000 if lea==2 else 5000000,
+            "eixos":axes,"recursos":"cpu"}
+
+def recipes(lea):
+    d=manifest(lea)
+    return enumerate(itertools.product(*d["eixos"].values()),d["inicio"])
+
+def text_line(lea,i,a,c,l,r,p,g):
+    if lea==2:
+        s=f"Usar incidência após ausência de pelo menos {a} concursos. Tratamento — janela curta {c}, longa {l}, regularização {r}, peso fixo {p}/11."
+    else:
+        f,k=divmod(p-11,10)
+        s=f"Usar incidência após ausência de pelo menos {a} concursos com perfil misto {FAMILIAS[f]}. Tratamento — janela curta {c}, longa {l}, regularização {r}, força {k+1}/11 (peso codificado {p})."
+    return f"{i:07d}. {s} Aplicação — selecionar grupo de {g}. Comparar com frequência histórica do mesmo tamanho. Testar por recorrência de perfil com informação anterior ao evento. Medir acertos, fechamentos e ganhos/perdas por perfil."
+
+def project_name(project):
+    if not isinstance(project,str) or not 1<=len(project.strip())<=160:
+        raise ValueError("projeto inválido")
+    return project.strip()
+
+def init_job(e,project,doc,total,kind,extra=None):
+    project=project_name(project)
+    job=hashlib.sha256(e.canonical([project,doc]).encode()).hexdigest()
+    folder=e.job_path(job)
+    folder.mkdir(parents=True,exist_ok=True)
+    with contextlib.closing(e.connect(folder/"job.sqlite")) as db:
+        db.execute("PRAGMA journal_mode=WAL")
+        with db:
+            db.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY,spec TEXT NOT NULL,done INTEGER DEFAULT 0,hits INTEGER DEFAULT 0,result TEXT)")
+            db.execute("BEGIN IMMEDIATE")
+            if not e.meta(db):
+                e.put(db,project=project,kind=kind,total=total,finished=0,samples=0,pause=0,
+                      state="pronto",backend="não iniciado",updated=time.time(),**(extra or {}))
+    return job
+
+def submit_manifest(e,project,doc):
+    lea=doc.get("leva")
+    if doc != manifest(lea):
+        raise ValueError("manifesto incompatível com o catálogo oficial; confira eixos e IDs")
+    project=project_name(project)
+    if project.casefold()!="mega":
+        raise ValueError("este catálogo usa a fonte histórica Mega; selecione o projeto mega")
+    return init_job(e,"mega",doc,doc["total"],"perfis",{"leva":lea})
+
+def normalize(s):
+    return " ".join(unicodedata.normalize("NFKC",s).casefold().split())
+
+def parse_line(line):
+    m=re.match(r"^\s*(\d+)[.)]\s+(.+)$",line)
+    original_id=int(m.group(1)) if m else None
+    text=(m.group(2) if m else line).strip()
+    if not text:
+        raise ValueError("linha sem hipótese")
+    fields={}
+    for phrase in text.split(". "):
+        for key,prefix in (("sinal","Usar "),("tratamento","Tratamento — "),
+                           ("aplicacao","Aplicação — "),("controle","Comparar com "),
+                           ("teste","Testar "),("metrica","Medir ")):
+            if phrase.startswith(prefix):
+                fields[key]=phrase[len(prefix):].rstrip(".")
+    return original_id,text,fields
+
+def library_path(e,project):
+    p=e.HOME/"bibliotecas"
+    p.mkdir(parents=True,exist_ok=True)
+    return p/(hashlib.sha256(project.encode()).hexdigest()+".sqlite")
+
+def open_library(e,project):
+    db=e.connect(library_path(e,project))
+    db.execute("PRAGMA journal_mode=WAL")
+    db.execute("CREATE TABLE IF NOT EXISTS ideias(chave TEXT PRIMARY KEY, origem TEXT, id_original INTEGER, descricao TEXT NOT NULL, campos TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'aguarda_formalizacao')")
+    db.execute("CREATE TABLE IF NOT EXISTS importacoes(digest TEXT PRIMARY KEY, total INTEGER, novas INTEGER)")
+    db.execute("CREATE TABLE IF NOT EXISTS formalizacoes(chave TEXT NOT NULL,job TEXT NOT NULL,criado REAL NOT NULL,PRIMARY KEY(chave,job))")
+    return db
+
+def submit_text(e,project,path):
+    project=project_name(project)
+    with path.open(encoding="utf-8-sig") as f:
+        first=f.readline(16385).strip()
+    # Uma lista oficial só é aceita se TODOS os itens e a ordem corresponderem.
+    if re.match(r"^(0500001|1500001)\. Usar incidência após ausência de pelo menos ",first):
+        lea=2 if first.startswith("0500001") else 3
+        with path.open(encoding="utf-8-sig") as f:
+            for i,params in recipes(lea):
+                if f.readline(16385).rstrip("\r\n")!=text_line(lea,i,*params):
+                    raise ValueError(f"lista oficial divergente no ID {i}")
+            if f.read(1):
+                raise ValueError("lista oficial com linhas adicionais")
+        return submit_manifest(e,project,manifest(lea))
+    digest=hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda:f.read(1024*1024),b""):
+            digest.update(block)
+    d=digest.hexdigest()
+    with contextlib.closing(open_library(e,project)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        prior=db.execute("SELECT total,novas FROM importacoes WHERE digest=?",(d,)).fetchone()
+        if prior:
+            total,novas=prior
+        else:
+            total=novas=0
+            with path.open(encoding="utf-8-sig") as f:
+                while True:
+                    line=f.readline(16385)
+                    if not line: break
+                    if len(line)>16384: raise ValueError("linha acima de 16 mil caracteres")
+                    if not line.strip(): continue
+                    total+=1
+                    if total>MAX_LINES: raise ValueError("catálogo excede limite de itens")
+                    i,desc,fields=parse_line(line)
+                    key=hashlib.sha256(normalize(desc).encode()).hexdigest()
+                    cur=db.execute("INSERT OR IGNORE INTO ideias(chave,origem,id_original,descricao,campos) VALUES (?,?,?,?,?)",
+                                   (key,d,i,desc,e.canonical(fields)))
+                    novas+=cur.rowcount
+            if not total: raise ValueError("lista vazia")
+            db.execute("INSERT INTO importacoes VALUES (?,?,?)",(d,total,novas))
+    job=init_job(e,project,{"texto_sha256":d},total,"ideias",{"novas":novas,"duplicadas":total-novas,"digest":d})
+    with contextlib.closing(e.connect(e.job_path(job)/"job.sqlite")) as db,db:
+        e.put(db,state="aguarda_formalizacao",backend="biblioteca de hipóteses",updated=time.time())
+    return job
+
+def list_ideas(e,project,limit=20):
+    project=project_name(project)
+    with contextlib.closing(open_library(e,project)) as db:
+        rows=db.execute("SELECT chave,id_original,descricao,campos,estado FROM ideias ORDER BY rowid LIMIT ?",(min(100,max(1,limit)),))
+        return [{"chave":r["chave"],"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows]
+
+def legacy_db(e,lea):
+    return e.MEGA_DATA/f"fila_ideias_leva{lea}.sqlite"
+
+def count_done(path):
+    if not path.is_file(): return 0
+    with contextlib.closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=30)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogo'").fetchone(): return 0
+        return db.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
+
+@contextlib.contextmanager
+def pipeline_lock(e):
+    # A MESMA trava usada pelo supervisor antigo; não disputa o banco.
+    with (e.MEGA_DATA/"duas_levas.lock").open("a+b") as lock:
+        lock.seek(0)
+        try:
+            if os.name=="nt":
+                import msvcrt
+                msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError:
+            raise RuntimeError("executor antigo ou outra leva está ativo; não iniciaremos uma cópia")
+        try:
+            yield
+        finally:
+            lock.seek(0)
+            if os.name=="nt":
+                msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+            else:
+                fcntl.flock(lock.fileno(),fcntl.LOCK_UN)
+
+def process_profiles(e,job):
+    folder=e.job_path(job)
+    with e.worker_lock(folder) as owned:
+        if not owned: return
+        with contextlib.closing(e.connect(folder/"job.sqlite")) as db:
+            m=e.meta(db); lea=int(m["leva"]); total=int(m["total"])
+            if m["state"]=="concluido": return
+            try:
+                try:
+                    from . import mrc_duas_levas as legacy
+                except ImportError:
+                    import mrc_duas_levas as legacy
+                with pipeline_lock(e):
+                    if lea==3:
+                        prior=legacy_db(e,2)
+                        if count_done(prior)!=1000000:
+                            raise RuntimeError("conclua primeiro a leva de 1 milhão")
+                        digest=hashlib.sha256(legacy.DRAWS.read_bytes()).hexdigest()
+                        with contextlib.closing(sqlite3.connect(prior.as_uri()+"?mode=ro",uri=True)) as prev:
+                            exists=prev.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fonte'").fetchone()
+                            source=prev.execute("SELECT sha256 FROM fonte").fetchall() if exists else []
+                            if source!=[(digest,)]:
+                                raise RuntimeError("a terceira leva exige a mesma base congelada da segunda; preserve o histórico original")
+                    path=legacy_db(e,lea)
+                    with contextlib.closing(sqlite3.connect(path,timeout=30)) as target:
+                        with db: e.put(db,state="executando",backend="CPU NumPy",fase="preparando catálogo",updated=time.time(),pid=os.getpid(),error="")
+                        legacy.create_catalog(target,third=lea==3)
+                        # Verifica catálogo existente: IDs e parâmetros devem corresponder à grade.
+                        # Não reescreve resultados anteriores.
+                        for row,(i,params) in zip(target.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo FROM catalogo ORDER BY id"),recipes(lea)):
+                            if tuple(row)!=(i,*params):
+                                raise RuntimeError(f"catálogo anterior incompatível no ID {i}")
+                        if target.execute("SELECT count(*) FROM catalogo").fetchone()[0]!=total:
+                            raise RuntimeError("quantidade de receitas incompatível")
+                        n=target.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
+                        with db: e.put(db,state="executando",backend="CPU NumPy",pid=os.getpid(),finished=n,updated=time.time(),fase="calculando",error="")
+                        last=0.
+                        def monitor(feitas):
+                            nonlocal last
+                            stop=e.meta(db)["pause"]=="1"
+                            now=time.time()
+                            if stop or now-last>=2 or feitas==total:
+                                with db: e.put(db,finished=feitas,updated=now,state="pausado" if stop else "executando")
+                                last=now
+                            return not stop
+                        n=legacy.rodar_segunda(target,third=lea==3,monitor=monitor)
+                        with db: e.put(db,finished=n,state="concluido" if n==total else "pausado",updated=time.time())
+            except Exception as exc:
+                with db: e.put(db,state="erro",error=str(exc),updated=time.time())
+                raise
+
+def results(e,lea):
+    path=legacy_db(e,lea)
+    with contextlib.closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=30)) as db:
+        for row in db.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo,resultado FROM catalogo WHERE resultado IS NOT NULL ORDER BY id"):
+            yield {"id":row[0],"calculo":dict(zip(AXES,row[1:7])),"resultado":json.loads(row[7]),"status_cientifico":"retrospectivo; não validado prospectivamente"}
+
+def formalizar(e,project,chave,doc):
+    """Vinculação explícita, sem supor que linguagem natural seja uma fórmula."""
+    project=project_name(project)
+    if not isinstance(doc,dict) or doc.get("versao")!=1:
+        raise ValueError("use um JSON executável versão 1 para formalizar")
+    with contextlib.closing(open_library(e,project)) as db:
+        if not db.execute("SELECT 1 FROM ideias WHERE chave=?",(chave,)).fetchone():
+            raise ValueError("hipótese não encontrada neste projeto")
+    job=e.submit(project,doc)
+    with contextlib.closing(open_library(e,project)) as db,db:
+        db.execute("INSERT OR IGNORE INTO formalizacoes VALUES (?,?,?)",(chave,job,time.time()))
+        db.execute("UPDATE ideias SET estado='formalizada' WHERE chave=?",(chave,))
+    return job
+
+def evidencias(e,project,chave):
+    project=project_name(project)
+    with contextlib.closing(open_library(e,project)) as db:
+        links=list(db.execute("SELECT job,criado FROM formalizacoes WHERE chave=? ORDER BY criado DESC LIMIT 20",(chave,)))
+    out=[]
+    for row in links:
+        try:
+            s=e.status(row["job"])
+            with contextlib.closing(e.connect(e.job_path(row["job"])/"job.sqlite")) as db:
+                sample=[{"id":r["id"],"resultado":json.loads(r["result"])} for r in db.execute("SELECT id,result FROM tasks WHERE result IS NOT NULL ORDER BY id LIMIT 10")]
+            out.append({"job":row["job"],"estado":s["state"],"total":s["total"],"concluidos":s["finished"],"amostra":sample,
+                        "classificacao":"evidência experimental; não é prova prospectiva"})
+        except (OSError,ValueError,sqlite3.Error):
+            out.append({"job":row["job"],"estado":"indisponivel"})
+    return out
+
+def pesquisar(e,project,query="",cursor=0,limit=25):
+    """Paginação por chave estável; busca textual literal, sem interpolação SQL."""
+    project=project_name(project)
+    if not isinstance(query,str) or len(query)>200:
+        raise ValueError("consulta inválida")
+    if type(cursor) is not int or cursor<0 or type(limit) is not int or not 1<=limit<=100:
+        raise ValueError("paginação inválida")
+    with contextlib.closing(open_library(e,project)) as db:
+        db.create_function("mrc_normalize",1,normalize,deterministic=True)
+        args=[cursor]
+        sql="SELECT rowid,chave,id_original,descricao,campos,estado FROM ideias WHERE rowid>?"
+        if query.strip():
+            sql+=" AND instr(mrc_normalize(descricao),?)>0"
+            args.append(normalize(query))
+        rows=db.execute(sql+" ORDER BY rowid LIMIT ?",(*args,limit+1)).fetchall()
+        items=[{"chave":r["chave"],"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows[:limit]]
+        return {"itens":items,"proximo":rows[limit-1]["rowid"] if len(rows)>limit else None}
