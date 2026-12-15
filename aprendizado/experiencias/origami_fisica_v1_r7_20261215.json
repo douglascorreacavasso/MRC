@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "round": "R7",
+  "execution": "Python local in container, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed routines from retrieved source blobs, including OTA rgb_check and constants; assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled evidence only, no neural weights updated",
+  "scope": "planted geometric width error, premature stop in scalar time series, depth discrepancy; not actual 3D frames or measured paper",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "360 samples .1",
+    "fault": "180 samples .1 then 180 samples 0.0",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        360
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        180
+      ],
+      [
+        180,
+        360
+      ]
+    ]
+  }
+}
