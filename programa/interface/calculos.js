@@ -19,17 +19,20 @@
   };
   window.MRC_CALCULOS=function(host,project,options={}){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
-    panel.id="pj-instrucoes";panel.append(E("h3","2 · Importar arquivo de padrões e executar"));
-    panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
-    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);panel.append(label);
+    panel.id="pj-instrucoes";panel.append(E("h3","Fila atual de padrões"));
+    const actions=E("div");actions.className="controles";panel.append(actions);
+    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);label.hidden=true;panel.append(label);
     const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";file.setAttribute("aria-label","Arquivos de padrões");panel.append(file);
-    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Selecione vários arquivos; a importação é automática. Depois clique Calcular";importBtn.className="bt prim";panel.append(importBtn);
-    const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
+    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Selecione vários arquivos; a importação é automática. Depois clique Calcular";importBtn.className="bt prim";actions.append(importBtn);
+    const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
-    const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";panel.append(batchBtn);
+    const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";actions.append(batchBtn);
+    const downloadAll=E("button","Baixar todos");downloadAll.className="bt";downloadAll.disabled=true;actions.append(downloadAll);
+    const clear=E("button","Confirmar downloads e limpar");clear.className="bt";clear.disabled=true;actions.append(clear);
+    const advanced=E("details");advanced.append(E("summary","Ferramentas avançadas · auditoria, catálogos e biblioteca"));panel.append(advanced);advanced.append(example);
     const summary=E("p");summary.id="pj-resumo-filas";panel.append(summary);
-    const audit=E("button","Auditar duplicidades");audit.className="bt";audit.id="pj-auditar-duplicidades";panel.append(audit);
-    const auditOut=E("div");auditOut.setAttribute("role","status");panel.append(auditOut);
+    const audit=E("button","Auditar duplicidades");audit.className="bt";audit.id="pj-auditar-duplicidades";advanced.append(audit);
+    const auditOut=E("div");auditOut.setAttribute("role","status");advanced.append(auditOut);
     audit.onclick=async()=>{audit.disabled=true;auditOut.textContent="Comparando assinaturas das instruções em disco. Nenhuma fila será alterada.";try{
       const projectId=input.value.trim();const r=await api("audit-duplicates?project="+encodeURIComponent(projectId));if(projectId!==input.value.trim())return;
       auditOut.replaceChildren(E("strong",num(r.repeticoes)+" instruções repetidas · "+num(r.assinaturas_distintas)+" distintas · "+num(r.instrucoes_verificadas)+" verificadas"),E("p",r.escopo));
@@ -40,16 +43,16 @@
     const batchInfo=E("p");batchInfo.setAttribute("role","status");panel.append(batchInfo);
     const batchProgress=E("progress");batchProgress.style.cssText="width:100%;display:block;margin:8px 0";batchProgress.hidden=true;panel.append(batchProgress);
     const currentInfo=E("p");panel.append(currentInfo);
-    const pauseAll=E("button","Pausar lote");pauseAll.className="bt";pauseAll.id="pj-pausar-lote";pauseAll.disabled=true;panel.append(pauseAll);
-    if(options.toolbar){options.toolbar.append(importBtn,batchBtn,pauseAll);file.style.display="none";panel.hidden=true;const open=E("button","Ver fila");open.className="bt";open.onclick=()=>{panel.hidden=!panel.hidden;};options.toolbar.append(open);}
-    panel.append(E("p","Ordem padrão: menor quantidade de cálculos primeiro. TXT sem fórmula executável permanece na biblioteca."));
-    if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc,filename:path});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}panel.append(quick);}
+    const pauseAll=E("button","Pausar lote");pauseAll.className="bt";pauseAll.id="pj-pausar-lote";pauseAll.disabled=true;actions.append(pauseAll);
+    if(options.toolbar){options.toolbar.append(importBtn,batchBtn,pauseAll,downloadAll);file.style.display="none";panel.hidden=true;const open=E("button","Ver fila");open.className="bt";open.onclick=()=>{panel.hidden=!panel.hidden;};options.toolbar.append(open);}
+    advanced.append(E("p","Ordem crescente por quantidade; TXT sem fórmula permanece na biblioteca. Resultados concluídos não são recalculados."));
+    if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc,filename:path});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}advanced.append(quick);}
     const list=E("div");panel.append(list);
-    const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
-    const preview=E("div");panel.append(preview);
-    const query=E("input");query.type="search";query.placeholder="Pesquisar técnicas e hipóteses";query.maxLength=200;panel.insertBefore(query,library);
+    const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";advanced.append(library);
+    const preview=E("div");advanced.append(preview);
+    const query=E("input");query.type="search";query.placeholder="Pesquisar técnicas e hipóteses";query.maxLength=200;advanced.insertBefore(query,library);
     let nextCursor=null;
-    const more=E("button","Próxima página");more.className="bt";more.hidden=true;panel.append(more);
+    const more=E("button","Próxima página");more.className="bt";more.hidden=true;advanced.append(more);
     library.onclick=()=>showIdeas(0);
     more.onclick=()=>{if(nextCursor!==null)showIdeas(nextCursor);};
     query.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();showIdeas(0);}};
@@ -80,16 +83,21 @@
       if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
     }catch(e){notice.textContent=e.message;}}
     host.append(panel);
-    let busy=false,refreshing=false,batchActive=false;
+    let busy=false,refreshing=false,batchActive=false,visibleRows=[],downloading=false;
+    async function download(j){const filename="mrc-"+j.id.slice(0,12)+".jsonl";if(j.kind==="ideias"){const blob=new Blob([JSON.stringify({arquivo:j.filename,hipoteses:j.total,estado:j.state,observacao:"Registro de importação; não é cálculo concluído."},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=E("a");a.href=url;a.download="registro-"+j.id.slice(0,12)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return;}const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket);a.download=filename;document.body.append(a);a.click();a.remove();}
+    downloadAll.onclick=async()=>{if(downloading)return;downloading=true;downloadAll.disabled=true;try{for(const j of visibleRows.filter(x=>x.state==="concluido"||x.kind==="ideias")){await download(j);await new Promise(r=>setTimeout(r,350));}notice.textContent="Downloads solicitados separadamente. Confira os arquivos salvos antes de confirmar e limpar.";panel.hidden=false;}catch(e){notice.textContent=e.message;}finally{downloading=false;refresh();}};
+    clear.onclick=async()=>{if(!confirm("Todos os arquivos de saída foram salvos? Apenas a lista atual será limpa; resultados e aprendizado permanecem."))return;try{await api("queue-clear",{project:input.value.trim(),confirmado:true});notice.textContent="Lista atual limpa. Resultados preservados.";await refresh();}catch(e){notice.textContent=e.message;}};
     async function refresh(){
       if(refreshing||!panel.isConnected)return;
       refreshing=true;
       try{
         const projectId=input.value.trim();
-        const rows=await api("jobs?project="+encodeURIComponent(projectId));
-        rows.sort((a,b)=>a.total-b.total||a.id.localeCompare(b.id));
-        const batch=await api("batch-status?project="+encodeURIComponent(projectId));
+        const rows=await api("queue?project="+encodeURIComponent(projectId));
+        const ended=j=>j.state==="concluido"||j.kind==="ideias";
+        rows.sort((a,b)=>Number(ended(a))-Number(ended(b))||a.total-b.total||a.id.localeCompare(b.id));
+        const batch=rows.length?await api("batch-status?project="+encodeURIComponent(projectId)):null;
         if(projectId!==input.value.trim()||!panel.isConnected)return;
+        visibleRows=rows;downloadAll.disabled=downloading||!rows.some(ended);clear.disabled=busy||downloading||!rows.length||!rows.every(ended);
         batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
         batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos concluídos"+(batch.pause_requested?" · pausa solicitada":"")+(batch.error?" · "+batch.error:"")):"";
         pauseAll.disabled=!batchActive||!!batch?.pause_requested;
@@ -104,36 +112,13 @@
         if(batchActive&&options.toolbar)panel.hidden=false;
         list.replaceChildren();
         for(const j of rows){
-          const card=E("div");card.style.cssText="border-top:1px solid var(--borda);padding:12px 0";
-          card.append(E("strong",(j.filename?j.filename+" · ":"")+num(j.total)+" instruções · "+j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
-          card.append(E("small","Última gravação: "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));
-          const progress=E("progress");progress.max=j.total;progress.value=j.finished;progress.style.cssText="display:block;width:100%;margin:8px 0";card.append(progress);
-          card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
-          if(j.current_target)card.append(E("p","Cálculo "+j.current_id+" · "+num(j.current_samples)+" / "+num(j.current_target)+" amostras"));
-          if(j.fase)card.append(E("p","Fase: "+j.fase));
-          if(j.error)card.append(E("p",j.error));
-          if(j.kind==="ideias")card.append(E("p",num(j.novas)+" hipóteses novas · "+num(j.duplicadas)+" duplicadas · aguardam formalização; não são resultados."));
-          if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
-          for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
-            const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.title=route==="run"?"Executa a fila local até concluir ou pausar":"Salva o checkpoint e pausa";b.style.marginRight="8px";
-            b.disabled=batchActive||j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
-            b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
-            card.append(b);
-          }
-          const out=E("button","Exportar resultados JSONL");out.className="bt";
-          out.disabled=!j.finished;
-          out.onclick=async()=>{try{
-            // Download em fluxo pelo navegador, sem materializar toda a resposta em memória quando suportado.
-            if(!window.showSaveFilePicker){const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket);a.download="mrc-"+j.id.slice(0,12)+".jsonl";document.body.append(a);a.click();a.remove();notice.textContent="Download solicitado; confira o diálogo de salvamento.";return;}
-            const handle=await window.showSaveFilePicker({suggestedName:"mrc-"+j.id.slice(0,12)+".jsonl"});
-            const r=await fetch("/api/results?id="+encodeURIComponent(j.id),{headers:{"X-MRC-Token":session}});
-            if(!r.ok||!r.body)throw Error("Exportação indisponível");
-            await r.body.pipeTo(await handle.createWritable());
-            notice.textContent="Exportação concluída.";
-          }catch(e){notice.textContent=e.message;}};
-          card.append(out);list.append(card);
+          const card=E("div");card.style.cssText="display:grid;grid-template-columns:minmax(140px,2fr) minmax(105px,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--borda);padding:9px 0";card.dataset.job=j.id;
+          const done=j.state==="concluido",ideas=j.kind==="ideias";const info=E("div");info.append(E("strong",(done?"✓ ":ideas?"◇ ":"")+(j.filename||j.id.slice(0,12))),E("small"," · "+num(j.total)+(ideas?" hipóteses":" instruções")));card.append(info);
+          const statusBox=E("div");const progress=E("progress");progress.max=Math.max(1,j.total);progress.value=j.finished;progress.style.width="100%";statusBox.append(E("small",ideas?"Registrado na biblioteca":done?"100% · concluído":(100*j.finished/Math.max(1,j.total)).toLocaleString("pt-BR",{maximumFractionDigits:2})+"% · "+num(j.finished)+" / "+num(j.total)+" · "+j.state),progress);if(j.error)statusBox.append(E("p",j.error));card.append(statusBox);
+          const controls=E("div");const out=E("button",ideas?"Baixar registro":"Baixar");out.className="bt";out.disabled=!done&&!ideas;out.onclick=async()=>{try{await download(j);notice.textContent="Download solicitado. Confira o arquivo salvo.";}catch(e){notice.textContent=e.message;}};controls.append(out);
+          const more=E("details");more.append(E("summary","Detalhes"));more.append(E("p",j.backend+" · "+num(j.samples)+" amostras · "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.disabled=batchActive||ideas||done||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));b.onclick=async()=>{try{await api(route,{id:j.id});await refresh();}catch(e){notice.textContent=e.message;}};more.append(b);}controls.append(more);card.append(controls);list.append(card);
         }
-        if(!rows.length)list.append(E("p","Nenhum trabalho importado neste projeto."));
+        if(!rows.length)list.append(E("p","Lista atual vazia. Importe arquivos para iniciar outra rodada."));
       }catch(e){notice.textContent=e.message;}finally{refreshing=false;}
     }
     async function importFiles(){

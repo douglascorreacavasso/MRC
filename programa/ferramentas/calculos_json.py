@@ -378,6 +378,51 @@ def audit_duplicates(project):
                     summaries.append({"id":jid,"arquivo":row.get("filename",jid[:12]),"instrucoes":count,"repetidas":repeat})
         return {"projeto":project,"instrucoes_verificadas":seen,"assinaturas_distintas":seen-duplicates,"repeticoes":duplicates,"arquivos":summaries,"excluidos":excluded,"exemplos":examples,"escopo":"JSON v1: igualdade estrutural normalizada; não compara equivalência algébrica, resultados, catálogos v2 ou hipóteses TXT. Não elimina nem altera filas."}
 
+def queue_open():
+    HOME.mkdir(parents=True,exist_ok=True)
+    db=connect(HOME/"filas_ativas.sqlite")
+    db.execute("CREATE TABLE IF NOT EXISTS initialized(project TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE IF NOT EXISTS entries(project TEXT NOT NULL,job TEXT NOT NULL,created REAL,PRIMARY KEY(project,job))")
+    return db
+
+def queue_init(project):
+    if not isinstance(project,str) or not 1<=len(project)<=160: raise ValueError("projeto inválido")
+    with contextlib.closing(queue_open()) as db,db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("SELECT 1 FROM initialized WHERE project=?",(project,)).fetchone(): return
+        old=batch_folder(project)/"batch.json"
+        active=set(json.loads(old.read_text(encoding="utf8")).get("jobs",[])) if old.is_file() else set()
+        for j in jobs(project):
+            if j["state"]!="concluido" or j["id"] in active:
+                db.execute("INSERT OR IGNORE INTO entries VALUES (?,?,?)",(project,j["id"],time.time()))
+        db.execute("INSERT INTO initialized VALUES (?)",(project,))
+
+def queue_add(project,job):
+    queue_init(project)
+    if status(job)["project"]!=project: raise ValueError("Fila de outro projeto")
+    with contextlib.closing(queue_open()) as db,db:
+        db.execute("INSERT OR IGNORE INTO entries VALUES (?,?,?)",(project,job,time.time()))
+
+def queue_rows(project):
+    queue_init(project)
+    with contextlib.closing(queue_open()) as db:
+        ids=[r[0] for r in db.execute("SELECT job FROM entries WHERE project=?",(project,))]
+    return [status(j) for j in ids]
+
+def queue_clear(project):
+    queue_init(project)
+    global_folder=HOME/".executor";global_folder.mkdir(exist_ok=True)
+    with worker_lock(global_folder) as free:
+        if not free: raise ValueError("Aguarde ou pause o processamento ativo")
+        with contextlib.closing(queue_open()) as db,db:
+            db.execute("BEGIN IMMEDIATE")
+            ids=[r[0] for r in db.execute("SELECT job FROM entries WHERE project=?",(project,))]
+            if any(status(j)["state"]!="concluido" and status(j).get("kind")!="ideias" for j in ids):
+                raise ValueError("Há instruções não concluídas; a lista não será limpa.")
+            db.execute("DELETE FROM entries WHERE project=?",(project,))
+        # A lista é independente das filas e das evidências; nenhum resultado é apagado.
+    return len(ids)
+
 def batch_folder(project):
     if not isinstance(project,str) or not 1<=len(project)<=160: raise ValueError("projeto inválido")
     folder=HOME/".lotes"/hashlib.sha256(project.encode()).hexdigest()
@@ -422,7 +467,7 @@ def prepare_batch(project):
         if not free: raise ValueError("Outro processamento está ativo. Pause ou aguarde antes de iniciar o lote.")
         old=batch_status(project)
         if old and old["state"] in ("iniciando","executando"): raise ValueError("Lote já iniciado")
-        pending=sorted((s for s in jobs(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
+        pending=sorted((s for s in queue_rows(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
         if not pending: raise ValueError("Nenhuma fila executável pendente")
         (folder/"pause.request").unlink(missing_ok=True)
         return write_batch(project,{"project":project,"jobs":[s["id"] for s in pending],"totals":[s["total"] for s in pending],"done":0,"state":"iniciando","error":"","current":None})
@@ -441,7 +486,14 @@ def process_batch(project):
                 write_batch(project,{**data,"state":"bloqueado","error":"Outro processamento detém a trava."});return
             data=write_batch(project,{**data,"state":"executando"})
             try:
-                for job in data["jobs"]:
+                while True:
+                    # Reavalia a fila entre arquivos; novas importações entram por quantidade.
+                    remaining=sorted((j for j in queue_rows(project) if j.get("kind")!="ideias" and j["state"]!="concluido"),key=lambda j:(j["total"],j["id"]))
+                    done_ids=[jid for jid in data["jobs"] if status(jid)["state"]=="concluido"]
+                    ids=done_ids+[j["id"] for j in remaining]
+                    data=write_batch(project,{**data,"jobs":ids,"totals":[status(jid)["total"] for jid in ids],"done":len(done_ids)})
+                    if not remaining:break
+                    job=remaining[0]["id"]
                     if (folder/"pause.request").exists():
                         write_batch(project,{**data,"state":"pausado","current":None});return
                     s=status(job)

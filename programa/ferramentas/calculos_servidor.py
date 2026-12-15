@@ -135,6 +135,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/queue":
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply([observed(x["id"]) for x in engine.queue_rows(project)])
             elif u.path == "/api/audit-duplicates":
                 project=q["project"][0]
                 projetos.require(engine,project)
@@ -214,6 +217,7 @@ class Handler(SimpleHTTPRequestHandler):
                             out.write(part); remaining-=len(part)
                     job=catalogos.submit_text(engine,project,Path(name))
                     record_filename(job,parse_qs(u.query).get("filename",[""])[0])
+                    engine.queue_add(project,job)
                     self.reply({"id":job}); return
                 finally:
                     Path(name).unlink(missing_ok=True)
@@ -224,12 +228,13 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/create-project":
                 self.reply({"id":projetos.create(engine,obj)})
             elif self.path == "/api/cross-project":
-                self.reply({"id":projetos.prepare_cross(engine,obj["project"],obj["key"])})
+                job=projetos.prepare_cross(engine,obj["project"],obj["key"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
             elif self.path == "/api/analyze-project":
-                self.reply({"id":projetos.prepare(engine,obj["project"])})
+                job=projetos.prepare(engine,obj["project"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
             elif self.path == "/api/import":
                 job = engine.submit(obj["project"],obj["document"])
                 record_filename(job,obj.get("filename"))
+                engine.queue_add(obj["project"],job)
                 self.reply({"id":job})
             elif self.path == "/api/export-ticket":
                 s=engine.status(obj["id"])
@@ -242,7 +247,12 @@ class Handler(SimpleHTTPRequestHandler):
                     TICKETS[ticket]=(s["id"],time.monotonic()+60)
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
-                self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
+                job=catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
+            elif self.path == "/api/queue-clear":
+                if obj.get("confirmado") is not True: raise ValueError("Confirme os downloads antes de limpar")
+                project=obj["project"];projetos.require(engine,project)
+                with START_LOCK: count=engine.queue_clear(project)
+                self.reply({"cleared":count})
             elif self.path == "/api/pause-batch":
                 project=obj["project"]
                 projetos.require(engine,project)
