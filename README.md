@@ -17,9 +17,9 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
-## Baixar MRC 0.1.8 — aprovado em CI Windows
+## Baixar MRC 0.1.11 — aprovado em CI Windows
 
-**[Baixar instalador 0.1.8 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49618847921/artifacts/16917513771)** — extraia e execute Instalar_Windows.exe. [55 testes, navegação, compilação e instalação aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49618847921). O arquivo antigo na raiz permanece 0.1.3; a tentativa de publicar em Releases retornou HTTP 403. Use o artefato aprovado, não o executável legado. Código posterior ao commit 9941624 ainda exige validação. Finalize ou pause os cálculos com checkpoint antes de instalar.
+**[Baixar instalador 0.1.11 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697/artifacts/16933140119)** — extraia e execute Instalar_Windows.exe. [60 testes e instalação Windows aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697). O executável da raiz é legado 0.1.3, não é o instalador atual. A tentativa de publicação no Releases retornou HTTP 403. A revisão 0.1.12 de interface e lista ativa ainda exige validação; não confundir as versões. Resultados históricos permanecem preservados.
 
 ## Estrutura organizada (15/12/2026)
 

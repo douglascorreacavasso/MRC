@@ -30,6 +30,18 @@ with tempfile.TemporaryDirectory() as tmp:
             page.on("pageerror",lambda e:(errors.append(str(e)),print("ERRO JAVASCRIPT:",str(e),flush=True)))
             page.add_init_script("localStorage.setItem('mcr3_tour_ok','true')")
             page.goto("http://127.0.0.1:8765/index.html")
+            expect(page.locator("#splash-recuperacao")).to_be_hidden()
+            if page.locator("#splash").is_visible():
+                page.screenshot(path=str(PRINTS/"00-abertura-sem-sobreposicao.png"))
+                assert page.evaluate("""() => {const a=document.querySelector('.barra').getBoundingClientRect(),b=document.querySelector('#splash-txt').getBoundingClientRect();return a.bottom<=b.top;}""")
+            # Recovery path is tested independently with a deliberately unavailable historical bundle.
+            recovery=browser.new_page(viewport={"width":600,"height":420})
+            recovery.route("**/dados.js",lambda route:route.abort())
+            recovery.goto("http://127.0.0.1:8765/index.html")
+            expect(recovery.locator("#splash-recuperacao")).to_be_visible(timeout=12000)
+            assert recovery.evaluate("""() => {const a=document.querySelector('#splash-txt').getBoundingClientRect(),b=document.querySelector('#splash-recuperacao').getBoundingClientRect();return a.bottom<=b.top;}""")
+            recovery.screenshot(path=str(PRINTS/"00-recuperacao-sem-sobreposicao.png"))
+            recovery.close()
             try:
                 expect(page.locator("#inicio")).to_be_visible(timeout=15000)
             except AssertionError:
@@ -111,6 +123,18 @@ with tempfile.TemporaryDirectory() as tmp:
             plan=page.evaluate("window.MRC_API('research-plan?project=mega')")
             assert len(plan["propostas"])>=42 and plan["total_auditado"]>=6,plan
             page.screenshot(path=str(PRINTS/"09-autoquestionamento.png"))
+            # Sweep every visible application tab in two window sizes, both themes.
+            tabs=page.locator("#abas [data-tela]").evaluate_all("(xs)=>xs.map(x=>x.dataset.tela)")
+            for width,height in [(1360,850),(900,600)]:
+                page.set_viewport_size({"width":width,"height":height})
+                if width==900:page.locator("#bt-tema").click()
+                for tab in tabs:
+                    page.locator(f'#abas [data-tela="{tab}"]').click()
+                    expect(page.locator("#conteudo")).to_be_visible()
+                    page.wait_for_timeout(150)
+                    page.screenshot(path=str(PRINTS/f"tela-{width}-{tab}.png"))
+                    assert page.evaluate("""() => {const c=document.querySelector('#conteudo'),r=c.getBoundingClientRect();return r.width>0&&r.height>0;}"""),tab
+            page.set_viewport_size({"width":1360,"height":850})
             page.locator('#abas [data-tela="cinza"]').click()
             expect(page.get_by_role("heading",name="Tons de cinza")).to_be_visible()
             page.locator('#abas [data-tela="projetos"]').click()
