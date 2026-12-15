@@ -22,11 +22,20 @@
     const list=E("div");panel.append(list);
     const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
     const preview=E("div");panel.append(preview);
-    library.onclick=async()=>{try{
-      const projectId=input.value.trim();
-      const rows=await api("ideas?project="+encodeURIComponent(projectId));
+    const query=E("input");query.type="search";query.placeholder="Pesquisar técnicas e hipóteses";query.maxLength=200;panel.insertBefore(query,library);
+    let nextCursor=null;
+    const more=E("button","Próxima página");more.className="bt";more.hidden=true;panel.append(more);
+    library.onclick=()=>showIdeas(0);
+    more.onclick=()=>{if(nextCursor!==null)showIdeas(nextCursor);};
+    query.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();showIdeas(0);}};
+    async function showIdeas(cursor){try{
+      const projectId=input.value.trim();const term=query.value;
+      const result=await api("pesquisar?project="+encodeURIComponent(projectId)+"&q="+encodeURIComponent(term)+"&cursor="+cursor);
+      if(term!==query.value)return;
+      const rows=result.itens;
       if(projectId!==input.value.trim())return;
-      preview.replaceChildren(E("h4","Primeiras hipóteses registradas"));
+      nextCursor=result.proximo;more.hidden=nextCursor===null;
+      preview.replaceChildren(E("h4","Hipóteses e técnicas registradas"));
       for(const row of rows){
         const box=E("div");box.append(E("p",(row.id||"")+" · "+row.descricao+" · "+row.estado));
         const attach=E("button","Vincular JSON de cálculo selecionado");attach.className="bt";
@@ -43,8 +52,8 @@
         ev.onclick=async()=>{try{const r=await api("evidencias?project="+encodeURIComponent(projectId)+"&chave="+encodeURIComponent(row.chave));info.textContent=r.length?JSON.stringify(r,null,2):"Ainda não há cálculo vinculado.";}catch(e){notice.textContent=e.message;}};
         box.append(attach,ev,info);preview.append(box);
       }
-      if(!rows.length)preview.append(E("p","Biblioteca vazia."));
-    }catch(e){notice.textContent=e.message;}};
+      if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
+    }catch(e){notice.textContent=e.message;}}
     host.prepend(panel);
     let busy=false,refreshing=false;
     async function refresh(){
@@ -112,7 +121,7 @@
       }catch(e){notice.textContent=e.message;}
       finally{busy=false;importBtn.disabled=false;}
     };
-    input.onchange=()=>{preview.replaceChildren();refresh();};
+    input.onchange=()=>{preview.replaceChildren();nextCursor=null;more.hidden=true;refresh();};
     refresh();
     const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
   };

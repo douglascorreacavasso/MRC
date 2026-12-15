@@ -8,13 +8,16 @@ import json
 import math
 import os
 import sqlite3
+import shutil
 import sys
 import time
 
 try:
     from . import auditoria_temporal as auditoria
+    from . import motor_condicional as condicional
 except ImportError:
     import auditoria_temporal as auditoria
+    import motor_condicional as condicional
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +26,9 @@ CHUNK = 50000
 MAX_TASKS = 1000000
 MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal"}
+MAX_EXPANDED_BYTES = 2 * 1024**3
+RESERVE_BYTES = 256 * 1024**2
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -48,6 +53,8 @@ def validate_task(t):
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "padrao_condicional":
+        return condicional.validar(t)
     if op == "auditoria_temporal":
         return auditoria.validar(t)
     if op == "frequencia":
@@ -88,6 +95,7 @@ def expand(doc):
     if not isinstance(items, list) or not items or len(items) > MAX_TASKS:
         raise ValueError("calculos: lista de 1 a 1000000 objetos")
     i = 0
+    expanded_bytes = 0
     for item in items:
         if not isinstance(item, dict):
             raise ValueError("cálculo inválido")
@@ -95,7 +103,7 @@ def expand(doc):
         grid = t.pop("grade", {})
         if not isinstance(grid, dict) or len(grid) > 8:
             raise ValueError("grade inválida")
-        if set(grid) - {"n", "minimo", "p", "populacao", "favoraveis", "amostras", "semente", "limiar"}:
+        if set(grid) - {"n", "minimo", "p", "populacao", "favoraveis", "amostras", "semente", "limiar", "janela", "ordem", "regularizacao"}:
             raise ValueError("parâmetro de grade desconhecido")
         if any(not isinstance(v, list) or not v or len(v) > 10000 for v in grid.values()):
             raise ValueError("cada eixo de grade precisa de 1 a 10000 valores")
@@ -106,7 +114,11 @@ def expand(doc):
         for values in itertools.product(*grid.values()):
             spec = validate_task({**t, **dict(zip(grid, values))})
             i += 1
-            yield i, canonical(spec)
+            encoded = canonical(spec)
+            expanded_bytes += len(encoded.encode("utf-8"))
+            if expanded_bytes > MAX_EXPANDED_BYTES:
+                raise ValueError("grade excede 2 GiB de instruções expandidas; divida em filas menores")
+            yield i, encoded
 
 def connect(path):
     db = sqlite3.connect(path, timeout=30)
@@ -145,7 +157,16 @@ def submit(project, doc):
             rows = expand(doc)
             count = 0
             while True:
-                batch = list(itertools.islice(rows, 1000))
+                if shutil.disk_usage(folder).free < RESERVE_BYTES:
+                    raise ValueError("espaço livre insuficiente; importação revertida")
+                # Lotes de importação limitados também pelo tamanho, não apenas pelo número de linhas.
+                batch = []
+                batch_bytes = 0
+                for row in itertools.islice(rows, 1000):
+                    batch.append(row)
+                    batch_bytes += len(row[1].encode("utf-8"))
+                    if batch_bytes >= 8*1024**2:
+                        break
                 if not batch:
                     break
                 # Nome não altera a identidade matemática; semente omitida equivale a zero.
@@ -233,6 +254,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "padrao_condicional":
+        return condicional.avaliar(t)
     if op == "auditoria_temporal":
         return auditoria.avaliar(t)
     if op == "frequencia":
@@ -349,6 +372,9 @@ def process_one(job):
                     put(db,state="executando",backend=chosen,workers=workers,pid=os.getpid(),updated=time.time(),error="")
                 with cf.ThreadPoolExecutor(max_workers=workers) as pool:
                     for task_id in range(int(m["finished"])+1, int(m["total"])+1):
+                        if task_id % 100 == 1 and shutil.disk_usage(folder).free < RESERVE_BYTES:
+                            with db: put(db,state="pausado",error="Pouco espaço livre. Libere armazenamento e retome.",updated=time.time())
+                            return
                         row = db.execute("SELECT * FROM tasks WHERE id=?",(task_id,)).fetchone()
                         t = json.loads(row["spec"])
                         done,hits = row["done"],row["hits"]
@@ -357,6 +383,9 @@ def process_one(job):
                             with db: put(db,state="pausado",updated=time.time())
                             return
                         while done < target:
+                            if shutil.disk_usage(folder).free < RESERVE_BYTES:
+                                with db: put(db,state="pausado",error="Pouco espaço livre. Libere armazenamento e retome.",updated=time.time())
+                                return
                             parts = []
                             offset = done
                             width = 1 if chosen == "gpu" else workers + int(chosen == "hibrido")

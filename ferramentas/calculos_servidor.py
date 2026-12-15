@@ -109,6 +109,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
             elif u.path == "/api/ideas":
                 self.reply(catalogos.list_ideas(engine,q["project"][0]))
+            elif u.path == "/api/pesquisar":
+                self.reply(catalogos.pesquisar(engine,q["project"][0],q.get("q",[""])[0],int(q.get("cursor",["0"])[0])))
             elif u.path == "/api/evidencias":
                 self.reply(catalogos.evidencias(engine,q["project"][0],q["chave"][0]))
             elif u.path == "/api/results":

@@ -271,3 +271,21 @@ def evidencias(e,project,chave):
         except (OSError,ValueError,sqlite3.Error):
             out.append({"job":row["job"],"estado":"indisponivel"})
     return out
+
+def pesquisar(e,project,query="",cursor=0,limit=25):
+    """Paginação por chave estável; busca textual literal, sem interpolação SQL."""
+    project=project_name(project)
+    if not isinstance(query,str) or len(query)>200:
+        raise ValueError("consulta inválida")
+    if type(cursor) is not int or cursor<0 or type(limit) is not int or not 1<=limit<=100:
+        raise ValueError("paginação inválida")
+    with contextlib.closing(open_library(e,project)) as db:
+        db.create_function("mrc_normalize",1,normalize,deterministic=True)
+        args=[cursor]
+        sql="SELECT rowid,chave,id_original,descricao,campos,estado FROM ideias WHERE rowid>?"
+        if query.strip():
+            sql+=" AND instr(mrc_normalize(descricao),?)>0"
+            args.append(normalize(query))
+        rows=db.execute(sql+" ORDER BY rowid LIMIT ?",(*args,limit+1)).fetchall()
+        items=[{"chave":r["chave"],"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows[:limit]]
+        return {"itens":items,"proximo":rows[limit-1]["rowid"] if len(rows)>limit else None}
