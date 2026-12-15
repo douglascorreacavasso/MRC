@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-15",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/8f90b790b6379385070e6866d5f924eb65b357ab/auditoria/mesa_nesting_integridade_v1_2026-12-15.json",
+  "domain": "integridade de moldes planos",
+  "pattern": "Comparações numéricas com NaN ou dados ausentes podem falhar abertas; validar tipos, finitude, área positiva e índices antes de comparar limites geométricos.",
+  "before": {
+    "invalid_cases": 26,
+    "false_acceptances": 15,
+    "valid_cases": 1000
+  },
+  "after": {
+    "invalid_cases": 26,
+    "false_acceptances": 0,
+    "valid_cases": 1000
+  },
+  "real_regression": {
+    "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/10db32a2c9291a06e219bda277b3793437d3912d/auditoria/mesa_nesting_integridade_v1_regressao_real.json",
+    "widths_cm": [
+      15,
+      22
+    ],
+    "pages": [
+      1,
+      2
+    ]
+  },
+  "training": "candidate_record_only",
+  "limitation": "O extrator atual de programa/ferramentas/aprendizado_local.py aceita apenas perfis_mega, padrao_condicional e auditoria_temporal. Nenhum treino do MRC foi executado; não misturar esse domínio com métricas existentes nem promover regra neural sem conjunto independente."
+}
