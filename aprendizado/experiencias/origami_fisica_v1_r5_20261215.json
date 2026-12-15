@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "round": "R5",
+  "execution": "Python local; routines transcribed from retrieved blobs; NumPy 2.3.5, OpenCV 4.13.0; OTA helper RGB check and bit constants supplied locally; not execution of whole apps",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled synthetic fixture, no neural weight update",
+  "scope": "planted changes in box, scalar series and depth; not actual captures of paper compression",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "300 samples .1",
+    "fault": "150 samples .1 then 150 samples .3",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        300
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        150
+      ],
+      [
+        150,
+        300
+      ]
+    ]
+  }
+}
