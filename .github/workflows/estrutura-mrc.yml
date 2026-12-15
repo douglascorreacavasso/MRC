@@ -1,0 +1,47 @@
+name: MRC - validar estrutura interna
+on:
+  push:
+    branches: ['ptsa/estrutura-interna-20261215']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c4f06ae792a5207070a45da0a017f4c345bae6ae
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - name: Conferir agrupamento, integridade e executavel
+        run: python scripts/testar_estrutura.py
+      - name: Regressao antes e depois em dados reais
+        run: |
+          python baseline/programa/ferramentas/mega_cruzamentos_temporais.py > antes.json
+          python programa/ferramentas/mega_cruzamentos_temporais.py > depois.json
+          cmp antes.json depois.json
+          python baseline/programa/ferramentas/mcr_sexta_dezena.py baseline/programa/SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json antes-sexta.json
+          python programa/ferramentas/mcr_sexta_dezena.py programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json depois-sexta.json
+          cmp antes-sexta.json depois-sexta.json
+          for f in programa/interface/*.js; do node --check "$f"; done
+          python scripts/preparar_workspace.py --destino "$RUNNER_TEMP/mrc-legado"
+          python "$RUNNER_TEMP/mrc-legado/ferramentas/mega_cruzamentos_temporais.py" > legado.json
+          cmp antes.json legado.json
+          python baseline/programa/APP_V3/montar_dobro.py
+          python programa/interface/montar_dobro.py
+          cmp baseline/programa/APP_V3/dados_dobro.js programa/interface/dados_dobro.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRC-organizacao-regressao
+          path: |
+            antes.json
+            depois.json
+            antes-sexta.json
+            depois-sexta.json
+            legado.json
