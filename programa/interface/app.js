@@ -282,6 +282,7 @@
     const des = () => { $("#hip-grade").innerHTML = hs.filter(h => filtroHip === "todas" || h.classe === filtroHip).map(h => `<div class="vidro hip" data-id="${esc(h.id)}" data-dica="Clique para o detalhe e as ligações"><span class="tag ${h.classe}">${esc(h.veredito)}</span><b>${esc(h.rot)}</b><p>${esc(h.nota)}</p></div>`).join("") || `<p class="sub">Nenhuma com este veredito.</p>`; $$("#hip-grade .hip").forEach(e => e.onclick = () => detalheNo(e.dataset.id)); };
     $$("[data-f]", c).forEach(b => b.onclick = () => { filtroHip = b.dataset.f; $$("[data-f]", c).forEach(x => x.classList.toggle("off", x !== b)); des(); });
     des();
+    if(!emAula){const holder=document.createElement("section");holder.className="vidro painel";c.append(holder);window.MRC_HISTORICO_PESQUISA(holder);}
   };
 
   // --- Mesa de atacantes
