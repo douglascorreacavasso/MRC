@@ -107,9 +107,9 @@ with tempfile.TemporaryDirectory() as tmp:
             expect(page.get_by_role("heading",name="Biblioteca de hipóteses importadas")).to_be_visible()
             expect(page.get_by_role("heading",name="Laboratório de hipóteses e autoquestionamento")).to_be_visible()
             page.get_by_role("button",name="Levantar e autocruzar hipóteses").click()
-            expect(page.get_by_text("32 propostas únicas persistidas",exact=False)).to_be_visible(timeout=20000)
+            expect(page.get_by_text("42 propostas únicas persistidas",exact=False)).to_be_visible(timeout=20000)
             plan=page.evaluate("window.MRC_API('research-plan?project=mega')")
-            assert len(plan["propostas"])>=32 and plan["total_auditado"]>=6,plan
+            assert len(plan["propostas"])>=42 and plan["total_auditado"]>=6,plan
             page.screenshot(path=str(PRINTS/"09-autoquestionamento.png"))
             page.locator('#abas [data-tela="cinza"]').click()
             expect(page.get_by_role("heading",name="Tons de cinza")).to_be_visible()

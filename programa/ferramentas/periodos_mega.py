@@ -193,3 +193,11 @@ def sample(e,j,last,limit):
         if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='period_results'").fetchone():return []
         rows=db.execute("SELECT id,resultado FROM period_results WHERE id>? AND id<=? AND (id%100=((id/100)*37+17)%100 OR (id%10=1 AND json_extract(resultado,'$.fechamentos')>0)) ORDER BY id LIMIT ?",(max(last,START-1),START+j["finished"]-1,limit)).fetchall()
         return [(i,recipe(i),json.loads(raw)) for i,raw in rows]
+
+def summary(e,job):
+    j=e.status(job)
+    with contextlib.closing(e.connect(path(e,job))) as db:
+        groups=[dict(row) for row in db.execute("SELECT * FROM period_summary ORDER BY astro,periodo,micro,grupo")]
+        by_event=[{"concurso":k,"receitas":n} for k,n in db.execute("SELECT concurso,COUNT(*) FROM seis_cases GROUP BY concurso ORDER BY concurso")]
+        cases=db.execute("SELECT COUNT(DISTINCT id) FROM seis_cases").fetchone()[0]
+        return {"concluidas":j["finished"],"total":j["total"],"receitas_seis_com_fechamento":cases,"eventos_com_fechamento":by_event,"cruzamentos_agregados":groups,"fonte":json.loads(j["fonte_periodos"]),"escopo":"Agregação dos resultados persistidos; receitas não são independentes. Não comprova previsão futura."}

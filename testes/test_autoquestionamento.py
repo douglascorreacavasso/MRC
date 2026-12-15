@@ -16,7 +16,7 @@ class AutoQuestionamento(unittest.TestCase):
         self.assertFalse(any(x.get("dominio")=="mega" for x in rows))
         a.plan(e,p,["valores","imagens","videos","audios"])
         self.assertEqual(len(rows),len(a.report(e,p)["propostas"]))
-        self.assertEqual(a.report(e,"mega")["propostas"],[])
+        self.assertEqual(len(a.report(e,"mega")["propostas"]),10)
         a.plan(e,"mega")
         self.assertTrue(any(x["id"]=="mega:cobertura" for x in a.report(e,"mega")["propostas"]))
     def test_formula_reference(self):

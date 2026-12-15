@@ -184,6 +184,27 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(catalogos.pesquisar(engine,q["project"][0],q.get("q",[""])[0],int(q.get("cursor",["0"])[0])))
             elif u.path == "/api/evidencias":
                 self.reply(catalogos.evidencias(engine,q["project"][0],q["chave"][0]))
+            elif u.path == "/api/period-map":
+                job=q["id"][0]
+                if engine.status(job).get("kind")!="periodos_astrais":raise ValueError("Fila incompatível")
+                target=engine.job_path(job)/"mapa_periodos.json"
+                size=target.stat().st_size
+                self.send_response(200)
+                self.send_header("Content-Type","application/json")
+                self.send_header("Content-Disposition",'attachment; filename="MRC-mapa-periodos.json"')
+                self.send_header("Content-Length",str(size))
+                self.end_headers()
+                with target.open("rb") as src:
+                    import shutil
+                    shutil.copyfileobj(src,self.wfile)
+            elif u.path == "/api/period-summary":
+                job=q["id"][0]
+                if engine.status(job).get("kind")!="periodos_astrais":raise ValueError("Fila incompatível")
+                try:
+                    from . import periodos_mega as periodos
+                except ImportError:
+                    import periodos_mega as periodos
+                self.reply(periodos.summary(engine,job))
             elif u.path == "/api/results":
                 job = q["id"][0]
                 folder = engine.job_path(job)
@@ -197,7 +218,13 @@ class Handler(SimpleHTTPRequestHandler):
                 self.send_header("Content-Disposition",f'attachment; filename="{result_filename(job,s,compressed)}"')
                 self.end_headers()
                 def rows():
-                    if s.get("kind")=="perfis":
+                    if s.get("kind")=="periodos_astrais":
+                        try:
+                            from . import periodos_mega as periodos
+                        except ImportError:
+                            import periodos_mega as periodos
+                        yield from periodos.results(engine,job)
+                    elif s.get("kind")=="perfis":
                         yield from catalogos.results(engine,int(s["leva"]))
                     else:
                         with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:

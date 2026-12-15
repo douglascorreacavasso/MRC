@@ -22,6 +22,12 @@ def db_open(e):
     db.execute("CREATE TABLE IF NOT EXISTS cursors(job TEXT PRIMARY KEY,last INTEGER NOT NULL)")
     return db
 
+try:
+    from . import periodos_mega as periodos
+except ImportError:
+    import periodos_mega as periodos
+BASE['hipoteses'].extend(periodos.HYPOTHESES)
+
 def plan(e,project,domains=None):
     info=e.projetos.require(e,project)
     selected=set(info["types"] if domains is None else domains)
@@ -81,7 +87,7 @@ def audit_result(e,spec,result):
         boolean("metricas","contagem e denominador",result.get("observacoes")==n and result.get("favoraveis")==h and math.isclose(result.get("probabilidade_empirica",-1),h/n,abs_tol=1e-12),{"n":n,"favoraveis":h})
         reverse=e.exact({**spec,"valores":v[::-1]})
         boolean("formulas","invariancia a permutacao",reverse==result,"frequência simples independe da ordem")
-    elif op=="perfis_mega":
+    elif op in ("perfis_mega","periodos_astrais_mega"):
         n=result.get("n",0);a=result.get("acertos",-1);b=result.get("acertos_controle",-1)
         boolean("metricas","mesmo denominador e faixa",type(n) is int and n>0 and 0<=a<=6*n and 0<=b<=6*n,{"n":n,"acertos":a,"controle":b})
         f=result.get("fechamentos",-1);c=result.get("fechamentos_controle",-1);g=result.get("ganhos",-1);l=result.get("perdas",-1)
@@ -203,6 +209,8 @@ def evidence_proposals(job,task,spec,result,audit):
         tr=result["resultados"]["video"].get("trajetorias",{})
         if tr.get("total_persistentes",0)>0:
             proposal(["video-trajetorias",spec["digest"]],"Trajetórias locais podem compartilhar um padrão de movimento recorrente","sem recorrência além da transformação dominante ou da seleção de pontos","comparar trajetórias em trechos independentes; controlar resolução, câmera, oclusão e duração",{"persistentes":tr["total_persistentes"],"interrupcoes":tr["interrupcoes"]},["videos:trajetoria","videos:oclusao","geral:robustez"])
+    if op=="periodos_astrais_mega" and spec["grupo"]==6 and result.get("casos_seis"):
+        proposal(["seis_contexto",spec["astro"],spec["periodo"],spec["microperiodo"]],"Fechamentos de seis devem ser comparados com contextos sem fechamento e receitas vizinhas","sem replicação além do acaso","consultar mapa de concursos, congelar parâmetros e testar concursos futuros",{"concursos":result["casos_seis"],"astro":spec["astro"],"periodo":spec["periodo"],"microperiodo":spec["microperiodo"]},["mega:periodos:seis_evento","mega:periodos:mapa_negativos","mega:periodos:redundancia"])
     for label,table in tables[:5]:
         for x in table.get("correlacoes",[])[:3]:
             if x.get("n",0)<10:continue
@@ -253,6 +261,10 @@ def refresh(e,project,domains=None):
 def report(e,project):
     info=e.projetos.require(e,project)
     with contextlib.closing(db_open(e)) as db:
+        if project=="mega":
+            with db:
+                for h in periodos.HYPOTHESES:
+                    db.execute("INSERT OR IGNORE INTO proposals VALUES (?,?,?)",(project,h["id"],json.dumps(h,ensure_ascii=False)))
         proposals=[json.loads(r[0]) for r in db.execute("SELECT payload FROM proposals WHERE project=? ORDER BY id",(project,))]
         total=db.execute("SELECT COUNT(*) FROM audits WHERE project=?",(project,)).fetchone()[0]
         failures=db.execute("SELECT COUNT(*) FROM audits WHERE project=? AND json_extract(payload,'$.estado')='falha_detectada'",(project,)).fetchone()[0]
