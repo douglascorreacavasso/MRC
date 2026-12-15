@@ -9,7 +9,7 @@
 
   window.MCR_TELA_PROJETOS = function (c, H) {
     const { $, $$, esc, linha } = H;
-    if (!PJ) { c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><p>dados_projetos.js não carregou (rode montar_projetos.py).</p></div>`); return; }
+    if (!PJ) { if (window.MRC_CALCULOS && !document.body.classList.contains("em-aula")) window.MRC_CALCULOS(c,"mega"); c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><p>dados_projetos.js não carregou (rode montar_projetos.py).</p></div>`); return; }
     aberto = aberto || PJ.projetos[0].id;
     c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><h3>${esc(PJ.programa)}</h3><p>${esc(PJ.descricao)}</p></div>
       <div class="g4" id="pj-lista">${PJ.projetos.map((p, i) => `<div class="vidro kpi" style="cursor:pointer" data-pj="${p.id}" data-dica="Abre o histórico deste projeto"><div class="v">${i + 1}</div><div class="d">${esc(p.nome)}</div><p class="sub" style="font-size:12px">${esc(p.estado)}</p></div>`).join("")}</div>
@@ -65,6 +65,7 @@
         const u = p.ultima || {}; const tt = u.totais || {};
         d.innerHTML = `<div class="vidro painel"><h3>Projeto: ${esc(p.nome)} <span class="tag acaso">${esc(p.estado)}</span></h3>${linha("objetivo", esc(p.objetivo))}${linha("última rodada", esc(u.quando || "–"))}${linha("turnos lidos", mi(u.turnos))}${Object.entries(tt).map(([k, v]) => linha(esc(k), mi(v))).join("")}${linha("rotas vazando", mi(u.rotas_vazando))}</div>`;
       }
+      if (window.MRC_CALCULOS && !document.body.classList.contains("em-aula")) window.MRC_CALCULOS(d,p.id);
     }
     mostrar();
   };

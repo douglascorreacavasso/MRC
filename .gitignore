@@ -9,3 +9,5 @@ MEGA_REAL/supervisor.log
 MEGA_REAL/fila_ideias.log
 MEGA_REAL/EXECUCAO_IDEIAS_LOCAL.json
 MRC_500000_IDEIAS.txt
+
+.venv-calculos/

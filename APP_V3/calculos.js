@@ -1,0 +1,81 @@
+(function(){
+  "use strict";
+  const E=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+  const num=n=>Number(n||0).toLocaleString("pt-BR");
+  let session;
+  async function api(path,body){
+    if(location.origin!=="http://127.0.0.1:8765")throw Error("Abra iniciar_mrc_local.bat para habilitar o executor do computador.");
+    if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+    const r=await fetch("/api/"+path,{method:body===undefined?"GET":"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+    if(!r.ok){let a=await r.json();throw Error(a.erro||r.statusText);}
+    return r.json();
+  }
+  window.MRC_CALCULOS=function(host,project){
+    const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
+    panel.append(E("h3","Laboratório local · cálculos JSON"));
+    panel.append(E("p","Importe instruções declarativas, confira o trabalho e clique em Executar. O processamento continua sem esta tela aberta."));
+    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;label.append(input);panel.append(label);
+    const file=E("input");file.type="file";file.accept=".json,application/json";file.style.margin="12px";panel.append(file);
+    const importBtn=E("button","Importar JSON");importBtn.className="bt prim";panel.append(importBtn);
+    const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
+    const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
+    const list=E("div");panel.append(list);
+    host.prepend(panel);
+    let busy=false,refreshing=false;
+    async function refresh(){
+      if(refreshing||!panel.isConnected)return;
+      refreshing=true;
+      try{
+        const projectId=input.value.trim();
+        const rows=await api("jobs?project="+encodeURIComponent(projectId));
+        if(projectId!==input.value.trim()||!panel.isConnected)return;
+        list.replaceChildren();
+        for(const j of rows){
+          const card=E("div");card.style.cssText="border-top:1px solid var(--borda);padding:12px 0";
+          card.append(E("strong",j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
+          const progress=E("progress");progress.max=j.total;progress.value=j.finished;progress.style.cssText="display:block;width:100%;margin:8px 0";card.append(progress);
+          card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
+          if(j.current_target)card.append(E("p","Cálculo "+j.current_id+" · "+num(j.current_samples)+" / "+num(j.current_target)+" amostras"));
+          if(j.error)card.append(E("p",j.error));
+          for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
+            const b=E("button",name);b.className="bt";b.style.marginRight="8px";
+            b.disabled=j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
+            b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
+            card.append(b);
+          }
+          const out=E("button","Exportar resultados JSONL");out.className="bt";
+          out.disabled=!j.finished;
+          out.onclick=async()=>{try{
+            // Download em fluxo pelo navegador, sem materializar toda a resposta em memória quando suportado.
+            if(!window.showSaveFilePicker){notice.textContent="Use Chrome/Edge local com acesso a arquivos para exportar, ou consulte o banco local.";return;}
+            const handle=await window.showSaveFilePicker({suggestedName:"mrc-"+j.id.slice(0,12)+".jsonl"});
+            const r=await fetch("/api/results?id="+encodeURIComponent(j.id),{headers:{"X-MRC-Token":session}});
+            if(!r.ok||!r.body)throw Error("Exportação indisponível");
+            await r.body.pipeTo(await handle.createWritable());
+            notice.textContent="Exportação concluída.";
+          }catch(e){notice.textContent=e.message;}};
+          card.append(out);list.append(card);
+        }
+        if(!rows.length)list.append(E("p","Nenhum trabalho importado neste projeto."));
+      }catch(e){notice.textContent=e.message;}finally{refreshing=false;}
+    }
+    importBtn.onclick=async()=>{
+      if(busy)return;
+      if(!file.files[0]){notice.textContent="Selecione um arquivo JSON.";return;}
+      if(file.files[0].size>32*1024*1024){notice.textContent="Arquivo acima de 32 MiB.";return;}
+      busy=true;importBtn.disabled=true;
+      try{
+        const document=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
+        const projectId=input.value.trim();
+        notice.textContent="Validando e criando a fila local...";
+        const result=await api("import",{project:projectId,document});
+        notice.textContent="Importado: "+result.id.slice(0,12)+". Clique em Executar.";
+        await refresh();
+      }catch(e){notice.textContent=e.message;}
+      finally{busy=false;importBtn.disabled=false;}
+    };
+    input.onchange=refresh;
+    refresh();
+    const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
+  };
+})();

@@ -1,0 +1,338 @@
+"""Laboratório de probabilidade local. JSON declarativo, sem execução de código."""
+import argparse
+import concurrent.futures as cf
+import contextlib
+import hashlib
+import itertools
+import json
+import math
+import os
+import sqlite3
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+HOME = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".local/share"))) / "MRC" / "calculos"
+CHUNK = 50000
+MAX_TASKS = 1000000
+MAX_SAMPLES = 1000000000
+MAX_BYTES = 32 * 1024 * 1024
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia"}
+MODES = {"auto", "cpu", "gpu", "hibrido"}
+
+def canonical(x):
+    return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+def integer(x, lo, hi, name):
+    if type(x) is not int or not lo <= x <= hi:
+        raise ValueError(f"{name}: inteiro entre {lo} e {hi}")
+    return x
+
+def number(x, lo, hi, name):
+    if type(x) not in (int, float) or not lo <= x <= hi or not math.isfinite(x):
+        raise ValueError(f"{name}: número finito entre {lo} e {hi}")
+    return x
+
+def validate_task(t):
+    if not isinstance(t, dict):
+        raise ValueError("cada cálculo deve ser um objeto")
+    op = t.get("operacao")
+    if op not in OPS:
+        raise ValueError(f"operação não suportada: {op}")
+    keys = {"operacao", "nome"}
+    if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
+        raise ValueError("nome inválido")
+    if op == "frequencia":
+        keys |= {"valores", "limiar"}
+        vals = t.get("valores")
+        if not isinstance(vals, list) or not 1 <= len(vals) <= 100000:
+            raise ValueError("valores: lista de 1 a 100000 números")
+        for v in vals:
+            number(v, -1e300, 1e300, "valor")
+        number(t.get("limiar"), -1e300, 1e300, "limiar")
+    else:
+        keys |= {"n", "minimo"}
+        n = integer(t.get("n"), 0, 1000, "n")
+        integer(t.get("minimo"), 0, n, "minimo")
+        if op.endswith("binomial"):
+            keys.add("p")
+            number(t.get("p"), 0, 1, "p")
+        else:
+            keys |= {"populacao", "favoraveis"}
+            N = integer(t.get("populacao"), max(1, n), 100000, "populacao")
+            integer(t.get("favoraveis"), 0, N, "favoraveis")
+        if op.startswith("simular_"):
+            keys |= {"amostras", "semente"}
+            integer(t.get("amostras"), 1, MAX_SAMPLES, "amostras")
+            integer(t.get("semente", 0), 0, 2**32-1, "semente")
+    if set(t) - keys:
+        raise ValueError(f"campos desconhecidos: {set(t)-keys}")
+    return t
+
+def expand(doc):
+    if not isinstance(doc, dict) or type(doc.get("versao")) is not int or doc["versao"] != 1:
+        raise ValueError("versao deve ser 1")
+    if set(doc) - {"versao", "calculos", "recursos"}:
+        raise ValueError("campos desconhecidos no documento")
+    if doc.get("recursos", "auto") not in MODES:
+        raise ValueError("recursos: auto, cpu, gpu ou hibrido")
+    items = doc.get("calculos")
+    if not isinstance(items, list) or not items or len(items) > MAX_TASKS:
+        raise ValueError("calculos: lista de 1 a 1000000 objetos")
+    i = 0
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("cálculo inválido")
+        t = dict(item)
+        grid = t.pop("grade", {})
+        if not isinstance(grid, dict) or len(grid) > 8:
+            raise ValueError("grade inválida")
+        if set(grid) - {"n", "minimo", "p", "populacao", "favoraveis", "amostras", "semente", "limiar"}:
+            raise ValueError("parâmetro de grade desconhecido")
+        if any(not isinstance(v, list) or not v or len(v) > 10000 for v in grid.values()):
+            raise ValueError("cada eixo de grade precisa de 1 a 10000 valores")
+        grid = dict(sorted(grid.items()))
+        size = math.prod(map(len, grid.values()))
+        if i + size > MAX_TASKS:
+            raise ValueError("mais de um milhão de cálculos expandidos")
+        for values in itertools.product(*grid.values()):
+            spec = validate_task({**t, **dict(zip(grid, values))})
+            i += 1
+            yield i, canonical(spec)
+
+def connect(path):
+    db = sqlite3.connect(path, timeout=30)
+    db.row_factory = sqlite3.Row
+    return db
+
+def job_path(job):
+    if len(job) != 64 or any(c not in "0123456789abcdef" for c in job):
+        raise ValueError("ID inválido")
+    return HOME / job
+
+def submit(project, doc):
+    if not isinstance(project, str) or not 1 <= len(project.strip()) <= 160:
+        raise ValueError("projeto inválido")
+    project = project.strip()
+    payload = canonical(doc)
+    job = hashlib.sha256(canonical([project, doc]).encode()).hexdigest()
+    folder = job_path(job)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "job.sqlite"
+    with contextlib.closing(connect(path)) as db:
+        db.execute("PRAGMA journal_mode=WAL")
+        with db:
+            db.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, spec TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0, hits INTEGER NOT NULL DEFAULT 0, result TEXT)")
+            db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM meta WHERE k='project'").fetchone():
+                return job
+            rows = expand(doc)
+            count = 0
+            while True:
+                batch = list(itertools.islice(rows, 1000))
+                if not batch:
+                    break
+                db.executemany("INSERT INTO tasks(id,spec) VALUES (?,?)", batch)
+                count += len(batch)
+            db.executemany("INSERT INTO meta VALUES (?,?)", [
+                ("project", project), ("mode", doc.get("recursos", "auto")), ("total", str(count)),
+                ("state", "pronto"), ("pause", "0"), ("backend", "não iniciado"),
+                ("finished", "0"), ("samples", "0"), ("updated", str(time.time()))])
+        (folder / "instrucoes.json").write_text(payload, encoding="utf-8")
+    return job
+
+def meta(db):
+    return dict(db.execute("SELECT k,v FROM meta").fetchall())
+
+def put(db, **values):
+    db.executemany("INSERT INTO meta VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v",
+                   [(k, str(v)) for k,v in values.items()])
+
+def status(job):
+    folder = job_path(job)
+    if not (folder / "job.sqlite").is_file():
+        raise ValueError("trabalho inexistente")
+    with contextlib.closing(connect(folder / "job.sqlite")) as db:
+        m = meta(db)
+        if "project" not in m:
+            raise ValueError("trabalho ainda não importado")
+        row = db.execute("SELECT id,spec,done FROM tasks WHERE id=? AND result IS NULL", (int(m["finished"])+1,)).fetchone()
+        m.update(id=job, total=int(m["total"]), finished=int(m["finished"]), samples=int(m["samples"]),
+                 current_id=row["id"] if row else None, current_samples=row["done"] if row else 0)
+        if row:
+            spec = json.loads(row["spec"])
+            m["current_target"] = spec.get("amostras", 0)
+            m["current_op"] = spec["operacao"]
+        return m
+
+def jobs(project=None):
+    result = []
+    for folder in HOME.glob("*"):
+        try:
+            s = status(folder.name)
+            if project is None or s["project"] == project:
+                result.append(s)
+        except (ValueError, OSError, sqlite3.Error):
+            continue
+    return sorted(result, key=lambda s: float(s["updated"]), reverse=True)
+
+@contextlib.contextmanager
+def worker_lock(folder):
+    with (folder / "worker.lock").open("a+b") as f:
+        f.seek(0, 2)
+        if f.tell() == 0:
+            f.write(b"0"); f.flush()
+        f.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            yield False
+            return
+        try:
+            yield True
+        finally:
+            f.seek(0)
+            if os.name == "nt":
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+def exact(t):
+    op = t["operacao"]
+    if op == "frequencia":
+        vals = t["valores"]
+        hits = sum(v >= t["limiar"] for v in vals)
+        return {"probabilidade_empirica": hits/len(vals), "favoraveis": hits, "observacoes": len(vals)}
+    n, k = t["n"], t["minimo"]
+    if op.endswith("binomial"):
+        p = t["p"]
+        q = math.fsum(math.comb(n,i)*p**i*(1-p)**(n-i) for i in range(k,n+1))
+    else:
+        N, K = t["populacao"], t["favoraveis"]
+        lo, hi = max(k, n-(N-K), 0), min(n,K)
+        q = sum(math.comb(K,i)*math.comb(N-K,n-i) for i in range(lo,hi+1))/math.comb(N,n)
+    return {"probabilidade_teorica": min(1., max(0., q)), "evento": "X >= minimo"}
+
+def seed_for(t, offset, backend):
+    return int.from_bytes(hashlib.sha256(canonical([t.get("semente",0),offset,backend]).encode()).digest()[:4],"little")
+
+def cpu_chunk(t, offset, count):
+    import numpy as np
+    rng = np.random.default_rng(seed_for(t, offset, "cpu"))
+    n = t["n"]
+    if t["operacao"] == "simular_binomial":
+        x = rng.binomial(n,t["p"],size=count)
+    else:
+        K,N = t["favoraveis"],t["populacao"]
+        x = rng.hypergeometric(K,N-K,n,size=count) if n else np.zeros(count,dtype=int)
+    return int((x >= t["minimo"]).sum())
+
+def gpu_probe():
+    try:
+        import cupy as cp
+        if cp.cuda.runtime.getDeviceCount() < 1:
+            return None
+        cp.zeros(1).sum().item()
+        return cp
+    except Exception:
+        return None
+
+def gpu_chunk(t, offset, count, cp):
+    # Vetores de tamanho limitado; amostragem sem reposição por probabilidade condicional.
+    rng = cp.random.RandomState(seed_for(t,offset,"gpu"))
+    x = cp.zeros(count,dtype=cp.int32)
+    n = t["n"]
+    if t["operacao"] == "simular_binomial":
+        for _ in range(n):
+            x += (rng.random_sample(count) < t["p"])
+    else:
+        K,N = t["favoraveis"],t["populacao"]
+        for i in range(n):
+            x += (rng.random_sample(count) < (K-x)/(N-i))
+    return int((x >= t["minimo"]).sum().item())
+
+def process(job):
+    folder = job_path(job)
+    with worker_lock(folder) as owned:
+        if not owned:
+            return
+        with contextlib.closing(connect(folder / "job.sqlite")) as db:
+            m = meta(db)
+            if m["state"] == "concluido":
+                return
+            mode = m["mode"]
+            cp = gpu_probe() if mode != "cpu" else None
+            chosen = ("hibrido" if cp is not None else "cpu") if mode == "auto" else mode
+            if mode == "auto" and int(m["samples"]) and m.get("backend") in ("cpu","gpu","hibrido"):
+                chosen = m["backend"]
+            try:
+                if chosen in ("gpu","hibrido") and cp is None:
+                    raise RuntimeError("GPU solicitada, mas CuPy/CUDA não está disponível. Use CPU ou instale o suporte.")
+                # Preserva a política de backend entre checkpoints.
+                prior = m.get("backend")
+                if int(m["samples"]) and prior in MODES and prior != chosen:
+                    raise RuntimeError("Backend mudou; restaure o ambiente anterior para retomar sem alterar a amostragem.")
+                workers = int(m.get("workers", max(1, min(32, os.cpu_count() or 1))))
+                with db:
+                    put(db,state="executando",backend=chosen,workers=workers,pid=os.getpid(),updated=time.time(),error="")
+                with cf.ThreadPoolExecutor(max_workers=workers) as pool:
+                    for task_id in range(int(m["finished"])+1, int(m["total"])+1):
+                        row = db.execute("SELECT * FROM tasks WHERE id=?",(task_id,)).fetchone()
+                        t = json.loads(row["spec"])
+                        done,hits = row["done"],row["hits"]
+                        target = t.get("amostras",0)
+                        if meta(db)["pause"] == "1":
+                            with db: put(db,state="pausado",updated=time.time())
+                            return
+                        while done < target:
+                            parts = []
+                            offset = done
+                            width = 1 if chosen == "gpu" else workers + int(chosen == "hibrido")
+                            for j in range(width):
+                                if offset >= target: break
+                                count = min(CHUNK,target-offset)
+                                use_gpu = chosen == "gpu" or (chosen == "hibrido" and j == 0)
+                                parts.append((offset,count,use_gpu))
+                                offset += count
+                            futures = [pool.submit(cpu_chunk,t,o,c) for o,c,g in parts if not g]
+                            gpu_hits = sum(gpu_chunk(t,o,c,cp) for o,c,g in parts if g)
+                            new_hits = gpu_hits + sum(f.result() for f in futures)
+                            delta = offset-done
+                            done,hits = offset,hits+new_hits
+                            with db:
+                                db.execute("UPDATE tasks SET done=?,hits=? WHERE id=?",(done,hits,task_id))
+                                db.execute("UPDATE meta SET v=CAST(v AS INTEGER)+? WHERE k='samples'",(delta,))
+                                put(db,updated=time.time())
+                            if meta(db)["pause"] == "1":
+                                with db: put(db,state="pausado",updated=time.time())
+                                return
+                        if target:
+                            p = hits/target
+                            result = {"amostras":target,"favoraveis":hits,"estimativa":p,
+                                      "erro_padrao_estimado":math.sqrt(p*(1-p)/target),
+                                      **exact(t)}
+                        else:
+                            result = exact(t)
+                        with db:
+                            db.execute("UPDATE tasks SET result=? WHERE id=?",(canonical(result),task_id))
+                            put(db,finished=task_id,updated=time.time())
+                with db: put(db,state="concluido",updated=time.time())
+            except Exception as exc:
+                with db: put(db,state="erro",error=str(exc),updated=time.time())
+                raise
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--worker",required=True)
+    args = parser.parse_args()
+    process(args.worker)
+
+if __name__ == "__main__":
+    main()

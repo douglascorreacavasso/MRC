@@ -1,0 +1,147 @@
+"""Servidor exclusivo do computador local. Fecha a interface sem fechar o trabalhador."""
+import contextlib
+import json
+import os
+import secrets
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlsplit, parse_qs
+from pathlib import Path
+
+import calculos_json as engine
+
+APP = engine.ROOT / "APP_V3"
+PORT = 8765
+ORIGIN = f"http://127.0.0.1:{PORT}"
+TOKEN = secrets.token_hex(32)
+START_LOCK = threading.Lock()
+
+def launch(job):
+    folder = engine.job_path(job)
+    s = engine.status(job)
+    if s["state"] == "concluido":
+        return
+    if s["state"] == "iniciando" and time.time()-float(s["updated"]) < 10:
+        return
+    with engine.worker_lock(folder) as owned:
+        if not owned:
+            return
+        with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+            engine.put(db,pause="0",state="iniciando",updated=time.time())
+    # Release the check lock BEFORE spawning: otherwise the child can lose the race.
+    options = {"cwd": str(engine.ROOT), "stdin": subprocess.DEVNULL, "close_fds": True}
+    if os.name == "nt":
+        options["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        options["start_new_session"] = True
+    try:
+        with (folder/"worker.log").open("ab") as log:
+            subprocess.Popen([sys.executable, "-u", str(Path(engine.__file__)), "--worker", job],
+                             stdout=log, stderr=log, **options)
+    except OSError as e:
+        with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+            engine.put(db,state="erro",error=str(e),updated=time.time())
+        raise
+
+
+def pause(job):
+    folder = engine.job_path(job)
+    s = engine.status(job)
+    if s["state"] == "concluido":
+        return
+    with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
+        engine.put(db,pause="1")
+
+def observed(job):
+    s = engine.status(job)
+    if s["state"] in ("executando","iniciando") and time.time()-float(s["updated"]) > 10:
+        # A trava é mais confiável que um PID reaproveitado pelo sistema.
+        with engine.worker_lock(engine.job_path(job)) as owned:
+            if owned:
+                s["state"] = "interrompido"
+    return s
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kw):
+        super().__init__(*args,directory=str(APP),**kw)
+
+    def reply(self,obj,code=200):
+        data = json.dumps(obj,ensure_ascii=False).encode()
+        self.send_response(code)
+        self.send_header("Content-Type","application/json; charset=utf-8")
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Content-Length",str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def safe_host(self):
+        return self.headers.get("Host") == f"127.0.0.1:{PORT}"
+
+    def do_GET(self):
+        if not self.safe_host():
+            self.reply({"erro":"Host inválido"},403); return
+        u = urlsplit(self.path)
+        q = parse_qs(u.query)
+        if not u.path.startswith("/api/"):
+            return super().do_GET()
+        try:
+            if u.path == "/api/session":
+                self.reply({"token":TOKEN}); return
+            if self.headers.get("X-MRC-Token") != TOKEN:
+                self.reply({"erro":"Sessão inválida"},403); return
+            if u.path == "/api/jobs":
+                self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/results":
+                job = q["id"][0]
+                folder = engine.job_path(job)
+                engine.status(job)
+                # Exportação NDJSON em fluxo, sem carregar um milhão de resultados na RAM.
+                self.send_response(200)
+                self.send_header("Content-Type","application/x-ndjson; charset=utf-8")
+                self.send_header("Content-Disposition",f'attachment; filename="mrc-{job[:12]}.jsonl"')
+                self.end_headers()
+                with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
+                    for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
+                        self.wfile.write((engine.canonical({"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])})+"\n").encode())
+            else:
+                self.reply({"erro":"Rota inexistente"},404)
+        except (ValueError, KeyError, OSError, sqlite3.Error) as e:
+            self.reply({"erro":str(e)},400)
+
+    def do_POST(self):
+        if not self.safe_host() or self.headers.get("Origin") != ORIGIN or self.headers.get("X-MRC-Token") != TOKEN:
+            self.reply({"erro":"Origem ou sessão inválida"},403); return
+        try:
+            n = int(self.headers.get("Content-Length","0"))
+            if not 0 < n <= engine.MAX_BYTES:
+                raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
+            obj = json.loads(self.rfile.read(n))
+            if self.path == "/api/import":
+                job = engine.submit(obj["project"],obj["document"])
+                self.reply({"id":job})
+            elif self.path == "/api/run":
+                with START_LOCK:
+                    launch(obj["id"])
+                self.reply({"ok":True})
+            elif self.path == "/api/pause":
+                pause(obj["id"]); self.reply({"ok":True})
+            else:
+                self.reply({"erro":"Rota inexistente"},404)
+        except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
+            self.reply({"erro":str(e)},400)
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1",PORT),Handler)
+    print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
+    if "--sem-navegador" not in sys.argv:
+        webbrowser.open(ORIGIN+"/index.html")
+    server.serve_forever()
+
+if __name__ == "__main__":
+    main()

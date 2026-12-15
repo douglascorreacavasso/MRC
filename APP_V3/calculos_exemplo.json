@@ -1,0 +1,53 @@
+{
+  "versao": 1,
+  "recursos": "auto",
+  "calculos": [
+    {
+      "nome": "Probabilidade teórica de pelo menos 3 sucessos",
+      "operacao": "binomial",
+      "n": 10,
+      "p": 0.2,
+      "minimo": 3
+    },
+    {
+      "nome": "Verificação por Monte Carlo",
+      "operacao": "simular_binomial",
+      "n": 10,
+      "p": 0.2,
+      "minimo": 3,
+      "amostras": 1000000,
+      "semente": 42
+    },
+    {
+      "operacao": "hipergeometrica",
+      "populacao": 60,
+      "favoraveis": 20,
+      "n": 6,
+      "minimo": 3
+    },
+    {
+      "operacao": "frequencia",
+      "valores": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "limiar": 3
+    },
+    {
+      "nome": "Grade de probabilidades",
+      "operacao": "binomial",
+      "n": 10,
+      "minimo": 3,
+      "grade": {
+        "p": [
+          0.1,
+          0.2,
+          0.3
+        ]
+      }
+    }
+  ]
+}
