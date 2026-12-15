@@ -335,6 +335,68 @@ def gpu_chunk(t, offset, count, cp):
             x += (rng.random_sample(count) < (K-x)/(N-i))
     return int((x >= t["minimo"]).sum().item())
 
+def batch_folder(project):
+    if not isinstance(project,str) or not 1<=len(project)<=160: raise ValueError("projeto inválido")
+    folder=HOME/".lotes"/hashlib.sha256(project.encode()).hexdigest()
+    folder.mkdir(parents=True,exist_ok=True)
+    return folder
+
+def write_batch(project,data):
+    target=batch_folder(project)/"batch.json"
+    temp=target.with_suffix(".tmp")
+    data={**data,"updated":time.time()}
+    temp.write_text(canonical(data),encoding="utf8");temp.replace(target)
+    return data
+
+def batch_status(project):
+    folder=batch_folder(project); target=folder/"batch.json"
+    if not target.is_file(): return None
+    data=json.loads(target.read_text(encoding="utf8"))
+    if data["state"] in ("iniciando","executando") and time.time()-data["updated"]>15:
+        with worker_lock(folder) as owned:
+            if owned: data={**data,"state":"interrompido","error":"Lote sem trabalhador ativo; clique Calcular para retomar."}
+    return data
+
+def prepare_batch(project):
+    folder=batch_folder(project)
+    global_folder=HOME/".executor";global_folder.mkdir(parents=True,exist_ok=True)
+    with worker_lock(global_folder) as free:
+        if not free: raise ValueError("Outro processamento está ativo. Pause ou aguarde antes de iniciar o lote.")
+        old=batch_status(project)
+        if old and old["state"] in ("iniciando","executando"): raise ValueError("Lote já iniciado")
+        pending=sorted((s for s in jobs(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
+        if not pending: raise ValueError("Nenhuma fila executável pendente")
+        return write_batch(project,{"project":project,"jobs":[s["id"] for s in pending],"totals":[s["total"] for s in pending],"done":0,"state":"iniciando","error":"","current":None})
+
+def process_batch(project):
+    folder=batch_folder(project)
+    with worker_lock(folder) as owner:
+        if not owner:return
+        target=folder/"batch.json"
+        if not target.is_file():return
+        data=json.loads(target.read_text(encoding="utf8"))
+        if data["state"]!="iniciando":return
+        global_folder=HOME/".executor";global_folder.mkdir(parents=True,exist_ok=True)
+        with worker_lock(global_folder) as free:
+            if not free:
+                write_batch(project,{**data,"state":"bloqueado","error":"Outro processamento detém a trava."});return
+            data=write_batch(project,{**data,"state":"executando"})
+            try:
+                for job in data["jobs"]:
+                    s=status(job)
+                    if s["project"]!=project or s.get("kind")=="ideias": raise ValueError("Fila incompatível com o lote")
+                    if s["state"]!="concluido":
+                        data=write_batch(project,{**data,"current":job})
+                        with contextlib.closing(connect(job_path(job)/"job.sqlite")) as db,db: put(db,pause=0)
+                        process_one(job)
+                        s=status(job)
+                        if s["state"]!="concluido":
+                            write_batch(project,{**data,"state":s["state"] if s["state"] in ("pausado","erro","bloqueado") else "interrompido","error":s.get("error","")});return
+                    data=write_batch(project,{**data,"done":data["done"]+1})
+                write_batch(project,{**data,"state":"concluido","current":None})
+            except Exception as exc:
+                write_batch(project,{**data,"state":"erro","error":str(exc)});raise
+
 def process(job):
     folder = job_path(job)
     # Uma fila pesada por vez evita multiplicar threads e alocações CUDA.
@@ -438,9 +500,11 @@ def process_one(job):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--worker",required=True)
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--worker");group.add_argument("--batch")
     args = parser.parse_args()
-    process(args.worker)
+    if args.batch: process_batch(args.batch)
+    else: process(args.worker)
 
 if __name__ == "__main__":
     main()

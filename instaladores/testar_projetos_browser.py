@@ -1,5 +1,6 @@
 """Teste real de navegação Chromium com API local e dados isolados; não é WebView2."""
 import os
+import json
 import subprocess
 import sys
 import tempfile
@@ -60,6 +61,21 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#pj-atalho-padroes").click()
             page.screenshot(path=str(PRINTS/"04-mega-importar-padroes.png"))
             expect(page.locator("#pj-instrucoes")).not_to_contain_text("1 / 1")
+            page.locator('#abas [data-tela="varredura"]').click()
+            expect(page.locator("#vr-padroes-acoes #pj-importar-padroes")).to_be_visible()
+            expect(page.locator("#vr-padroes-acoes #pj-calcular-lote")).to_be_visible()
+            page.screenshot(path=str(PRINTS/"05-varredura-botoes.png"))
+            def fixture(n):
+                return {"name":f"lote-{n}.json","mimeType":"application/json","buffer":json.dumps({"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":i+1,"p":0.5,"minimo":1} for i in range(n)]}).encode()}
+            page.locator("#pj-arquivo-padroes").set_input_files([fixture(3),fixture(1),fixture(2)])
+            expect(page.locator("#pj-instrucoes")).to_contain_text("3 arquivo(s) importado(s)",timeout=20000)
+            expect(page.locator("#pj-calcular-lote")).to_be_enabled(timeout=10000)
+            page.screenshot(path=str(PRINTS/"06-varredura-multi-importacao.png"))
+            page.locator("#pj-calcular-lote").click()
+            expect(page.locator("#pj-instrucoes")).to_contain_text("Lote: concluido",timeout=30000)
+            result=page.evaluate("window.MRC_API('batch-status?project=mega')")
+            assert result["totals"]==[1,2,3] and result["done"]==3,result
+            page.screenshot(path=str(PRINTS/"07-varredura-lote-concluido.png"))
             page.locator('#abas [data-tela="cinza"]').click()
             expect(page.get_by_role("heading",name="Tons de cinza")).to_be_visible()
             page.locator('#abas [data-tela="projetos"]').click()

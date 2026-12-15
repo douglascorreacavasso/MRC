@@ -17,16 +17,20 @@
     const r=await fetch("/api/source?project="+encodeURIComponent(project)+"&name="+encodeURIComponent(file.name),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/octet-stream"},body:file});
     const obj=await r.json();if(!r.ok){if(r.status===403)session=null;throw Error(obj.erro||r.statusText);}return obj;
   };
-  window.MRC_CALCULOS=function(host,project){
+  window.MRC_CALCULOS=function(host,project,options={}){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
     panel.id="pj-instrucoes";panel.append(E("h3","2 · Importar arquivo de padrões e executar"));
     panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);panel.append(label);
-    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.title="Selecione JSON executável ou TXT de hipóteses";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
+    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
     const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Cria a fila de cálculos deste projeto; depois clique Executar / retomar";importBtn.className="bt prim";panel.append(importBtn);
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
-    if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}panel.append(quick);}
+    const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";panel.append(batchBtn);
+    const batchInfo=E("p");batchInfo.setAttribute("role","status");panel.append(batchInfo);
+    if(options.toolbar){options.toolbar.append(importBtn,batchBtn);file.style.display="none";panel.hidden=true;const open=E("button","Ver fila");open.className="bt";open.onclick=()=>{panel.hidden=!panel.hidden;};options.toolbar.append(open);}
+    panel.append(E("p","Ordem padrão: menor quantidade de cálculos primeiro. TXT sem fórmula executável permanece na biblioteca."));
+    if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc,filename:path});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}panel.append(quick);}
     const list=E("div");panel.append(list);
     const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
     const preview=E("div");panel.append(preview);
@@ -63,18 +67,23 @@
       if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
     }catch(e){notice.textContent=e.message;}}
     host.append(panel);
-    let busy=false,refreshing=false;
+    let busy=false,refreshing=false,rowsNow=[],batchActive=false;
     async function refresh(){
       if(refreshing||!panel.isConnected)return;
       refreshing=true;
       try{
         const projectId=input.value.trim();
         const rows=await api("jobs?project="+encodeURIComponent(projectId));
+        rows.sort((a,b)=>a.total-b.total||a.id.localeCompare(b.id));
+        const batch=await api("batch-status?project="+encodeURIComponent(projectId));
         if(projectId!==input.value.trim()||!panel.isConnected)return;
+        rowsNow=rows;batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
+        batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos concluídos"+(batch.error?" · "+batch.error:"")):"";
+        if(batchActive&&options.toolbar)panel.hidden=false;
         list.replaceChildren();
         for(const j of rows){
           const card=E("div");card.style.cssText="border-top:1px solid var(--borda);padding:12px 0";
-          card.append(E("strong",j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
+          card.append(E("strong",(j.filename?j.filename+" · ":"")+num(j.total)+" instruções · "+j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
           card.append(E("small","Última gravação: "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));
           const progress=E("progress");progress.max=j.total;progress.value=j.finished;progress.style.cssText="display:block;width:100%;margin:8px 0";card.append(progress);
           card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
@@ -85,7 +94,7 @@
           if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
           for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
             const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.title=route==="run"?"Executa a fila local até concluir ou pausar":"Salva o checkpoint e pausa";b.style.marginRight="8px";
-            b.disabled=j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
+            b.disabled=(batchActive&&route==="run")||j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
             b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
             card.append(b);
           }
@@ -105,29 +114,46 @@
         if(!rows.length)list.append(E("p","Nenhum trabalho importado neste projeto."));
       }catch(e){notice.textContent=e.message;}finally{refreshing=false;}
     }
-    importBtn.onclick=async()=>{
+    async function importFiles(){
       if(busy)return;
-      if(!file.files[0]){notice.textContent="Selecione um arquivo JSON ou TXT.";return;}
-      const isTxt=/\.txt$/i.test(file.files[0].name);
-      if(file.files[0].size>(isTxt?3*1024**3:32*1024**2)){notice.textContent="Arquivo acima do limite.";return;}
-      busy=true;importBtn.disabled=true;
+      const selected=Array.from(file.files||[]);
+      if(!selected.length){notice.textContent="Selecione um ou mais arquivos JSON ou TXT.";return;}
+      busy=true;importBtn.disabled=true;batchBtn.disabled=true;panel.hidden=false;
+      const ok=[],errors=[];
+      const projectId=input.value.trim();
       try{
-        const projectId=input.value.trim();
-        notice.textContent="Validando e criando a fila local...";
-        let result;
-        if(isTxt){
-          if((location.protocol!=="http:"||location.hostname!=="127.0.0.1"))throw Error("Abra o MRC com o motor local integrado.");
-          if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
-          const r=await fetch("/api/import-text?project="+encodeURIComponent(projectId),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"text/plain"},body:file.files[0]});
-          result=await r.json();if(!r.ok)throw Error(result.erro||r.statusText);
-        }else{
-          const document=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
-          result=await api("import",{project:projectId,document});
+        for(const f of selected){
+          try{
+            const isTxt=/\.txt$/i.test(f.name);
+            if(!isTxt&&!/\.json$/i.test(f.name))throw Error("Formato não suportado");
+            if(f.size>(isTxt?3*1024**3:32*1024**2))throw Error("Arquivo acima do limite");
+            notice.textContent="Importando "+f.name+"...";
+            let result;
+            if(isTxt){
+              if(location.protocol!=="http:"||location.hostname!=="127.0.0.1")throw Error("Abra o MRC com motor local integrado.");
+              if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+              const r=await fetch("/api/import-text?project="+encodeURIComponent(projectId)+"&filename="+encodeURIComponent(f.name),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"text/plain"},body:f});
+              result=await r.json();if(!r.ok)throw Error(result.erro||r.statusText);
+            }else{
+              const document=JSON.parse((await f.text()).replace(/^\uFEFF/,""));
+              result=await api("import",{project:projectId,document,filename:f.name});
+            }
+            ok.push(f.name);
+          }catch(e){errors.push(f.name+": "+e.message);}
         }
-        notice.textContent="Importado: "+result.id.slice(0,12)+". Confira a fila ou a biblioteca.";
+        notice.textContent=ok.length+" arquivo(s) importado(s) ou já registrados. "+(errors.length?"Falhas: "+errors.join(" | "):"Clique Calcular para executar em sequência.");
+      }finally{busy=false;importBtn.disabled=false;await refresh();}
+    }
+    importBtn.onclick=()=>{if(options.toolbar||!file.files.length)file.click();else importFiles();};
+    file.onchange=()=>{if(options.toolbar)importFiles();};
+    batchBtn.onclick=async()=>{
+      if(busy||batchActive)return;
+      panel.hidden=false;batchBtn.disabled=true;
+      try{
+        const result=await api("run-batch",{project:input.value.trim()});
+        notice.textContent="Lote solicitado: "+result.count+" fila(s), da menor para a maior. A execução não depende da tela aberta.";
         await refresh();
-      }catch(e){notice.textContent=e.message;}
-      finally{busy=false;importBtn.disabled=false;}
+      }catch(e){notice.textContent=e.message;batchBtn.disabled=false;}
     };
     input.onchange=()=>{preview.replaceChildren();nextCursor=null;more.hidden=true;refresh();};
     refresh();

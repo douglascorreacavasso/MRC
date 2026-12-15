@@ -17,7 +17,7 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
-## Projetos e importação de padrões — candidato 0.1.2
+## Projetos e importação de padrões — candidato 0.1.3
 
 O código da nova funcionalidade foi integrado à `main`, na estrutura organizada `programa/`. **O instalador 0.1.1 da raiz ainda é o painel anterior e não contém o importador.** Consulte [a compilação do candidato](https://github.com/douglascorreacavasso/MRC/actions/workflows/projetos-candidato.yml) e [o estado da correção](documentos/PROJETOS_CANDIDATO.md). O binário anterior permanece preservado até homologação.
 

@@ -12,7 +12,8 @@ import mrc_duas_levas
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--worker")
+    group=ap.add_mutually_exclusive_group()
+    group.add_argument("--worker");group.add_argument("--batch")
     args=ap.parse_args()
     handle=None
     if os.name=="nt":
@@ -23,10 +24,11 @@ def main():
         if not handle: raise OSError("Trava de atualização indisponível")
     try:
         engine.HOME.mkdir(parents=True,exist_ok=True)
-        path=engine.job_path(args.worker)/"desktop-worker.log" if args.worker else engine.HOME/"desktop-server.log"
+        path=engine.job_path(args.worker)/"desktop-worker.log" if args.worker else engine.batch_folder(args.batch)/"desktop-batch.log" if args.batch else engine.HOME/"desktop-server.log"
         with path.open("a",encoding="utf8") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             try:
                 if args.worker: engine.process(args.worker)
+                elif args.batch: engine.process_batch(args.batch)
                 else:
                     sys.argv.append("--sem-navegador")
                     server.main()

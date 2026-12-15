@@ -9,6 +9,7 @@ import sys
 import threading
 import tempfile
 import shutil
+import hashlib
 import time
 import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -29,6 +30,12 @@ TOKEN = secrets.token_hex(32)
 START_LOCK = threading.Lock()
 TICKETS = {}
 TICKET_LOCK = threading.Lock()
+
+def record_filename(job,name):
+    if not isinstance(name,str) or not name.strip(): return
+    name=Path(name.replace("\\","/")).name[:240]
+    with contextlib.closing(engine.connect(engine.job_path(job)/"job.sqlite")) as db,db:
+        if not engine.meta(db).get("filename"): engine.put(db,filename=name)
 
 def launch(job):
     folder = engine.job_path(job)
@@ -128,6 +135,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/batch-status":
+                self.reply(engine.batch_status(q["project"][0]))
             elif u.path == "/api/projects":
                 self.reply(projetos.list_projects(engine))
             elif u.path == "/api/sources":
@@ -200,6 +209,7 @@ class Handler(SimpleHTTPRequestHandler):
                             if not part: raise ValueError("envio interrompido")
                             out.write(part); remaining-=len(part)
                     job=catalogos.submit_text(engine,project,Path(name))
+                    record_filename(job,parse_qs(u.query).get("filename",[""])[0])
                     self.reply({"id":job}); return
                 finally:
                     Path(name).unlink(missing_ok=True)
@@ -215,6 +225,7 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"id":projetos.prepare(engine,obj["project"])})
             elif self.path == "/api/import":
                 job = engine.submit(obj["project"],obj["document"])
+                record_filename(job,obj.get("filename"))
                 self.reply({"id":job})
             elif self.path == "/api/export-ticket":
                 s=engine.status(obj["id"])
@@ -228,6 +239,21 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
+            elif self.path == "/api/run-batch":
+                with START_LOCK:
+                    project=obj["project"]
+                    projetos.require(engine,project)
+                    batch=engine.prepare_batch(project)
+                    folder=engine.batch_folder(project)
+                    options={"cwd":str(engine.ROOT),"stdin":subprocess.DEVNULL,"close_fds":True}
+                    if os.name=="nt": options["creationflags"]=subprocess.DETACHED_PROCESS|subprocess.CREATE_NEW_PROCESS_GROUP
+                    else: options["start_new_session"]=True
+                    cmd=[sys.executable,"--batch",project] if getattr(sys,"frozen",False) else [sys.executable,"-u",str(Path(engine.__file__)),"--batch",project]
+                    try:
+                        with (folder/"batch.log").open("ab") as log: subprocess.Popen(cmd,stdout=log,stderr=log,**options)
+                    except OSError as exc:
+                        engine.write_batch(project,{**batch,"state":"erro","error":str(exc)});raise
+                self.reply({"count":len(batch["jobs"])})
             elif self.path == "/api/run":
                 with START_LOCK:
                     launch(obj["id"])

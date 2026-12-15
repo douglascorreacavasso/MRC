@@ -29,7 +29,7 @@ sealed class MainWindow : Form
         this.smoke=smoke; this.reselect=reselect;
         localRoot=smoke?Path.Combine(Path.GetTempPath(),"MRC-smoke-"+Guid.NewGuid().ToString("N")):Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         data=Path.Combine(localRoot,"MRC","dados");
-        Text="MRC — Laboratório de Padrões | 0.1.2 candidata";
+        Text="MRC — Laboratório de Padrões | 0.1.3 candidata";
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width=1400; Height=950; MinimumSize=new Size(880,650);
         Controls.Add(view);
@@ -134,7 +134,8 @@ sealed class MainWindow : Form
                         ok=false;
                         for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && document.querySelector('#pj-atalho-padroes') && document.querySelector('#pj-arquivo-padroes') && document.querySelector('#pj-importar-padroes'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Mega, API ou importador ausente.");
-                        await core.ExecuteScriptAsync("document.querySelector('#pj-atalho-padroes').click()");
+                        await core.ExecuteScriptAsync("window.MCR.irPara('varredura')");
+                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-acoes #pj-importar-padroes') && document.querySelector('#vr-padroes-acoes #pj-calcular-lote'))")!="true")throw new IOException("Botões de importação e cálculo ausentes na Varredura.");
                         var print=Environment.GetEnvironmentVariable("MRC_SMOKE_PRINT");
                         if(!string.IsNullOrEmpty(print)){await Task.Delay(500);using var stream=File.Create(print);await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);}
                         Environment.ExitCode=0;Close();
