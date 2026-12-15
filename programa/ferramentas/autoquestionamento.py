@@ -37,7 +37,7 @@ def plan(e,project,domains=None):
         if h.get("dominio") in DOMAINS:need.add(h["dominio"])
         entry={**h,"modalidades":sorted(need),"objetivo":info["objective"],"fontes_cadastradas":len(sources),
                "prerequisito":"alinhamento explícito por entidade/tempo; fontes independentes" if len(need)>1 else "dados adequados e hipótese nula congelada",
-               "capacidade":"planejamento; extrator áudio/vídeo não integrado" if need&{"audios","videos"} else "planejamento; verificar motor específico",
+               "capacidade":"descritores iniciais WAV/vídeo disponíveis; protocolos completos e alinhamento ainda requerem confirmação" if need&{"audios","videos"} else "planejamento; verificar motor específico",
                "modalidades_no_projeto":need<=available}
         proposals.append(entry)
     # Pair hypotheses that have actual sources: no implied alignment or statistical result.
@@ -109,6 +109,17 @@ def audit_result(e,spec,result):
         pos=sum(v>0 for v in d);neg=sum(v<0 for v in d);n=pos+neg
         q=float(binom.sf(pos-1,n,.5)) if n else 1.
         boolean("formulas","teste de sinal e ajuste",result.get("blocos_positivos")==pos and result.get("blocos_negativos")==neg and math.isclose(result.get("p_sinal_unilateral",-1),q,abs_tol=1e-12) and math.isclose(result.get("p_bonferroni",-1),min(1,q*spec["hipoteses"]),abs_tol=1e-12),"oráculo binomial; independência dos blocos não demonstrada")
+    elif op=="analise_fonte":
+        sub=result.get("resultados",{})
+        if "audio" in sub:
+            a=sub["audio"]
+            for ch in a["medidas"]:
+                peak=ch["pico_hz"]
+                boolean("metricas","energia e faixa espectral",0<=ch["rms"]<=1 and (peak is None or 0<=peak<=a["taxa_hz"]/2),"RMS normalizado; frequência limitada por Nyquist")
+        if "video" in sub:
+            v=sub["video"]; rows=v["medidas"]
+            boolean("metricas","quadros e intervalos",len(rows)==v["quadros_amostrados"] and len(rows)<=120 and all(0<=x["brilho"]<=1 and (x["mudanca_visual"] is None or 0<=x["mudanca_visual"]<=1) for x in rows),"descritores limitados; sem validar causalidade ou relógio")
+            boolean("formulas","ordem temporal nominal",all(a["t_s"]<b["t_s"] for a,b in zip(rows,rows[1:])),"timestamps estimados pelo FPS")
     elif op=="cruzar_fontes":
         total=result.get("pares_testados",0)
         for x in result.get("correlacoes",[])[:10]:
@@ -139,6 +150,17 @@ def evidence_proposals(job,task,spec,result,audit):
         sub=result.get("resultados",{})
         if isinstance(sub.get("valores"),dict):tables.append(("valores",sub["valores"]))
         tables.extend((str(k),v) for k,v in sub.get("planilhas",{}).items())
+    if op=="analise_fonte":
+        sub=result.get("resultados",{})
+        if "audio" in sub:
+            a=sub["audio"]
+            for ch in a["medidas"]:
+                if ch["pico_hz"] is not None:
+                    proposal(["audio",spec["digest"],ch["canal"]],"O pico espectral do canal se repete em outras janelas","pico não é estável após controle de ruído e ganho","comparar espectros de janelas independentes; não confundir pico com identidade sonora",{"pico_hz":ch["pico_hz"],"canal":ch["canal"]},["audios:ruido","audios:harmonia","geral:robustez"])
+        if "video" in sub:
+            v=sub["video"];rows=v["medidas"];changes=[x["mudanca_visual"] for x in rows if x["mudanca_visual"] is not None]
+            if changes:
+                proposal(["video",spec["digest"]],"Mudanças visuais têm recorrência temporal","mudanças decorrem de câmera, iluminação ou compressão","comparar trechos reservados e controlar movimento de câmera",{"max_mudanca":max(changes),"quadros":len(rows)},["videos:movimento","videos:quadros","geral:robustez"])
     for label,table in tables[:5]:
         for x in table.get("correlacoes",[])[:3]:
             if x.get("n",0)<10:continue

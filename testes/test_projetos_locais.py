@@ -16,7 +16,7 @@ class Projetos(unittest.TestCase):
         with self.assertRaises(ValueError): p.prepare(e,b)
         j=p.prepare(e,a);e.process(j);self.assertEqual(e.status(j)["finished"],1)
         graph=p.evidence(e,a)
-        self.assertEqual(graph["nos"][-1]["resultado"]["resultados"]["sintaxe_python"]["estado"],"erro sintático")
+        self.assertEqual(next(n["resultado"] for n in graph["nos"] if n["tipo"]=="evidencia")["resultados"]["sintaxe_python"]["estado"],"erro sintático")
         self.assertEqual(len(p.evidence(e,b)["nos"]),1)
         with self.assertRaises(ValueError): e.submit(b,{"versao":1,"calculos":[{"operacao":"analise_fonte","projeto":a,"digest":digest,"ext":"py","tipos":["codigo"]}]})
     def test_cross_key(self):
@@ -24,7 +24,7 @@ class Projetos(unittest.TestCase):
         for name,rows in [("a.csv",["id;a"]+[f"{i};{i*2}" for i in range(12)]),("b.csv",["id;b"]+[f"{i};{i*3}" for i in reversed(range(12))])]:
             path=e.HOME/name;path.write_text("\n".join(rows),encoding="utf8");p.add_source(e,pid,name,path)
         job=p.prepare_cross(e,pid,"id");e.process(job)
-        result=p.evidence(e,pid)["nos"][-1]["resultado"]
+        result=next(n["resultado"] for n in p.evidence(e,pid)["nos"] if n["tipo"]=="evidencia")
         self.assertEqual(result["pares_testados"],1)
         self.assertAlmostEqual(result["correlacoes"][0]["r"],1.0)
         self.assertEqual(result["alinhamento"][0]["chaves_em_comum"],12)

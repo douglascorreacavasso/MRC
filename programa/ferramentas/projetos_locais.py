@@ -13,8 +13,14 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-TYPES={"valores","textos","imagens","codigo"}
+try:
+    from . import midia_local as midia
+except ImportError:
+    import midia_local as midia
+
+TYPES={"valores","textos","imagens","codigo","audios","videos"}
 EXT={"csv","tsv","txt","json","xlsx","xlsm","png","jpg","jpeg","bmp","webp","py","js","ts","tsx","jsx","sql","java","cs","cpp","c","h","html","css","md","xml","yaml","yml","go","rs","php","rb","log"}
+EXT |= midia.AUDIO | midia.VIDEO
 MAX_FILE=64*1024**2
 MAX_ROWS=20000
 MAX_COLS=100
@@ -137,7 +143,11 @@ def analyze(e,t):
     if len(raw)>MAX_FILE or hashlib.sha256(raw).hexdigest()!=digest: raise ValueError("Fonte alterada ou corrompida")
     out={"fonte":records[0]["name"],"sha256":digest,"resultados":{},"estado":"exploratorio"}
     kinds=t["tipos"]; result=out["resultados"]
-    if "imagens" in kinds and ext in {"png","jpg","jpeg","bmp","webp"}:
+    if ext in midia.AUDIO:
+        if "audios" in kinds:result["audio"]=midia.audio(raw)
+    elif ext in midia.VIDEO:
+        if "videos" in kinds:result["video"]=midia.video(path)
+    elif "imagens" in kinds and ext in {"png","jpg","jpeg","bmp","webp"}:
         from PIL import Image
         import numpy as np
         with Image.open(io.BytesIO(raw)) as im:

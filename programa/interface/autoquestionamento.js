@@ -2,7 +2,7 @@
 "use strict";
 const E=(t,v)=>{const n=document.createElement(t);if(v!==undefined)n.textContent=v;return n;};
 window.MRC_RESEARCH=function(host,pid,selected=["valores"]){
- const title=E("h3","Laboratório de hipóteses e autoquestionamento"),intro=E("p","Gere hipóteses e testes refutáveis. Áudio/vídeo nesta versão são planejamento metodológico, não análise nativa de mídia."),modal=E("div"),run=E("button","Levantar e autocruzar hipóteses"),load=E("button","Atualizar auditoria"),save=E("button","Baixar relatório JSON"),status=E("p"),filter=E("input"),body=E("div"),audit=E("details");
+ const title=E("h3","Laboratório de hipóteses e autoquestionamento"),intro=E("p","Gere hipóteses e testes refutáveis. Áudio WAV e vídeo têm descritores locais iniciais. Cruzamentos multimodais completos ainda exigem alinhamento e validação."),modal=E("div"),run=E("button","Levantar e autocruzar hipóteses"),load=E("button","Atualizar auditoria"),save=E("button","Baixar relatório JSON"),status=E("p"),filter=E("input"),body=E("div"),audit=E("details");
  filter.placeholder="Pesquisar hipótese, domínio ou teste";filter.type="search";audit.append(E("summary","Autoquestionamento: fórmulas, métricas, padrões, hipóteses e critérios gerais"));
  for(const [k,v] of Object.entries({valores:"Valores",textos:"Textos",imagens:"Imagens",audios:"Áudios",videos:"Vídeos",codigo:"Código"})){const label=E("label"),c=E("input");c.type="checkbox";c.value=k;c.checked=selected.includes(k);label.append(c,document.createTextNode(" "+v+"  "));modal.append(label);}
  for(const b of [run,load,save])b.className="bt";

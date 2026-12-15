@@ -18,7 +18,7 @@ window.MCR_TELA_PROJETOS=function(c,H){
   const form=block("Novo projeto de pesquisa");form.id="pj-form";form.hidden=true;
   const name=E("input");name.placeholder="Nome do projeto";name.maxLength=120;name.setAttribute("aria-label","Nome do projeto");
   const obj=E("textarea");obj.placeholder="O que deseja investigar?";obj.maxLength=2000;obj.setAttribute("aria-label","Objetivo");
-  const kinds=E("div");const choices={valores:"Valores / Excel / CSV / TXT",textos:"Textos",imagens:"Imagens",codigo:"Código de programação"};
+  const kinds=E("div");const choices={valores:"Valores / Excel / CSV / TXT",textos:"Textos",imagens:"Imagens",audios:"Áudios WAV",videos:"Vídeos",codigo:"Código de programação"};
   for(const [id,label] of Object.entries(choices)){const l=E("label");l.style.display="block";const ck=E("input");ck.type="checkbox";ck.value=id;l.append(ck,document.createTextNode(" "+label));kinds.append(l);}
   const create=button("Criar projeto",async()=>{try{
     const types=[...kinds.querySelectorAll("input:checked")].map(x=>x.value);
@@ -41,9 +41,9 @@ window.MCR_TELA_PROJETOS=function(c,H){
     const importShortcut=button("Importar padrões / executar",()=>{detail.querySelector("#pj-instrucoes")?.scrollIntoView({block:"start"});detail.querySelector("#pj-arquivo-padroes")?.focus();},"pj-atalho-padroes");importShortcut.classList.add("prim");head.append(importShortcut);
     detail.append(head);
     const source=block("1 · Fontes de pesquisa");source.id="pj-fontes";
-    source.append(E("p","Selecione os arquivos do projeto. O MRC guarda cópias locais identificadas por SHA-256; nunca modifica os originais. Valores, texto, imagem e código são modalidades distintas."));
+    source.append(E("p","Selecione os arquivos do projeto. O MRC guarda cópias locais identificadas por SHA-256; nunca modifica os originais. Valores, texto, imagem, áudio, vídeo e código são modalidades distintas. Áudio WAV PCM e vídeo local: amostra inicial de até 30 segundos."));
     const file=E("input");file.type="file";file.multiple=true;file.setAttribute("aria-label","Arquivos de pesquisa");
-    file.accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.png,.jpg,.jpeg,.bmp,.webp,.py,.js,.ts,.sql,.java,.cs,.cpp,.c,.h,.md,.html,.css,.log,.go,.rs,.php,.rb";
+    file.accept=".wav,.avi,.mp4,.mov,.mkv,.webm,.csv,.tsv,.txt,.json,.xlsx,.xlsm,.png,.jpg,.jpeg,.bmp,.webp,.py,.js,.ts,.sql,.java,.cs,.cpp,.c,.h,.md,.html,.css,.log,.go,.rs,.php,.rb";
     const msg=E("p");msg.setAttribute("role","status");const files=E("ul");
     async function refreshSources(){try{const rows=await api("sources?project="+encodeURIComponent(p.id));files.replaceChildren();for(const r of rows)files.append(E("li",r.name+" · "+r.size.toLocaleString("pt-BR")+" bytes"));if(!rows.length)files.append(E("li","Nenhuma nova fonte vinculada."));}catch(e){msg.textContent=e.message;}}
     const upload=button("Vincular arquivos",async()=>{upload.disabled=true;try{for(const f of file.files){msg.textContent="Importando "+f.name;await window.MRC_UPLOAD_SOURCE(p.id,f);}msg.textContent="Fontes vinculadas.";await refreshSources();}catch(e){msg.textContent=e.message;}finally{upload.disabled=false;}});

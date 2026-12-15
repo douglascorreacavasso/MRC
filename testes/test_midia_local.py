@@ -1,0 +1,41 @@
+import io
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+import numpy as np
+from ferramentas import calculos_json as e, projetos_locais as p, midia_local as m
+class Media(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.old=e.HOME;e.HOME=Path(self.tmp.name)
+    def tearDown(self):
+        e.HOME=self.old;self.tmp.cleanup()
+    def wav(self):
+        buf=io.BytesIO();rate=8000;t=np.arange(rate)/rate
+        signal=(.5*32767*np.sin(2*np.pi*440*t)).astype("<i2")
+        with wave.open(buf,"wb") as w:
+            w.setparams((1,2,rate,0,"NONE","not compressed"));w.writeframes(signal.tobytes())
+        return buf.getvalue()
+    def test_wav_project(self):
+        raw=self.wav();a=m.audio(raw)
+        self.assertAlmostEqual(a["medidas"][0]["pico_hz"],440,places=1)
+        self.assertAlmostEqual(a["medidas"][0]["rms"],.5/np.sqrt(2),places=3)
+        pid=p.create(e,{"name":"Som","types":["audios"]});f=e.HOME/"tone.wav";f.write_bytes(raw)
+        p.add_source(e,pid,"tone.wav",f);j=p.prepare(e,pid);e.process(j)
+        self.assertEqual(e.status(j)["finished"],1)
+        result=next(n["resultado"] for n in p.evidence(e,pid)["nos"] if n["tipo"]=="evidencia")
+        self.assertIn("audio",result["resultados"])
+        self.assertTrue(any(h["id"].startswith("evidencia:") for h in e.autoquest.report(e,pid)["propostas"]))
+    def test_video(self):
+        import cv2
+        f=e.HOME/"test.avi";w=cv2.VideoWriter(str(f),cv2.VideoWriter_fourcc(*"MJPG"),8,(64,48))
+        self.assertTrue(w.isOpened())
+        try:
+            for i in range(16):w.write(np.full((48,64,3),0 if i<8 else 255,dtype=np.uint8))
+        finally:w.release()
+        v=m.video(f);self.assertEqual(v["quadros_amostrados"],8)
+        self.assertGreater(max(x["mudanca_visual"] or 0 for x in v["medidas"]),.95)
+        self.assertEqual(v["medidas"][0]["t_s"],0)
+    def test_invalid_wav(self):
+        with self.assertRaises((ValueError,EOFError,wave.Error)):m.audio(b"invalid")
+if __name__=="__main__":unittest.main()
