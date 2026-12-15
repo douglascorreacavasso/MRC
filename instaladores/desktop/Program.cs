@@ -21,7 +21,7 @@ sealed class MainWindow : Form
     {
         this.smoke = smoke;
         Text = "MRC — Laboratório de Padrões";
-        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width = 1400; Height = 950; MinimumSize = new Size(880, 650);
         Controls.Add(view);
         Shown += async (_, _) => await Start();
