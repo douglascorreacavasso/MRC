@@ -8,6 +8,7 @@ import subprocess
 import sys
 import threading
 import tempfile
+import shutil
 import time
 import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -103,6 +104,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
             elif u.path == "/api/ideas":
                 self.reply(catalogos.list_ideas(engine,q["project"][0]))
+            elif u.path == "/api/evidencias":
+                self.reply(catalogos.evidencias(engine,q["project"][0],q["chave"][0]))
             elif u.path == "/api/results":
                 job = q["id"][0]
                 folder = engine.job_path(job)
@@ -123,7 +126,7 @@ class Handler(SimpleHTTPRequestHandler):
                         self.wfile.write((engine.canonical({"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])})+"\n").encode())
             else:
                 self.reply({"erro":"Rota inexistente"},404)
-        except (ValueError, KeyError, OSError, sqlite3.Error) as e:
+        except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
             self.reply({"erro":str(e)},400)
 
     def do_POST(self):
@@ -136,6 +139,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if not 0 < n <= catalogos.MAX_TEXT: raise ValueError("TXT vazio ou acima de 3 GiB")
                 project = parse_qs(u.query)["project"][0]
                 engine.HOME.mkdir(parents=True,exist_ok=True)
+                if shutil.disk_usage(engine.HOME).free < n*2 + 256*1024**2:
+                    raise ValueError("espaço livre insuficiente para importar e indexar o TXT")
                 fd, name = tempfile.mkstemp(dir=engine.HOME,suffix=".upload")
                 try:
                     with os.fdopen(fd,"wb") as out:
@@ -151,9 +156,12 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0 < n <= engine.MAX_BYTES:
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
+            if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
             if self.path == "/api/import":
                 job = engine.submit(obj["project"],obj["document"])
                 self.reply({"id":job})
+            elif self.path == "/api/formalizar":
+                self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
             elif self.path == "/api/run":
                 with START_LOCK:
                     launch(obj["id"])

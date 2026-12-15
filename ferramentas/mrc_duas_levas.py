@@ -39,6 +39,7 @@ TOTAL = 1_000_000
 CHAVES_POR_PAGINA = 200
 SEGUNDOS_ENTRE_RELATORIOS = 20
 
+BASE_PROGRESSO = 0
 PROGRESSO = {"primeira": (0, 0), "segunda": (0, 0), "terceira": (0, 0)}
 
 
@@ -56,7 +57,7 @@ def escrever_atomico(caminho, texto):
 
 def escrever_status(leva, feitas, total, iniciado, concluido=False):
     decorrido = max(time.time() - iniciado, 1e-9)
-    ritmo = feitas / decorrido
+    ritmo = max(0,feitas - BASE_PROGRESSO) / decorrido
     escrever_atomico(STATUS, json.dumps({
         "leva": leva,
         "feitas": feitas,
@@ -170,7 +171,13 @@ def preparar_draws():
     conteudo = DRAWS.read_bytes()
     digest = hashlib.sha256(conteudo).hexdigest()
     linhas = list(csv.DictReader(conteudo.decode("utf-8-sig").splitlines(), delimiter=";"))
-    numeros = np.array([[int(linha[f"d{i}"]) - 1 for i in range(1, 7)] for linha in linhas])
+    ids = [int(linha["concurso"]) for linha in linhas]
+    if len(ids)<=300 or any(b!=a+1 for a,b in zip(ids,ids[1:])):
+        raise ValueError("histórico deve ter mais de 300 concursos em ordem consecutiva, sem duplicatas")
+    brutos = [[int(linha[f"d{i}"]) for i in range(1,7)] for linha in linhas]
+    if any(len(set(row))!=6 or min(row)<1 or max(row)>60 for row in brutos):
+        raise ValueError("cada concurso precisa de seis dezenas distintas de 1 a 60")
+    numeros = np.array(brutos,dtype=np.int32)-1
     draws = np.eye(60, dtype=bool)[numeros].any(axis=1)
     ages = np.zeros_like(draws, dtype=np.int32)
     for i in range(1, len(draws)):
@@ -198,12 +205,15 @@ def pontuar(draws, ages, atrasadas, ausencia, curta, longa, shrink, peso, third,
 
 
 def rodar_segunda(db, third=False, monitor=None):
+    global BASE_PROGRESSO
     rotulo = "Terceira" if third else "Segunda"
     nome = rotulo.lower()
     inicio = time.time()
     digest, draws, ages = preparar_draws()
     db.execute("CREATE TABLE IF NOT EXISTS fonte (sha256 TEXT PRIMARY KEY)")
     origem = db.execute("SELECT sha256 FROM fonte").fetchone()
+    if not origem and db.execute("SELECT 1 FROM catalogo WHERE resultado IS NOT NULL LIMIT 1").fetchone():
+        raise RuntimeError("resultados anteriores sem hash de origem; preserve o banco e audite antes de retomar")
     if origem and origem[0] != digest:
         raise RuntimeError("A base mudou durante a leva. A retomada exige a base original.")
     db.execute("INSERT OR IGNORE INTO fonte VALUES (?)", (digest,))
@@ -217,6 +227,7 @@ def rodar_segunda(db, third=False, monitor=None):
     total = 5 * TOTAL if third else TOTAL
     feitas = db.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
     PROGRESSO[nome] = (feitas, total)
+    BASE_PROGRESSO = feitas
     bases = {}
     desenhos = draws[300:]
     novas = 0
@@ -256,6 +267,11 @@ def rodar_segunda(db, third=False, monitor=None):
                 "n": int(len(acertos)),
                 "acertos": int(acertos.sum()),
                 "fechamentos": int(fechamentos.sum()),
+                "acertos_controle":int(controle.sum()),
+                "fechamentos_controle":int((controle==6).sum()),
+                "ganhos":int((fechamentos & (controle!=6)).sum()),
+                "perdas":int(((~fechamentos) & (controle==6)).sum()),
+                "status_cientifico":"retrospectivo",
                 "perfis": auditar_rapido(segmentos, fechamentos, controle == 6),
             }
             saida.append((json.dumps(resultado, ensure_ascii=False), idea))
@@ -299,7 +315,7 @@ def melhores(db):
 def executar_primeira():
     subprocess.run([sys.executable, str(Path(__file__).with_name("executar_ideias_mrc.py")),
                     str(HIST), str(DATA / "EXECUCAO_IDEIAS_LOCAL.json"), "--fila", str(FIRST)],
-                   cwd=ROOT)
+                   cwd=ROOT,check=True)
     universo = 0
     try:
         documento = json.loads((DATA / "EXECUCAO_IDEIAS_LOCAL.json").read_text(encoding="utf-8"))
@@ -347,12 +363,16 @@ def main():
     with (DATA / "duas_levas.lock").open("a+b") as lock:
         lock.seek(0)
         try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            if os.name=="nt":
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
         except OSError:
             print("O trabalhador da fila já está em execução.")
-            return
+            return 3
         processar()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

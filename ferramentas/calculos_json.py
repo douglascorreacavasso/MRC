@@ -10,6 +10,11 @@ import os
 import sqlite3
 import sys
 import time
+
+try:
+    from . import auditoria_temporal as auditoria
+except ImportError:
+    import auditoria_temporal as auditoria
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +23,7 @@ CHUNK = 50000
 MAX_TASKS = 1000000
 MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia"}
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -43,6 +48,8 @@ def validate_task(t):
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "auditoria_temporal":
+        return auditoria.validar(t)
     if op == "frequencia":
         keys |= {"valores", "limiar"}
         vals = t.get("valores")
@@ -107,13 +114,16 @@ def connect(path):
     return db
 
 def job_path(job):
-    if len(job) != 64 or any(c not in "0123456789abcdef" for c in job):
+    if not isinstance(job,str) or len(job) != 64 or any(c not in "0123456789abcdef" for c in job):
         raise ValueError("ID inválido")
     return HOME / job
 
 def submit(project, doc):
     if isinstance(doc,dict) and doc.get("versao")==2:
-        import catalogos_mrc as catalogos
+        try:
+            from . import catalogos_mrc as catalogos
+        except ImportError:
+            import catalogos_mrc as catalogos
         return catalogos.submit_manifest(sys.modules[__name__],project,doc)
     if not isinstance(project, str) or not 1 <= len(project.strip()) <= 160:
         raise ValueError("projeto inválido")
@@ -131,12 +141,26 @@ def submit(project, doc):
             db.execute("BEGIN IMMEDIATE")
             if db.execute("SELECT 1 FROM meta WHERE k='project'").fetchone():
                 return job
+            db.execute("CREATE TEMP TABLE IF NOT EXISTS assinaturas (hash TEXT PRIMARY KEY)")
             rows = expand(doc)
             count = 0
             while True:
                 batch = list(itertools.islice(rows, 1000))
                 if not batch:
                     break
+                # Nome não altera a identidade matemática; semente omitida equivale a zero.
+                signatures=[]
+                for _, spec in batch:
+                    obj=json.loads(spec); obj.pop("nome",None)
+                    if obj["operacao"].startswith("simular_"): obj.setdefault("semente",0)
+                    if "p" in obj: obj["p"]=float(obj["p"])
+                    if "limiar" in obj: obj["limiar"]=float(obj["limiar"])
+                    if obj["operacao"]=="frequencia": obj["valores"]=[float(v) for v in obj["valores"]]
+                    signatures.append((hashlib.sha256(canonical(obj).encode()).hexdigest(),))
+                try:
+                    db.executemany("INSERT INTO assinaturas VALUES (?)",signatures)
+                except sqlite3.IntegrityError as exc:
+                    raise ValueError("cálculos equivalentes repetidos nesta fila; remova a duplicação") from exc
                 db.executemany("INSERT INTO tasks(id,spec) VALUES (?,?)", batch)
                 count += len(batch)
             db.executemany("INSERT INTO meta VALUES (?,?)", [
@@ -209,6 +233,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "auditoria_temporal":
+        return auditoria.avaliar(t)
     if op == "frequencia":
         vals = t["valores"]
         hits = sum(v >= t["limiar"] for v in vals)
@@ -216,12 +242,24 @@ def exact(t):
     n, k = t["n"], t["minimo"]
     if op.endswith("binomial"):
         p = t["p"]
-        q = math.fsum(math.comb(n,i)*p**i*(1-p)**(n-i) for i in range(k,n+1))
+        if k == 0 or p == 1:
+            q = 1.0
+        elif p == 0:
+            q = 0.0
+        else:
+            # Log-PMF evita underflow intermediário para n grande.
+            q = math.fsum(math.exp(math.lgamma(n+1)-math.lgamma(i+1)-math.lgamma(n-i+1)+i*math.log(p)+(n-i)*math.log1p(-p)) for i in range(k,n+1))
     else:
         N, K = t["populacao"], t["favoraveis"]
         lo, hi = max(k, n-(N-K), 0), min(n,K)
         q = sum(math.comb(K,i)*math.comb(N-K,n-i) for i in range(lo,hi+1))/math.comb(N,n)
     return {"probabilidade_teorica": min(1., max(0., q)), "evento": "X >= minimo"}
+
+def wilson(hits,n):
+    p=hits/n; z=1.959963984540054; d=1+z*z/n
+    centro=(p+z*z/(2*n))/d
+    raio=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d
+    return [max(0.,centro-raio),min(1.,centro+raio)]
 
 def seed_for(t, offset, backend):
     return int.from_bytes(hashlib.sha256(canonical([t.get("semente",0),offset,backend]).encode()).digest()[:4],"little")
@@ -267,7 +305,10 @@ def process(job):
     if initial.get("kind") == "ideias":
         raise ValueError("hipóteses textuais precisam de fórmula declarativa ou adaptador")
     if initial.get("kind") == "perfis":
-        import catalogos_mrc as catalogos
+        try:
+            from . import catalogos_mrc as catalogos
+        except ImportError:
+            import catalogos_mrc as catalogos
         return catalogos.process_profiles(sys.modules[__name__],job)
     with worker_lock(folder) as owned:
         if not owned:
@@ -326,6 +367,7 @@ def process(job):
                             p = hits/target
                             result = {"amostras":target,"favoraveis":hits,"estimativa":p,
                                       "erro_padrao_estimado":math.sqrt(p*(1-p)/target),
+                                      "intervalo_wilson_95":wilson(hits,target),
                                       **exact(t)}
                         else:
                             result = exact(t)

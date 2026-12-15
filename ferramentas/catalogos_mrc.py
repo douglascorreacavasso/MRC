@@ -98,6 +98,7 @@ def open_library(e,project):
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("CREATE TABLE IF NOT EXISTS ideias(chave TEXT PRIMARY KEY, origem TEXT, id_original INTEGER, descricao TEXT NOT NULL, campos TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'aguarda_formalizacao')")
     db.execute("CREATE TABLE IF NOT EXISTS importacoes(digest TEXT PRIMARY KEY, total INTEGER, novas INTEGER)")
+    db.execute("CREATE TABLE IF NOT EXISTS formalizacoes(chave TEXT NOT NULL,job TEXT NOT NULL,criado REAL NOT NULL,PRIMARY KEY(chave,job))")
     return db
 
 def submit_text(e,project,path):
@@ -149,8 +150,8 @@ def submit_text(e,project,path):
 def list_ideas(e,project,limit=20):
     project=project_name(project)
     with contextlib.closing(open_library(e,project)) as db:
-        rows=db.execute("SELECT id_original,descricao,campos,estado FROM ideias ORDER BY rowid LIMIT ?",(min(100,max(1,limit)),))
-        return [{"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows]
+        rows=db.execute("SELECT chave,id_original,descricao,campos,estado FROM ideias ORDER BY rowid LIMIT ?",(min(100,max(1,limit)),))
+        return [{"chave":r["chave"],"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows]
 
 def legacy_db(e,lea):
     return e.ROOT/"MEGA_REAL"/f"fila_ideias_leva{lea}.sqlite"
@@ -192,12 +193,16 @@ def process_profiles(e,job):
             m=e.meta(db); lea=int(m["leva"]); total=int(m["total"])
             if m["state"]=="concluido": return
             try:
-                import mrc_duas_levas as legacy
+                try:
+                    from . import mrc_duas_levas as legacy
+                except ImportError:
+                    import mrc_duas_levas as legacy
                 with pipeline_lock(e):
                     if lea==3 and count_done(legacy_db(e,2))!=1000000:
                         raise RuntimeError("conclua primeiro a leva de 1 milhão")
                     path=legacy_db(e,lea)
                     with contextlib.closing(sqlite3.connect(path,timeout=30)) as target:
+                        with db: e.put(db,state="executando",backend="CPU NumPy",fase="preparando catálogo",updated=time.time(),pid=os.getpid(),error="")
                         legacy.create_catalog(target,third=lea==3)
                         # Verifica catálogo existente: IDs e parâmetros devem corresponder à grade.
                         # Não reescreve resultados anteriores.
@@ -207,7 +212,7 @@ def process_profiles(e,job):
                         if target.execute("SELECT count(*) FROM catalogo").fetchone()[0]!=total:
                             raise RuntimeError("quantidade de receitas incompatível")
                         n=target.execute("SELECT count(resultado) FROM catalogo").fetchone()[0]
-                        with db: e.put(db,state="executando",backend="CPU NumPy",pid=os.getpid(),finished=n,updated=time.time(),error="")
+                        with db: e.put(db,state="executando",backend="CPU NumPy",pid=os.getpid(),finished=n,updated=time.time(),fase="calculando",error="")
                         last=0.
                         def monitor(feitas):
                             nonlocal last
@@ -228,3 +233,33 @@ def results(e,lea):
     with contextlib.closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=30)) as db:
         for row in db.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo,resultado FROM catalogo WHERE resultado IS NOT NULL ORDER BY id"):
             yield {"id":row[0],"calculo":dict(zip(AXES,row[1:7])),"resultado":json.loads(row[7]),"status_cientifico":"retrospectivo; não validado prospectivamente"}
+
+def formalizar(e,project,chave,doc):
+    """Vinculação explícita, sem supor que linguagem natural seja uma fórmula."""
+    project=project_name(project)
+    if not isinstance(doc,dict) or doc.get("versao")!=1:
+        raise ValueError("use um JSON executável versão 1 para formalizar")
+    with contextlib.closing(open_library(e,project)) as db:
+        if not db.execute("SELECT 1 FROM ideias WHERE chave=?",(chave,)).fetchone():
+            raise ValueError("hipótese não encontrada neste projeto")
+    job=e.submit(project,doc)
+    with contextlib.closing(open_library(e,project)) as db,db:
+        db.execute("INSERT OR IGNORE INTO formalizacoes VALUES (?,?,?)",(chave,job,time.time()))
+        db.execute("UPDATE ideias SET estado='formalizada' WHERE chave=?",(chave,))
+    return job
+
+def evidencias(e,project,chave):
+    project=project_name(project)
+    with contextlib.closing(open_library(e,project)) as db:
+        links=list(db.execute("SELECT job,criado FROM formalizacoes WHERE chave=? ORDER BY criado DESC LIMIT 20",(chave,)))
+    out=[]
+    for row in links:
+        try:
+            s=e.status(row["job"])
+            with contextlib.closing(e.connect(e.job_path(row["job"])/"job.sqlite")) as db:
+                sample=[{"id":r["id"],"resultado":json.loads(r["result"])} for r in db.execute("SELECT id,result FROM tasks WHERE result IS NOT NULL ORDER BY id LIMIT 10")]
+            out.append({"job":row["job"],"estado":s["state"],"total":s["total"],"concluidos":s["finished"],"amostra":sample,
+                        "classificacao":"evidência experimental; não é prova prospectiva"})
+        except (OSError,ValueError,sqlite3.Error):
+            out.append({"job":row["job"],"estado":"indisponivel"})
+    return out

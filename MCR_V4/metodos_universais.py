@@ -34,8 +34,8 @@ def p_mundos(real, nulos):
 
 
 def embaralhar_casos(A, rng):
-    """Mundo ao acaso que guarda quantos itens cada caso tem e quanto cada item aparece no total (troca a ordem de cada coluna
-    por blocos não serve para todo dado; aqui: permuta os casos e, dentro de cada caso, sorteia itens com a mesma contagem)."""
+    """Nulo uniforme: preserva contagens por caso, mas não as frequências por item nem dependência temporal."""
+    # Nulo uniforme por linha: preserva a contagem de cada caso, não as marginais por item.
     T, K = A.shape
     n = A.sum(1)
     B = np.zeros_like(A, dtype=bool)
@@ -57,7 +57,8 @@ def fontes_genericas(A):
         atraso[t] = np.where(ult < 0, t + 1, t - ult)
         ult[A[t]] = t
     eco1 = np.vstack([np.zeros((1, K)), A[:-1]]).astype(float)
-    eco2 = np.vstack([np.zeros((2, K)), A[:-2]]).astype(float)
+    eco2 = np.zeros((T,K),float)
+    if T>2: eco2[2:]=A[:-2]
     return {"freq_10": janela(10), "freq_25": janela(25), "freq_100": janela(100), "freq_total": C[:T],
             "atraso": atraso, "frio_100": -janela(100), "eco_1": eco1, "eco_2": eco2}
 
@@ -65,8 +66,9 @@ def fontes_genericas(A):
 def topk(S, k, rng=None):
     """Índices dos k maiores por linha (desempate ao acaso para não favorecer itens baixos)."""
     T, K = S.shape
-    ruido = (rng.random((T, K)) if rng is not None else np.random.default_rng(0).random((T, K))) * 1e-6
-    return np.argsort(-(S + ruido), axis=1)[:, :k]
+    if not 0<=k<=K or not np.isfinite(S).all(): raise ValueError("ranking inválido")
+    ruido = (rng if rng is not None else np.random.default_rng(0)).random((T,K))
+    return np.lexsort((ruido,-S),axis=1)[:, :k]
 
 
 def acertos(A, idx):

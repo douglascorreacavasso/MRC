@@ -22,7 +22,29 @@
     const list=E("div");panel.append(list);
     const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
     const preview=E("div");panel.append(preview);
-    library.onclick=async()=>{try{const rows=await api("ideas?project="+encodeURIComponent(input.value.trim()));preview.replaceChildren(E("h4","Primeiras hipóteses registradas"));for(const row of rows)preview.append(E("p",(row.id||"")+" · "+row.descricao+" · "+row.estado));if(!rows.length)preview.append(E("p","Biblioteca vazia."));}catch(e){notice.textContent=e.message;}};
+    library.onclick=async()=>{try{
+      const projectId=input.value.trim();
+      const rows=await api("ideas?project="+encodeURIComponent(projectId));
+      if(projectId!==input.value.trim())return;
+      preview.replaceChildren(E("h4","Primeiras hipóteses registradas"));
+      for(const row of rows){
+        const box=E("div");box.append(E("p",(row.id||"")+" · "+row.descricao+" · "+row.estado));
+        const attach=E("button","Vincular JSON de cálculo selecionado");attach.className="bt";
+        attach.onclick=async()=>{try{
+          if(projectId!==input.value.trim())throw Error("Projeto alterado.");
+          if(!file.files[0]||!file.files[0].name.toLowerCase().endsWith(".json")||file.files[0].size>32*1024**2)throw Error("Selecione um JSON executável versão 1 no campo acima.");
+          const doc=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
+          const v=await api("formalizar",{project:projectId,chave:row.chave,document:doc});
+          notice.textContent="Hipótese vinculada à fila "+v.id.slice(0,12)+"; execute e avalie os resultados.";
+          await refresh();await library.onclick();
+        }catch(e){notice.textContent=e.message;}};
+        const ev=E("button","Consultar evidências");ev.className="bt";
+        const info=E("pre");info.style.whiteSpace="pre-wrap";
+        ev.onclick=async()=>{try{const r=await api("evidencias?project="+encodeURIComponent(projectId)+"&chave="+encodeURIComponent(row.chave));info.textContent=r.length?JSON.stringify(r,null,2):"Ainda não há cálculo vinculado.";}catch(e){notice.textContent=e.message;}};
+        box.append(attach,ev,info);preview.append(box);
+      }
+      if(!rows.length)preview.append(E("p","Biblioteca vazia."));
+    }catch(e){notice.textContent=e.message;}};
     host.prepend(panel);
     let busy=false,refreshing=false;
     async function refresh(){
@@ -36,9 +58,11 @@
         for(const j of rows){
           const card=E("div");card.style.cssText="border-top:1px solid var(--borda);padding:12px 0";
           card.append(E("strong",j.state+" · "+j.id.slice(0,12)+" · "+j.backend));
+          card.append(E("small","Última gravação: "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));
           const progress=E("progress");progress.max=j.total;progress.value=j.finished;progress.style.cssText="display:block;width:100%;margin:8px 0";card.append(progress);
           card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
           if(j.current_target)card.append(E("p","Cálculo "+j.current_id+" · "+num(j.current_samples)+" / "+num(j.current_target)+" amostras"));
+          if(j.fase)card.append(E("p","Fase: "+j.fase));
           if(j.error)card.append(E("p",j.error));
           if(j.kind==="ideias")card.append(E("p",num(j.novas)+" hipóteses novas · "+num(j.duplicadas)+" duplicadas · aguardam formalização; não são resultados."));
           if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));

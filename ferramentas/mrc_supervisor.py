@@ -37,11 +37,11 @@ def estado():
 
 
 def main():
-    if STATUS.exists():
-        STATUS.replace(STATUS.with_name("duas_levas_status_anterior.json"))
+    if estado() == -1:
+        registrar("Pipeline já marcado como concluído; use a interface para confirmar os bancos.")
+        return 0
     registrar(f"Supervisor iniciado (pid {os.getpid()}).")
     falhas = 0
-    ultima_falha = 0.0
     while True:
         if estado() == -1:
             registrar("Pipeline já concluído. Encerrando.")
@@ -61,14 +61,16 @@ def main():
                     processo.wait()
                 break
         codigo = processo.returncode
-        if codigo == 0 or estado() == -1:
+        if estado() == -1:
             registrar("Pipeline concluído pelo trabalhador.")
             return 0
+        if codigo == 3:
+            registrar("Outro trabalhador detém a trava; supervisor não vai disputar a execução.")
+            return 3
         agora = time.time()
-        falhas = falhas + 1 if agora - ultima_falha < 60 else 1
-        ultima_falha = agora
+        falhas += 1
         if falhas >= 5:
-            registrar("Cinco quedas seguidas em menos de um minuto; parando para não repetir a falha.")
+            registrar("Cinco falhas consecutivas; parando para não repetir a falha.")
             return 1
         espera = min(300, 15 * 2 ** (falhas - 1))
         registrar(f"Trabalhador saiu com código {codigo}; nova tentativa em {espera} s.")
