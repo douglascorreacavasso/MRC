@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/41a6c497b78c35b2b04bcfd8eba321f2ed09ea5c/auditoria/origami_v02_topologia_integridade_2026-12-15.json",
+  "optical_origin": "https://github.com/douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes/blob/4aa2cb137e73e92ae7a700413267392ea80411ca/experiencias/origami_optics_local_20261215.json",
+  "patterns": [
+    {
+      "id": "vertex_link",
+      "observation": "Incidência de arestas não basta para detectar leques desconectados em vértices; testar conectividade local."
+    },
+    {
+      "id": "sparse_contour",
+      "observation": "Contraste global baixo pode coexistir com contornos nítidos em imagens de baixa ocupação; evidência local complementa, mas não substitui, a global."
+    },
+    {
+      "id": "noise_false_signal",
+      "observation": "Ruído intenso também dispara o sinal local de contraste e Laplaciano; impedir promoção como detector de contornos."
+    }
+  ],
+  "topology": {
+    "adversarial": 11,
+    "false_accept_before": 7,
+    "false_accept_after": 0,
+    "valid_checks": 1000,
+    "historical": 36,
+    "historical_pass_before": 34,
+    "historical_pass_after": 34
+  },
+  "optics": {
+    "synthetic": 432,
+    "clear": 144,
+    "clear_local_signal": 144,
+    "degraded": 288,
+    "degraded_local_signal": 0,
+    "noise_controls": 4,
+    "noise_false_signal": 2
+  },
+  "training_status": "record_only_no_mrc_execution_or_weights_update_this_round",
+  "limits": "Conjuntos dirigidos, sem holdout independente ou fotos reais. Não misturar automaticamente domínios de aprendizado."
+}
