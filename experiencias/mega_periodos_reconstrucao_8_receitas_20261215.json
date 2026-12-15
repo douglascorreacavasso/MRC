@@ -1,0 +1,6197 @@
+{
+  "tipo": "reconstrucao_descritiva_de_8_receitas_anteriores",
+  "base_commit": "c68d21781fcf12bc8405fd8169f31ef223a7c829",
+  "concursos_mapeados": 3096,
+  "concursos_avaliados": 2796,
+  "ultimo": 3096,
+  "sem_astronomia": 1,
+  "sem_data": 167,
+  "resultados": [
+    {
+      "id": 667091,
+      "grupo": 6,
+      "parametros": [
+        3,
+        48,
+        260,
+        5,
+        10
+      ],
+      "fechamentos": 0,
+      "controle": 0,
+      "casos_seis": [],
+      "concursos_fechados": [],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 247,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 250,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 240,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 243,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 239,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 240,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 183,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 225,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 238,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 233,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 241,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 212,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 201,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 211,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 244,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 248,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 270,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 233,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 226,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 200,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 277,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 280,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 219,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 249,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 268,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 255,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 219,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 228,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 267,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 288,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 297,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 254,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 191,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 208,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 207,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 345,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 295,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 232,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 224,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 198,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 156,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 214,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 217,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 279,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 262,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 306,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 300,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 272,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 361,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 871,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 149,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 771,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1556,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1697,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 414,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 0,
+          "controle": 0
+        },
+        {
+          "n": 1996,
+          "fechamentos": 0,
+          "controle": 0
+        },
+        {
+          "n": 732,
+          "fechamentos": 0,
+          "controle": 0
+        }
+      ]
+    },
+    {
+      "id": 1459084,
+      "grupo": 20,
+      "parametros": [
+        11,
+        44,
+        300,
+        5,
+        9
+      ],
+      "fechamentos": 7,
+      "controle": 1,
+      "casos_seis": [],
+      "concursos_fechados": [
+        672,
+        1131,
+        1714,
+        1949,
+        2911,
+        2972,
+        3007
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 247,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 250,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 240,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 243,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 239,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 240,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 183,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 225,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 238,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 233,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 241,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 227,
+            "fechamentos": 2,
+            "controle": 0
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 212,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 201,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 211,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 246,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 244,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 248,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 270,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 233,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 226,
+            "fechamentos": 1,
+            "controle": 0
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 200,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 277,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 202,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 280,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 219,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 249,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 268,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 255,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 219,
+            "fechamentos": 1,
+            "controle": 0
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 228,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 267,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 288,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 297,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 254,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 191,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 208,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 207,
+            "fechamentos": 1,
+            "controle": 0
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 345,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 295,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 232,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 224,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 198,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 156,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 214,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 217,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 279,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 262,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 306,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 300,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 272,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 361,
+            "fechamentos": 2,
+            "controle": 0
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 871,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 149,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 771,
+            "fechamentos": 2,
+            "controle": 1
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 1556,
+            "fechamentos": 2,
+            "controle": 0
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 1697,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 414,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 0,
+          "controle": 0
+        },
+        {
+          "n": 1996,
+          "fechamentos": 4,
+          "controle": 1
+        },
+        {
+          "n": 732,
+          "fechamentos": 3,
+          "controle": 0
+        }
+      ]
+    },
+    {
+      "id": 595115,
+      "grupo": 24,
+      "parametros": [
+        2,
+        60,
+        220,
+        10,
+        2
+      ],
+      "fechamentos": 16,
+      "controle": 6,
+      "casos_seis": [],
+      "concursos_fechados": [
+        490,
+        517,
+        932,
+        956,
+        1049,
+        1292,
+        1349,
+        1485,
+        1679,
+        1730,
+        2061,
+        2326,
+        2412,
+        2442,
+        2915,
+        3001
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 247,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 250,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 240,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 243,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 239,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 240,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 183,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 225,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 229,
+            "fechamentos": 1,
+            "controle": 0
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 236,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 238,
+            "fechamentos": 1,
+            "controle": 2
+          },
+          {
+            "n": 237,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 233,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 241,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 212,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 201,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 211,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 244,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 248,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 270,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 233,
+            "fechamentos": 3,
+            "controle": 3
+          },
+          {
+            "n": 226,
+            "fechamentos": 2,
+            "controle": 0
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 200,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 277,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 280,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 219,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 249,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 268,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 255,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 185,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 219,
+            "fechamentos": 2,
+            "controle": 2
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 228,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 267,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 288,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 297,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 254,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 191,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 185,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 208,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 207,
+            "fechamentos": 3,
+            "controle": 1
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 345,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 295,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 232,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 229,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 224,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 198,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 156,
+            "fechamentos": 1,
+            "controle": 1
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 214,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 217,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 253,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 279,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 262,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 306,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 300,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 272,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 361,
+            "fechamentos": 1,
+            "controle": 1
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 5,
+            "controle": 3
+          },
+          {
+            "n": 871,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 149,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 771,
+            "fechamentos": 4,
+            "controle": 1
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 6,
+            "controle": 1
+          },
+          {
+            "n": 1556,
+            "fechamentos": 8,
+            "controle": 4
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 1697,
+            "fechamentos": 11,
+            "controle": 5
+          },
+          {
+            "n": 414,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 0,
+          "controle": 0
+        },
+        {
+          "n": 1996,
+          "fechamentos": 11,
+          "controle": 5
+        },
+        {
+          "n": 732,
+          "fechamentos": 5,
+          "controle": 1
+        }
+      ]
+    },
+    {
+      "id": 1246176,
+      "grupo": 28,
+      "parametros": [
+        9,
+        40,
+        240,
+        10,
+        8
+      ],
+      "fechamentos": 30,
+      "controle": 13,
+      "casos_seis": [],
+      "concursos_fechados": [
+        341,
+        379,
+        580,
+        752,
+        857,
+        932,
+        950,
+        1027,
+        1131,
+        1292,
+        1349,
+        1464,
+        1612,
+        1679,
+        1775,
+        1940,
+        1970,
+        2061,
+        2115,
+        2198,
+        2241,
+        2284,
+        2331,
+        2350,
+        2411,
+        2414,
+        2721,
+        2972,
+        3077,
+        3084
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 234,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 237,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 247,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 250,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 240,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 243,
+            "fechamentos": 3,
+            "controle": 3
+          },
+          {
+            "n": 239,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 240,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 183,
+            "fechamentos": 5,
+            "controle": 3
+          },
+          {
+            "n": 225,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 229,
+            "fechamentos": 4,
+            "controle": 0
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 236,
+            "fechamentos": 3,
+            "controle": 3
+          },
+          {
+            "n": 229,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 238,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 237,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 230,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 233,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 241,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 236,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 234,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 227,
+            "fechamentos": 0,
+            "controle": 1
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 212,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 201,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 211,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 246,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 244,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 248,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 270,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 245,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 234,
+            "fechamentos": 4,
+            "controle": 2
+          },
+          {
+            "n": 233,
+            "fechamentos": 6,
+            "controle": 2
+          },
+          {
+            "n": 226,
+            "fechamentos": 2,
+            "controle": 0
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 200,
+            "fechamentos": 4,
+            "controle": 0
+          },
+          {
+            "n": 277,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 280,
+            "fechamentos": 0,
+            "controle": 1
+          },
+          {
+            "n": 219,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 249,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 268,
+            "fechamentos": 3,
+            "controle": 3
+          },
+          {
+            "n": 185,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 255,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 185,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 219,
+            "fechamentos": 4,
+            "controle": 1
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 228,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 267,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 288,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 297,
+            "fechamentos": 5,
+            "controle": 1
+          },
+          {
+            "n": 254,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 246,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 202,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 191,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 1,
+            "controle": 0
+          },
+          {
+            "n": 208,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 207,
+            "fechamentos": 2,
+            "controle": 2
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 245,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 253,
+            "fechamentos": 1,
+            "controle": 2
+          },
+          {
+            "n": 345,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 295,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 232,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 229,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 230,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 227,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 224,
+            "fechamentos": 5,
+            "controle": 1
+          },
+          {
+            "n": 198,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 156,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 214,
+            "fechamentos": 1,
+            "controle": 1
+          },
+          {
+            "n": 217,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 253,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 279,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 262,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 306,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 300,
+            "fechamentos": 5,
+            "controle": 1
+          },
+          {
+            "n": 272,
+            "fechamentos": 4,
+            "controle": 2
+          },
+          {
+            "n": 361,
+            "fechamentos": 2,
+            "controle": 2
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 9,
+            "controle": 6
+          },
+          {
+            "n": 871,
+            "fechamentos": 10,
+            "controle": 4
+          },
+          {
+            "n": 149,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 771,
+            "fechamentos": 7,
+            "controle": 3
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 3,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 10,
+            "controle": 4
+          },
+          {
+            "n": 1556,
+            "fechamentos": 17,
+            "controle": 9
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 6,
+            "controle": 3
+          },
+          {
+            "n": 1697,
+            "fechamentos": 20,
+            "controle": 9
+          },
+          {
+            "n": 414,
+            "fechamentos": 4,
+            "controle": 1
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 1,
+          "controle": 1
+        },
+        {
+          "n": 1996,
+          "fechamentos": 21,
+          "controle": 8
+        },
+        {
+          "n": 732,
+          "fechamentos": 8,
+          "controle": 4
+        }
+      ]
+    },
+    {
+      "id": 507277,
+      "grupo": 32,
+      "parametros": [
+        2,
+        24,
+        260,
+        15,
+        8
+      ],
+      "fechamentos": 66,
+      "controle": 51,
+      "casos_seis": [],
+      "concursos_fechados": [
+        311,
+        320,
+        337,
+        458,
+        490,
+        542,
+        553,
+        589,
+        612,
+        618,
+        752,
+        860,
+        981,
+        1060,
+        1076,
+        1128,
+        1147,
+        1227,
+        1286,
+        1292,
+        1349,
+        1407,
+        1410,
+        1460,
+        1486,
+        1507,
+        1509,
+        1515,
+        1582,
+        1649,
+        1708,
+        1739,
+        1881,
+        1893,
+        1929,
+        1943,
+        1991,
+        2029,
+        2061,
+        2091,
+        2100,
+        2101,
+        2109,
+        2115,
+        2284,
+        2411,
+        2412,
+        2415,
+        2442,
+        2463,
+        2522,
+        2539,
+        2545,
+        2593,
+        2610,
+        2721,
+        2722,
+        2836,
+        2903,
+        2954,
+        2958,
+        2979,
+        3001,
+        3026,
+        3057,
+        3096
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 5,
+            "controle": 1
+          },
+          {
+            "n": 234,
+            "fechamentos": 7,
+            "controle": 4
+          },
+          {
+            "n": 237,
+            "fechamentos": 4,
+            "controle": 2
+          },
+          {
+            "n": 247,
+            "fechamentos": 8,
+            "controle": 4
+          },
+          {
+            "n": 250,
+            "fechamentos": 6,
+            "controle": 5
+          },
+          {
+            "n": 240,
+            "fechamentos": 3,
+            "controle": 4
+          },
+          {
+            "n": 243,
+            "fechamentos": 3,
+            "controle": 6
+          },
+          {
+            "n": 239,
+            "fechamentos": 7,
+            "controle": 5
+          },
+          {
+            "n": 240,
+            "fechamentos": 10,
+            "controle": 4
+          },
+          {
+            "n": 183,
+            "fechamentos": 6,
+            "controle": 8
+          },
+          {
+            "n": 225,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 229,
+            "fechamentos": 5,
+            "controle": 5
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 7,
+            "controle": 3
+          },
+          {
+            "n": 236,
+            "fechamentos": 11,
+            "controle": 6
+          },
+          {
+            "n": 229,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 238,
+            "fechamentos": 8,
+            "controle": 2
+          },
+          {
+            "n": 237,
+            "fechamentos": 8,
+            "controle": 4
+          },
+          {
+            "n": 230,
+            "fechamentos": 4,
+            "controle": 6
+          },
+          {
+            "n": 233,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 241,
+            "fechamentos": 1,
+            "controle": 3
+          },
+          {
+            "n": 236,
+            "fechamentos": 6,
+            "controle": 7
+          },
+          {
+            "n": 229,
+            "fechamentos": 5,
+            "controle": 3
+          },
+          {
+            "n": 234,
+            "fechamentos": 2,
+            "controle": 5
+          },
+          {
+            "n": 227,
+            "fechamentos": 3,
+            "controle": 6
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 9,
+            "controle": 2
+          },
+          {
+            "n": 212,
+            "fechamentos": 5,
+            "controle": 2
+          },
+          {
+            "n": 201,
+            "fechamentos": 3,
+            "controle": 4
+          },
+          {
+            "n": 211,
+            "fechamentos": 6,
+            "controle": 3
+          },
+          {
+            "n": 246,
+            "fechamentos": 5,
+            "controle": 4
+          },
+          {
+            "n": 244,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 248,
+            "fechamentos": 7,
+            "controle": 7
+          },
+          {
+            "n": 270,
+            "fechamentos": 5,
+            "controle": 7
+          },
+          {
+            "n": 245,
+            "fechamentos": 13,
+            "controle": 4
+          },
+          {
+            "n": 234,
+            "fechamentos": 4,
+            "controle": 8
+          },
+          {
+            "n": 233,
+            "fechamentos": 3,
+            "controle": 5
+          },
+          {
+            "n": 226,
+            "fechamentos": 4,
+            "controle": 2
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 200,
+            "fechamentos": 6,
+            "controle": 1
+          },
+          {
+            "n": 277,
+            "fechamentos": 7,
+            "controle": 8
+          },
+          {
+            "n": 202,
+            "fechamentos": 5,
+            "controle": 3
+          },
+          {
+            "n": 280,
+            "fechamentos": 6,
+            "controle": 6
+          },
+          {
+            "n": 219,
+            "fechamentos": 3,
+            "controle": 1
+          },
+          {
+            "n": 249,
+            "fechamentos": 4,
+            "controle": 4
+          },
+          {
+            "n": 268,
+            "fechamentos": 12,
+            "controle": 10
+          },
+          {
+            "n": 185,
+            "fechamentos": 5,
+            "controle": 6
+          },
+          {
+            "n": 255,
+            "fechamentos": 4,
+            "controle": 2
+          },
+          {
+            "n": 185,
+            "fechamentos": 5,
+            "controle": 4
+          },
+          {
+            "n": 219,
+            "fechamentos": 3,
+            "controle": 2
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 8,
+            "controle": 6
+          },
+          {
+            "n": 228,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 267,
+            "fechamentos": 10,
+            "controle": 6
+          },
+          {
+            "n": 288,
+            "fechamentos": 5,
+            "controle": 3
+          },
+          {
+            "n": 297,
+            "fechamentos": 4,
+            "controle": 6
+          },
+          {
+            "n": 254,
+            "fechamentos": 4,
+            "controle": 6
+          },
+          {
+            "n": 246,
+            "fechamentos": 9,
+            "controle": 7
+          },
+          {
+            "n": 202,
+            "fechamentos": 1,
+            "controle": 4
+          },
+          {
+            "n": 191,
+            "fechamentos": 2,
+            "controle": 0
+          },
+          {
+            "n": 185,
+            "fechamentos": 4,
+            "controle": 3
+          },
+          {
+            "n": 208,
+            "fechamentos": 7,
+            "controle": 4
+          },
+          {
+            "n": 207,
+            "fechamentos": 9,
+            "controle": 4
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 2,
+            "controle": 1
+          },
+          {
+            "n": 245,
+            "fechamentos": 6,
+            "controle": 5
+          },
+          {
+            "n": 253,
+            "fechamentos": 5,
+            "controle": 4
+          },
+          {
+            "n": 345,
+            "fechamentos": 12,
+            "controle": 7
+          },
+          {
+            "n": 295,
+            "fechamentos": 7,
+            "controle": 9
+          },
+          {
+            "n": 232,
+            "fechamentos": 4,
+            "controle": 4
+          },
+          {
+            "n": 229,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 230,
+            "fechamentos": 5,
+            "controle": 4
+          },
+          {
+            "n": 227,
+            "fechamentos": 5,
+            "controle": 5
+          },
+          {
+            "n": 224,
+            "fechamentos": 2,
+            "controle": 3
+          },
+          {
+            "n": 198,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 156,
+            "fechamentos": 6,
+            "controle": 1
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 6,
+            "controle": 3
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 4,
+            "controle": 2
+          },
+          {
+            "n": 214,
+            "fechamentos": 6,
+            "controle": 3
+          },
+          {
+            "n": 217,
+            "fechamentos": 2,
+            "controle": 2
+          },
+          {
+            "n": 253,
+            "fechamentos": 3,
+            "controle": 4
+          },
+          {
+            "n": 279,
+            "fechamentos": 8,
+            "controle": 4
+          },
+          {
+            "n": 262,
+            "fechamentos": 8,
+            "controle": 8
+          },
+          {
+            "n": 306,
+            "fechamentos": 6,
+            "controle": 10
+          },
+          {
+            "n": 300,
+            "fechamentos": 8,
+            "controle": 5
+          },
+          {
+            "n": 272,
+            "fechamentos": 8,
+            "controle": 5
+          },
+          {
+            "n": 361,
+            "fechamentos": 7,
+            "controle": 5
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 24,
+            "controle": 24
+          },
+          {
+            "n": 871,
+            "fechamentos": 19,
+            "controle": 11
+          },
+          {
+            "n": 149,
+            "fechamentos": 5,
+            "controle": 4
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 3,
+            "controle": 2
+          },
+          {
+            "n": 771,
+            "fechamentos": 15,
+            "controle": 10
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 19,
+            "controle": 13
+          },
+          {
+            "n": 1556,
+            "fechamentos": 41,
+            "controle": 34
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 13,
+            "controle": 9
+          },
+          {
+            "n": 1697,
+            "fechamentos": 41,
+            "controle": 38
+          },
+          {
+            "n": 414,
+            "fechamentos": 12,
+            "controle": 4
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 2,
+          "controle": 2
+        },
+        {
+          "n": 1996,
+          "fechamentos": 48,
+          "controle": 38
+        },
+        {
+          "n": 732,
+          "fechamentos": 16,
+          "controle": 11
+        }
+      ]
+    },
+    {
+      "id": 1192338,
+      "grupo": 36,
+      "parametros": [
+        8,
+        60,
+        160,
+        20,
+        4
+      ],
+      "fechamentos": 132,
+      "controle": 109,
+      "casos_seis": [],
+      "concursos_fechados": [
+        302,
+        307,
+        314,
+        320,
+        339,
+        341,
+        390,
+        416,
+        452,
+        489,
+        570,
+        589,
+        590,
+        617,
+        667,
+        701,
+        711,
+        752,
+        795,
+        831,
+        848,
+        932,
+        950,
+        954,
+        956,
+        963,
+        981,
+        1034,
+        1039,
+        1046,
+        1049,
+        1057,
+        1079,
+        1095,
+        1118,
+        1125,
+        1128,
+        1131,
+        1144,
+        1145,
+        1226,
+        1227,
+        1228,
+        1279,
+        1286,
+        1292,
+        1321,
+        1328,
+        1349,
+        1394,
+        1418,
+        1421,
+        1422,
+        1425,
+        1464,
+        1498,
+        1501,
+        1524,
+        1554,
+        1570,
+        1582,
+        1592,
+        1611,
+        1612,
+        1622,
+        1640,
+        1651,
+        1679,
+        1697,
+        1698,
+        1714,
+        1730,
+        1765,
+        1775,
+        1806,
+        1845,
+        1853,
+        1895,
+        1910,
+        1919,
+        1949,
+        1960,
+        1962,
+        1970,
+        1998,
+        2004,
+        2029,
+        2058,
+        2061,
+        2091,
+        2093,
+        2110,
+        2115,
+        2137,
+        2198,
+        2215,
+        2254,
+        2322,
+        2326,
+        2350,
+        2412,
+        2414,
+        2424,
+        2431,
+        2442,
+        2463,
+        2510,
+        2518,
+        2527,
+        2561,
+        2592,
+        2593,
+        2610,
+        2646,
+        2661,
+        2684,
+        2740,
+        2771,
+        2780,
+        2803,
+        2827,
+        2870,
+        2871,
+        2878,
+        2932,
+        2957,
+        2971,
+        2977,
+        3007,
+        3055,
+        3060,
+        3082
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 9,
+            "controle": 6
+          },
+          {
+            "n": 234,
+            "fechamentos": 8,
+            "controle": 6
+          },
+          {
+            "n": 237,
+            "fechamentos": 11,
+            "controle": 10
+          },
+          {
+            "n": 247,
+            "fechamentos": 9,
+            "controle": 9
+          },
+          {
+            "n": 250,
+            "fechamentos": 9,
+            "controle": 9
+          },
+          {
+            "n": 240,
+            "fechamentos": 15,
+            "controle": 12
+          },
+          {
+            "n": 243,
+            "fechamentos": 11,
+            "controle": 8
+          },
+          {
+            "n": 239,
+            "fechamentos": 15,
+            "controle": 13
+          },
+          {
+            "n": 240,
+            "fechamentos": 12,
+            "controle": 8
+          },
+          {
+            "n": 183,
+            "fechamentos": 14,
+            "controle": 14
+          },
+          {
+            "n": 225,
+            "fechamentos": 8,
+            "controle": 5
+          },
+          {
+            "n": 229,
+            "fechamentos": 11,
+            "controle": 9
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 8,
+            "controle": 8
+          },
+          {
+            "n": 236,
+            "fechamentos": 11,
+            "controle": 11
+          },
+          {
+            "n": 229,
+            "fechamentos": 10,
+            "controle": 5
+          },
+          {
+            "n": 238,
+            "fechamentos": 13,
+            "controle": 8
+          },
+          {
+            "n": 237,
+            "fechamentos": 13,
+            "controle": 11
+          },
+          {
+            "n": 230,
+            "fechamentos": 11,
+            "controle": 6
+          },
+          {
+            "n": 233,
+            "fechamentos": 12,
+            "controle": 13
+          },
+          {
+            "n": 241,
+            "fechamentos": 11,
+            "controle": 7
+          },
+          {
+            "n": 236,
+            "fechamentos": 11,
+            "controle": 9
+          },
+          {
+            "n": 229,
+            "fechamentos": 16,
+            "controle": 14
+          },
+          {
+            "n": 234,
+            "fechamentos": 5,
+            "controle": 7
+          },
+          {
+            "n": 227,
+            "fechamentos": 11,
+            "controle": 10
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 4,
+            "controle": 4
+          },
+          {
+            "n": 212,
+            "fechamentos": 12,
+            "controle": 10
+          },
+          {
+            "n": 201,
+            "fechamentos": 10,
+            "controle": 8
+          },
+          {
+            "n": 211,
+            "fechamentos": 3,
+            "controle": 5
+          },
+          {
+            "n": 246,
+            "fechamentos": 9,
+            "controle": 11
+          },
+          {
+            "n": 244,
+            "fechamentos": 18,
+            "controle": 10
+          },
+          {
+            "n": 248,
+            "fechamentos": 12,
+            "controle": 10
+          },
+          {
+            "n": 270,
+            "fechamentos": 12,
+            "controle": 10
+          },
+          {
+            "n": 245,
+            "fechamentos": 17,
+            "controle": 14
+          },
+          {
+            "n": 234,
+            "fechamentos": 13,
+            "controle": 9
+          },
+          {
+            "n": 233,
+            "fechamentos": 12,
+            "controle": 10
+          },
+          {
+            "n": 226,
+            "fechamentos": 10,
+            "controle": 8
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 12,
+            "controle": 8
+          },
+          {
+            "n": 200,
+            "fechamentos": 3,
+            "controle": 6
+          },
+          {
+            "n": 277,
+            "fechamentos": 13,
+            "controle": 10
+          },
+          {
+            "n": 202,
+            "fechamentos": 12,
+            "controle": 12
+          },
+          {
+            "n": 280,
+            "fechamentos": 8,
+            "controle": 5
+          },
+          {
+            "n": 219,
+            "fechamentos": 7,
+            "controle": 5
+          },
+          {
+            "n": 249,
+            "fechamentos": 16,
+            "controle": 14
+          },
+          {
+            "n": 268,
+            "fechamentos": 19,
+            "controle": 15
+          },
+          {
+            "n": 185,
+            "fechamentos": 7,
+            "controle": 7
+          },
+          {
+            "n": 255,
+            "fechamentos": 13,
+            "controle": 11
+          },
+          {
+            "n": 185,
+            "fechamentos": 7,
+            "controle": 6
+          },
+          {
+            "n": 219,
+            "fechamentos": 15,
+            "controle": 10
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 7,
+            "controle": 8
+          },
+          {
+            "n": 228,
+            "fechamentos": 13,
+            "controle": 7
+          },
+          {
+            "n": 267,
+            "fechamentos": 9,
+            "controle": 4
+          },
+          {
+            "n": 288,
+            "fechamentos": 15,
+            "controle": 18
+          },
+          {
+            "n": 297,
+            "fechamentos": 16,
+            "controle": 11
+          },
+          {
+            "n": 254,
+            "fechamentos": 8,
+            "controle": 8
+          },
+          {
+            "n": 246,
+            "fechamentos": 13,
+            "controle": 13
+          },
+          {
+            "n": 202,
+            "fechamentos": 13,
+            "controle": 9
+          },
+          {
+            "n": 191,
+            "fechamentos": 9,
+            "controle": 8
+          },
+          {
+            "n": 185,
+            "fechamentos": 9,
+            "controle": 4
+          },
+          {
+            "n": 208,
+            "fechamentos": 13,
+            "controle": 10
+          },
+          {
+            "n": 207,
+            "fechamentos": 7,
+            "controle": 9
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 7,
+            "controle": 4
+          },
+          {
+            "n": 245,
+            "fechamentos": 10,
+            "controle": 6
+          },
+          {
+            "n": 253,
+            "fechamentos": 14,
+            "controle": 13
+          },
+          {
+            "n": 345,
+            "fechamentos": 19,
+            "controle": 17
+          },
+          {
+            "n": 295,
+            "fechamentos": 15,
+            "controle": 13
+          },
+          {
+            "n": 232,
+            "fechamentos": 8,
+            "controle": 7
+          },
+          {
+            "n": 229,
+            "fechamentos": 10,
+            "controle": 9
+          },
+          {
+            "n": 230,
+            "fechamentos": 10,
+            "controle": 11
+          },
+          {
+            "n": 227,
+            "fechamentos": 6,
+            "controle": 4
+          },
+          {
+            "n": 224,
+            "fechamentos": 11,
+            "controle": 10
+          },
+          {
+            "n": 198,
+            "fechamentos": 17,
+            "controle": 10
+          },
+          {
+            "n": 156,
+            "fechamentos": 5,
+            "controle": 5
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 8,
+            "controle": 11
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 9,
+            "controle": 4
+          },
+          {
+            "n": 214,
+            "fechamentos": 6,
+            "controle": 6
+          },
+          {
+            "n": 217,
+            "fechamentos": 6,
+            "controle": 5
+          },
+          {
+            "n": 253,
+            "fechamentos": 14,
+            "controle": 12
+          },
+          {
+            "n": 279,
+            "fechamentos": 19,
+            "controle": 12
+          },
+          {
+            "n": 262,
+            "fechamentos": 15,
+            "controle": 13
+          },
+          {
+            "n": 306,
+            "fechamentos": 16,
+            "controle": 13
+          },
+          {
+            "n": 300,
+            "fechamentos": 13,
+            "controle": 12
+          },
+          {
+            "n": 272,
+            "fechamentos": 12,
+            "controle": 8
+          },
+          {
+            "n": 361,
+            "fechamentos": 14,
+            "controle": 13
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 46,
+            "controle": 39
+          },
+          {
+            "n": 871,
+            "fechamentos": 38,
+            "controle": 31
+          },
+          {
+            "n": 149,
+            "fechamentos": 5,
+            "controle": 8
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 8,
+            "controle": 4
+          },
+          {
+            "n": 771,
+            "fechamentos": 35,
+            "controle": 27
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 9,
+            "controle": 12
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 46,
+            "controle": 33
+          },
+          {
+            "n": 1556,
+            "fechamentos": 77,
+            "controle": 64
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 23,
+            "controle": 18
+          },
+          {
+            "n": 1697,
+            "fechamentos": 92,
+            "controle": 74
+          },
+          {
+            "n": 414,
+            "fechamentos": 17,
+            "controle": 17
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 3,
+          "controle": 2
+        },
+        {
+          "n": 1996,
+          "fechamentos": 89,
+          "controle": 73
+        },
+        {
+          "n": 732,
+          "fechamentos": 40,
+          "controle": 34
+        }
+      ]
+    },
+    {
+      "id": 859559,
+      "grupo": 40,
+      "parametros": [
+        5,
+        44,
+        300,
+        30,
+        6
+      ],
+      "fechamentos": 246,
+      "controle": 217,
+      "casos_seis": [],
+      "concursos_fechados": [
+        304,
+        307,
+        314,
+        332,
+        333,
+        339,
+        341,
+        362,
+        369,
+        370,
+        379,
+        384,
+        400,
+        402,
+        416,
+        437,
+        466,
+        489,
+        494,
+        516,
+        540,
+        541,
+        555,
+        558,
+        565,
+        568,
+        580,
+        584,
+        589,
+        598,
+        610,
+        646,
+        667,
+        674,
+        689,
+        711,
+        719,
+        729,
+        740,
+        752,
+        754,
+        757,
+        758,
+        768,
+        780,
+        787,
+        804,
+        812,
+        848,
+        857,
+        864,
+        869,
+        918,
+        921,
+        932,
+        940,
+        949,
+        950,
+        956,
+        957,
+        981,
+        1002,
+        1027,
+        1033,
+        1034,
+        1039,
+        1046,
+        1049,
+        1060,
+        1076,
+        1077,
+        1086,
+        1094,
+        1095,
+        1097,
+        1128,
+        1131,
+        1144,
+        1145,
+        1165,
+        1204,
+        1269,
+        1280,
+        1286,
+        1292,
+        1349,
+        1352,
+        1371,
+        1374,
+        1386,
+        1390,
+        1404,
+        1415,
+        1418,
+        1421,
+        1422,
+        1431,
+        1460,
+        1485,
+        1494,
+        1507,
+        1515,
+        1520,
+        1525,
+        1537,
+        1552,
+        1558,
+        1567,
+        1574,
+        1582,
+        1598,
+        1611,
+        1612,
+        1613,
+        1619,
+        1622,
+        1649,
+        1655,
+        1666,
+        1679,
+        1697,
+        1698,
+        1699,
+        1708,
+        1709,
+        1721,
+        1730,
+        1735,
+        1739,
+        1743,
+        1748,
+        1775,
+        1812,
+        1814,
+        1818,
+        1825,
+        1834,
+        1861,
+        1865,
+        1881,
+        1882,
+        1890,
+        1893,
+        1910,
+        1911,
+        1925,
+        1940,
+        1942,
+        1943,
+        1949,
+        1969,
+        1970,
+        1976,
+        1980,
+        1983,
+        1991,
+        2004,
+        2006,
+        2013,
+        2022,
+        2061,
+        2091,
+        2115,
+        2136,
+        2163,
+        2176,
+        2180,
+        2181,
+        2187,
+        2198,
+        2205,
+        2215,
+        2217,
+        2262,
+        2284,
+        2324,
+        2326,
+        2347,
+        2350,
+        2369,
+        2370,
+        2411,
+        2412,
+        2415,
+        2416,
+        2418,
+        2422,
+        2431,
+        2442,
+        2470,
+        2478,
+        2486,
+        2488,
+        2522,
+        2545,
+        2546,
+        2554,
+        2576,
+        2581,
+        2593,
+        2602,
+        2604,
+        2610,
+        2614,
+        2639,
+        2652,
+        2684,
+        2694,
+        2703,
+        2707,
+        2721,
+        2722,
+        2739,
+        2743,
+        2744,
+        2755,
+        2758,
+        2769,
+        2771,
+        2772,
+        2788,
+        2792,
+        2803,
+        2871,
+        2873,
+        2881,
+        2883,
+        2884,
+        2915,
+        2916,
+        2924,
+        2941,
+        2967,
+        2972,
+        2975,
+        2980,
+        2983,
+        2996,
+        3001,
+        3007,
+        3037,
+        3044,
+        3050,
+        3065,
+        3090,
+        3094
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 18,
+            "controle": 16
+          },
+          {
+            "n": 234,
+            "fechamentos": 26,
+            "controle": 23
+          },
+          {
+            "n": 237,
+            "fechamentos": 22,
+            "controle": 24
+          },
+          {
+            "n": 247,
+            "fechamentos": 25,
+            "controle": 19
+          },
+          {
+            "n": 250,
+            "fechamentos": 26,
+            "controle": 18
+          },
+          {
+            "n": 240,
+            "fechamentos": 19,
+            "controle": 18
+          },
+          {
+            "n": 243,
+            "fechamentos": 20,
+            "controle": 21
+          },
+          {
+            "n": 239,
+            "fechamentos": 17,
+            "controle": 17
+          },
+          {
+            "n": 240,
+            "fechamentos": 21,
+            "controle": 17
+          },
+          {
+            "n": 183,
+            "fechamentos": 18,
+            "controle": 19
+          },
+          {
+            "n": 225,
+            "fechamentos": 13,
+            "controle": 12
+          },
+          {
+            "n": 229,
+            "fechamentos": 21,
+            "controle": 13
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 23,
+            "controle": 18
+          },
+          {
+            "n": 236,
+            "fechamentos": 17,
+            "controle": 16
+          },
+          {
+            "n": 229,
+            "fechamentos": 27,
+            "controle": 21
+          },
+          {
+            "n": 238,
+            "fechamentos": 20,
+            "controle": 14
+          },
+          {
+            "n": 237,
+            "fechamentos": 22,
+            "controle": 21
+          },
+          {
+            "n": 230,
+            "fechamentos": 24,
+            "controle": 22
+          },
+          {
+            "n": 233,
+            "fechamentos": 17,
+            "controle": 18
+          },
+          {
+            "n": 241,
+            "fechamentos": 22,
+            "controle": 18
+          },
+          {
+            "n": 236,
+            "fechamentos": 26,
+            "controle": 21
+          },
+          {
+            "n": 229,
+            "fechamentos": 15,
+            "controle": 18
+          },
+          {
+            "n": 234,
+            "fechamentos": 15,
+            "controle": 14
+          },
+          {
+            "n": 227,
+            "fechamentos": 18,
+            "controle": 16
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 22,
+            "controle": 15
+          },
+          {
+            "n": 212,
+            "fechamentos": 21,
+            "controle": 19
+          },
+          {
+            "n": 201,
+            "fechamentos": 24,
+            "controle": 25
+          },
+          {
+            "n": 211,
+            "fechamentos": 17,
+            "controle": 18
+          },
+          {
+            "n": 246,
+            "fechamentos": 24,
+            "controle": 13
+          },
+          {
+            "n": 244,
+            "fechamentos": 22,
+            "controle": 19
+          },
+          {
+            "n": 248,
+            "fechamentos": 19,
+            "controle": 20
+          },
+          {
+            "n": 270,
+            "fechamentos": 22,
+            "controle": 23
+          },
+          {
+            "n": 245,
+            "fechamentos": 20,
+            "controle": 17
+          },
+          {
+            "n": 234,
+            "fechamentos": 19,
+            "controle": 16
+          },
+          {
+            "n": 233,
+            "fechamentos": 20,
+            "controle": 21
+          },
+          {
+            "n": 226,
+            "fechamentos": 16,
+            "controle": 11
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 20,
+            "controle": 13
+          },
+          {
+            "n": 200,
+            "fechamentos": 24,
+            "controle": 17
+          },
+          {
+            "n": 277,
+            "fechamentos": 31,
+            "controle": 31
+          },
+          {
+            "n": 202,
+            "fechamentos": 20,
+            "controle": 21
+          },
+          {
+            "n": 280,
+            "fechamentos": 21,
+            "controle": 20
+          },
+          {
+            "n": 219,
+            "fechamentos": 19,
+            "controle": 9
+          },
+          {
+            "n": 249,
+            "fechamentos": 16,
+            "controle": 21
+          },
+          {
+            "n": 268,
+            "fechamentos": 20,
+            "controle": 22
+          },
+          {
+            "n": 185,
+            "fechamentos": 14,
+            "controle": 16
+          },
+          {
+            "n": 255,
+            "fechamentos": 23,
+            "controle": 15
+          },
+          {
+            "n": 185,
+            "fechamentos": 20,
+            "controle": 18
+          },
+          {
+            "n": 219,
+            "fechamentos": 18,
+            "controle": 14
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 21,
+            "controle": 17
+          },
+          {
+            "n": 228,
+            "fechamentos": 20,
+            "controle": 16
+          },
+          {
+            "n": 267,
+            "fechamentos": 25,
+            "controle": 26
+          },
+          {
+            "n": 288,
+            "fechamentos": 32,
+            "controle": 30
+          },
+          {
+            "n": 297,
+            "fechamentos": 25,
+            "controle": 27
+          },
+          {
+            "n": 254,
+            "fechamentos": 25,
+            "controle": 19
+          },
+          {
+            "n": 246,
+            "fechamentos": 31,
+            "controle": 25
+          },
+          {
+            "n": 202,
+            "fechamentos": 14,
+            "controle": 9
+          },
+          {
+            "n": 191,
+            "fechamentos": 10,
+            "controle": 11
+          },
+          {
+            "n": 185,
+            "fechamentos": 10,
+            "controle": 12
+          },
+          {
+            "n": 208,
+            "fechamentos": 17,
+            "controle": 10
+          },
+          {
+            "n": 207,
+            "fechamentos": 16,
+            "controle": 15
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 10,
+            "controle": 10
+          },
+          {
+            "n": 245,
+            "fechamentos": 20,
+            "controle": 18
+          },
+          {
+            "n": 253,
+            "fechamentos": 22,
+            "controle": 23
+          },
+          {
+            "n": 345,
+            "fechamentos": 40,
+            "controle": 27
+          },
+          {
+            "n": 295,
+            "fechamentos": 26,
+            "controle": 27
+          },
+          {
+            "n": 232,
+            "fechamentos": 22,
+            "controle": 20
+          },
+          {
+            "n": 229,
+            "fechamentos": 20,
+            "controle": 14
+          },
+          {
+            "n": 230,
+            "fechamentos": 23,
+            "controle": 17
+          },
+          {
+            "n": 227,
+            "fechamentos": 15,
+            "controle": 15
+          },
+          {
+            "n": 224,
+            "fechamentos": 17,
+            "controle": 17
+          },
+          {
+            "n": 198,
+            "fechamentos": 25,
+            "controle": 20
+          },
+          {
+            "n": 156,
+            "fechamentos": 6,
+            "controle": 9
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 17,
+            "controle": 10
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 17,
+            "controle": 11
+          },
+          {
+            "n": 214,
+            "fechamentos": 17,
+            "controle": 16
+          },
+          {
+            "n": 217,
+            "fechamentos": 18,
+            "controle": 16
+          },
+          {
+            "n": 253,
+            "fechamentos": 23,
+            "controle": 20
+          },
+          {
+            "n": 279,
+            "fechamentos": 21,
+            "controle": 20
+          },
+          {
+            "n": 262,
+            "fechamentos": 26,
+            "controle": 28
+          },
+          {
+            "n": 306,
+            "fechamentos": 34,
+            "controle": 31
+          },
+          {
+            "n": 300,
+            "fechamentos": 20,
+            "controle": 18
+          },
+          {
+            "n": 272,
+            "fechamentos": 21,
+            "controle": 18
+          },
+          {
+            "n": 361,
+            "fechamentos": 32,
+            "controle": 29
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 81,
+            "controle": 78
+          },
+          {
+            "n": 871,
+            "fechamentos": 74,
+            "controle": 62
+          },
+          {
+            "n": 149,
+            "fechamentos": 11,
+            "controle": 8
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 17,
+            "controle": 10
+          },
+          {
+            "n": 771,
+            "fechamentos": 63,
+            "controle": 59
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 22,
+            "controle": 12
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 84,
+            "controle": 75
+          },
+          {
+            "n": 1556,
+            "fechamentos": 140,
+            "controle": 130
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 57,
+            "controle": 48
+          },
+          {
+            "n": 1697,
+            "fechamentos": 151,
+            "controle": 141
+          },
+          {
+            "n": 414,
+            "fechamentos": 38,
+            "controle": 28
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 8,
+          "controle": 5
+        },
+        {
+          "n": 1996,
+          "fechamentos": 165,
+          "controle": 150
+        },
+        {
+          "n": 732,
+          "fechamentos": 73,
+          "controle": 62
+        }
+      ]
+    },
+    {
+      "id": 864100,
+      "grupo": 44,
+      "parametros": [
+        5,
+        48,
+        200,
+        5,
+        10
+      ],
+      "fechamentos": 449,
+      "controle": 398,
+      "casos_seis": [],
+      "concursos_fechados": [
+        301,
+        302,
+        305,
+        307,
+        311,
+        313,
+        314,
+        317,
+        320,
+        332,
+        334,
+        337,
+        339,
+        354,
+        370,
+        379,
+        384,
+        390,
+        398,
+        400,
+        402,
+        405,
+        408,
+        416,
+        437,
+        458,
+        464,
+        471,
+        476,
+        489,
+        493,
+        494,
+        498,
+        516,
+        518,
+        529,
+        537,
+        541,
+        542,
+        546,
+        558,
+        565,
+        566,
+        576,
+        579,
+        580,
+        581,
+        589,
+        596,
+        598,
+        599,
+        600,
+        609,
+        612,
+        622,
+        626,
+        633,
+        647,
+        650,
+        664,
+        667,
+        674,
+        685,
+        694,
+        696,
+        711,
+        714,
+        718,
+        725,
+        729,
+        740,
+        752,
+        758,
+        774,
+        775,
+        783,
+        787,
+        801,
+        811,
+        819,
+        848,
+        854,
+        860,
+        888,
+        892,
+        918,
+        931,
+        934,
+        940,
+        946,
+        948,
+        950,
+        954,
+        972,
+        979,
+        981,
+        1002,
+        1005,
+        1018,
+        1027,
+        1033,
+        1034,
+        1039,
+        1046,
+        1049,
+        1051,
+        1060,
+        1076,
+        1077,
+        1078,
+        1085,
+        1086,
+        1090,
+        1091,
+        1094,
+        1095,
+        1097,
+        1101,
+        1103,
+        1108,
+        1119,
+        1124,
+        1125,
+        1128,
+        1131,
+        1144,
+        1147,
+        1149,
+        1150,
+        1153,
+        1163,
+        1168,
+        1173,
+        1185,
+        1195,
+        1200,
+        1204,
+        1206,
+        1214,
+        1226,
+        1227,
+        1230,
+        1244,
+        1245,
+        1257,
+        1269,
+        1275,
+        1276,
+        1279,
+        1282,
+        1286,
+        1292,
+        1297,
+        1298,
+        1305,
+        1308,
+        1335,
+        1338,
+        1349,
+        1353,
+        1365,
+        1368,
+        1369,
+        1371,
+        1382,
+        1393,
+        1394,
+        1407,
+        1410,
+        1420,
+        1421,
+        1422,
+        1425,
+        1431,
+        1441,
+        1443,
+        1446,
+        1449,
+        1450,
+        1456,
+        1458,
+        1460,
+        1470,
+        1471,
+        1475,
+        1478,
+        1485,
+        1486,
+        1491,
+        1496,
+        1498,
+        1501,
+        1507,
+        1509,
+        1515,
+        1520,
+        1525,
+        1531,
+        1537,
+        1554,
+        1558,
+        1567,
+        1574,
+        1580,
+        1582,
+        1588,
+        1592,
+        1598,
+        1604,
+        1612,
+        1616,
+        1619,
+        1622,
+        1629,
+        1640,
+        1649,
+        1651,
+        1666,
+        1673,
+        1693,
+        1694,
+        1697,
+        1698,
+        1706,
+        1708,
+        1721,
+        1730,
+        1739,
+        1746,
+        1747,
+        1775,
+        1776,
+        1786,
+        1793,
+        1794,
+        1797,
+        1805,
+        1812,
+        1814,
+        1818,
+        1822,
+        1831,
+        1833,
+        1834,
+        1846,
+        1847,
+        1855,
+        1858,
+        1861,
+        1867,
+        1871,
+        1881,
+        1882,
+        1889,
+        1890,
+        1893,
+        1901,
+        1903,
+        1904,
+        1909,
+        1910,
+        1926,
+        1933,
+        1934,
+        1942,
+        1943,
+        1945,
+        1949,
+        1959,
+        1965,
+        1969,
+        1970,
+        1983,
+        1991,
+        2004,
+        2013,
+        2017,
+        2022,
+        2025,
+        2027,
+        2031,
+        2058,
+        2061,
+        2064,
+        2066,
+        2076,
+        2080,
+        2083,
+        2091,
+        2098,
+        2101,
+        2107,
+        2121,
+        2132,
+        2137,
+        2147,
+        2151,
+        2153,
+        2176,
+        2179,
+        2180,
+        2187,
+        2191,
+        2193,
+        2194,
+        2198,
+        2210,
+        2230,
+        2233,
+        2234,
+        2254,
+        2256,
+        2259,
+        2261,
+        2276,
+        2284,
+        2288,
+        2315,
+        2320,
+        2325,
+        2326,
+        2332,
+        2347,
+        2350,
+        2351,
+        2352,
+        2353,
+        2369,
+        2370,
+        2372,
+        2389,
+        2390,
+        2392,
+        2411,
+        2414,
+        2415,
+        2416,
+        2420,
+        2421,
+        2422,
+        2424,
+        2438,
+        2442,
+        2451,
+        2469,
+        2476,
+        2478,
+        2479,
+        2486,
+        2488,
+        2499,
+        2504,
+        2508,
+        2518,
+        2522,
+        2527,
+        2539,
+        2542,
+        2545,
+        2546,
+        2552,
+        2554,
+        2561,
+        2562,
+        2573,
+        2576,
+        2585,
+        2586,
+        2593,
+        2610,
+        2625,
+        2639,
+        2641,
+        2643,
+        2652,
+        2661,
+        2676,
+        2683,
+        2684,
+        2688,
+        2689,
+        2692,
+        2694,
+        2702,
+        2707,
+        2721,
+        2722,
+        2729,
+        2731,
+        2738,
+        2743,
+        2744,
+        2750,
+        2755,
+        2758,
+        2767,
+        2769,
+        2771,
+        2772,
+        2777,
+        2788,
+        2792,
+        2794,
+        2795,
+        2800,
+        2803,
+        2825,
+        2826,
+        2855,
+        2865,
+        2870,
+        2871,
+        2873,
+        2877,
+        2881,
+        2882,
+        2884,
+        2889,
+        2903,
+        2915,
+        2916,
+        2923,
+        2926,
+        2928,
+        2932,
+        2938,
+        2941,
+        2949,
+        2972,
+        2975,
+        2977,
+        2979,
+        2980,
+        2983,
+        3001,
+        3014,
+        3031,
+        3033,
+        3035,
+        3037,
+        3040,
+        3043,
+        3054,
+        3057,
+        3059,
+        3077,
+        3084,
+        3085,
+        3090
+      ],
+      "por_astro": {
+        "sol": [
+          {
+            "n": 229,
+            "fechamentos": 25,
+            "controle": 29
+          },
+          {
+            "n": 234,
+            "fechamentos": 38,
+            "controle": 36
+          },
+          {
+            "n": 237,
+            "fechamentos": 37,
+            "controle": 36
+          },
+          {
+            "n": 247,
+            "fechamentos": 47,
+            "controle": 34
+          },
+          {
+            "n": 250,
+            "fechamentos": 41,
+            "controle": 38
+          },
+          {
+            "n": 240,
+            "fechamentos": 44,
+            "controle": 30
+          },
+          {
+            "n": 243,
+            "fechamentos": 34,
+            "controle": 31
+          },
+          {
+            "n": 239,
+            "fechamentos": 43,
+            "controle": 30
+          },
+          {
+            "n": 240,
+            "fechamentos": 33,
+            "controle": 38
+          },
+          {
+            "n": 183,
+            "fechamentos": 29,
+            "controle": 35
+          },
+          {
+            "n": 225,
+            "fechamentos": 34,
+            "controle": 26
+          },
+          {
+            "n": 229,
+            "fechamentos": 44,
+            "controle": 35
+          }
+        ],
+        "lua": [
+          {
+            "n": 226,
+            "fechamentos": 35,
+            "controle": 24
+          },
+          {
+            "n": 236,
+            "fechamentos": 32,
+            "controle": 40
+          },
+          {
+            "n": 229,
+            "fechamentos": 47,
+            "controle": 32
+          },
+          {
+            "n": 238,
+            "fechamentos": 52,
+            "controle": 30
+          },
+          {
+            "n": 237,
+            "fechamentos": 42,
+            "controle": 38
+          },
+          {
+            "n": 230,
+            "fechamentos": 35,
+            "controle": 36
+          },
+          {
+            "n": 233,
+            "fechamentos": 41,
+            "controle": 36
+          },
+          {
+            "n": 241,
+            "fechamentos": 33,
+            "controle": 34
+          },
+          {
+            "n": 236,
+            "fechamentos": 39,
+            "controle": 36
+          },
+          {
+            "n": 229,
+            "fechamentos": 38,
+            "controle": 34
+          },
+          {
+            "n": 234,
+            "fechamentos": 26,
+            "controle": 26
+          },
+          {
+            "n": 227,
+            "fechamentos": 29,
+            "controle": 32
+          }
+        ],
+        "mer": [
+          {
+            "n": 226,
+            "fechamentos": 37,
+            "controle": 27
+          },
+          {
+            "n": 212,
+            "fechamentos": 35,
+            "controle": 36
+          },
+          {
+            "n": 201,
+            "fechamentos": 29,
+            "controle": 32
+          },
+          {
+            "n": 211,
+            "fechamentos": 38,
+            "controle": 23
+          },
+          {
+            "n": 246,
+            "fechamentos": 43,
+            "controle": 41
+          },
+          {
+            "n": 244,
+            "fechamentos": 43,
+            "controle": 30
+          },
+          {
+            "n": 248,
+            "fechamentos": 44,
+            "controle": 35
+          },
+          {
+            "n": 270,
+            "fechamentos": 36,
+            "controle": 35
+          },
+          {
+            "n": 245,
+            "fechamentos": 40,
+            "controle": 39
+          },
+          {
+            "n": 234,
+            "fechamentos": 34,
+            "controle": 34
+          },
+          {
+            "n": 233,
+            "fechamentos": 39,
+            "controle": 37
+          },
+          {
+            "n": 226,
+            "fechamentos": 31,
+            "controle": 29
+          }
+        ],
+        "ven": [
+          {
+            "n": 257,
+            "fechamentos": 43,
+            "controle": 36
+          },
+          {
+            "n": 200,
+            "fechamentos": 36,
+            "controle": 38
+          },
+          {
+            "n": 277,
+            "fechamentos": 49,
+            "controle": 49
+          },
+          {
+            "n": 202,
+            "fechamentos": 31,
+            "controle": 29
+          },
+          {
+            "n": 280,
+            "fechamentos": 36,
+            "controle": 31
+          },
+          {
+            "n": 219,
+            "fechamentos": 35,
+            "controle": 26
+          },
+          {
+            "n": 249,
+            "fechamentos": 45,
+            "controle": 34
+          },
+          {
+            "n": 268,
+            "fechamentos": 42,
+            "controle": 37
+          },
+          {
+            "n": 185,
+            "fechamentos": 33,
+            "controle": 27
+          },
+          {
+            "n": 255,
+            "fechamentos": 30,
+            "controle": 33
+          },
+          {
+            "n": 185,
+            "fechamentos": 33,
+            "controle": 33
+          },
+          {
+            "n": 219,
+            "fechamentos": 36,
+            "controle": 25
+          }
+        ],
+        "mar": [
+          {
+            "n": 223,
+            "fechamentos": 36,
+            "controle": 31
+          },
+          {
+            "n": 228,
+            "fechamentos": 37,
+            "controle": 38
+          },
+          {
+            "n": 267,
+            "fechamentos": 54,
+            "controle": 42
+          },
+          {
+            "n": 288,
+            "fechamentos": 36,
+            "controle": 39
+          },
+          {
+            "n": 297,
+            "fechamentos": 51,
+            "controle": 44
+          },
+          {
+            "n": 254,
+            "fechamentos": 38,
+            "controle": 32
+          },
+          {
+            "n": 246,
+            "fechamentos": 43,
+            "controle": 40
+          },
+          {
+            "n": 202,
+            "fechamentos": 29,
+            "controle": 25
+          },
+          {
+            "n": 191,
+            "fechamentos": 29,
+            "controle": 24
+          },
+          {
+            "n": 185,
+            "fechamentos": 26,
+            "controle": 19
+          },
+          {
+            "n": 208,
+            "fechamentos": 39,
+            "controle": 33
+          },
+          {
+            "n": 207,
+            "fechamentos": 31,
+            "controle": 31
+          }
+        ],
+        "jup": [
+          {
+            "n": 162,
+            "fechamentos": 27,
+            "controle": 28
+          },
+          {
+            "n": 245,
+            "fechamentos": 36,
+            "controle": 23
+          },
+          {
+            "n": 253,
+            "fechamentos": 50,
+            "controle": 40
+          },
+          {
+            "n": 345,
+            "fechamentos": 58,
+            "controle": 49
+          },
+          {
+            "n": 295,
+            "fechamentos": 43,
+            "controle": 46
+          },
+          {
+            "n": 232,
+            "fechamentos": 41,
+            "controle": 34
+          },
+          {
+            "n": 229,
+            "fechamentos": 39,
+            "controle": 30
+          },
+          {
+            "n": 230,
+            "fechamentos": 31,
+            "controle": 39
+          },
+          {
+            "n": 227,
+            "fechamentos": 25,
+            "controle": 25
+          },
+          {
+            "n": 224,
+            "fechamentos": 30,
+            "controle": 32
+          },
+          {
+            "n": 198,
+            "fechamentos": 41,
+            "controle": 35
+          },
+          {
+            "n": 156,
+            "fechamentos": 28,
+            "controle": 17
+          }
+        ],
+        "sat": [
+          {
+            "n": 165,
+            "fechamentos": 29,
+            "controle": 28
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 167,
+            "fechamentos": 27,
+            "controle": 18
+          },
+          {
+            "n": 214,
+            "fechamentos": 35,
+            "controle": 34
+          },
+          {
+            "n": 217,
+            "fechamentos": 23,
+            "controle": 22
+          },
+          {
+            "n": 253,
+            "fechamentos": 40,
+            "controle": 42
+          },
+          {
+            "n": 279,
+            "fechamentos": 48,
+            "controle": 33
+          },
+          {
+            "n": 262,
+            "fechamentos": 47,
+            "controle": 45
+          },
+          {
+            "n": 306,
+            "fechamentos": 54,
+            "controle": 47
+          },
+          {
+            "n": 300,
+            "fechamentos": 43,
+            "controle": 43
+          },
+          {
+            "n": 272,
+            "fechamentos": 47,
+            "controle": 42
+          },
+          {
+            "n": 361,
+            "fechamentos": 56,
+            "controle": 44
+          }
+        ],
+        "ura": [
+          {
+            "n": 834,
+            "fechamentos": 144,
+            "controle": 124
+          },
+          {
+            "n": 871,
+            "fechamentos": 141,
+            "controle": 123
+          },
+          {
+            "n": 149,
+            "fechamentos": 23,
+            "controle": 21
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 171,
+            "fechamentos": 28,
+            "controle": 18
+          },
+          {
+            "n": 771,
+            "fechamentos": 113,
+            "controle": 112
+          }
+        ],
+        "net": [
+          {
+            "n": 216,
+            "fechamentos": 37,
+            "controle": 31
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 1024,
+            "fechamentos": 151,
+            "controle": 134
+          },
+          {
+            "n": 1556,
+            "fechamentos": 261,
+            "controle": 233
+          }
+        ],
+        "plu": [
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          },
+          {
+            "n": 685,
+            "fechamentos": 93,
+            "controle": 86
+          },
+          {
+            "n": 1697,
+            "fechamentos": 288,
+            "controle": 254
+          },
+          {
+            "n": 414,
+            "fechamentos": 68,
+            "controle": 58
+          },
+          {
+            "n": 0,
+            "fechamentos": 0,
+            "controle": 0
+          }
+        ]
+      },
+      "por_regime": [
+        {
+          "n": 68,
+          "fechamentos": 9,
+          "controle": 9
+        },
+        {
+          "n": 1996,
+          "fechamentos": 315,
+          "controle": 284
+        },
+        {
+          "n": 732,
+          "fechamentos": 125,
+          "controle": 105
+        }
+      ]
+    }
+  ],
+  "limite": "Reconstrução retrospectiva das receitas antigas antes do novo ajuste; análise descritiva por setor de 30 graus e regime. Candidatos escolhidos anteriormente, não teste independente. Não demonstra efeito físico."
+}
