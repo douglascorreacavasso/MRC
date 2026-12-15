@@ -60,6 +60,7 @@ window.MCR_TELA_PROJETOS=function(c,H){
     knowledge.append(E("p","Grafo local de proveniência e aprendizado incremental: relações medidas por projeto, sem exibir a memória global."),button("Consultar grafo de conhecimento",async()=>{try{const g=await api("knowledge?project="+encodeURIComponent(p.id));drawGraph(g);}catch(e){out.textContent=e.message;}}),out);
     const graphHost=E("div");knowledge.append(graphHost);window.MRC_PROJECT_GRAPH(graphHost,p.id);
     detail.append(knowledge);
+    if(!window.MCR.emAula){const research=block("4 · Hipóteses e autoquestionamento");detail.append(research);window.MRC_RESEARCH(research,p.id,p.types);}
     if(p.id==="mega"){
       const hist=block("4 · Histórico Mega — resultados e cruzamentos já realizados");
       hist.append(E("p","Estas telas pertencem somente à Mega, não a novos projetos."));

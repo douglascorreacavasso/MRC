@@ -282,7 +282,7 @@
     const des = () => { $("#hip-grade").innerHTML = hs.filter(h => filtroHip === "todas" || h.classe === filtroHip).map(h => `<div class="vidro hip" data-id="${esc(h.id)}" data-dica="Clique para o detalhe e as ligações"><span class="tag ${h.classe}">${esc(h.veredito)}</span><b>${esc(h.rot)}</b><p>${esc(h.nota)}</p></div>`).join("") || `<p class="sub">Nenhuma com este veredito.</p>`; $$("#hip-grade .hip").forEach(e => e.onclick = () => detalheNo(e.dataset.id)); };
     $$("[data-f]", c).forEach(b => b.onclick = () => { filtroHip = b.dataset.f; $$("[data-f]", c).forEach(x => x.classList.toggle("off", x !== b)); des(); });
     des();
-    if(!emAula){const holder=document.createElement("section");holder.className="vidro painel";c.append(holder);window.MRC_HISTORICO_PESQUISA(holder);const imported=document.createElement("section");imported.className="vidro painel";c.append(imported);window.MRC_HIPOTESES_IMPORTADAS(imported,"mega");}
+    if(!emAula){const holder=document.createElement("section");holder.className="vidro painel";c.append(holder);window.MRC_HISTORICO_PESQUISA(holder);const imported=document.createElement("section");imported.className="vidro painel";c.append(imported);window.MRC_HIPOTESES_IMPORTADAS(imported,"mega");const research=document.createElement("section");research.className="vidro painel";c.prepend(research);window.MRC_RESEARCH(research,"mega",["valores"]);}
   };
 
   // --- Mesa de atacantes

@@ -1,0 +1,913 @@
+{
+  "versao": 1,
+  "hipoteses": [
+    {
+      "id": "geral:integridade",
+      "dominio": "geral",
+      "hipotese": "duplicatas ou fontes derivadas explicam o padrão",
+      "teste": "hashes, linhagem e remoção de duplicatas",
+      "nula": "não há associação após deduplicação",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:ausentes",
+      "dominio": "geral",
+      "hipotese": "a ausência de valores é informativa",
+      "teste": "comparar presença/ausência por grupo e tempo",
+      "nula": "ausência independente do grupo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:regimes",
+      "dominio": "geral",
+      "hipotese": "existem mudanças de regime",
+      "teste": "segmentação temporal e confirmação em janelas futuras",
+      "nula": "distribuição estacionária",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:anomalias",
+      "dominio": "geral",
+      "hipotese": "observações extremas são recorrentes",
+      "teste": "MAD e validação em fonte independente",
+      "nula": "extremos explicados pelo modelo nulo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:periodicidade",
+      "dominio": "geral",
+      "hipotese": "existe periodicidade residual",
+      "teste": "autocorrelação e espectro após remover tendência",
+      "nula": "sem pico além do nulo temporal",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:robustez",
+      "dominio": "geral",
+      "hipotese": "o achado depende de poucos exemplos",
+      "teste": "remoção de blocos e análise de sensibilidade",
+      "nula": "efeito instável fora dos exemplos iniciais",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:confundimento",
+      "dominio": "geral",
+      "hipotese": "uma terceira variável explica associação",
+      "teste": "estratificação e controles negativos",
+      "nula": "associação desaparece após ajuste",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:escala",
+      "dominio": "geral",
+      "hipotese": "o achado depende da unidade ou resolução",
+      "teste": "normalização por unidade e análise multiescala",
+      "nula": "efeito não resiste a transformação justificável",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:transferencia",
+      "dominio": "geral",
+      "hipotese": "o padrão se repete em outra fonte",
+      "teste": "validação por fonte/grupo separado",
+      "nula": "efeito não generaliza",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:vazamento",
+      "dominio": "geral",
+      "hipotese": "informação posterior produz desempenho aparente",
+      "teste": "auditar timestamps e treino/teste por ordem",
+      "nula": "nenhuma informação futura disponível",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:comparacoes",
+      "dominio": "geral",
+      "hipotese": "o melhor efeito é fruto de seleção múltipla",
+      "teste": "família congelada, ajuste BY ou permutação do pipeline",
+      "nula": "nenhum efeito além do acaso corrigido",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "geral:baseline",
+      "dominio": "geral",
+      "hipotese": "a complexidade não supera referência simples",
+      "teste": "comparação pareada com baseline e intervalo",
+      "nula": "ganho prático não positivo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:linear",
+      "dominio": "valores",
+      "hipotese": "duas variáveis têm dependência linear",
+      "teste": "Pearson, resíduos e holdout",
+      "nula": "correlação nula",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:monotono",
+      "dominio": "valores",
+      "hipotese": "a relação é monotônica não linear",
+      "teste": "Spearman e teste por blocos se temporal",
+      "nula": "dependência monotônica nula",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:nao_linear",
+      "dominio": "valores",
+      "hipotese": "há dependência não monotônica",
+      "teste": "informação mútua com permutação e controle de viés",
+      "nula": "independência",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:atraso",
+      "dominio": "valores",
+      "hipotese": "uma série antecede outra",
+      "teste": "lags pré-fixados e validação cronológica",
+      "nula": "nenhum lag excede controle",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:distribuicao",
+      "dominio": "valores",
+      "hipotese": "grupos têm distribuições diferentes",
+      "teste": "KS ou distância de energia com reamostragem",
+      "nula": "distribuições iguais",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:interacao",
+      "dominio": "valores",
+      "hipotese": "um efeito depende da combinação de fatores",
+      "teste": "modelo com interação versus aditivo em holdout",
+      "nula": "interação não melhora baseline",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:cauda",
+      "dominio": "valores",
+      "hipotese": "extremos coocorrem acima da referência",
+      "teste": "probabilidade condicional de cauda e bootstrap",
+      "nula": "coocorrência explicada por marginais",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "valores:calibracao",
+      "dominio": "valores",
+      "hipotese": "probabilidades previstas são mal calibradas",
+      "teste": "Brier, curva de confiabilidade e grupos",
+      "nula": "calibração compatível com incerteza",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:uniformidade",
+      "dominio": "mega",
+      "hipotese": "frequências marginais divergem do sorteio uniforme",
+      "teste": "simular sorteios de seis dezenas sem reposição",
+      "nula": "uniformidade compatível",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:pares",
+      "dominio": "mega",
+      "hipotese": "pares e trios recorrentes excedem o acaso",
+      "teste": "nulo hipergeométrico e máximo por família",
+      "nula": "sem excesso após seleção múltipla",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:ausencia",
+      "dominio": "mega",
+      "hipotese": "tempo desde última ocorrência tem informação adicional",
+      "teste": "previsão cronológica contra frequência e uniforme",
+      "nula": "ganho não positivo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:repeticao",
+      "dominio": "mega",
+      "hipotese": "repetição entre sorteios depende da história",
+      "teste": "distribuição hipergeométrica de interseções",
+      "nula": "sorteios independentes",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:cobertura",
+      "dominio": "mega",
+      "hipotese": "fechamentos aparentes vêm do tamanho do conjunto",
+      "teste": "comparar conjuntos de mesma cardinalidade",
+      "nula": "nenhum ganho além da cobertura",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:espelho",
+      "dominio": "mega",
+      "hipotese": "transformação 61−n produz estrutura residual",
+      "teste": "controle de simetria e teste prospectivo",
+      "nula": "sem vantagem da transformação",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:fantasma",
+      "dominio": "mega",
+      "hipotese": "subcenário residual repete-se fora da janela descoberta",
+      "teste": "congelar fórmula e regime; controle nulo integral",
+      "nula": "não replica",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:regime",
+      "dominio": "mega",
+      "hipotese": "mudança de equipamento ou regra explica diferença",
+      "teste": "metadados verificáveis e comparação por regime",
+      "nula": "sem diferença ajustada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:astral",
+      "dominio": "mega",
+      "hipotese": "variáveis calendáricas são proxies do tempo",
+      "teste": "controle de tendência, periodicidade e fonte temporal",
+      "nula": "sem ganho incremental",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:futuro",
+      "dominio": "mega",
+      "hipotese": "a fórmula usa dados indisponíveis antes do concurso",
+      "teste": "reconstruir disponibilidade por data e teste cego",
+      "nula": "sem vazamento",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:ganho",
+      "dominio": "mega",
+      "hipotese": "a melhor receita retrospectiva tem ganho fora da amostra",
+      "teste": "congelar seleção e medir Brier/acertos em concursos posteriores",
+      "nula": "nenhum ganho replicado",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "mega:custo",
+      "dominio": "mega",
+      "hipotese": "cobertura aumenta acertos mas também custo",
+      "teste": "normalizar por número de combinações e custo",
+      "nula": "sem ganho sob orçamento igual",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:simetria",
+      "dominio": "imagens",
+      "hipotese": "há simetria geométrica além do fundo",
+      "teste": "espelhamento com máscara e contraste nulo",
+      "nula": "simetria explicada pelo fundo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:textura",
+      "dominio": "imagens",
+      "hipotese": "texturas compartilham padrão espacial",
+      "teste": "descritores locais e espectro 2D",
+      "nula": "sem similaridade acima do controle",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:contorno",
+      "dominio": "imagens",
+      "hipotese": "contornos reaparecem em escalas diferentes",
+      "teste": "descritores de forma com rotação/escala controladas",
+      "nula": "sem recorrência de forma",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:cor",
+      "dominio": "imagens",
+      "hipotese": "distribuição de cor identifica grupos",
+      "teste": "histograma normalizado e controle de iluminação",
+      "nula": "cor não separa grupos independentes",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:compressao",
+      "dominio": "imagens",
+      "hipotese": "artefato de compressão gera similaridade",
+      "teste": "comparar original/recompressão e metadados",
+      "nula": "efeito não depende do codec",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:duplicata",
+      "dominio": "imagens",
+      "hipotese": "imagens quase idênticas repetem conteúdo",
+      "teste": "hash perceptual com validação humana",
+      "nula": "nenhuma duplicata confirmada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "imagens:partes",
+      "dominio": "imagens",
+      "hipotese": "motivos locais persistem sob recorte",
+      "teste": "correspondência de pontos e transformação geométrica",
+      "nula": "correspondência casual",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:ritmo",
+      "dominio": "audios",
+      "hipotese": "eventos sonoros têm ritmo recorrente",
+      "teste": "autocorrelação de onsets e nulo por blocos",
+      "nula": "sem periodicidade robusta",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:harmonia",
+      "dominio": "audios",
+      "hipotese": "componentes espectrais reaparecem",
+      "teste": "STFT, cromas e controle de afinação",
+      "nula": "sem recorrência espectral",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:timbre",
+      "dominio": "audios",
+      "hipotese": "descritores de timbre diferenciam fontes",
+      "teste": "MFCC e separação por gravação",
+      "nula": "não generaliza a novas gravações",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:energia",
+      "dominio": "audios",
+      "hipotese": "energia muda em eventos",
+      "teste": "RMS por janela e controle de ganho",
+      "nula": "diferença explicada pelo volume",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:ruido",
+      "dominio": "audios",
+      "hipotese": "ruído de fundo explica o padrão",
+      "teste": "comparar silêncio, canal e SNR",
+      "nula": "efeito desaparece sem ruído",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:motivo",
+      "dominio": "audios",
+      "hipotese": "sequências acústicas repetem-se com velocidade distinta",
+      "teste": "DTW com penalidade e controle embaralhado",
+      "nula": "sem alinhamento superior ao nulo",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "audios:fase",
+      "dominio": "audios",
+      "hipotese": "dois canais exibem atraso consistente",
+      "teste": "correlação cruzada e sincronização de relógio",
+      "nula": "atraso não distinguível do controle",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:cena",
+      "dominio": "videos",
+      "hipotese": "mudanças de cena coincidem com eventos",
+      "teste": "diferença de histogramas e anotação independente",
+      "nula": "sem excesso de coincidências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:movimento",
+      "dominio": "videos",
+      "hipotese": "movimento apresenta periodicidade",
+      "teste": "fluxo óptico após controle de câmera",
+      "nula": "sem movimento residual periódico",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:trajetoria",
+      "dominio": "videos",
+      "hipotese": "trajetórias repetem estrutura",
+      "teste": "rastreamento, normalização espacial e controle",
+      "nula": "sem recorrência de trajetória",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:quadros",
+      "dominio": "videos",
+      "hipotese": "quadros duplicados explicam padrões",
+      "teste": "hashes e timestamps de apresentação",
+      "nula": "padrão persiste após deduplicar",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:velocidade",
+      "dominio": "videos",
+      "hipotese": "efeito depende da taxa de quadros",
+      "teste": "usar tempo real e reamostrar",
+      "nula": "efeito não resiste à taxa",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:oclusao",
+      "dominio": "videos",
+      "hipotese": "perda de rastreio cria movimento aparente",
+      "teste": "máscara de oclusão e auditoria de confiança",
+      "nula": "efeito explicado por erro de rastreio",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "videos:sequencia",
+      "dominio": "videos",
+      "hipotese": "ordem de cenas possui motivos recorrentes",
+      "teste": "sequências de descritores e permutação por clipe",
+      "nula": "nenhum motivo replicado",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:lexico",
+      "dominio": "textos",
+      "hipotese": "termos recorrentes caracterizam grupos",
+      "teste": "frequência normalizada, TF-IDF e holdout por documento",
+      "nula": "sem diferença replicada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:coocorrencia",
+      "dominio": "textos",
+      "hipotese": "termos aparecem juntos além das marginais",
+      "teste": "PMI com suporte mínimo e permutação",
+      "nula": "coocorrência esperada pelas marginais",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:sequencia",
+      "dominio": "textos",
+      "hipotese": "expressões recorrentes têm ordem significativa",
+      "teste": "n-gramas contra texto embaralhado por documento",
+      "nula": "sem excesso de sequências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:tema",
+      "dominio": "textos",
+      "hipotese": "documentos compartilham estrutura temática",
+      "teste": "agrupamento e avaliação por corpus independente",
+      "nula": "grupos instáveis",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:estilo",
+      "dominio": "textos",
+      "hipotese": "estilo distingue grupos após controlar tema",
+      "teste": "descritores estilométricos e divisão por documento",
+      "nula": "sem distinção independente",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:negacao",
+      "dominio": "textos",
+      "hipotese": "similaridade textual ignora contradições",
+      "teste": "pares com negação e revisão semântica",
+      "nula": "sem diferença de classificação",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "textos:duplicacao",
+      "dominio": "textos",
+      "hipotese": "trechos copiados inflacionam evidência",
+      "teste": "deduplicação aproximada e divisão por origem",
+      "nula": "efeito não persiste",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:clones",
+      "dominio": "codigo",
+      "hipotese": "blocos repetem estrutura além de nomes",
+      "teste": "tokens ou AST normalizada; não executar código",
+      "nula": "sem clones estruturalmente relevantes",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:falha",
+      "dominio": "codigo",
+      "hipotese": "erros recorrentes compartilham caminho lógico",
+      "teste": "análise estática e testes controlados",
+      "nula": "sem causa comum demonstrada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:dependencias",
+      "dominio": "codigo",
+      "hipotese": "ciclos de dependência concentram defeitos",
+      "teste": "grafo de imports e comparação por módulo",
+      "nula": "sem associação ajustada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:complexidade",
+      "dominio": "codigo",
+      "hipotese": "complexidade prediz falhas futuras",
+      "teste": "métrica estática, controle de tamanho e holdout temporal",
+      "nula": "sem ganho sobre tamanho",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:invariancia",
+      "dominio": "codigo",
+      "hipotese": "fórmula viola propriedade matemática esperada",
+      "teste": "teste metamórfico e oráculo independente",
+      "nula": "propriedade preservada",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    },
+    {
+      "id": "codigo:regressao",
+      "dominio": "codigo",
+      "hipotese": "mudança altera resultado antes aprovado",
+      "teste": "fixtures congeladas e comparação tolerante",
+      "nula": "sem regressão relevante",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica, não resultado experimental"
+    }
+  ],
+  "cruzamentos": [
+    {
+      "id": "cross:imagens+textos",
+      "dominios": [
+        "imagens",
+        "textos"
+      ],
+      "hipotese": "motivos visuais correspondem a descrições",
+      "teste": "pares anotados por ID, contraste com descrições trocadas",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:audios+imagens",
+      "dominios": [
+        "imagens",
+        "audios"
+      ],
+      "hipotese": "mudança visual acompanha evento sonoro",
+      "teste": "sequências sincronizadas por timestamp e controle de atraso",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:imagens+videos",
+      "dominios": [
+        "imagens",
+        "videos"
+      ],
+      "hipotese": "motivos estáticos reaparecem em quadros",
+      "teste": "comparação por descritor e holdout por vídeo",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:audios+videos",
+      "dominios": [
+        "audios",
+        "videos"
+      ],
+      "hipotese": "eventos acústicos coincidem com movimento",
+      "teste": "onsets e fluxo óptico em relógio comum, permutação por clipe",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:audios+textos",
+      "dominios": [
+        "audios",
+        "textos"
+      ],
+      "hipotese": "eventos de fala coincidem com trechos transcritos",
+      "teste": "alinhamento por timestamp e revisão de erros de transcrição",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:textos+videos",
+      "dominios": [
+        "videos",
+        "textos"
+      ],
+      "hipotese": "descrições coincidem com cenas",
+      "teste": "segmentos anotados e controle de legendas deslocadas",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:imagens+valores",
+      "dominios": [
+        "valores",
+        "imagens"
+      ],
+      "hipotese": "medidas numéricas se associam a características visuais",
+      "teste": "chave de entidade explícita, descritores e validação por entidade",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:audios+valores",
+      "dominios": [
+        "valores",
+        "audios"
+      ],
+      "hipotese": "medidas acompanham eventos acústicos",
+      "teste": "timestamp comum, controle de volume e atraso",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:valores+videos",
+      "dominios": [
+        "valores",
+        "videos"
+      ],
+      "hipotese": "medidas acompanham mudanças de movimento",
+      "teste": "timestamp/entidade, controle de câmera e validação temporal",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:textos+valores",
+      "dominios": [
+        "valores",
+        "textos"
+      ],
+      "hipotese": "indicadores numéricos se associam a termos ou temas",
+      "teste": "chave de documento, controle de tamanho e holdout",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:codigo+textos",
+      "dominios": [
+        "codigo",
+        "textos"
+      ],
+      "hipotese": "documentação corresponde a estrutura do código",
+      "teste": "vínculo arquivo/função e versão, análise estática",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:codigo+valores",
+      "dominios": [
+        "codigo",
+        "valores"
+      ],
+      "hipotese": "métricas de código se associam a defeitos medidos",
+      "teste": "identificador de versão, controle de tamanho",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:codigo+imagens",
+      "dominios": [
+        "codigo",
+        "imagens"
+      ],
+      "hipotese": "alterações de interface correspondem a alterações de código",
+      "teste": "build e captura vinculados, comparação de regiões",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:codigo+videos",
+      "dominios": [
+        "codigo",
+        "videos"
+      ],
+      "hipotese": "regressões de código correspondem a eventos em vídeo",
+      "teste": "build, cenário e tempo de evento explícitos",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    },
+    {
+      "id": "cross:audios+codigo",
+      "dominios": [
+        "codigo",
+        "audios"
+      ],
+      "hipotese": "alterações de processamento correspondem a diferenças acústicas",
+      "teste": "versão de algoritmo, fixture sonora e comparação espectral",
+      "nula": "sem associação replicada após controlar alinhamento e dependências",
+      "estado": "proposta",
+      "origem": "MRC: síntese metodológica"
+    }
+  ],
+  "autoquestionamento": [
+    {
+      "tipo": "generalizado",
+      "id": "proveniência",
+      "pergunta": "Qual é a origem independente da evidência?"
+    },
+    {
+      "tipo": "generalizado",
+      "id": "alternativa",
+      "pergunta": "Qual explicação mais simples produz o mesmo resultado?"
+    },
+    {
+      "tipo": "generalizado",
+      "id": "contradicao",
+      "pergunta": "Que contraexemplo refutaria o achado?"
+    },
+    {
+      "tipo": "generalizado",
+      "id": "custo",
+      "pergunta": "O ganho justifica recursos, latência e complexidade?"
+    },
+    {
+      "tipo": "metricas",
+      "id": "denominador",
+      "pergunta": "O denominador e a unidade são comparáveis?"
+    },
+    {
+      "tipo": "metricas",
+      "id": "calibracao",
+      "pergunta": "A métrica mede o objetivo ou apenas um substituto?"
+    },
+    {
+      "tipo": "metricas",
+      "id": "incerteza",
+      "pergunta": "Qual intervalo, variância e tamanho de efeito?"
+    },
+    {
+      "tipo": "metricas",
+      "id": "multiplicidade",
+      "pergunta": "Quantas escolhas foram feitas antes de obter o resultado?"
+    },
+    {
+      "tipo": "padroes",
+      "id": "estabilidade",
+      "pergunta": "O padrão resiste a mudanças justificáveis de escala e janela?"
+    },
+    {
+      "tipo": "padroes",
+      "id": "nulo",
+      "pergunta": "O pipeline inteiro produz o mesmo padrão em dados nulos?"
+    },
+    {
+      "tipo": "padroes",
+      "id": "fonte",
+      "pergunta": "O padrão reaparece em uma fonte independente?"
+    },
+    {
+      "tipo": "padroes",
+      "id": "tempo",
+      "pergunta": "O padrão continua depois de congelar a descoberta?"
+    },
+    {
+      "tipo": "hipoteses",
+      "id": "falsificacao",
+      "pergunta": "Existe hipótese nula explícita e critério de rejeição prévio?"
+    },
+    {
+      "tipo": "hipoteses",
+      "id": "selecao",
+      "pergunta": "A hipótese foi levantada depois de observar o teste?"
+    },
+    {
+      "tipo": "hipoteses",
+      "id": "dependencia",
+      "pergunta": "A hipótese é redundante ou depende de outra?"
+    },
+    {
+      "tipo": "hipoteses",
+      "id": "conflito",
+      "pergunta": "Quais evidências apoiam e contradizem a hipótese?"
+    },
+    {
+      "tipo": "formulas",
+      "id": "dominio",
+      "pergunta": "A fórmula respeita domínio, limites, unidades e finitude?"
+    },
+    {
+      "tipo": "formulas",
+      "id": "oraculo",
+      "pergunta": "Uma implementação independente retorna o mesmo resultado?"
+    },
+    {
+      "tipo": "formulas",
+      "id": "metamorfico",
+      "pergunta": "Invariantes e monotonicidade são preservadas?"
+    },
+    {
+      "tipo": "formulas",
+      "id": "numerico",
+      "pergunta": "Há cancelamento, overflow, arredondamento ou instabilidade?"
+    }
+  ],
+  "referencias": [
+    {
+      "url": "https://itl.nist.gov/div898/handbook/eda/eda.htm",
+      "uso": "exploração, pressupostos e séries"
+    },
+    {
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "uso": "separação treino/teste e vazamento"
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+      "uso": "avaliação cronológica"
+    },
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html",
+      "uso": "comparações múltiplas"
+    },
+    {
+      "url": "https://librosa.org/doc/latest/feature.html",
+      "uso": "descritores acústicos"
+    },
+    {
+      "url": "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html",
+      "uso": "movimento aparente"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7252536/",
+      "uso": "testes metamórficos de software científico"
+    }
+  ]
+}

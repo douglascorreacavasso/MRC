@@ -148,6 +148,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(projetos.list_projects(engine))
             elif u.path == "/api/sources":
                 self.reply(projetos.sources(engine,q["project"][0]))
+            elif u.path == "/api/research-plan":
+                self.reply(engine.autoquest.report(engine,q["project"][0]))
             elif u.path == "/api/learning":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(engine.aprendizado.summary(engine,project))
@@ -254,6 +256,11 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 job=catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
+            elif self.path == "/api/research-refresh":
+                project=obj["project"];projetos.require(engine,project)
+                domains=obj.get("domains")
+                if domains is not None and (not isinstance(domains,list) or any(not isinstance(x,str) for x in domains)):raise ValueError("Modalidades inválidas")
+                self.reply(engine.autoquest.refresh(engine,project,domains))
             elif self.path == "/api/learning-refresh":
                 project=obj["project"];projetos.require(engine,project)
                 count=engine.aprendizado.refresh_project(engine,project)

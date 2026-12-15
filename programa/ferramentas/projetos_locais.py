@@ -193,6 +193,9 @@ def evidence(e,pid):
                 spec=json.loads(row["spec"]); rid=jid+":"+str(row["id"])
                 nodes.append({"id":rid,"tipo":"evidencia","nome":spec["operacao"],"resultado":json.loads(row["result"])})
                 edges.append({"de":jid,"para":rid,"tipo":"produziu"})
+    research=e.autoquest.report(e,pid)
+    for h in research["propostas"][:40]:
+        hid="proposta:"+h["id"];nodes.append({"id":hid,"tipo":"hipotese_proposta","nome":h["hipotese"],"resultado":h});edges.append({"de":pid,"para":hid,"tipo":"propôs; não validada"})
     learned=e.aprendizado.summary(e,pid)
     for m in learned["relacoes"]:
         method="metodo:"+m["method"]; metric="objetivo:"+m["metric"]

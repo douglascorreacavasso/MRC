@@ -125,7 +125,7 @@ def summary(e,project):
 def observe(e,job):
     stop=threading.Event()
     def step():
-        try:train_pass(e,job)
+        try:train_pass(e,job);e.autoquest.observe_pass(e,job)
         except Exception as exc:
             # A aprendizagem é auxiliar e não deve interromper o cálculo principal.
             try:
