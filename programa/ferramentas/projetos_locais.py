@@ -203,6 +203,15 @@ def evidence(e,pid):
         nodes.append({"id":jid,"tipo":"experimento","nome":j["state"],"concluidos":j["finished"],"total":j["total"]})
         edges.append({"de":pid,"para":jid,"tipo":"contém"})
         with contextlib.closing(e.connect(e.job_path(jid)/"job.sqlite")) as db:
+            if j.get("kind")=="periodos_astrais" and j["finished"]:
+                try:
+                    from . import periodos_mega as periodos
+                except ImportError:
+                    import periodos_mega as periodos
+                for row in db.execute("SELECT id,resultado FROM period_results WHERE id IN (SELECT id FROM seis_cases LIMIT 5) ORDER BY id"):
+                    rid=jid+":"+str(row["id"])
+                    nodes.append({"id":rid,"tipo":"evidencia","nome":"Fechamento retrospectivo de seis","resultado":{"calculo":periodos.recipe(row["id"]),"resultado":json.loads(row["resultado"])}})
+                    edges.append({"de":jid,"para":rid,"tipo":"registrou caso de seis"})
             for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id LIMIT 5"):
                 spec=json.loads(row["spec"]); rid=jid+":"+str(row["id"])
                 nodes.append({"id":rid,"tipo":"evidencia","nome":spec["operacao"],"resultado":json.loads(row["result"])})

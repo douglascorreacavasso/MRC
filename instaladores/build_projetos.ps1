@@ -19,5 +19,7 @@ Check "Motor"
 New-Item -ItemType Directory -Force dist/publish/motor,dist/publish/seed | Out-Null
 Copy-Item dist/backend/MrcBackend/* dist/publish/motor -Recurse -Force
 Copy-Item programa/pesquisas/MEGA_REAL/entradas/real/sorteios.csv dist/publish/seed/
+Copy-Item programa/pesquisas/RODADA_CONTINUA_03DEZ/astral_mega_detalhado.csv dist/publish/seed/
+Copy-Item programa/pesquisas/ASTRAL_X_MEGA/entrada_astral/astral_mega_tabela.csv dist/publish/seed/
 if($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted"){throw "Homologacao do instalador restrita ao runner isolado."}
 & ./instaladores/testar_instalador_projetos.ps1

@@ -188,15 +188,7 @@ class Handler(SimpleHTTPRequestHandler):
                 job=q["id"][0]
                 if engine.status(job).get("kind")!="periodos_astrais":raise ValueError("Fila incompatível")
                 target=engine.job_path(job)/"mapa_periodos.json"
-                size=target.stat().st_size
-                self.send_response(200)
-                self.send_header("Content-Type","application/json")
-                self.send_header("Content-Disposition",'attachment; filename="MRC-mapa-periodos.json"')
-                self.send_header("Content-Length",str(size))
-                self.end_headers()
-                with target.open("rb") as src:
-                    import shutil
-                    shutil.copyfileobj(src,self.wfile)
+                self.reply(json.loads(target.read_text(encoding="utf8")))
             elif u.path == "/api/period-summary":
                 job=q["id"][0]
                 if engine.status(job).get("kind")!="periodos_astrais":raise ValueError("Fila incompatível")
