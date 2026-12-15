@@ -516,11 +516,11 @@
       ${sec("Exportar", [sl("exportar", "Formato do relatório", "como sai o relatório do estudo", [["html", "página (HTML)"], ["md", "texto (Markdown)"], ["csv", "tabelas (CSV)"], ["json", "dados (JSON)"], ["docx", "documento (Word)"]])])}
       ${sec("Privacidade e captura", [ch("capturaTela", "Permitir captura de tela", "sem limitação de janela (pedido do doug)"), ch("autosalvar", "Salvar sozinho", "o estado da tela e das aulas fica guardado neste computador"), ch("som", "Sons", "aviso sonoro ao terminar uma rodada")])}
       <div class="vidro cfg-sec"><h3>Restaurar</h3><div class="cfg-lin"><span>Voltar ao padrão<small>desfaz todas as mudanças desta tela</small></span><button class="bt" id="cfg-padrao">Restaurar</button></div>
-      <div class="cfg-lin"><span>Rever o passo a passo inicial<small>mostra de novo na próxima abertura</small></span><button class="bt" id="cfg-tour">Rever</button></div></div>
+      <div class="cfg-lin"><span>Rever o passo a passo inicial<small>abre uma demonstração fictícia, sem acessar seus projetos</small></span><button class="bt" id="cfg-tour">Rever</button></div></div>
     </div></div>`);
     $$("[data-cfg]", c).forEach(e => e.onchange = () => { const k = e.dataset.cfg; CFG[k] = e.type === "checkbox" ? e.checked : (e.type === "number" ? +e.value : e.value); salvarCfg(); });
     $("#cfg-padrao").onclick = () => { CFG = Object.assign({}, CFG_PAD); salvarCfg(); irPara("config"); };
-    $("#cfg-tour").onclick = () => { guardar("tour_ok", false); abrirGaveta("<h3>Pronto</h3><p>O passo a passo inicial aparece de novo na próxima abertura.</p>"); };
+    $("#cfg-tour").onclick = iniciarTour;
   };
 
   // --- Ajuda e manual
@@ -540,36 +540,37 @@
   };
 
   // ------------------------------------------------------------------ passo a passo (tour comum dos programas)
+  // A demonstração é independente: nenhuma abertura de projeto ou operação de banco.
   function registrarTours() {
     if (!window.Tour) return;
-    Tour.registrar({ nome: "inicio", titulo: "Primeira vez no MCR", passos: [
-      { alvo: null, titulo: "Bem-vindo ao MCR", texto: "Este é o laboratório de padrões. Ele procura padrões em dados grandes e mede cada um contra o acaso. Vou mostrar onde fica cada coisa." },
-      { alvo: "#ini-novo", titulo: "Novo estudo", texto: "Comece aqui um projeto novo: uma pasta de arquivos, Excel e textos, uma tabela ou imagem, áudio e vídeo. A lista de projetos mostra o que o MCR já aprendeu em cada um." },
-      { alvo: "#ini-continuar", titulo: "Continuar o último", texto: "Volta para o estudo onde ele parou. Embaixo ficam os recentes." },
-      { alvo: "#ini-modalidades", titulo: "Ir direto", texto: "Atalhos para as telas mais usadas." },
-      { alvo: "#bt-inicio-aula", titulo: "Modo aula", texto: "Aulas estilo jogo, com dados de treino. Você mexe à vontade e nada vale de verdade." },
-      { alvo: "#bt-continuar", titulo: "Agora entre no estudo", texto: "Clique em Próximo para abrir o projeto atual (Mega, treino) e conhecer as telas." }],
-      aoSair: ok => { if (ok) { mostrarApp(); setTimeout(() => Tour.iniciar("principal"), 400); } else exigirTour(); } });
-    Tour.registrar({ nome:"principal",titulo:"Projetos e pesquisa local",passos:[
-      {alvo:'#abas [data-tela="projetos"]',titulo:"Projetos",texto:"Comece sempre em Projetos. A Mega é um projeto já existente.",antes:()=>irPara("projetos")},
-      {alvo:"#pj-novo",titulo:"Novo projeto",texto:"Crie um projeto com nome, objetivo e modalidades de dados."},
-      {alvo:"#pj-mega",titulo:"Seus projetos",texto:"Abra a Mega para ver os resultados históricos; os demais projetos não recebem esses dados."},
-      {alvo:"#pj-fontes",titulo:"Vincular fontes",texto:"Adicione arquivos de valores, textos, imagens ou código. Prepare a análise para criar uma fila.",antes:()=>window.MRC_PROJECTS.openMega()},
-      {alvo:"#pj-arquivo-padroes",titulo:"Importar arquivo de padrões",texto:"Selecione o JSON de instruções (ou TXT de hipóteses). O projeto é fixo; nada será misturado."},
-      {alvo:"#pj-importar-padroes",titulo:"Importar e executar",texto:"Clique Importar padrões e selecione vários arquivos. Clique Calcular para executar do menor para o maior. Pausar lote salva o progresso; TXT sem fórmula fica na biblioteca."},
-      {alvo:"#pj-instrucoes",titulo:"Monitor e resultados",texto:"Aqui ficam linhas compactas com progresso, pausa, retomada e saída por arquivo. Concluídos descem. Baixar todos e confirmar downloads limpa apenas a lista atual."}
-    ],aoSair:ok=>{if(ok)guardar("tour_ok",true);}});
+    const steps=[
+      ["Projetos","Crie uma pesquisa independente de valores, textos, imagens, áudio, vídeo ou código.","Projeto fictício · Qualidade de sensores","M 18 70 L 58 38 L 98 58 L 138 20 L 178 48"],
+      ["Fontes","Vincule arquivos e informe uma chave de entidade ou tempo antes de cruzá-los.","sensor-A.csv × sensor-B.csv","M 18 66 L 58 46 L 98 54 L 138 30 L 178 14"],
+      ["Importar padrões","JSON com fórmulas entra na fila de cálculo. TXT de ideias precisa ser formalizado.","2 arquivos executáveis · 1 TXT pendente","M 18 64 H 158 M 18 44 H 98 M 18 24 H 48"],
+      ["Executar em sequência","A fila vai do menor ao maior. Pausar preserva checkpoints. TXT não conta como cálculo concluído.","1.000 / 2.000 cálculos · exemplo 50%","M 18 44 H 98"],
+      ["Grafo e autoquestionamento","Conecte evidências verificadas e questione associações antes de aceitar uma hipótese.","Fonte A → hipótese → teste","M 18 60 L 98 20 L 178 60 M 18 60 L 178 60"],
+      ["Resultados","Baixe arquivos de saída separadamente. Confirme o salvamento antes de limpar a lista.","✓ resultados-exemplo.jsonl.gz","M 58 48 L 88 76 L 148 20"]
+    ];
+    window.MRC_DEMO_STEPS=steps;
   }
-  function exigirTour() {
-    if (ler("tour_ok", false)) return;
-    abrirAviso("O passo a passo é obrigatório na primeira vez. Ele leva menos de um minuto.", () => Tour.iniciar(document.getElementById("app").hidden ? "inicio" : "principal"));
+  function iniciarTour() {
+    if(document.getElementById("mrc-demo"))return;
+    guardar("tour_ok",true);
+    window.MRC_API("tutorial",{}).catch(e=>console.warn("Preferência local não gravada:",e.message));
+    let pos=0;const dialog=document.createElement("dialog");dialog.id="mrc-demo";dialog.className="vidro";
+    dialog.style.cssText="width:min(720px,90vw);max-height:85vh;overflow:auto;padding:24px;color:var(--texto);background:#23313e;border:1px solid #8ca8b6;border-radius:14px";
+    const content=document.createElement("div");const foot=document.createElement("div");foot.className="controles";
+    const back=document.createElement("button"),next=document.createElement("button"),exit=document.createElement("button");
+    for(const [b,t] of [[back,"Voltar"],[next,"Próximo"],[exit,"Sair"]]){b.textContent=t;b.className="bt";foot.append(b);}
+    dialog.append(content,foot);document.body.append(dialog);
+    function draw(){const [title,description,label,path]=window.MRC_DEMO_STEPS[pos];
+      content.innerHTML='<p>DEMONSTRAÇÃO FICTÍCIA · '+(pos+1)+' de 6</p><h2>'+title+'</h2><p>'+description+'</p><figure style="margin:20px 0;background:#16232e;padding:16px;border-radius:10px"><svg viewBox="0 0 200 100" role="img" aria-label="Ilustração fictícia de '+title+'" style="width:100%;height:210px"><path d="M 8 8 V 90 H 192" stroke="#688096" fill="none"/><path d="'+path+'" fill="none" stroke="#79e5e0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>'+label+' · dados inventados, sem valor científico</figcaption></figure>';
+      back.disabled=pos===0;next.textContent=pos===5?"Terminar":"Próximo";
+    }
+    const close=()=>{dialog.close();dialog.remove();};
+    back.onclick=()=>{if(pos>0)pos--;draw();};next.onclick=()=>{if(pos===5)close();else{pos++;draw();}};exit.onclick=close;dialog.addEventListener("cancel",e=>{e.preventDefault();close();});
+    draw();dialog.showModal();
   }
-  function abrirAviso(txt, depois) {
-    const d = document.createElement("div"); d.className = "vidro"; d.style.cssText = "position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);padding:18px 20px;z-index:70;max-width:380px";
-    d.innerHTML = `<p style="margin:0 0 12px">${esc(txt)}</p><button class="bt prim">Continuar</button>`; document.body.appendChild(d);
-    d.querySelector("button").onclick = () => { d.remove(); depois && depois(); };
-  }
-  function iniciarTour() { if (!window.Tour) return; Tour.iniciar($("#app").hidden ? "inicio" : "principal"); }
 
   // ------------------------------------------------------------------ início
   function montarInicio() {
@@ -581,7 +582,7 @@
     $("#bt-continuar").onclick = () => window.MRC_PROJECTS.openMega();
     $$("[data-modo]").forEach(b=>b.onclick=()=>{if(b.dataset.modo==="projetos")mostrarApp("projetos");else window.MRC_PROJECTS.createNew();});
     $$("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();irPara(b.dataset.ir);});
-    $("#bt-inicio-tour").onclick = () => Tour.iniciar("inicio");
+    $("#bt-inicio-tour").onclick = iniciarTour;
     $("#bt-inicio-aula").onclick = () => { mostrarApp(); window.MCR_AULAS && window.MCR_AULAS.entrar(); };
   }
   function mostrarInicio() { $("#app").hidden = true; $("#inicio").hidden = false; fecharGaveta(); }
@@ -622,9 +623,18 @@
     }
     requestAnimationFrame(f);
   }
-  function depoisDaAbertura() {
+  async function depoisDaAbertura() {
     $("#inicio").hidden = false;
-    if (!ler("tour_ok", false)) setTimeout(() => Tour.iniciar("inicio"), 300);
+    try {
+      const p=await window.MRC_API("tutorial");
+      if(p.seen){guardar("tour_ok",true);return;}
+      if(ler("tour_ok",false)){await window.MRC_API("tutorial",{});return;}
+      // Mark on first display (even if the user closes the window before finishing).
+      await window.MRC_API("tutorial",{});iniciarTour();
+    } catch(e) {
+      // Without the local motor, do not force a tutorial on each new origin.
+      if(!ler("tour_ok",false)&&location.hostname!=="127.0.0.1")iniciarTour();
+    }
   }
 
   if (!REAL) { $("#splash-txt").textContent = "Histórico indisponível. Consulte a opção de recuperação abaixo."; return; }

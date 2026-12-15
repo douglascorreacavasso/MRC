@@ -35,6 +35,20 @@ with tempfile.TemporaryDirectory() as tmp:
             except AssertionError:
                 page.screenshot(path=str(PRINTS/"erro-abertura.png"))
                 raise AssertionError(f"Falha na abertura: {errors}")
+            # New browser origin storage must not trigger another tutorial after the durable marker.
+            page.wait_for_function("async () => (await window.MRC_API('tutorial')).seen")
+            fresh=browser.new_page(viewport={"width":1360,"height":850})
+            fresh.goto("http://127.0.0.1:8765/index.html")
+            expect(fresh.locator("#inicio")).to_be_visible(timeout=15000)
+            expect(fresh.locator("#mrc-demo")).to_have_count(0)
+            fresh.locator("#bt-inicio-tour").click()
+            expect(fresh.locator("#mrc-demo")).to_contain_text("DEMONSTRAÇÃO FICTÍCIA")
+            fresh.screenshot(path=str(PRINTS/"00-tutorial-ficticio.png"))
+            for _ in range(5):fresh.locator("#mrc-demo").get_by_role("button",name="Próximo").click()
+            fresh.locator("#mrc-demo").get_by_role("button",name="Terminar").click()
+            expect(fresh.locator("#inicio")).to_be_visible()
+            assert len(fresh.evaluate("window.MRC_API('jobs?project=mega')"))==0
+            fresh.close()
             page.locator('[data-modo="projetos"]').click()
             expect(page.locator("#pj-novo")).to_be_visible()
             expect(page.locator("#pj-mega")).to_be_visible()

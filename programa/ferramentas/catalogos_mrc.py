@@ -149,6 +149,21 @@ def submit_text(e,project,path):
         e.put(db,state="aguarda_formalizacao",backend="biblioteca de hipóteses",updated=time.time())
     return job
 
+def diagnostico_textual(e,job):
+    j=e.status(job)
+    if j.get("kind")!="ideias":raise ValueError("A fila não é uma biblioteca textual")
+    project=j["project"];e.projetos.require(e,project)
+    dims=("sinal","tratamento","aplicacao","controle","teste","metrica")
+    with contextlib.closing(open_library(e,project)) as db:
+        total,formais=db.execute("SELECT COUNT(*),COALESCE(SUM(estado='formalizada'),0) FROM ideias WHERE origem=?",(j["digest"],)).fetchone()
+        counts={}
+        for dim in dims:
+            rows=db.execute("SELECT json_extract(campos,?),COUNT(*) FROM ideias WHERE origem=? GROUP BY 1 ORDER BY 2 DESC LIMIT 101",("$."+dim,j["digest"])).fetchall()
+            counts[dim]=[{"valor":v,"quantidade":n} for v,n in rows]
+    return {"arquivo":j.get("filename",job[:12]),"importadas":j["total"],"unicas_desta_origem":total,"formalizadas":formais,"dimensoes":counts,
+            "estado":"requer_formalizacao","explicacao":"TXT contém propostas, não receitas executáveis. As contagens acima não são cálculos realizados.",
+            "requisitos":["Ranking por motor/versão/concurso e dezena, antes do sorteio","Grupos originais e regras de desempate, com linhagem","Datas de disponibilidade, janelas, famílias e métricas formalizadas","Controles e dados congelados para validação independente"]}
+
 def list_ideas(e,project,limit=20):
     project=project_name(project)
     with contextlib.closing(open_library(e,project)) as db:

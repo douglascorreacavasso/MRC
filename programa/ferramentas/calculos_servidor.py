@@ -1,5 +1,6 @@
 """Servidor exclusivo do computador local. Fecha a interface sem fechar o trabalhador."""
 import contextlib
+import gzip
 import json
 import os
 import secrets
@@ -30,6 +31,21 @@ TOKEN = secrets.token_hex(32)
 START_LOCK = threading.Lock()
 TICKETS = {}
 TICKET_LOCK = threading.Lock()
+
+def tour_seen():
+    return (engine.HOME/"preferencias"/"tutorial-iniciado.v1").is_file()
+
+def mark_tour_seen():
+    folder=engine.HOME/"preferencias"
+    folder.mkdir(parents=True,exist_ok=True)
+    # Idempotent durable marker, independent of the ephemeral WebView2 port.
+    with (folder/"tutorial-iniciado.v1").open("a",encoding="utf8") as f:
+        f.flush();os.fsync(f.fileno())
+    return {"seen":True}
+
+def result_filename(job,status,compressed=False):
+    label=f"leva{status['leva']}-{status['total']}" if status.get("kind")=="perfis" else job[:12]
+    return "MRC-resultados-"+label+".jsonl"+(".gz" if compressed else "")
 
 def record_filename(job,name):
     if not isinstance(name,str) or not name.strip(): return
@@ -133,7 +149,9 @@ class Handler(SimpleHTTPRequestHandler):
                 authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
             if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
-            if u.path == "/api/jobs":
+            if u.path == "/api/tutorial":
+                self.reply({"seen":tour_seen()})
+            elif u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
             elif u.path == "/api/queue":
                 project=q["project"][0];projetos.require(engine,project)
@@ -157,6 +175,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(projetos.evidence(engine,q["project"][0]))
             elif u.path == "/api/ideas":
                 self.reply(catalogos.list_ideas(engine,q["project"][0]))
+            elif u.path == "/api/idea-diagnostics":
+                job=q["id"][0];self.reply(catalogos.diagnostico_textual(engine,job))
             elif u.path == "/api/library-count":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(catalogos.library_count(engine,project))
@@ -170,18 +190,25 @@ class Handler(SimpleHTTPRequestHandler):
                 s = engine.status(job)
                 if not s["finished"]:
                     self.reply({"erro":"Nenhum resultado concluído"},400); return
-                # Exportação NDJSON em fluxo, sem carregar um milhão de resultados na RAM.
+                compressed=q.get("gzip",["0"])[0]=="1"
+                # Exportação em fluxo, sem reexecutar cálculos ou carregar o catálogo na RAM.
                 self.send_response(200)
-                self.send_header("Content-Type","application/x-ndjson; charset=utf-8")
-                self.send_header("Content-Disposition",f'attachment; filename="mrc-{job[:12]}.jsonl"')
+                self.send_header("Content-Type","application/gzip" if compressed else "application/x-ndjson; charset=utf-8")
+                self.send_header("Content-Disposition",f'attachment; filename="{result_filename(job,s,compressed)}"')
                 self.end_headers()
-                if s.get("kind") == "perfis":
-                    for result in catalogos.results(engine,int(s["leva"])):
-                        self.wfile.write((engine.canonical(result)+"\n").encode())
+                def rows():
+                    if s.get("kind")=="perfis":
+                        yield from catalogos.results(engine,int(s["leva"]))
+                    else:
+                        with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
+                            for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
+                                yield {"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])}
+                try:
+                    with (gzip.GzipFile(fileobj=self.wfile,mode="wb",compresslevel=3,mtime=0) if compressed else contextlib.nullcontext(self.wfile)) as out:
+                        for result in rows():out.write((engine.canonical(result)+"\n").encode())
+                except (BrokenPipeError,ConnectionResetError):
                     return
-                with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
-                    for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
-                        self.wfile.write((engine.canonical({"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])})+"\n").encode())
+
             else:
                 self.reply({"erro":"Rota inexistente"},404)
         except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
@@ -233,7 +260,9 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
-            if self.path == "/api/create-project":
+            if self.path == "/api/tutorial":
+                self.reply(mark_tour_seen())
+            elif self.path == "/api/create-project":
                 self.reply({"id":projetos.create(engine,obj)})
             elif self.path == "/api/cross-entities":
                 job=projetos.prepare_paired(engine,obj["project"],obj["manifesto"],obj["lado_a"],obj["lado_b"]);engine.queue_add(obj["project"],job);self.reply({"id":job})

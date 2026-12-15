@@ -1,5 +1,5 @@
 #ifndef PackageVersion
-  #define PackageVersion "0.1.9"
+  #define PackageVersion "0.1.10"
 #endif
 #ifndef OutputFile
   #define OutputFile "Instalar_Windows"
