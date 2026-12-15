@@ -301,6 +301,21 @@ def gpu_chunk(t, offset, count, cp):
 
 def process(job):
     folder = job_path(job)
+    # Uma fila pesada por vez evita multiplicar threads e alocações CUDA.
+    global_folder=HOME/".executor"
+    global_folder.mkdir(parents=True,exist_ok=True)
+    with worker_lock(global_folder) as global_owned:
+        if not global_owned:
+            with worker_lock(folder) as own:
+                if own:
+                    with contextlib.closing(connect(folder/"job.sqlite")) as db,db:
+                        if meta(db).get("state")!="concluido":
+                            put(db,state="bloqueado",error="Outra fila pesada está em execução; retome após terminar ou pausar.",updated=time.time())
+            return
+        return process_one(job)
+
+def process_one(job):
+    folder = job_path(job)
     initial = status(job)
     if initial.get("kind") == "ideias":
         raise ValueError("hipóteses textuais precisam de fórmula declarativa ou adaptador")

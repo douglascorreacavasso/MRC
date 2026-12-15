@@ -185,10 +185,17 @@ def preparar_draws():
     return digest, draws, ages
 
 
-def pontuar(draws, ages, atrasadas, ausencia, curta, longa, shrink, peso, third, bases):
-    condition = ages >= ausencia
-    contagem = cumulative(condition, curta)
-    acertos_cond = cumulative(condition & draws, curta)
+def pontuar(draws, ages, atrasadas, ausencia, curta, longa, shrink, peso, third, bases, cache=None):
+    chave=(ausencia,curta)
+    if cache is not None and chave in cache:
+        condition,contagem,acertos_cond=cache[chave]
+    else:
+        condition = ages >= ausencia
+        contagem = cumulative(condition, curta)
+        acertos_cond = cumulative(condition & draws, curta)
+        if cache is not None:
+            cache.clear()  # uma janela/ausência por vez; memória limitada
+            cache[chave]=(condition,contagem,acertos_cond)
     if longa not in bases:
         bases[longa] = cumulative(draws, longa) / longa
     base = bases[longa]
@@ -229,6 +236,8 @@ def rodar_segunda(db, third=False, monitor=None):
     PROGRESSO[nome] = (feitas, total)
     BASE_PROGRESSO = feitas
     bases = {}
+    cache_condicional = {}
+    acertos_bases = {}
     desenhos = draws[300:]
     novas = 0
     ultimo_relatorio = 0.0
@@ -252,16 +261,19 @@ def rodar_segunda(db, third=False, monitor=None):
             continue
         ausencia, curta, longa, shrink, peso = chave
         score, base = pontuar(draws, ages, atrasadas, ausencia, curta, longa,
-                              shrink, peso, third, bases)
+                              shrink, peso, third, bases, cache_condicional)
         ordem = np.argsort(-score[300:], axis=1, kind="stable")[:, :tamanhos[-1]]
-        ordem_base = np.argsort(-base[300:], axis=1, kind="stable")[:, :tamanhos[-1]]
+        prefix_acertos = np.cumsum(np.take_along_axis(desenhos, ordem, axis=1),axis=1,dtype=np.int16)
+        if longa not in acertos_bases:
+            ordem_base = np.argsort(-base[300:], axis=1, kind="stable")[:, :tamanhos[-1]]
+            acertos_bases[longa]=np.cumsum(np.take_along_axis(desenhos, ordem_base, axis=1),axis=1,dtype=np.int16)
         saida = []
         for posicao, tamanho in enumerate(tamanhos):
             idea = ids[posicao]
             if idea not in pendentes:
                 continue
-            acertos = np.take_along_axis(desenhos, ordem[:, :tamanho], axis=1).sum(axis=1)
-            controle = np.take_along_axis(desenhos, ordem_base[:, :tamanho], axis=1).sum(axis=1)
+            acertos = prefix_acertos[:,tamanho-1]
+            controle = acertos_bases[longa][:,tamanho-1]
             fechamentos = acertos == 6
             resultado = {
                 "n": int(len(acertos)),
@@ -292,7 +304,7 @@ def rodar_segunda(db, third=False, monitor=None):
                 f"{rotulo} leva em execução: {feitas:,} de {total:,} receitas com resultado.",
                 ritmo=f"{ritmo:.2f} receitas/s, faltam cerca de {faltam}")
             ultimo_relatorio = agora
-    if feitas < total:
+    if feitas != total:
         raise RuntimeError(f"{rotulo} leva parou em {feitas:,} de {total:,} sem nada novo para calcular.")
     PROGRESSO[nome] = (feitas, total)
     registrar(f"{rotulo} leva concluída: {feitas:,} de {total:,}.")

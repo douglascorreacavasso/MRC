@@ -33,6 +33,11 @@ def launch(job):
         return
     if s["state"] == "iniciando" and time.time()-float(s["updated"]) < 10:
         return
+    lockdir=engine.HOME/".executor"
+    lockdir.mkdir(parents=True,exist_ok=True)
+    with engine.worker_lock(lockdir) as free:
+        if not free:
+            raise ValueError("Já há uma fila pesada ativa; pause ou aguarde a conclusão antes de iniciar outra.")
     with engine.worker_lock(folder) as owned:
         if not owned:
             return

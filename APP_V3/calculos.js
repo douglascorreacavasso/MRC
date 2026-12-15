@@ -7,7 +7,7 @@
     if(location.origin!=="http://127.0.0.1:8765")throw Error("Abra iniciar_mrc_local.bat para habilitar o executor do computador.");
     if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
     const r=await fetch("/api/"+path,{method:body===undefined?"GET":"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
-    if(!r.ok){let a=await r.json();throw Error(a.erro||r.statusText);}
+    if(!r.ok){let a=await r.json();if(r.status===403)session=null;throw Error(a.erro||r.statusText);}
     return r.json();
   }
   window.MRC_CALCULOS=function(host,project){

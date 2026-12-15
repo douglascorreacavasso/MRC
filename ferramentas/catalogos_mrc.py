@@ -198,8 +198,16 @@ def process_profiles(e,job):
                 except ImportError:
                     import mrc_duas_levas as legacy
                 with pipeline_lock(e):
-                    if lea==3 and count_done(legacy_db(e,2))!=1000000:
-                        raise RuntimeError("conclua primeiro a leva de 1 milhão")
+                    if lea==3:
+                        prior=legacy_db(e,2)
+                        if count_done(prior)!=1000000:
+                            raise RuntimeError("conclua primeiro a leva de 1 milhão")
+                        digest=hashlib.sha256(legacy.DRAWS.read_bytes()).hexdigest()
+                        with contextlib.closing(sqlite3.connect(prior.as_uri()+"?mode=ro",uri=True)) as prev:
+                            exists=prev.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fonte'").fetchone()
+                            source=prev.execute("SELECT sha256 FROM fonte").fetchall() if exists else []
+                            if source!=[(digest,)]:
+                                raise RuntimeError("a terceira leva exige a mesma base congelada da segunda; preserve o histórico original")
                     path=legacy_db(e,lea)
                     with contextlib.closing(sqlite3.connect(path,timeout=30)) as target:
                         with db: e.put(db,state="executando",backend="CPU NumPy",fase="preparando catálogo",updated=time.time(),pid=os.getpid(),error="")
