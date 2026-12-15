@@ -17,6 +17,10 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
+## Baixar MRC 0.1.3 — candidato aprovado em CI Windows
+
+**[Baixar instalador 0.1.3 com os botões na Varredura](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599/artifacts/16853966479)** (ZIP do GitHub Actions; exige login). Extraia e execute `Instalar_Windows.exe`. [Testes e evidências reais](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599). O arquivo anterior na raiz ainda é 0.1.1 enquanto a promoção do binário aprovado não for confirmada.
+
 ## Projetos e importação de padrões — candidato 0.1.3
 
 O código da nova funcionalidade foi integrado à `main`, na estrutura organizada `programa/`. **O instalador 0.1.1 da raiz ainda é o painel anterior e não contém o importador.** Consulte [a compilação do candidato](https://github.com/douglascorreacavasso/MRC/actions/workflows/projetos-candidato.yml) e [o estado da correção](documentos/PROJETOS_CANDIDATO.md). O binário anterior permanece preservado até homologação.
