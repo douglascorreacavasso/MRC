@@ -25,7 +25,11 @@ if ($iscc) {$compiler=$iscc.Source} else {$compiler=Join-Path $([Environment]::G
 if (!(Test-Path $compiler)) { throw "Inno Setup 6 nao encontrado. Instale-o pelo fornecedor oficial." }
 & $compiler "Instalar_MRC.iss"
 Assert-Exit "Instalador"
-& "$PSScriptRoot/desktop/testar_instalador.ps1"
+if ($env:GITHUB_ACTIONS -eq "true" -and $env:RUNNER_ENVIRONMENT -eq "github-hosted") {
+    & "$PSScriptRoot/desktop/testar_instalador.ps1"
+} else {
+    @{status="not_tested";reason="Installation test only on isolated GitHub-hosted runner"} | ConvertTo-Json | Set-Content dist/installation-smoke.json -Encoding utf8
+}
 $kit=Join-Path $PSScriptRoot "dist/Kit_MRC"
 New-Item -ItemType Directory -Force $kit | Out-Null
 Copy-Item dist/MRC/* $kit -Recurse -Force

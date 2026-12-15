@@ -1,4 +1,7 @@
 $ErrorActionPreference="Stop"
+if ($env:GITHUB_ACTIONS -ne "true" -or $env:RUNNER_ENVIRONMENT -ne "github-hosted") { throw "Teste de instalacao restrito ao runner hospedado isolado." }
+$registry="HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{61D71C49-3CE3-4956-8C0B-B1F8925AB490}_is1"
+if (Test-Path $registry) { throw "Ja existe uma instalacao MRC. Teste interrompido para proteger dados." }
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $target=Join-Path $env:TEMP ("MRC-install-test-"+[guid]::NewGuid().ToString("N"))
 $installer=(Resolve-Path dist/Instalar_MRC.exe).Path
@@ -9,7 +12,7 @@ function Run-Checked([string]$Exe,[string[]]$Arguments,[string]$Label) {
     if ($proc.ExitCode -ne 0) {throw "$Label falhou: $($proc.ExitCode)"}
 }
 try {
-    $options=@("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART",('/DIR="{0}"' -f $target),"/LANG=ptbr","/TASKS=",'/LOG="'+(Join-Path $PWD "dist/install-clean.log")+'"')
+    $options=@("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART",('/DIR="{0}"' -f $target),"/LANG=ptbr","/TASKS=",('/LOG="{0}"' -f (Join-Path $PWD "dist/install-clean.log")))
     Run-Checked $installer $options "Instalacao limpa"
     $exe=Join-Path $target "MRC.exe"
     if (!(Test-Path $exe)) {throw "Executavel instalado ausente"}

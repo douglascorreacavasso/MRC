@@ -17,3 +17,6 @@ Causa confirmada do build anterior: teste usava context manager SQLite que faz c
 
 ## Requisitos ainda não homologados
 Interface nativa, ícone da barra de tarefas, capturas reais, upgrade histórico, recuperação/rollback, preservação de banco real do usuário, GPU, execução prolongada, Linux/macOS, tradução integral e release assinado: NÃO TESTADO ou incompleto. O smoke não é homologação completa. Não publicar versão estável com esses requisitos pendentes.
+
+### Salvaguardas adicionais do build 0.1.1
+O teste de instalação é restrito a runner GitHub hospedado, sem instalação anterior. Compilação manual não executa instalação/desinstalação de teste. Novos testes injetam falha e pausa em uma fila sintética de 25 amostras e verificam o checkpoint, retomada e ausência de recontagem. Não representam teste de interrupção física nem dos bancos Mega reais.
