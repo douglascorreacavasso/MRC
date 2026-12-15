@@ -120,6 +120,11 @@ def audit_result(e,spec,result):
             v=sub["video"]; rows=v["medidas"]
             boolean("metricas","quadros e intervalos",len(rows)==v["quadros_amostrados"] and len(rows)<=120 and all(0<=x["brilho"]<=1 and (x["mudanca_visual"] is None or 0<=x["mudanca_visual"]<=1) for x in rows),"descritores limitados; sem validar causalidade ou relógio")
             boolean("formulas","ordem temporal nominal",all(a["t_s"]<b["t_s"] for a,b in zip(rows,rows[1:])),"timestamps estimados pelo FPS")
+    elif op=="cruzar_audiovisual":
+        for ch in result.get("canais",[]):
+            for stage in ("primeira_metade","segunda_metade"):
+                x=ch[stage];r=x["r"]
+                boolean("metricas","suporte e faixa audiovisual "+stage,(r is None or (x["n"]>=10 and -1<=r<=1)),"correlação exploratória; relógio nominal e offset precisam de validação")
     elif op=="cruzar_fontes":
         total=result.get("pares_testados",0)
         for x in result.get("correlacoes",[])[:10]:

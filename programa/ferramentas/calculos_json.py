@@ -36,7 +36,7 @@ MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024**3
 RESERVE_BYTES = 256 * 1024**2
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes"}
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -61,6 +61,8 @@ def validate_task(t):
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "cruzar_audiovisual":
+        return projetos.validate_media_cross(t)
     if op == "cruzar_fontes":
         return projetos.validate_cross(t)
     if op == "analise_fonte":
@@ -194,7 +196,7 @@ def submit(project, doc):
                 signatures=[]
                 for _, spec in batch:
                     obj=json.loads(spec); obj.pop("nome",None)
-                    if obj["operacao"] in ("analise_fonte","cruzar_fontes") and obj["projeto"]!=project:
+                    if obj["operacao"] in ("analise_fonte","cruzar_fontes","cruzar_audiovisual") and obj["projeto"]!=project:
                         raise ValueError("Fonte vinculada a outro projeto")
                     signatures.append((signature(obj),))
                 try:
@@ -273,6 +275,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "cruzar_audiovisual":
+        return projetos.media_cross(sys.modules[__name__],t)
     if op == "cruzar_fontes":
         return projetos.cross(sys.modules[__name__],t)
     if op == "analise_fonte":

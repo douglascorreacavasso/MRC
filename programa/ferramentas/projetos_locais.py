@@ -343,3 +343,38 @@ def cross(e,t):
     pairs.sort(key=lambda x:x["p"])
     for x in pairs:x["p_bonferroni"]=min(1.,x["p"]*tested)
     return {"operacao":"cruzamento_por_chave","chave":t["chave"],"estado":"exploratorio" if tested else "sem_pares_validos","pares_testados":tested,"pares_descartados":skipped,"correlacoes":pairs[:50],"alinhamento":alignment,"fontes_validas":[{"fonte":x[1],**x[3]} for x in tables],"falhas":issues,"limitacao":"Chaves textuais exatas, pelo menos dez pares, sem imputação; p pressupõe independência; não é causalidade nem validação prospectiva."}
+
+
+def validate_media_cross(t):
+    if set(t)-{"operacao","nome","projeto","audio","video","offset_s"}:raise ValueError("Campos audiovisuais inválidos")
+    if not isinstance(t.get("projeto"),str) or not re.fullmatch(r"[a-f0-9]{32}|mega",t["projeto"]):raise ValueError("Projeto inválido")
+    for kind,allowed in (("audio",midia.AUDIO),("video",midia.VIDEO)):
+        x=t.get(kind)
+        if not isinstance(x,dict) or set(x)!={"digest","ext"} or not isinstance(x["digest"],str) or not re.fullmatch(r"[a-f0-9]{64}",x["digest"]) or x["ext"] not in allowed:raise ValueError("Fonte audiovisual inválida")
+    off=t.get("offset_s")
+    if type(off) not in (int,float) or not math.isfinite(off) or abs(off)>30:raise ValueError("Offset explícito de -30 a 30 segundos")
+    return t
+
+def prepare_media_cross(e,pid,audio,video,offset):
+    t={"operacao":"cruzar_audiovisual","projeto":pid,"audio":audio,"video":video,"offset_s":offset}
+    validate_media_cross(t)
+    _media_records(e,t)
+    return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":[t]})
+
+def _media_records(e,t):
+    pid=t["projeto"];pr=require(e,pid)
+    if not {"audios","videos"}<=set(pr["types"]):raise ValueError("Selecione áudio e vídeo no projeto")
+    records={(x["digest"],x["ext"]):x for x in sources(e,pid)}
+    for kind in ("audio","video"):
+        f=t[kind]
+        if (f["digest"],f["ext"]) not in records:raise ValueError("Fonte não pertence ao projeto")
+    return pr
+
+def media_cross(e,t):
+    validate_media_cross(t);pr=_media_records(e,t)
+    def extract(kind):
+        f=t[kind]
+        out=analyze(e,{"operacao":"analise_fonte","projeto":t["projeto"],"digest":f["digest"],"ext":f["ext"],"tipos":pr["types"]})
+        return out["resultados"][kind]
+    result=midia.cross_audio_video(extract("audio"),extract("video"),t["offset_s"])
+    return {**result,"fontes":{"audio":t["audio"],"video":t["video"]}}

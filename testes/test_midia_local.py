@@ -36,6 +36,15 @@ class Media(unittest.TestCase):
         v=m.video(f);self.assertEqual(v["quadros_amostrados"],8)
         self.assertGreater(max(x["mudanca_visual"] or 0 for x in v["medidas"]),.95)
         self.assertEqual(v["medidas"][0]["t_s"],0)
+    def test_explicit_alignment(self):
+        a={"analisados_s":20,"medidas":[{"canal":1,"energia_janelas":[{"t_s":i/2,"rms":i/40} for i in range(40)]}]}
+        v={"medidas":[{"t_s":i/2+1,"mudanca_visual":i/40} for i in range(40)]}
+        r=m.cross_audio_video(a,v,1)["canais"][0]
+        self.assertEqual(r["janelas_pareadas"],40)
+        self.assertAlmostEqual(r["primeira_metade"]["r"],1)
+        self.assertAlmostEqual(r["segunda_metade"]["r"],1)
+        self.assertEqual(m.cross_audio_video(a,v,-30)["canais"][0]["janelas_pareadas"],0)
+        with self.assertRaises(ValueError):m.cross_audio_video(a,v,31)
     def test_invalid_wav(self):
         with self.assertRaises((ValueError,EOFError,wave.Error)):m.audio(b"invalid")
 if __name__=="__main__":unittest.main()

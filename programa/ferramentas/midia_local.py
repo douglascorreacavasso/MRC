@@ -59,3 +59,32 @@ def video(path):
         if not frames:raise ValueError("Nenhum quadro decodificado")
         return {"fps_nominal":fps,"dimensoes":[int(width),int(height)],"quadros_decodificados":decoded,"quadros_amostrados":len(frames),"medidas":frames,"limite_s":MAX_SECONDS,"status":"amostra inicial; tempo aproximado por FPS nominal, mudança visual não equivale a movimento de objeto"}
     finally:cap.release()
+
+
+def cross_audio_video(a,v,offset):
+    """Compare normalized RMS and visual change on explicit shared nominal clock."""
+    if not math.isfinite(offset) or abs(offset)>30:raise ValueError("Deslocamento deve estar entre -30 e 30 segundos")
+    # video t = audio t + offset. Only complete audio windows.
+    bins={}
+    for row in v["medidas"]:
+        if row["mudanca_visual"] is None:continue
+        k=math.floor((row["t_s"]-offset)*2+1e-9)
+        bins.setdefault(k,[]).append(row["mudanca_visual"])
+    out=[]
+    for ch in a["medidas"]:
+        pairs=[]
+        for row in ch["energia_janelas"]:
+            k=round(row["t_s"]*2)
+            if row["t_s"]+.5>a["analisados_s"]+1e-9:continue
+            if k in bins:pairs.append((k,row["rms"],float(np.mean(bins[k]))))
+        # Separate initial and later windows; no p-value for autocorrelated observations.
+        cut=len(pairs)//2
+        def summarize(rows):
+            if len(rows)<10:return {"n":len(rows),"r":None,"estado":"suporte_insuficiente"}
+            x=np.asarray([r[1] for r in rows]);y=np.asarray([r[2] for r in rows])
+            if x.std()<1e-12 or y.std()<1e-12:return {"n":len(rows),"r":None,"estado":"serie_constante"}
+            return {"n":len(rows),"r":float(np.clip(np.corrcoef(x,y)[0,1],-1,1)),"estado":"exploratorio"}
+        train,test=summarize(pairs[:cut]),summarize(pairs[cut:])
+        out.append({"canal":ch["canal"],"janelas_pareadas":len(pairs),"primeira_metade":train,"segunda_metade":test})
+    return {"operacao":"cruzamento_audiovisual","offset_s":offset,"canais":out,"estado":"exploratorio",
+            "limite":"RMS versus diferença de quadros em janelas de 0,5 s; tempo nominal e offset informado, sem sincronização certificada, p-valor ou inferência causal. Segunda metade não é fonte independente."}
