@@ -8,10 +8,11 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PESQUISAS = ROOT / "pesquisas" if (ROOT / "pesquisas").is_dir() else ROOT
 
 
 def main():
-    with (ROOT / "MEGA_REAL/entradas/real/sorteios.csv").open(encoding="utf-8-sig") as file:
+    with (PESQUISAS / "MEGA_REAL/entradas/real/sorteios.csv").open(encoding="utf-8-sig") as file:
         rows = sorted(csv.DictReader(file, delimiter=";"), key=lambda r: int(r["concurso"]))
     contests = np.array([int(row["concurso"]) for row in rows])
     draws = np.array([[int(row[f"d{i}"]) - 1 for i in range(1, 7)] for row in rows])
