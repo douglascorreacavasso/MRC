@@ -32,11 +32,13 @@ window.MCR_TELA_PROJETOS=function(c,H){
   function renderList(rows){
     list.replaceChildren();
     for(const p of rows){const b=button(p.name,()=>{current=p;show(p);},p.id==="mega"?"pj-mega":undefined);b.className="cartao";b.append(E("span",p.types.join(" · ")+" · "+(p.id==="mega"?"Histórico preservado":"Projeto local")));list.append(b);}
+    for(const old of (window.MCR_PROJETOS?.projetos||[]).filter(x=>x.id!=="mega")){const b=button(old.nome,()=>{current=null;detail.replaceChildren();window.MCR.setProjectScope(false,old.nome);const d=block("Histórico de "+old.nome);d.append(E("p","Registro legado preservado. Para novas pesquisas, crie um projeto local."));detail.append(d);window.MRC_HISTORICO_LEGADO(detail,H,old.id);});b.className="cartao";b.append(E("span","Histórico legado"));list.append(b);}
   }
   async function reload(){renderList([mega]);try{const rows=await api("projects");if(!c.contains(top))return;renderList(rows);}catch(e){status.textContent="Modo histórico: "+e.message;}}
   async function show(p){
     current=p;detail.replaceChildren();window.MCR.setProjectScope(p.id==="mega",p.name);
     const head=block(p.name);head.append(E("p",p.objective||"Projeto de pesquisa"),button("Voltar a todos os projetos",()=>{current=null;detail.replaceChildren();window.MCR.setProjectScope(false);},"pj-voltar"));
+    head.append(button("Importar padrões / executar",()=>{detail.querySelector("#pj-instrucoes")?.scrollIntoView({block:"start"});detail.querySelector("#pj-arquivo-padroes")?.focus();},"pj-atalho-padroes"));
     detail.append(head);
     const source=block("1 · Fontes de pesquisa");source.id="pj-fontes";
     source.append(E("p","Selecione os arquivos do projeto. O MRC guarda cópias locais identificadas por SHA-256; nunca modifica os originais. Valores, texto, imagem e código são modalidades distintas."));

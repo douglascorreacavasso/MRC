@@ -8,6 +8,14 @@ Assert-Exit "Versao Python"
 Assert-Exit "Dependencias"
 & $Python -m unittest discover -s testes -v
 Assert-Exit "Testes"
+if ($env:GITHUB_ACTIONS -eq "true" -and $env:RUNNER_ENVIRONMENT -eq "github-hosted") {
+    & $Python -m pip install playwright==1.51.0
+    Assert-Exit "Playwright"
+    & $Python -m playwright install chromium
+    Assert-Exit "Chromium"
+    & $Python desktop/testar_projetos_browser.py
+    Assert-Exit "Navegacao projetos"
+}
 & $Python desktop/gerar_icone.py
 Assert-Exit "Icone"
 $argsBuild=@("--noconfirm","--clean","--windowed","--onedir","--name","MRC","--icon","desktop/mrc.ico","--collect-all","webview","--hidden-import","ferramentas.catalogos_mrc","--hidden-import","ferramentas.mrc_duas_levas","--hidden-import","MCR_V4.perfis_recorrentes")

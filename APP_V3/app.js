@@ -171,7 +171,7 @@
     aplicarCfg();
     document.dispatchEvent(new CustomEvent("mcr:tela", { detail: id }));
   }
-  window.MCR = { setProjectScope(isMega,title=""){megaScope=!!isMega;projectTitle=title;montarAbas();$("#topo-estudo").textContent=emAula?"MODO AULA · dados de treino":title?"Projeto: "+title:"Procurador universal de padrões";}, irPara, abrirGaveta, D, get emAula() { return emAula; }, cauda, pmf, C, nf, esc };
+  window.MCR = { setProjectScope(isMega,title=""){megaScope=!!isMega;projectTitle=title;montarAbas();$$("#abas button").forEach(b=>b.classList.toggle("on",b.dataset.tela===telaAtual));$("#topo-estudo").textContent=emAula?"MODO AULA · dados de treino":title?"Projeto: "+title:"Procurador universal de padrões";}, irPara, abrirGaveta, D, get emAula() { return emAula; }, cauda, pmf, C, nf, esc };
 
   function cabecalho(c, tit, intro, extra = "") {
     c.insertAdjacentHTML("beforeend", `<div class="tela-tit"><h2>${tit}</h2>${emAula ? '<span class="tag candidato">dados de treino</span>' : ""}${extra}</div><p class="tela-intro">${intro}</p>`);
@@ -375,7 +375,7 @@
   R.projetos = c => {
     cabecalho(c, "Projetos", "Crie um projeto, vincule fontes, importe instruções e execute pesquisas. Cada projeto tem seus próprios dados e resultados.");
     if(emAula){c.append(document.createTextNode("Modo aula: os projetos reais e as filas estão protegidos. Saia da aula para criar projetos ou importar arquivos."));return;}
-    window.MCR_TELA_PROJETOS && window.MCR_TELA_PROJETOS(c, { $: (s,r=c)=>$(s,r), $: (s,r=c)=>$(s,r), esc, nf, pct, linha, abrirGaveta, irPara });
+    window.MCR_TELA_PROJETOS && window.MCR_TELA_PROJETOS(c, { $: (s,r=c)=>$(s,r), $$: (s,r=c)=>$$(s,r), esc, nf, pct, linha, abrirGaveta, irPara });
   };
 
   // --- Dobro 07/12 (técnicas B, fórmulas afins, receitas novas, calculadoras ao vivo)
@@ -568,7 +568,7 @@
     $("#ini-cont-resumo").textContent = `última tela: ${(TELAS.find(t => t.id === telaAtual) || TELAS[0]).nome}`;
     $("#bt-continuar").onclick = () => window.MRC_PROJECTS.openMega();
     $$("[data-modo]").forEach(b=>b.onclick=()=>{if(b.dataset.modo==="projetos")mostrarApp("projetos");else window.MRC_PROJECTS.createNew();});
-    $("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();irPara(b.dataset.ir);});
+    $$("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();irPara(b.dataset.ir);});
     $("#bt-inicio-tour").onclick = () => Tour.iniciar("inicio");
     $("#bt-inicio-aula").onclick = () => { mostrarApp(); window.MCR_AULAS && window.MCR_AULAS.entrar(); };
   }

@@ -7,10 +7,10 @@
   const CLASSE = { acaso: "no nível do acaso", candidato: "candidata (vigiar)", real: "mecânica real", defeito: "defeito achado" };
   let aberto = null;
 
-  window.MRC_HISTORICO_LEGADO = function (c, H) {
+  window.MRC_HISTORICO_LEGADO = function (c, H, selected="mega") {
     const { $, $$, esc, linha } = H;
     if (!PJ) { c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><p>dados_projetos.js não carregou (rode montar_projetos.py).</p></div>`); return; }
-    aberto = PJ.projetos.some(p=>p.id==="mega") ? "mega" : PJ.projetos[0].id;
+    aberto = PJ.projetos.some(p=>p.id===selected) ? selected : PJ.projetos[0].id;
     c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><h3>${esc(PJ.programa)}</h3><p>${esc(PJ.descricao)}</p></div>
       <div class="g4" id="pj-lista">${PJ.projetos.filter(p=>p.id===aberto).map((p, i) => `<div class="vidro kpi" style="cursor:pointer" data-pj="${p.id}" data-dica="Abre o histórico deste projeto"><div class="v">${i + 1}</div><div class="d">${esc(p.nome)}</div><p class="sub" style="font-size:12px">${esc(p.estado)}</p></div>`).join("")}</div>
       <div id="pj-det"></div>`);
