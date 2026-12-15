@@ -1,0 +1,66 @@
+name: Distribuir MRC 0.1.6 aprovado
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/distribuir-016.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: distribuir-mrc-016
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obter binário aprovado e evidências
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49597333703" > /tmp/mrc-run.json
+          jq -e '.conclusion=="success" and .head_sha=="3d42f251ecdd59f7be30f8b6495fbba8a28d4f0c" and .head_branch=="main"' /tmp/mrc-run.json
+          gh run download 49597333703 --name MRC-Windows-0.1.6-candidato --dir /tmp/mrc-bin
+          gh run download 49597333703 --name MRC-projetos-evidencias --dir /tmp/mrc-evidencias
+      - name: Conferir checksum e preparar manifesto
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,shutil
+          from pathlib import Path
+          exe=list(Path('/tmp/mrc-bin').rglob('Instalar_Windows.exe'))
+          hashes=list(Path('/tmp/mrc-evidencias').rglob('SHA256.txt'))
+          report=list(Path('/tmp/mrc-evidencias').rglob('resultado.txt'))
+          assert len(exe)==len(hashes)==len(report)==1
+          def read(p):
+              raw=p.read_bytes()
+              return raw.decode('utf-16') if raw.startswith((b'\xff\xfe',b'\xfe\xff')) else raw.decode('utf-8-sig')
+          assert read(report[0]).strip().startswith('PASS:')
+          expected=re.search(r'(?im)^\s*Hash\s*:\s*([0-9a-f]{64})\s*$',read(hashes[0]))
+          assert expected
+          with exe[0].open('rb') as f:
+              assert f.read(2)==b'MZ'
+              f.seek(0)
+              digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert digest==expected.group(1).lower()
+          out=Path('/tmp/mrc-release');out.mkdir()
+          shutil.copyfile(exe[0],out/'Instalar_Windows.exe')
+          (out/'SHA256.txt').write_text(digest+'  Instalar_Windows.exe\n')
+          (out/'release.json').write_text(json.dumps({'version':'0.1.6','sha256':digest,'bytes':exe[0].stat().st_size,'source_commit':'3d42f251ecdd59f7be30f8b6495fbba8a28d4f0c','workflow_run':49597333703,'status':'aprovado_ci','arch':'x64'},indent=2)+'\n')
+          PY
+      - name: Publicar release sem substituir binários anteriores
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.6
+          if gh release view "$tag" >/dev/null 2>&1; then
+            mkdir /tmp/mrc-existing
+            gh release download "$tag" --pattern SHA256.txt --dir /tmp/mrc-existing
+            cmp /tmp/mrc-existing/SHA256.txt /tmp/mrc-release/SHA256.txt
+            echo "Release com checksum igual existente; nenhum arquivo substituído."
+          else
+            gh release create "$tag" /tmp/mrc-release/Instalar_Windows.exe /tmp/mrc-release/SHA256.txt /tmp/mrc-release/release.json --target 3d42f251ecdd59f7be30f8b6495fbba8a28d4f0c --title "MRC 0.1.6 — Windows" --notes "43 testes, Chromium e instalação Windows aprovados no run 49597333703. Sem assinatura digital ou homologação física integral. Preserve os dados e finalize o processamento antes de atualizar." --latest
+          fi
+          gh release view "$tag" --json url,assets
