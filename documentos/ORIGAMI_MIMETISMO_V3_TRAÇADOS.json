@@ -1,0 +1,415 @@
+{
+  "project": "ORIGAMI — Mesa de Mimetismo Fotográfico V3",
+  "date": "2026-12-15",
+  "source": "https://github.com/douglascorreacavasso/ORIGAMI/blob/mimetismo-fotografico-v1/auditoria/mesa_foto_v3.json",
+  "method": "Auditoria geométrica do traçado histórico por interseção estrita entre segmentos e duplicidade exata; executado no núcleo JavaScript ORIGAMI, não no MRC.",
+  "labels": "Não rotulado: cruzamentos podem representar junções válidas; não usar como verdade de terreno.",
+  "training": false,
+  "rows": [
+    {
+      "id": 1,
+      "view": "O",
+      "segments": 49,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 3,
+      "view": "O",
+      "segments": 43,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 4,
+      "view": "O",
+      "segments": 39,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2
+    },
+    {
+      "id": 5,
+      "view": "O",
+      "segments": 44,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 1
+    },
+    {
+      "id": 6,
+      "view": "F",
+      "segments": 86,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 5
+    },
+    {
+      "id": 7,
+      "view": "L",
+      "segments": 48,
+      "zero": 0,
+      "duplicates": 4,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 8,
+      "view": "O",
+      "segments": 51,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 5
+    },
+    {
+      "id": 9,
+      "view": "F",
+      "segments": 48,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 13
+    },
+    {
+      "id": 10,
+      "view": "F",
+      "segments": 55,
+      "zero": 0,
+      "duplicates": 4,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 11,
+      "view": "F",
+      "segments": 74,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 1
+    },
+    {
+      "id": 12,
+      "view": "O",
+      "segments": 52,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 13,
+      "view": "F",
+      "segments": 55,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 14,
+      "view": "O",
+      "segments": 53,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 15,
+      "view": "F",
+      "segments": 42,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 16,
+      "view": "O",
+      "segments": 37,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 17,
+      "view": "F",
+      "segments": 57,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 18,
+      "view": "F",
+      "segments": 66,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 19,
+      "view": "F",
+      "segments": 61,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 20,
+      "view": "F",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 21,
+      "view": "F",
+      "segments": 70,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 22,
+      "view": "O",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 23,
+      "view": "F",
+      "segments": 56,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 24,
+      "view": "F",
+      "segments": 50,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 25,
+      "view": "O",
+      "segments": 56,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 26,
+      "view": "L",
+      "segments": 43,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 27,
+      "view": "O",
+      "segments": 46,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 28,
+      "view": "F",
+      "segments": 77,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 29,
+      "view": "O",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 30,
+      "view": "O",
+      "segments": 50,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 31,
+      "view": "F",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 32,
+      "view": "O",
+      "segments": 40,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 33,
+      "view": "F",
+      "segments": 69,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 34,
+      "view": "F",
+      "segments": 72,
+      "zero": 0,
+      "duplicates": 6,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 35,
+      "view": "F",
+      "segments": 63,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 3
+    },
+    {
+      "id": 36,
+      "view": "L",
+      "segments": 80,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4
+    },
+    {
+      "id": 37,
+      "view": "L",
+      "segments": 49,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 1
+    },
+    {
+      "id": 38,
+      "view": "F",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2
+    },
+    {
+      "id": 39,
+      "view": "O",
+      "segments": 51,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2
+    },
+    {
+      "id": 40,
+      "view": "F",
+      "segments": 76,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 2
+    },
+    {
+      "id": 41,
+      "view": "F",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 42,
+      "view": "O",
+      "segments": 59,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 43,
+      "view": "F",
+      "segments": 45,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 1
+    },
+    {
+      "id": 44,
+      "view": "O",
+      "segments": 68,
+      "zero": 0,
+      "duplicates": 5,
+      "outside": 0,
+      "properCrossings": 5
+    },
+    {
+      "id": 45,
+      "view": "L",
+      "segments": 41,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0
+    },
+    {
+      "id": 46,
+      "view": "O",
+      "segments": 44,
+      "zero": 0,
+      "duplicates": 9,
+      "outside": 0,
+      "properCrossings": 1
+    }
+  ]
+}
