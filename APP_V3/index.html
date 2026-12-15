@@ -34,7 +34,7 @@
     <div class="vidro bloco" id="ini-novo">
       <h2>Novo estudo</h2>
       <div class="cartoes">
-        <button class="cartao" data-modo="projetos" data-dica="Lista de projetos: o que o MCR já procurou, achou e melhorou em cada um"><b>Projetos</b><span>histórico do aprendizado</span></button>
+        <button class="cartao" data-modo="projetos" data-dica="Lista de projetos: o que o MCR já procurou, achou e melhorou em cada um"><b>Seus projetos</b><span>criar, abrir e pesquisar</span></button>
         <button class="cartao" data-modo="excel" data-dica="Planilhas e arquivos de texto: extrai as tabelas e os dados, cruza uns com os outros e procura padrões numéricos"><b>Excel e textos</b><span>planilhas + arquivos de texto</span></button>
         <button class="cartao" data-modo="pasta" data-dica="Aponte uma pasta: o MCR lê só para consultar (nunca muda a origem) e descobre o tipo de cada arquivo"><b>Pasta de arquivos</b><span>planilhas, CSV, JSON</span></button>
         <button class="cartao" data-modo="tabela" data-dica="Uma tabela só: cada linha é um momento, cada coluna uma medida"><b>Uma tabela</b><span>série no tempo</span></button>
@@ -43,13 +43,13 @@
     </div>
     <div class="vidro bloco" id="ini-continuar">
       <h2>Continuar o último</h2>
-      <a class="bt" href="calculos.html">Laboratório local · importar JSON</a>
-      <button class="cartao grande" id="bt-continuar" data-dica="Abre o projeto atual onde ele parou: Mega, usada como treino (ciclo 5, 07/12)"><b>Projeto atual · Mega (treino) · ciclo 07/12</b><span id="ini-cont-resumo"></span></button>
+      <p class="sub">Para importar padrões, abra primeiro o projeto desejado.</p>
+      <button class="cartao grande" id="bt-continuar" data-dica="Abre o projeto atual onde ele parou: Mega, usada como treino (ciclo 5, 07/12)"><b>Abrir projeto Mega — histórico</b><span id="ini-cont-resumo"></span></button>
       <h3>Recentes</h3>
       <ul class="recentes" id="ini-recentes"></ul>
     </div>
     <div class="vidro bloco" id="ini-modalidades">
-      <h2>Ir direto para</h2>
+      <h2>Histórico da Mega · atalhos</h2>
       <div class="atalhos">
         <button class="atalho" data-ir="cinza" data-dica="Quantos concursos cada combinação de grupos acertou com 2, 3, 4, 5 e 6 dentro">Tons de cinza</button>
         <button class="atalho" data-ir="acaso" data-dica="Todas as hipóteses de uma vez contra o acaso (Higher Criticism)">Prova do acaso</button>
@@ -98,6 +98,7 @@
 <script src="dados_projetos.js"></script>
 <script src="calculos.js"></script>
 <script src="projetos.js"></script>
+<script src="projetos_workspace.js"></script>
 <script src="dobro.js"></script>
 <script src="tour.js"></script>
 <script src="app.js"></script>

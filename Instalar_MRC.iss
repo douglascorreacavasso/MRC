@@ -43,9 +43,9 @@ Filename: "{app}\MRC.exe"; Description: "Abrir MRC"; Flags: nowait postinstall s
 
 [Code]
 function HasWebView2: Boolean;
-const K = 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
-var V: String;
+var V, K: String;
 begin
+  K := 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
   Result := (RegQueryStringValue(HKLM32,K,'pv',V) and (V<>'') and (V<>'0.0.0.0')) or
             (RegQueryStringValue(HKCU32,K,'pv',V) and (V<>'') and (V<>'0.0.0.0')) or
             (RegQueryStringValue(HKLM64,K,'pv',V) and (V<>'') and (V<>'0.0.0.0')) or

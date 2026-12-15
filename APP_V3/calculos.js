@@ -10,13 +10,20 @@
     if(!r.ok){let a=await r.json();if(r.status===403)session=null;throw Error(a.erro||r.statusText);}
     return r.json();
   }
+  window.MRC_API=api;
+  window.MRC_UPLOAD_SOURCE=async function(project,file){
+    if(location.origin!=="http://127.0.0.1:8765")throw Error("Abra o aplicativo local.");
+    if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+    const r=await fetch("/api/source?project="+encodeURIComponent(project)+"&name="+encodeURIComponent(file.name),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"application/octet-stream"},body:file});
+    const obj=await r.json();if(!r.ok){if(r.status===403)session=null;throw Error(obj.erro||r.statusText);}return obj;
+  };
   window.MRC_CALCULOS=function(host,project){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
-    panel.append(E("h3","Laboratório local · cálculos JSON"));
+    panel.id="pj-instrucoes";panel.append(E("h3","2 · Importar arquivo de padrões e executar"));
     panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
-    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;label.append(input);panel.append(label);
-    const file=E("input");file.type="file";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
-    const importBtn=E("button","Importar JSON / TXT");importBtn.className="bt prim";panel.append(importBtn);
+    const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);panel.append(label);
+    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.title="Selecione JSON executável ou TXT de hipóteses";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
+    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Cria a fila de cálculos deste projeto; depois clique Executar / retomar";importBtn.className="bt prim";panel.append(importBtn);
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
     const list=E("div");panel.append(list);
@@ -54,7 +61,7 @@
       }
       if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
     }catch(e){notice.textContent=e.message;}}
-    host.prepend(panel);
+    host.append(panel);
     let busy=false,refreshing=false;
     async function refresh(){
       if(refreshing||!panel.isConnected)return;
@@ -76,7 +83,7 @@
           if(j.kind==="ideias")card.append(E("p",num(j.novas)+" hipóteses novas · "+num(j.duplicadas)+" duplicadas · aguardam formalização; não são resultados."));
           if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
           for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
-            const b=E("button",name);b.className="bt";b.style.marginRight="8px";
+            const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.title=route==="run"?"Executa a fila local até concluir ou pausar":"Salva o checkpoint e pausa";b.style.marginRight="8px";
             b.disabled=j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
             b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
             card.append(b);

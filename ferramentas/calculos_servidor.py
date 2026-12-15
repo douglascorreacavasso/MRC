@@ -16,10 +16,11 @@ from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 
 try:
-    from . import calculos_json as engine, catalogos_mrc as catalogos
+    from . import calculos_json as engine, catalogos_mrc as catalogos, projetos_locais as projetos
 except ImportError:
     import calculos_json as engine
     import catalogos_mrc as catalogos
+    import projetos_locais as projetos
 
 APP = engine.ROOT / "APP_V3"
 PORT = 8765
@@ -125,6 +126,12 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/projects":
+                self.reply(projetos.list_projects(engine))
+            elif u.path == "/api/sources":
+                self.reply(projetos.sources(engine,q["project"][0]))
+            elif u.path == "/api/knowledge":
+                self.reply(projetos.evidence(engine,q["project"][0]))
             elif u.path == "/api/ideas":
                 self.reply(catalogos.list_ideas(engine,q["project"][0]))
             elif u.path == "/api/pesquisar":
@@ -160,6 +167,22 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length","0"))
             u = urlsplit(self.path)
+            if u.path == "/api/source":
+                if not 0<n<=projetos.MAX_FILE: raise ValueError("Fonte vazia ou acima de 64 MiB")
+                q=parse_qs(u.query); pid=q["project"][0]; name=q["name"][0]
+                projetos.require(engine,pid)
+                engine.HOME.mkdir(parents=True,exist_ok=True)
+                if shutil.disk_usage(engine.HOME).free<n+engine.RESERVE_BYTES: raise ValueError("Pouco espaço livre")
+                fd,temp=tempfile.mkstemp(dir=engine.HOME)
+                try:
+                    with os.fdopen(fd,"wb") as out:
+                        remaining=n
+                        while remaining:
+                            block=self.rfile.read(min(remaining,1024*1024))
+                            if not block: raise ValueError("Envio interrompido")
+                            out.write(block); remaining-=len(block)
+                    self.reply({"digest":projetos.add_source(engine,pid,name,Path(temp))}); return
+                finally: Path(temp).unlink(missing_ok=True)
             if u.path == "/api/import-text":
                 if not 0 < n <= catalogos.MAX_TEXT: raise ValueError("TXT vazio ou acima de 3 GiB")
                 project = parse_qs(u.query)["project"][0]
@@ -182,7 +205,11 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
-            if self.path == "/api/import":
+            if self.path == "/api/create-project":
+                self.reply({"id":projetos.create(engine,obj)})
+            elif self.path == "/api/analyze-project":
+                self.reply({"id":projetos.prepare(engine,obj["project"])})
+            elif self.path == "/api/import":
                 job = engine.submit(obj["project"],obj["document"])
                 self.reply({"id":job})
             elif self.path == "/api/export-ticket":
