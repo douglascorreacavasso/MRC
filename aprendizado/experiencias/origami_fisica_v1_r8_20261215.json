@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "round": "R8",
+  "execution": "Python in local container, /tmp/aux_r8.py, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed routines and helper from retrieved blobs, assertions actually executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled evidence only, no neural weights updated",
+  "scope": "fixed synthetic control and fault injections; not outputs of ORIGAMI renderer or laboratory paper measurements",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "400 samples 0.002",
+    "fault": "200 samples 0.002 then 200 samples 0.006",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
