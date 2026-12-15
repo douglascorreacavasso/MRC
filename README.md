@@ -1,5 +1,10 @@
 # MRC — Procurador de padrões
 
+## Entrada do programa Windows
+
+**Distribuição desktop beta:** [consultar execução e artefatos do build](https://github.com/douglascorreacavasso/MRC/actions/workflows/windows-beta.yml). O kit, quando gerado com sucesso, contém `MRC.exe` e `Instalar_MRC.exe` na raiz. Veja [organização e limites](desktop/ORGANIZACAO.md). Para compilar a partir do código use Python 3.12 x64 e Inno Setup 6, então `./build_windows.ps1` no PowerShell. Os BAT abaixo são legados, não a entrega desktop. Não mova os diretórios de pesquisa existentes.
+
+
 O núcleo reutilizável está em `MCR_V4` e `MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 ## Reproduzir os cálculos

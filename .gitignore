@@ -11,3 +11,8 @@ MEGA_REAL/EXECUCAO_IDEIAS_LOCAL.json
 MRC_500000_IDEIAS.txt
 
 .venv-calculos/
+
+/build/
+/dist/
+/MRC.spec
+/desktop/mrc.ico

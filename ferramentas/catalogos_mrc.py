@@ -154,7 +154,7 @@ def list_ideas(e,project,limit=20):
         return [{"chave":r["chave"],"id":r["id_original"],"descricao":r["descricao"],"campos":json.loads(r["campos"]),"estado":r["estado"]} for r in rows]
 
 def legacy_db(e,lea):
-    return e.ROOT/"MEGA_REAL"/f"fila_ideias_leva{lea}.sqlite"
+    return e.MEGA_DATA/f"fila_ideias_leva{lea}.sqlite"
 
 def count_done(path):
     if not path.is_file(): return 0
@@ -165,7 +165,7 @@ def count_done(path):
 @contextlib.contextmanager
 def pipeline_lock(e):
     # A MESMA trava usada pelo supervisor antigo; não disputa o banco.
-    with (e.ROOT/"MEGA_REAL"/"duas_levas.lock").open("a+b") as lock:
+    with (e.MEGA_DATA/"duas_levas.lock").open("a+b") as lock:
         lock.seek(0)
         try:
             if os.name=="nt":

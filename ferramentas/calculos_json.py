@@ -21,6 +21,7 @@ except ImportError:
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MEGA_DATA = Path(os.environ.get("MRC_MEGA_DATA",str(ROOT/"MEGA_REAL"))).resolve()
 HOME = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".local/share"))) / "MRC" / "calculos"
 CHUNK = 50000
 MAX_TASKS = 1000000

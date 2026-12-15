@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from MCR_V4.perfis_recorrentes import auditar_recorrencia  # noqa: E402
 
-DATA = ROOT / "MEGA_REAL"
+DATA = Path(os.environ.get("MRC_MEGA_DATA",str(ROOT/"MEGA_REAL"))).resolve()
 FIRST = DATA / "fila_ideias.sqlite"
 SECOND = DATA / "fila_ideias_leva2.sqlite"
 THIRD = DATA / "fila_ideias_leva3.sqlite"

@@ -1,0 +1,37 @@
+name: MRC Windows beta
+on:
+  push:
+    branches: [desenvolvimento]
+    paths:
+      - 'MRC.py'
+      - 'desktop/**'
+      - 'Instalar_MRC.iss'
+      - 'build_windows.ps1'
+      - 'ferramentas/**'
+      - 'testes/**'
+      - 'APP_V3/**'
+      - 'MCR_V4/**'
+      - 'MCR_V6/**'
+      - '.github/workflows/windows-beta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+      - name: Build e smoke test nativo
+        shell: pwsh
+        run: ./build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRC-Windows-x64-beta
+          path: dist/Kit_MRC/
+          if-no-files-found: error
+          retention-days: 30

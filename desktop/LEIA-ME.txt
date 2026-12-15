@@ -1,0 +1,14 @@
+MRC - Laboratorio de Padroes | Desktop beta 0.1.0
+Autor: Douglas Correa Cavasso
+1. Extraia todos os arquivos deste kit.
+2. Instalar_MRC.exe: assistente de instalacao Windows.
+3. MRC.exe: modo portatil, mantenha a pasta _internal ao lado.
+4. Selecione sua pasta original do MRC para retomar os bancos existentes.
+5. Para alterar a pasta vinculada, use o atalho "Vincular projeto existente" ou MRC.exe --selecionar-projeto.
+6. Encerre ou pause as filas antes de atualizar. O instalador nao deve forcar a parada de processos.
+Dados JSON e aprendizado: %LOCALAPPDATA%\MRC\calculos.
+Filas Mega: MEGA_REAL da pasta vinculada.
+Nao exclua SQLite, WAL ou SHM. Desinstalacao nao apaga a pasta de dados.
+Requer Windows x64 e WebView2 Runtime oficial ja instalado.
+Kit beta sem assinatura Authenticode. Confira SHA256SUMS.txt.
+GPU CuPy, V5/V6 CLI completo, migracao automatica, rollback transacional e homologacao visual ainda nao fazem parte deste kit.

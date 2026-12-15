@@ -15,14 +15,19 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 
-import calculos_json as engine
-import catalogos_mrc as catalogos
+try:
+    from . import calculos_json as engine, catalogos_mrc as catalogos
+except ImportError:
+    import calculos_json as engine
+    import catalogos_mrc as catalogos
 
 APP = engine.ROOT / "APP_V3"
 PORT = 8765
 ORIGIN = f"http://127.0.0.1:{PORT}"
 TOKEN = secrets.token_hex(32)
 START_LOCK = threading.Lock()
+TICKETS = {}
+TICKET_LOCK = threading.Lock()
 
 def launch(job):
     folder = engine.job_path(job)
@@ -51,7 +56,8 @@ def launch(job):
         options["start_new_session"] = True
     try:
         with (folder/"worker.log").open("ab") as log:
-            subprocess.Popen([sys.executable, "-u", str(Path(engine.__file__)), "--worker", job],
+            cmd = [sys.executable,"--worker",job] if getattr(sys,"frozen",False) else [sys.executable,"-u",str(Path(engine.__file__)),"--worker",job]
+            subprocess.Popen(cmd,
                              stdout=log, stderr=log, **options)
     except OSError as e:
         with contextlib.closing(engine.connect(folder/"job.sqlite")) as db, db:
@@ -80,6 +86,13 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kw):
         super().__init__(*args,directory=str(APP),**kw)
 
+    def translate_path(self,path):
+        # O inventário privado é lido da pasta escolhida, nunca incluído no kit público.
+        if urlsplit(path).path=="/dados_projetos.js" and os.environ.get("MRC_PROJECT_ROOT"):
+            f=Path(os.environ["MRC_PROJECT_ROOT"])/"APP_V3"/"dados_projetos.js"
+            if f.is_file(): return str(f)
+        return super().translate_path(path)
+
     def reply(self,obj,code=200):
         data = json.dumps(obj,ensure_ascii=False).encode()
         self.send_response(code)
@@ -103,7 +116,12 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if u.path == "/api/session":
                 self.reply({"token":TOKEN}); return
-            if self.headers.get("X-MRC-Token") != TOKEN:
+            authorized = self.headers.get("X-MRC-Token")==TOKEN
+            if u.path=="/api/results" and not authorized:
+                with TICKET_LOCK:
+                    ticket=TICKETS.pop(q.get("ticket",[""])[0],None)
+                authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
+            if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
@@ -167,6 +185,16 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/import":
                 job = engine.submit(obj["project"],obj["document"])
                 self.reply({"id":job})
+            elif self.path == "/api/export-ticket":
+                s=engine.status(obj["id"])
+                if not s["finished"]: raise ValueError("nenhum resultado concluído")
+                ticket=secrets.token_urlsafe(32)
+                with TICKET_LOCK:
+                    for key in list(TICKETS):
+                        if TICKETS[key][1]<time.monotonic(): del TICKETS[key]
+                    if len(TICKETS)>=100: raise ValueError("muitos downloads pendentes")
+                    TICKETS[ticket]=(s["id"],time.monotonic()+60)
+                self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
             elif self.path == "/api/run":

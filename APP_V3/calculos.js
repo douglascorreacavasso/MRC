@@ -85,7 +85,7 @@
           out.disabled=!j.finished;
           out.onclick=async()=>{try{
             // Download em fluxo pelo navegador, sem materializar toda a resposta em memória quando suportado.
-            if(!window.showSaveFilePicker){notice.textContent="Use Chrome/Edge local com acesso a arquivos para exportar, ou consulte o banco local.";return;}
+            if(!window.showSaveFilePicker){const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket);a.download="mrc-"+j.id.slice(0,12)+".jsonl";document.body.append(a);a.click();a.remove();notice.textContent="Download solicitado; confira o diálogo de salvamento.";return;}
             const handle=await window.showSaveFilePicker({suggestedName:"mrc-"+j.id.slice(0,12)+".jsonl"});
             const r=await fetch("/api/results?id="+encodeURIComponent(j.id),{headers:{"X-MRC-Token":session}});
             if(!r.ok||!r.body)throw Error("Exportação indisponível");
