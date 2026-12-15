@@ -112,6 +112,9 @@ def job_path(job):
     return HOME / job
 
 def submit(project, doc):
+    if isinstance(doc,dict) and doc.get("versao")==2:
+        import catalogos_mrc as catalogos
+        return catalogos.submit_manifest(sys.modules[__name__],project,doc)
     if not isinstance(project, str) or not 1 <= len(project.strip()) <= 160:
         raise ValueError("projeto inválido")
     project = project.strip()
@@ -260,6 +263,12 @@ def gpu_chunk(t, offset, count, cp):
 
 def process(job):
     folder = job_path(job)
+    initial = status(job)
+    if initial.get("kind") == "ideias":
+        raise ValueError("hipóteses textuais precisam de fórmula declarativa ou adaptador")
+    if initial.get("kind") == "perfis":
+        import catalogos_mrc as catalogos
+        return catalogos.process_profiles(sys.modules[__name__],job)
     with worker_lock(folder) as owned:
         if not owned:
             return

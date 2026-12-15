@@ -13,7 +13,8 @@ import sqlite3
 import subprocess
 import sys
 import time
-import msvcrt
+if os.name == "nt":
+    import msvcrt
 from itertools import product
 from pathlib import Path
 
@@ -196,7 +197,7 @@ def pontuar(draws, ages, atrasadas, ausencia, curta, longa, shrink, peso, third,
     return base + peso_local * condition * (condicional - base), base
 
 
-def rodar_segunda(db, third=False):
+def rodar_segunda(db, third=False, monitor=None):
     rotulo = "Terceira" if third else "Segunda"
     nome = rotulo.lower()
     inicio = time.time()
@@ -222,7 +223,10 @@ def rodar_segunda(db, third=False):
     ultimo_relatorio = 0.0
     pendentes = set()
     registrar(f"{rotulo} leva começando: {feitas:,} de {total:,} já prontos.")
-    escrever_relatorio(f"{rotulo} leva em execução.")
+    if monitor is None:
+        escrever_relatorio(f"{rotulo} leva em execução.")
+    elif not monitor(feitas):
+        return feitas
     for indice, chave in enumerate(product(*chaves)):
         if indice % CHAVES_POR_PAGINA == 0:
             baixo = base_id + indice * len(tamanhos)
@@ -260,8 +264,10 @@ def rodar_segunda(db, third=False):
                 db.executemany("UPDATE catalogo SET resultado = ? WHERE id = ? AND resultado IS NULL", saida)
             feitas += len(saida)
             novas += len(saida)
+            if monitor is not None and not monitor(feitas):
+                return feitas
         agora = time.time()
-        if agora - ultimo_relatorio >= SEGUNDOS_ENTRE_RELATORIOS:
+        if monitor is None and agora - ultimo_relatorio >= SEGUNDOS_ENTRE_RELATORIOS:
             ritmo = novas / max(agora - inicio, 1e-9)
             faltam = formato_duracao((total - feitas) / ritmo if ritmo > 0 else None)
             PROGRESSO[nome] = (feitas, total)

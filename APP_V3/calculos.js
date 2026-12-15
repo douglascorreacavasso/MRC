@@ -13,13 +13,16 @@
   window.MRC_CALCULOS=function(host,project){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
     panel.append(E("h3","Laboratório local · cálculos JSON"));
-    panel.append(E("p","Importe instruções declarativas, confira o trabalho e clique em Executar. O processamento continua sem esta tela aberta."));
+    panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;label.append(input);panel.append(label);
-    const file=E("input");file.type="file";file.accept=".json,application/json";file.style.margin="12px";panel.append(file);
-    const importBtn=E("button","Importar JSON");importBtn.className="bt prim";panel.append(importBtn);
+    const file=E("input");file.type="file";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
+    const importBtn=E("button","Importar JSON / TXT");importBtn.className="bt prim";panel.append(importBtn);
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
     const list=E("div");panel.append(list);
+    const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";panel.append(library);
+    const preview=E("div");panel.append(preview);
+    library.onclick=async()=>{try{const rows=await api("ideas?project="+encodeURIComponent(input.value.trim()));preview.replaceChildren(E("h4","Primeiras hipóteses registradas"));for(const row of rows)preview.append(E("p",(row.id||"")+" · "+row.descricao+" · "+row.estado));if(!rows.length)preview.append(E("p","Biblioteca vazia."));}catch(e){notice.textContent=e.message;}};
     host.prepend(panel);
     let busy=false,refreshing=false;
     async function refresh(){
@@ -37,9 +40,11 @@
           card.append(E("p",num(j.finished)+" / "+num(j.total)+" cálculos concluídos · "+num(j.samples)+" amostras simuladas"));
           if(j.current_target)card.append(E("p","Cálculo "+j.current_id+" · "+num(j.current_samples)+" / "+num(j.current_target)+" amostras"));
           if(j.error)card.append(E("p",j.error));
+          if(j.kind==="ideias")card.append(E("p",num(j.novas)+" hipóteses novas · "+num(j.duplicadas)+" duplicadas · aguardam formalização; não são resultados."));
+          if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
           for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
             const b=E("button",name);b.className="bt";b.style.marginRight="8px";
-            b.disabled=j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
+            b.disabled=j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
             b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
             card.append(b);
           }
@@ -61,20 +66,29 @@
     }
     importBtn.onclick=async()=>{
       if(busy)return;
-      if(!file.files[0]){notice.textContent="Selecione um arquivo JSON.";return;}
-      if(file.files[0].size>32*1024*1024){notice.textContent="Arquivo acima de 32 MiB.";return;}
+      if(!file.files[0]){notice.textContent="Selecione um arquivo JSON ou TXT.";return;}
+      const isTxt=/\.txt$/i.test(file.files[0].name);
+      if(file.files[0].size>(isTxt?3*1024**3:32*1024**2)){notice.textContent="Arquivo acima do limite.";return;}
       busy=true;importBtn.disabled=true;
       try{
-        const document=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
         const projectId=input.value.trim();
         notice.textContent="Validando e criando a fila local...";
-        const result=await api("import",{project:projectId,document});
-        notice.textContent="Importado: "+result.id.slice(0,12)+". Clique em Executar.";
+        let result;
+        if(isTxt){
+          if(location.origin!=="http://127.0.0.1:8765")throw Error("Abra iniciar_mrc_local.bat.");
+          if(!session){const r=await fetch("/api/session");session=(await r.json()).token;}
+          const r=await fetch("/api/import-text?project="+encodeURIComponent(projectId),{method:"POST",headers:{"X-MRC-Token":session,"Content-Type":"text/plain"},body:file.files[0]});
+          result=await r.json();if(!r.ok)throw Error(result.erro||r.statusText);
+        }else{
+          const document=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,""));
+          result=await api("import",{project:projectId,document});
+        }
+        notice.textContent="Importado: "+result.id.slice(0,12)+". Confira a fila ou a biblioteca.";
         await refresh();
       }catch(e){notice.textContent=e.message;}
       finally{busy=false;importBtn.disabled=false;}
     };
-    input.onchange=refresh;
+    input.onchange=()=>{preview.replaceChildren();refresh();};
     refresh();
     const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
   };

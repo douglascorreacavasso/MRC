@@ -7,6 +7,7 @@ import sqlite3
 import subprocess
 import sys
 import threading
+import tempfile
 import time
 import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -14,6 +15,7 @@ from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 
 import calculos_json as engine
+import catalogos_mrc as catalogos
 
 APP = engine.ROOT / "APP_V3"
 PORT = 8765
@@ -24,6 +26,8 @@ START_LOCK = threading.Lock()
 def launch(job):
     folder = engine.job_path(job)
     s = engine.status(job)
+    if s.get("kind") == "ideias":
+        raise ValueError("formalize as hipóteses em JSON executável antes de iniciar")
     if s["state"] == "concluido":
         return
     if s["state"] == "iniciando" and time.time()-float(s["updated"]) < 10:
@@ -97,15 +101,23 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/ideas":
+                self.reply(catalogos.list_ideas(engine,q["project"][0]))
             elif u.path == "/api/results":
                 job = q["id"][0]
                 folder = engine.job_path(job)
-                engine.status(job)
+                s = engine.status(job)
+                if not s["finished"]:
+                    self.reply({"erro":"Nenhum resultado concluído"},400); return
                 # Exportação NDJSON em fluxo, sem carregar um milhão de resultados na RAM.
                 self.send_response(200)
                 self.send_header("Content-Type","application/x-ndjson; charset=utf-8")
                 self.send_header("Content-Disposition",f'attachment; filename="mrc-{job[:12]}.jsonl"')
                 self.end_headers()
+                if s.get("kind") == "perfis":
+                    for result in catalogos.results(engine,int(s["leva"])):
+                        self.wfile.write((engine.canonical(result)+"\n").encode())
+                    return
                 with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
                     for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
                         self.wfile.write((engine.canonical({"id":row["id"],"calculo":json.loads(row["spec"]),"resultado":json.loads(row["result"])})+"\n").encode())
@@ -119,6 +131,23 @@ class Handler(SimpleHTTPRequestHandler):
             self.reply({"erro":"Origem ou sessão inválida"},403); return
         try:
             n = int(self.headers.get("Content-Length","0"))
+            u = urlsplit(self.path)
+            if u.path == "/api/import-text":
+                if not 0 < n <= catalogos.MAX_TEXT: raise ValueError("TXT vazio ou acima de 3 GiB")
+                project = parse_qs(u.query)["project"][0]
+                engine.HOME.mkdir(parents=True,exist_ok=True)
+                fd, name = tempfile.mkstemp(dir=engine.HOME,suffix=".upload")
+                try:
+                    with os.fdopen(fd,"wb") as out:
+                        remaining=n
+                        while remaining:
+                            part=self.rfile.read(min(remaining,1024*1024))
+                            if not part: raise ValueError("envio interrompido")
+                            out.write(part); remaining-=len(part)
+                    job=catalogos.submit_text(engine,project,Path(name))
+                    self.reply({"id":job}); return
+                finally:
+                    Path(name).unlink(missing_ok=True)
             if not 0 < n <= engine.MAX_BYTES:
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
