@@ -120,6 +120,9 @@ def audit_result(e,spec,result):
             v=sub["video"]; rows=v["medidas"]
             boolean("metricas","quadros e intervalos",len(rows)==v["quadros_amostrados"] and len(rows)<=120 and all(0<=x["brilho"]<=1 and (x["mudanca_visual"] is None or 0<=x["mudanca_visual"]<=1) for x in rows),"descritores limitados; sem validar causalidade ou relógio")
             boolean("formulas","ordem temporal nominal",all(a["t_s"]<b["t_s"] for a,b in zip(rows,rows[1:])),"timestamps estimados pelo FPS")
+    elif op=="protocolo_permutacao":
+        q=result.get("p_permutacao");adjusted=result.get("p_ajustado")
+        boolean("metricas","permutação e família", (q is None and adjusted is None) or (result["independencia_declarada"] and 1/(spec["permutacoes"]+1)<=q<=1 and math.isclose(adjusted,min(1,q*spec["familia"]),abs_tol=1e-12)),"Reteste exploratório, sem confirmação de independência")
     elif op=="cruzar_entidades":
         x=result["descoberta"];y=result["reserva"]
         boolean("hipoteses","separação por entidade",not set(result["entidades_descoberta"])&set(result["entidades_reserva"]) and x["n"]+y["n"]==result["pares"],"sem entidade repetida nas duas partições")

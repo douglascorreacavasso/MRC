@@ -19,12 +19,14 @@ try:
     from . import projetos_locais as projetos
     from . import aprendizado_local as aprendizado
     from . import autoquestionamento as autoquest
+    from . import protocolos_cientificos as protocolos
 except ImportError:
     import auditoria_temporal as auditoria
     import motor_condicional as condicional
     import projetos_locais as projetos
     import aprendizado_local as aprendizado
     import autoquestionamento as autoquest
+    import protocolos_cientificos as protocolos
 from pathlib import Path
 
 ROOT = Path(os.environ.get("MRC_PROGRAM_ROOT",str(Path(__file__).resolve().parents[1]))).resolve()
@@ -36,7 +38,7 @@ MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024**3
 RESERVE_BYTES = 256 * 1024**2
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades"}
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades", "protocolo_permutacao"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -61,6 +63,8 @@ def validate_task(t):
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "protocolo_permutacao":
+        return protocolos.validate(t)
     if op == "cruzar_entidades":
         return projetos.validate_paired(t)
     if op == "cruzar_audiovisual":
@@ -198,7 +202,7 @@ def submit(project, doc):
                 signatures=[]
                 for _, spec in batch:
                     obj=json.loads(spec); obj.pop("nome",None)
-                    if obj["operacao"] in ("analise_fonte","cruzar_fontes","cruzar_audiovisual","cruzar_entidades") and obj["projeto"]!=project:
+                    if obj["operacao"] in ("analise_fonte","cruzar_fontes","cruzar_audiovisual","cruzar_entidades","protocolo_permutacao") and obj["projeto"]!=project:
                         raise ValueError("Fonte vinculada a outro projeto")
                     signatures.append((signature(obj),))
                 try:
@@ -277,6 +281,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "protocolo_permutacao":
+        return protocolos.run(sys.modules[__name__],t)
     if op == "cruzar_entidades":
         return projetos.cross_paired(sys.modules[__name__],t)
     if op == "cruzar_audiovisual":

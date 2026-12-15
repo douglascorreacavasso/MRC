@@ -40,6 +40,6 @@ jobs:
       - name: Instalador candidato (somente se aprovado)
         uses: actions/upload-artifact@v4
         with:
-          name: MRC-Windows-0.1.7-candidato
+          name: MRC-Windows-0.1.8-candidato
           path: dist/installer/Instalar_Windows.exe
           if-no-files-found: error

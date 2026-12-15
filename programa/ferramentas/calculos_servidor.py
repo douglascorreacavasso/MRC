@@ -260,6 +260,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 job=catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
+            elif self.path == "/api/research-protocols":
+                self.reply(engine.protocolos.prepare(engine,obj["project"],obj.get("independencia_declarada"),obj.get("familia")))
             elif self.path == "/api/research-refresh":
                 project=obj["project"];projetos.require(engine,project)
                 domains=obj.get("domains")

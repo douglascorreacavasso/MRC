@@ -17,9 +17,9 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
-## Baixar MRC 0.1.6 — aprovado em CI Windows
+## Baixar MRC 0.1.7 — aprovado em CI Windows
 
-**[Baixar instalador 0.1.6 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49597333703/artifacts/16907008248)** — extraia e execute Instalar_Windows.exe. [43 testes, navegação, compilação e instalação aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49597333703). O arquivo antigo na raiz é 0.1.3; o pacote novo excede o limite de 100 MiB por arquivo GitHub Git. A versão testada permanece disponível como artefato enquanto não publicada em Releases. O código posterior ao commit 3d42f25 ainda exige validação.
+**[Baixar instalador 0.1.7 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49599771436/artifacts/16908313566)** — extraia e execute Instalar_Windows.exe. [46 testes, navegação, compilação e instalação aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49599771436). O arquivo antigo na raiz permanece 0.1.3. A tentativa de publicar no Releases retornou HTTP 403; distribuição pelo artefato aprovado, com expiração indicada em 15/03/2027. O código posterior a c30818e ainda exige validação. Finalize ou pause a fila com checkpoint antes de instalar.
 
 ## Estrutura organizada (15/12/2026)
 
