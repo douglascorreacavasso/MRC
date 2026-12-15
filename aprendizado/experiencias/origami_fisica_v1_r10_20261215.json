@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-15",
+  "round": "R10",
+  "execution": "Python local /tmp/origami_r10_aux.py, NumPy 2.3.5 OpenCV 4.13.0; actual executed isolated transcriptions from rechecked source blobs",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only, no neural weights updated",
+  "scope": "actual R10 V8 coordinates and energy residual used as seeds; analytic reference, synthetic projected boxes, scalar series and depth maps with planted faults; not actual renderer captures",
+  "sample": {
+    "positions": [
+      [
+        -3.867873763210222e-12,
+        -2.148818757339012e-12,
+        0.502038
+      ],
+      [
+        0.10000000000386788,
+        0,
+        0.502038
+      ],
+      [
+        0,
+        0.10000000000214883,
+        0.502038
+      ]
+    ],
+    "velocities": [
+      [
+        0.00014614715890600365,
+        0.00006629434636377146,
+        0.0038
+      ],
+      [
+        -0.00012809708133991893,
+        -0.000018050077566350666,
+        0.0038
+      ],
+      [
+        -0.000018050077566084704,
+        -0.000048244268797420785,
+        0.0038
+      ]
+    ],
+    "dt_s": 0.02,
+    "gravity_m_s2": [
+      0,
+      0,
+      -9.81
+    ],
+    "initial_z_m": 0.5,
+    "initial_vz_m_s": 0.2,
+    "energyDefect_J": 3.009469631709712e-12
+  },
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "count": 400,
+    "base_J": 3.009469631709712e-12,
+    "fault_start": 200,
+    "added_J": 1e-7,
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
