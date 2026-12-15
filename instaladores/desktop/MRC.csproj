@@ -12,7 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
-    <Content Include="../../programa/APP_V3/**/*" Exclude="../../programa/APP_V3/**/*.py">
+    <Content Include="../../programa/interface/**/*" Exclude="../../programa/interface/**/*.py">
       <Link>painel/%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
