@@ -19,11 +19,11 @@ Rotinas legadas e geradores do painel em `programa/interface` ainda têm depend�
 
 ## Baixar MRC 0.1.3 — candidato aprovado em CI Windows
 
-**[Baixar instalador 0.1.3 com os botões na Varredura](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599/artifacts/16853966479)** (ZIP do GitHub Actions; exige login). Extraia e execute `Instalar_Windows.exe`. [Testes e evidências reais](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599). O arquivo anterior na raiz ainda é 0.1.1 enquanto a promoção do binário aprovado não for confirmada.
+**[Baixar instalador 0.1.3 com os botões na Varredura](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599/artifacts/16853966479)** (ZIP do GitHub Actions; exige login). Extraia e execute `Instalar_Windows.exe`. [Testes e evidências reais](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599). O mesmo instalador aprovado também está disponível na raiz.
 
 ## Projetos e importação de padrões — candidato 0.1.3
 
-O código da nova funcionalidade foi integrado à `main`, na estrutura organizada `programa/`. **O instalador 0.1.1 da raiz ainda é o painel anterior e não contém o importador.** Consulte [a compilação do candidato](https://github.com/douglascorreacavasso/MRC/actions/workflows/projetos-candidato.yml) e [o estado da correção](documentos/PROJETOS_CANDIDATO.md). O binário anterior permanece preservado até homologação.
+O código da nova funcionalidade foi integrado à `main`, na estrutura organizada `programa/`. **O instalador 0.1.3 da raiz contém o importador e o motor local.** Consulte [a compilação do candidato](https://github.com/douglascorreacavasso/MRC/actions/workflows/projetos-candidato.yml) e [o estado da correção](documentos/PROJETOS_CANDIDATO.md). O binário anterior permanece preservado no histórico Git.
 
 ## Estrutura organizada (15/12/2026)
 
@@ -32,7 +32,7 @@ O código da nova funcionalidade foi integrado à `main`, na estrutura organizad
 - `programa/config/`: configuração da pesquisa.
 - `programa/ferramentas/`: utilitários de cálculo e auditoria.
 - `programa/pesquisas/`: experimentos, bases históricas e experiências externas, separados da interface e dos motores.
-- `Instalar_Windows.exe`: instalador candidato 0.1.1 do painel, testado no Windows CI; atualiza a mesma instalação. Requer WebView2 Runtime. Sem integração de motores Python no EXE ou homologação física integral.
+- `Instalar_Windows.exe`: instalador candidato 0.1.3, testado no Windows CI; atualiza a mesma instalação, com motor local integrado. Requer WebView2 Runtime. Homologação física integral pendente.
 - `release.json`: versão, tamanho e SHA-256 do instalador.
 - `documentos/`: documentação e homologação.
 - `scripts/`: auditoria de manutenção.

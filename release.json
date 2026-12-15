@@ -1,10 +1,12 @@
 {
   "os": "windows",
   "status": "candidato_testado_ci",
-  "sha256": "c6c8a6419a34b06cfffb2d0f06bfbe5376a54c9ccd9c57de8ce3c6e4f162213b",
-  "source_commit": "e9c0af92d6bbee33158a163e4f55bc5df54fe6df",
+  "sha256": "0bed2c8b9a449ec867eebbac8b35de40bf86ac41598d0ea841a87fddd77a33fb",
+  "source_commit": "fa83ae23b67ce90d3b6b74d3cb90dea778ae1e54",
   "artifact": "Instalar_Windows.exe",
-  "version": "0.1.1",
-  "bytes": 51701717,
-  "arch": "x64"
+  "version": "0.1.3",
+  "bytes": 86711807,
+  "arch": "x64",
+  "workflow_run": 49485921599,
+  "artifact_id": 16853966479
 }
