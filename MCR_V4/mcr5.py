@@ -15,7 +15,7 @@ import mcr4 as V4
 from mcr4 import padronizar, tirar_lento, preencher
 # 21/11/2026: o cálculo de acaso vem do núcleo COMUM com o SUTIL (item 16), sem cópia
 # 22/11: depois da reorganização do E: o núcleo está em E:\PROJETOS\_COMUM\_NUCLEO_MCR; o caminho relativo antigo quebrou o MCR
-for _n in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '_COMUM', '_NUCLEO_MCR'),
+for _n in (os.environ.get('MRC_NUCLEO_DIR',''), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '_COMUM', '_NUCLEO_MCR'),
            os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '_NUCLEO_MCR'), r'E:\PROJETOS\_COMUM\_NUCLEO_MCR'):
     if os.path.exists(os.path.join(_n, 'mcr_nucleo.py')):
         sys.path.insert(0, os.path.abspath(_n)); break

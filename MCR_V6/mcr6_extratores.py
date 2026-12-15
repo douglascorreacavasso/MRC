@@ -4,6 +4,7 @@
 procuram os padrões: ritmo, motivo esticado, sequência de eventos, grupos, fatores ocultos...
 Sem modelo de IA baixado: só FFT, bordas e estatística. Bibliotecas usadas: numpy, scipy, OpenCV/PIL (leitura de arquivo)."""
 import os
+import itertools
 
 import numpy as np
 
@@ -18,11 +19,16 @@ def extrair_audio(fonte, sr=None, hop_ms=20):
     else:
         import soundfile as sf
         y, sr = sf.read(fonte, always_2d=False)
-        if y.ndim > 1:
-            y = y.mean(1)
+    y=np.asarray(y,float)
+    if y.ndim==2: y=y.mean(axis=1)
+    if y.ndim!=1 or not np.isfinite(y).all() or not np.isfinite(sr) or sr<=120 or not np.isfinite(hop_ms) or hop_ms<=0:
+        raise ValueError("áudio inválido, não finito ou frequência de amostragem insuficiente")
     hop = int(sr * hop_ms / 1000)
+    if hop<1: raise ValueError("janela de áudio menor que uma amostra")
     jan = hop * 2
-    n = (len(y) - jan) // hop
+    n = 1+(len(y) - jan) // hop
+    if n<1: raise ValueError("áudio curto demais para uma janela de análise")
+    if n*(jan//2+1)>30_000_000: raise ValueError("espectrograma acima do limite de memória; divida o áudio em partes")
     w = np.hanning(jan)
     espec = np.array([np.abs(np.fft.rfft(y[i * hop: i * hop + jan] * w)) for i in range(n)])
     f = np.fft.rfftfreq(jan, 1 / sr)
@@ -40,21 +46,34 @@ def extrair_audio(fonte, sr=None, hop_ms=20):
 # ------------------------------------------------------------------ VÍDEO
 def extrair_video(fonte, max_frames=2000, lado=96):
     """fonte = caminho do vídeo OU lista/array de quadros (H×W×3 ou H×W). Saída: passos × [brilho, R, G, B, diferença, movimento dx, dy, corte, nitidez]"""
+    if type(max_frames) is not int or max_frames<1 or type(lado) is not int or lado<2:
+        raise ValueError("limites de vídeo inválidos")
     if isinstance(fonte, (str, os.PathLike)):
         import cv2
         cap = cv2.VideoCapture(str(fonte))
         quadros = []
-        while len(quadros) < max_frames:
-            ok, fr = cap.read()
-            if not ok:
-                break
-            quadros.append(cv2.cvtColor(cv2.resize(fr, (lado, lado)), cv2.COLOR_BGR2RGB))
-        fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-        cap.release()
+        try:
+            while len(quadros) < max_frames:
+                ok, fr = cap.read()
+                if not ok:
+                    break
+                quadros.append(cv2.cvtColor(cv2.resize(fr, (lado, lado)), cv2.COLOR_BGR2RGB))
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            if not np.isfinite(fps) or fps<=0: fps=25.0
+        finally:
+            cap.release()
     else:
-        quadros, fps = [np.asarray(q) for q in fonte], 25.0
-    Q = [q if q.ndim == 3 else np.stack([q] * 3, -1) for q in quadros]
-    Q = [q.astype(np.float32) for q in Q]
+        quadros, fps = [np.asarray(q) for q in itertools.islice(fonte,max_frames)], 25.0
+    if not quadros: raise ValueError("vídeo vazio ou ilegível")
+    Q=[]
+    for q in quadros:
+        if q.ndim==2: q=np.stack([q]*3,-1)
+        elif q.ndim==3 and q.shape[2]==1: q=np.repeat(q,3,axis=2)
+        elif q.ndim==3 and q.shape[2] in (3,4): q=q[:,:,:3]
+        else: raise ValueError("formato de quadro inválido")
+        if min(q.shape[:2])<2 or not np.isfinite(q).all(): raise ValueError("quadro vazio ou não finito")
+        if Q and q.shape!=Q[0].shape: raise ValueError("quadros têm dimensões diferentes")
+        Q.append(q.astype(np.float32))
     lin = []
     ant = None
     for q in Q:
@@ -84,7 +103,8 @@ def _cinza(fonte):
         a = fonte.astype(np.float32)
     else:
         from PIL import Image
-        a = np.asarray(Image.open(fonte).convert("L"), np.float32)
+        with Image.open(fonte) as img:
+            a = np.asarray(img.convert("L"), np.float32)
     return a.mean(2) if a.ndim == 3 else a
 
 
@@ -92,10 +112,12 @@ def extrair_imagem(fonte, lado=160):
     """duas matrizes de varredura: LINHAS (cada linha da imagem = um passo) e COLUNAS (cada coluna = um passo), com [brilho, contraste, borda, borda vertical]"""
     g = _cinza(fonte)
     import cv2
+    if g.ndim!=2 or min(g.shape)<2 or not np.isfinite(g).all() or type(lado) is not int or lado<2:
+        raise ValueError("imagem inválida, menor que 2x2 ou não finita")
     h, w = g.shape
     esc = lado / max(h, w)
     if esc < 1:
-        g = cv2.resize(g, (int(w * esc), int(h * esc)), interpolation=cv2.INTER_AREA)
+        g = cv2.resize(g, (max(2,int(w * esc)), max(2,int(h * esc))), interpolation=cv2.INTER_AREA)
     gy, gx = np.gradient(g)
     feats = lambda eixo: np.column_stack([g.mean(eixo), g.std(eixo), np.abs(gx).mean(eixo) + np.abs(gy).mean(eixo), np.abs(gx).mean(eixo)])
     nomes = ["brilho", "contraste", "borda", "borda_vertical"]

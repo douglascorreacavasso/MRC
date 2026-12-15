@@ -39,7 +39,15 @@ def rodar_matriz(X, nomes, rng=None, alvo=None, so=None, ordem_ar=1, derivadas=F
     rng = rng or np.random.default_rng(0)
     FE.ORDEM_AR = int(ordem_ar)                  # mídia (áudio/vídeo/imagem): substituto AR de ordem maior, senão a textura do sinal vira "padrão"
     X = np.asarray(X, float)
+    def erro(msg): return {"entrada":[dict(ferramenta="entrada",tipo="erro",descricao=msg,escore=0,p=1,detalhes={})]}
+    if X.ndim!=2 or X.shape[1]!=len(nomes) or X.shape[0]<4:
+        return erro("matriz inválida ou menos de quatro observações")
     ok = np.isfinite(X).all(0) & (X.std(0) > 1e-12)
+    if not ok.any(): return erro("nenhuma coluna finita com variância suficiente")
+    if alvo is not None:
+        if not isinstance(alvo,(int,np.integer)) or not 0<=alvo<len(ok) or not ok[alvo]:
+            return erro("coluna-alvo inválida, constante ou não finita")
+        alvo=int(ok[:alvo].sum())
     X, nomes = X[:, ok], [nomes[i] for i in range(len(nomes)) if ok[i]]
     res = {}
     for nome, f in FERRAMENTAS:
@@ -60,7 +68,10 @@ def rodar_matriz(X, nomes, rng=None, alvo=None, so=None, ordem_ar=1, derivadas=F
         except Exception as ex:
             res["gerar_variaveis_beam"] = [dict(ferramenta="gerar_variaveis_beam", tipo="erro", descricao=f"{type(ex).__name__}: {ex}", escore=0, p=1, detalhes={})]
     if not so or "fontes_papeis" in so:
-        res["fontes_papeis"] = CR.fontes_papeis(X, nomes, alvo)
+        try:
+            res["fontes_papeis"] = CR.fontes_papeis(X, nomes, alvo)
+        except Exception as ex:
+            res["fontes_papeis"] = [dict(ferramenta="fontes_papeis",tipo="erro",descricao=f"{type(ex).__name__}: {ex}",escore=0,p=1,detalhes={})]
     return res
 
 
@@ -87,11 +98,18 @@ def detectar_pasta(pasta):
 
 def rodar_pasta(pasta, saida, foco=None, pista=None, embaralhar=False, com_v5=False, semente=0):
     t0 = time.time()
+    if not os.path.isdir(pasta): raise ValueError("pasta de entrada inexistente")
+    try:
+        dentro=os.path.commonpath([os.path.realpath(pasta),os.path.realpath(saida)])==os.path.realpath(pasta)
+    except ValueError: # unidades diferentes no Windows
+        dentro=False
+    if dentro:
+        raise ValueError("a saída precisa ficar fora da pasta de entrada, para não pesquisar os próprios relatórios")
     os.makedirs(saida, exist_ok=True)
     rng = np.random.default_rng(semente)
     tipos = detectar_pasta(pasta)
     foco = set((foco or "tabelas,imagens,audios,videos").split(","))
-    rel = dict(pasta=pasta, detectado={k: len(v) for k, v in tipos.items()}, resultados={}, pista=None)
+    rel = dict(pasta=pasta, detectado={k: len(v) for k, v in tipos.items()}, resultados={}, pista=None, erros=[], limites_midia={"audios":5,"videos":5,"imagens":10}, modo="controle" if embaralhar else "observado")
     if "tabelas" in foco and tipos["tabelas"]:
         import mcr4 as V4m
         tab = V4m.ler_pasta(pasta)
@@ -113,20 +131,26 @@ def rodar_pasta(pasta, saida, foco=None, pista=None, embaralhar=False, com_v5=Fa
     for chave, lista, ext in (("audios", tipos["audios"], EX.extrair_audio), ("videos", tipos["videos"], EX.extrair_video)):
         if chave in foco:
             for c in lista[:5]:
-                X, nomes, meta = ext(c)
-                if embaralhar:
-                    X = np.column_stack([rng.permutation(X[:, j]) for j in range(X.shape[1])])
-                rel["resultados"][f"{chave}:{os.path.basename(c)}"] = rodar_matriz(X, nomes, rng, so={"perfil_matriz", "episodios", "ciclos_multiescala", "grupos", "decompor_ciclos", "padrao_de_padrao"}, ordem_ar=8, derivadas=True)
+                try:
+                    X, nomes, meta = ext(c)
+                    if embaralhar:
+                        X = np.column_stack([rng.permutation(X[:, j]) for j in range(X.shape[1])])
+                    rel["resultados"][f"{chave}:{os.path.relpath(c,pasta)}"] = rodar_matriz(X, nomes, rng, so={"perfil_matriz", "episodios", "ciclos_multiescala", "grupos", "decompor_ciclos", "padrao_de_padrao"}, ordem_ar=8, derivadas=True)
+                except Exception as ex:
+                    rel["erros"].append({"arquivo":os.path.relpath(c,pasta),"erro":f"{type(ex).__name__}: {ex}"})
     if "imagens" in foco:
         for c in tipos["imagens"][:10]:
-            im = EX.extrair_imagem(c)
-            r = dict(motivos=EX.motivos_2d(im["imagem"], rng), simetria=EX.simetria_2d(im["imagem"], rng))
-            for eixo in ("linhas", "colunas"):
-                X, nomes = im[eixo]
+            try:
+                im = EX.extrair_imagem(c)
                 if embaralhar:
-                    X = np.column_stack([rng.permutation(X[:, j]) for j in range(X.shape[1])])
-                r[eixo] = rodar_matriz(X, nomes, rng, so={"perfil_matriz", "ciclos_multiescala", "decompor_ciclos"}, ordem_ar=8, derivadas=True)
-            rel["resultados"][f"imagem:{os.path.basename(c)}"] = r
+                    im=EX.extrair_imagem(EX._phase_random_2d(im["imagem"],rng))
+                r = dict(motivos=EX.motivos_2d(im["imagem"], rng), simetria=EX.simetria_2d(im["imagem"], rng))
+                for eixo in ("linhas", "colunas"):
+                    X, nomes = im[eixo]
+                    r[eixo] = rodar_matriz(X, nomes, rng, so={"perfil_matriz", "ciclos_multiescala", "decompor_ciclos"}, ordem_ar=8, derivadas=True)
+                rel["resultados"][f"imagem:{os.path.relpath(c,pasta)}"] = r
+            except Exception as ex:
+                rel["erros"].append({"arquivo":os.path.relpath(c,pasta),"erro":f"{type(ex).__name__}: {ex}"})
     rel["segundos"] = round(time.time() - t0, 1)
     json.dump(rel, open(os.path.join(saida, "achados_mcr6.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     linhas = [f"# MCR v6 — {pasta}", "", f"Detectado: {rel['detectado']} · {rel['segundos']} s", ""]
@@ -143,9 +167,16 @@ def rodar_pasta(pasta, saida, foco=None, pista=None, embaralhar=False, com_v5=Fa
                     for kk, vv in v.items():
                         if isinstance(vv, list):
                             flat += [a for a in vv if isinstance(a, dict) and "ferramenta" in a]
-        linhas.append(f"## {fonte}: {len(flat)} achado(s) que venceram o acaso" if flat else f"## {fonte}: nada difere do acaso")
+        falhas=[a for a in flat if a.get("tipo")=="erro"]
+        flat=[a for a in flat if a.get("tipo")!="erro"]
+        linhas.append(f"## {fonte}: {len(flat)} achado(s) reportados; {len(falhas)} ferramenta(s) com erro")
+        for a in falhas:
+            linhas.append(f"- ERRO [{a.get('ferramenta')}]: {a.get('descricao')}")
         for a in flat[:40]:
             linhas.append(f"- [{a['ferramenta']}] {a['descricao']} (p ≈ {a['p']:.3g})")
+    if rel["erros"]:
+        linhas += ["","## Arquivos não analisados por erro"] + [f"- {x['arquivo']}: {x['erro']}" for x in rel["erros"]]
+    linhas += ["","Limites de mídia por rodada: "+str(rel["limites_midia"])]
     if rel["pista"]:
         pi = rel["pista"]
         linhas += ["", "## Investigação guiada pela pista", f"confirmadas: {len(pi['confirmadas'])} · variações estruturais: {len(pi['variacoes_estruturais'])} · quase: {len(pi['quase_nao_confirmadas'])} · fantasmas: {len(pi['hipoteses_fantasmas'])}"]

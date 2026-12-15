@@ -11,7 +11,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 E15 = os.path.dirname(AQUI)
 LV = os.path.join(E15, "LEVA_CINZA_02DEZ")
 VR = os.path.join(E15, "VARREDURA_COMPLETA_01DEZ")
-GEP = r"E:\NERAEL_GEP\mcr.gep.sqlite"
+GEP = os.environ.get("MRC_GEP",r"E:\NERAEL_GEP\mcr.gep.sqlite")
 sys.path.insert(0, LV)
 sys.argv = ["x"]
 os.chdir(LV)

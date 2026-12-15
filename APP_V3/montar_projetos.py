@@ -40,7 +40,7 @@ excel = [dict(nome=r["nome"], caminho=r["caminho"], kb=round(int(r["bytes"]) / 1
          for r in inv if r["ext"].lower() in (".xlsx", ".xls", ".xlsm")]
 import datetime
 textos_loc = []
-for raiz, _, arqs in os.walk(r"D:\PROGRAMAS\MY_AI\MEGA SENA"):
+for raiz, _, arqs in os.walk(os.environ.get("MRC_MEGA_FONTES",r"D:\PROGRAMAS\MY_AI\MEGA SENA")):
     for nm in arqs:
         ext = os.path.splitext(nm)[1].lower()
         if ext in (".csv", ".txt", ".json", ".tsv", ".md"):
