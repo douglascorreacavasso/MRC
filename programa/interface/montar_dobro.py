@@ -2,7 +2,8 @@
 """Monta dados_dobro.js (tela 'Dobro 07/12' do APP_V3) a partir dos resultados medidos. Claude, 07/12/2026. Só lê; nada é inventado."""
 import json, os
 AQUI = os.path.dirname(os.path.abspath(__file__)); MCR = os.path.dirname(AQUI)
-DB = os.path.join(MCR, "DOBRO_07DEZ"); FD = os.path.join(MCR, "FALTANTE_DIVERGENTE_07DEZ")
+PESQUISAS = os.path.join(MCR, "pesquisas") if os.path.isdir(os.path.join(MCR, "pesquisas")) else MCR
+DB = os.path.join(PESQUISAS, "DOBRO_07DEZ"); FD = os.path.join(PESQUISAS, "FALTANTE_DIVERGENTE_07DEZ")
 J = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
 R = J(DB, "RESULTADO_DOBRO.json"); R["B"].pop("nulos", None)
 conf = J(DB, "conferencia_3095.json"); prev = J(DB, "PREVISAO_3096_CONGELADA.json")
