@@ -5,11 +5,11 @@
 
 ## Apresentação
 
-O núcleo reutilizável está em MCRV4 e MCRV6. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em SIGNOSORTEHOLDOUT1006DEZ.
+O núcleo reutilizável está em `programa/MCR_V4` e `programa/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 Instale NumPy em um ambiente Python e execute na raiz do repositório:
 
-python ferramentas/megacruzamentostemporais.py
+python programa/ferramentas/mega_cruzamentos_temporais.py
 
 ## Recursos
 
@@ -17,24 +17,11 @@ python ferramentas/megacruzamentostemporais.py
 
 ## Estrutura do repositório
 
-- `.gitattributes`
-- `.gitignore`
-- `APP_V3`
-- `ASTRAL_X_MEGA`
-- `CONFIG`
-- `DOBRO_07DEZ`
-- `FABRICA_100MIL_04DEZ`
-- `FALTANTE_DIVERGENTE_07DEZ`
-- `MCR_V4`
-- `MCR_V6`
-- `MEGA_REAL`
-- `README.md`
-- `RODADA_CONTINUA_03DEZ`
-- `SIGNO_SORTE_HOLDOUT10_06DEZ`
-- `VARREDURA_COMPLETA_01DEZ`
-- `_COMUM`
-- `documentos`
-- `ferramentas`
+- `index.html` — vitrine de distribuição.
+- `programa/` — interface, motores, ferramentas, configurações e pesquisas existentes; nomes internos preservados.
+- `documentos/` — documentação.
+- `scripts/` — manutenção.
+- `instaladores/` — compilação e verificação de instalador.
 
 ## Como executar
 
