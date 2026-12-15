@@ -1,0 +1,47 @@
+{
+  "schema": "origami-physics-fixture-v1",
+  "date": "2026-12-15",
+  "source": "douglascorreacavasso/ORIGAMI",
+  "execution": "Python/NumPy/OpenCV; rotinas selecionadas transcritas do código lido e executadas isoladamente em bancada sintética",
+  "training": "fixture rotulada para futura ingestão; nenhum peso neural atualizado; sem homologação de aplicativo",
+  "labels": {
+    "control": "esperado válido no teste",
+    "fault": "falha plantada e detectada"
+  },
+  "status": "synthetic_test_pass",
+  "tool": "MRC",
+  "source_blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "MCR_V4/metodos_universais.py::detector_regime",
+  "input": {
+    "cases": 200,
+    "first_100": "norma de vetor 3D após rotação menos 1",
+    "last_100": "norma após escala 1.02 menos 1",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "expected": {
+    "regimes": [
+      [
+        0,
+        100
+      ],
+      [
+        100,
+        200
+      ]
+    ]
+  },
+  "observed": {
+    "regimes": [
+      [
+        0,
+        100
+      ],
+      [
+        100,
+        200
+      ]
+    ]
+  },
+  "rule": "Detectar mudança de regime em erro de comprimento; resultado plantado, não generalização."
+}
