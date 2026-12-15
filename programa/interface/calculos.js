@@ -22,13 +22,16 @@
     panel.id="pj-instrucoes";panel.append(E("h3","2 · Importar arquivo de padrões e executar"));
     panel.append(E("p","Importe JSON executável ou TXT de hipóteses. Catálogos Mega oficiais são executáveis; textos novos aguardam formalização. O processamento continua sem esta tela aberta."));
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);panel.append(label);
-    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";panel.append(file);
-    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Cria a fila de cálculos deste projeto; depois clique Executar / retomar";importBtn.className="bt prim";panel.append(importBtn);
+    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";file.setAttribute("aria-label","Arquivos de padrões");panel.append(file);
+    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Selecione vários arquivos; a importação é automática. Depois clique Calcular";importBtn.className="bt prim";panel.append(importBtn);
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
     const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";panel.append(batchBtn);
     const batchInfo=E("p");batchInfo.setAttribute("role","status");panel.append(batchInfo);
-    if(options.toolbar){options.toolbar.append(importBtn,batchBtn);file.style.display="none";panel.hidden=true;const open=E("button","Ver fila");open.className="bt";open.onclick=()=>{panel.hidden=!panel.hidden;};options.toolbar.append(open);}
+    const batchProgress=E("progress");batchProgress.style.cssText="width:100%;display:block;margin:8px 0";batchProgress.hidden=true;panel.append(batchProgress);
+    const currentInfo=E("p");panel.append(currentInfo);
+    const pauseAll=E("button","Pausar lote");pauseAll.className="bt";pauseAll.id="pj-pausar-lote";pauseAll.disabled=true;panel.append(pauseAll);
+    if(options.toolbar){options.toolbar.append(importBtn,batchBtn,pauseAll);file.style.display="none";panel.hidden=true;const open=E("button","Ver fila");open.className="bt";open.onclick=()=>{panel.hidden=!panel.hidden;};options.toolbar.append(open);}
     panel.append(E("p","Ordem padrão: menor quantidade de cálculos primeiro. TXT sem fórmula executável permanece na biblioteca."));
     if(project==="mega"){const quick=E("div");quick.append(E("p","Catálogos Mega disponíveis: carregue 1 milhão, conclua e depois carregue 5 milhões."));for(const [label,path] of [["Carregar 1 milhão","MRC_LEVA_1000000.json"],["Carregar 5 milhões","MRC_LEVA_5000000.json"]]){const b=E("button",label);b.className="bt";b.title="Importa o catálogo existente sem repetir uma fila idêntica";b.onclick=async()=>{b.disabled=true;try{const r=await fetch(path);if(!r.ok)throw Error("Catálogo não disponível");const doc=await r.json();const result=await api("import",{project:"mega",document:doc,filename:path});notice.textContent="Catálogo carregado: "+result.id.slice(0,12)+". Clique Executar / retomar.";await refresh();}catch(e){notice.textContent=e.message;}finally{b.disabled=false;}};quick.append(b);}panel.append(quick);}
     const list=E("div");panel.append(list);
@@ -67,7 +70,7 @@
       if(!rows.length)preview.append(E("p","Nenhuma hipótese encontrada."));
     }catch(e){notice.textContent=e.message;}}
     host.append(panel);
-    let busy=false,refreshing=false,rowsNow=[],batchActive=false;
+    let busy=false,refreshing=false,batchActive=false;
     async function refresh(){
       if(refreshing||!panel.isConnected)return;
       refreshing=true;
@@ -77,8 +80,15 @@
         rows.sort((a,b)=>a.total-b.total||a.id.localeCompare(b.id));
         const batch=await api("batch-status?project="+encodeURIComponent(projectId));
         if(projectId!==input.value.trim()||!panel.isConnected)return;
-        rowsNow=rows;batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
-        batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos concluídos"+(batch.error?" · "+batch.error:"")):"";
+        batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
+        batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos concluídos"+(batch.pause_requested?" · pausa solicitada":"")+(batch.error?" · "+batch.error:"")):"";
+        pauseAll.disabled=!batchActive||!!batch?.pause_requested;
+        const byId=new Map(rows.map(j=>[j.id,j]));
+        const total=batch?batch.totals.reduce((sum,n)=>sum+n,0):0;
+        const done=batch?batch.jobs.reduce((sum,id,i)=>sum+Math.min(batch.totals[i],Number(byId.get(id)?.finished||0)),0):0;
+        batchProgress.hidden=!batch;batchProgress.max=Math.max(1,total);batchProgress.value=done;
+        const active=batch?byId.get(batch.current):null;
+        currentInfo.textContent=batch?num(done)+" / "+num(total)+" instruções · "+(total?(100*done/total).toLocaleString("pt-BR",{maximumFractionDigits:2}):"0")+"%"+(active?" · Atual: "+(active.filename||active.id.slice(0,12)):""):"";
         if(batchActive&&options.toolbar)panel.hidden=false;
         list.replaceChildren();
         for(const j of rows){
@@ -94,7 +104,7 @@
           if(j.kind==="perfis")card.append(E("p","Leva "+j.leva+" · receitas retrospectivas · CPU NumPy"));
           for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){
             const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.title=route==="run"?"Executa a fila local até concluir ou pausar":"Salva o checkpoint e pausa";b.style.marginRight="8px";
-            b.disabled=(batchActive&&route==="run")||j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
+            b.disabled=batchActive||j.kind==="ideias"||j.state==="concluido"||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));
             b.onclick=async()=>{try{await api(route,{id:j.id});notice.textContent="Comando enviado.";await refresh();}catch(e){notice.textContent=e.message;}};
             card.append(b);
           }
@@ -144,8 +154,9 @@
         notice.textContent=ok.length+" arquivo(s) importado(s) ou já registrados. "+(errors.length?"Falhas: "+errors.join(" | "):"Clique Calcular para executar em sequência.");
       }finally{busy=false;importBtn.disabled=false;await refresh();}
     }
-    importBtn.onclick=()=>{if(options.toolbar||!file.files.length)file.click();else importFiles();};
-    file.onchange=()=>{if(options.toolbar)importFiles();};
+    importBtn.onclick=()=>{file.value="";file.click();};
+    file.onchange=()=>importFiles();
+    pauseAll.onclick=async()=>{pauseAll.disabled=true;try{const r=await api("pause-batch",{project:input.value.trim()});notice.textContent=r.requested?"Pausa solicitada. O lote para no próximo checkpoint; nenhum arquivo seguinte será iniciado.":"Nenhum lote ativo.";await refresh();}catch(e){notice.textContent=e.message;pauseAll.disabled=false;}};
     batchBtn.onclick=async()=>{
       if(busy||batchActive)return;
       panel.hidden=false;batchBtn.disabled=true;

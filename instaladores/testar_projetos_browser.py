@@ -47,7 +47,6 @@ with tempfile.TemporaryDirectory() as tmp:
             expect(page.locator("#pj-instrucoes")).to_be_visible()
             expect(page.locator('#abas [data-tela="cinza"]')).to_have_count(0)
             page.locator("#pj-arquivo-padroes").set_input_files({"name":"teste.json","mimeType":"application/json","buffer":b'{"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":2,"p":0.5,"minimo":1}]}'})
-            page.locator("#pj-importar-padroes").click()
             expect(page.locator('[data-executar="1"]')).to_be_visible()
             page.locator('[data-executar="1"]').click()
             expect(page.locator("#pj-instrucoes")).to_contain_text("1 / 1",timeout=20000)
@@ -64,6 +63,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator('#abas [data-tela="varredura"]').click()
             expect(page.locator("#vr-padroes-acoes #pj-importar-padroes")).to_be_visible()
             expect(page.locator("#vr-padroes-acoes #pj-calcular-lote")).to_be_visible()
+            expect(page.locator("#vr-padroes-acoes #pj-pausar-lote")).to_be_visible()
             page.screenshot(path=str(PRINTS/"05-varredura-botoes.png"))
             def fixture(n):
                 return {"name":f"lote-{n}.json","mimeType":"application/json","buffer":json.dumps({"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":i+1,"p":0.5,"minimo":1} for i in range(n)]}).encode()}

@@ -32,4 +32,25 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(e.status(other)["finished"],0)
         with self.assertRaises(ValueError):e.prepare_batch("mega")
 
+    def test_pause_before_start(self):
+        j=self.job(1); e.prepare_batch("mega")
+        self.assertTrue(e.pause_batch("mega"))
+        e.process_batch("mega")
+        self.assertEqual(e.status(j)["finished"],0)
+        self.assertEqual(e.batch_status("mega")["state"],"pausado")
+        e.prepare_batch("mega");e.process_batch("mega")
+        self.assertEqual(e.status(j)["finished"],1)
+    def test_pause_between_files(self):
+        first=self.job(1); second=self.job(2)
+        e.prepare_batch("mega"); original=e.process_one
+        def execute(job):
+            original(job)
+            self.assertTrue(e.pause_batch("mega"))
+        with patch.object(e,"process_one",side_effect=execute):e.process_batch("mega")
+        self.assertEqual(e.status(first)["finished"],1)
+        self.assertEqual(e.status(second)["finished"],0)
+        self.assertEqual(e.batch_status("mega")["state"],"pausado")
+        e.prepare_batch("mega");e.process_batch("mega")
+        self.assertEqual(e.status(second)["finished"],2)
+
 if __name__=="__main__":unittest.main()

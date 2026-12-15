@@ -355,7 +355,22 @@ def batch_status(project):
     if data["state"] in ("iniciando","executando") and time.time()-data["updated"]>15:
         with worker_lock(folder) as owned:
             if owned: data={**data,"state":"interrompido","error":"Lote sem trabalhador ativo; clique Calcular para retomar."}
+    data["pause_requested"]=(folder/"pause.request").is_file() and data["state"] in ("iniciando","executando")
     return data
+
+def pause_batch(project):
+    folder=batch_folder(project)
+    data=batch_status(project)
+    if not data or data["state"] not in ("iniciando","executando"): return False
+    # Marcador independente: não disputa a gravação do estado pelo trabalhador.
+    (folder/"pause.request").touch()
+    # Releia após o marcador para acompanhar eventual troca de arquivo.
+    data=batch_status(project)
+    job=data.get("current") if data else None
+    if job:
+        with contextlib.closing(connect(job_path(job)/"job.sqlite")) as db,db:
+            if meta(db)["state"]!="concluido": put(db,pause=1)
+    return True
 
 def prepare_batch(project):
     folder=batch_folder(project)
@@ -366,6 +381,7 @@ def prepare_batch(project):
         if old and old["state"] in ("iniciando","executando"): raise ValueError("Lote já iniciado")
         pending=sorted((s for s in jobs(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
         if not pending: raise ValueError("Nenhuma fila executável pendente")
+        (folder/"pause.request").unlink(missing_ok=True)
         return write_batch(project,{"project":project,"jobs":[s["id"] for s in pending],"totals":[s["total"] for s in pending],"done":0,"state":"iniciando","error":"","current":None})
 
 def process_batch(project):
@@ -383,11 +399,15 @@ def process_batch(project):
             data=write_batch(project,{**data,"state":"executando"})
             try:
                 for job in data["jobs"]:
+                    if (folder/"pause.request").exists():
+                        write_batch(project,{**data,"state":"pausado","current":None});return
                     s=status(job)
                     if s["project"]!=project or s.get("kind")=="ideias": raise ValueError("Fila incompatível com o lote")
                     if s["state"]!="concluido":
                         data=write_batch(project,{**data,"current":job})
                         with contextlib.closing(connect(job_path(job)/"job.sqlite")) as db,db: put(db,pause=0)
+                        if (folder/"pause.request").exists():
+                            write_batch(project,{**data,"state":"pausado"});return
                         process_one(job)
                         s=status(job)
                         if s["state"]!="concluido":

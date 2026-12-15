@@ -239,6 +239,11 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 self.reply({"id":catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"])})
+            elif self.path == "/api/pause-batch":
+                project=obj["project"]
+                projetos.require(engine,project)
+                with START_LOCK: requested=engine.pause_batch(project)
+                self.reply({"requested":requested})
             elif self.path == "/api/run-batch":
                 with START_LOCK:
                     project=obj["project"]
