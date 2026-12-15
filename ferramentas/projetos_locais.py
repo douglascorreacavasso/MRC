@@ -194,3 +194,122 @@ def evidence(e,pid):
                 nodes.append({"id":rid,"tipo":"evidencia","nome":spec["operacao"],"resultado":json.loads(row["result"])})
                 edges.append({"de":jid,"para":rid,"tipo":"produziu"})
     return {"nos":nodes,"arestas":edges,"limites":"até 100 filas e 5 evidências por fila; catálogo Mega legado permanece no histórico","modelo":"grafo local de proveniência; não é rede neural Nerael"}
+
+def prepare_cross(e,pid,key):
+    pr=require(e,pid)
+    if "valores" not in pr["types"]: raise ValueError("Projeto não selecionou valores")
+    if not isinstance(key,str) or not 1<=len(key.strip())<=120: raise ValueError("Informe o nome exato da coluna chave em comum")
+    files=[{"digest":s["digest"],"ext":s["ext"]} for s in sources(e,pid) if s["ext"] in {"csv","tsv","txt","xlsx","xlsm","json"}]
+    if len(files)<2: raise ValueError("Vincule pelo menos duas fontes tabulares")
+    if len(files)>20: raise ValueError("Cruzamento limitado a 20 fontes por execução")
+    return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":[{"operacao":"cruzar_fontes","projeto":pid,"chave":key.strip(),"fontes":files}]})
+
+def validate_cross(t):
+    if set(t)-{"operacao","nome","projeto","chave","fontes"}: raise ValueError("Campos de cruzamento inválidos")
+    if not isinstance(t.get("projeto"),str) or not re.fullmatch(r"[a-f0-9]{32}|mega",t["projeto"]): raise ValueError("Projeto inválido")
+    if not isinstance(t.get("chave"),str) or not 1<=len(t["chave"].strip())<=120: raise ValueError("Coluna chave inválida")
+    files=t.get("fontes")
+    if not isinstance(files,list) or not 2<=len(files)<=20: raise ValueError("São necessárias 2 a 20 fontes")
+    seen=set()
+    for f in files:
+        if not isinstance(f,dict) or set(f)!={"digest","ext"} or not isinstance(f["digest"],str) or not re.fullmatch(r"[a-f0-9]{64}",f["digest"]) or f["ext"] not in {"csv","tsv","txt","xlsx","xlsm","json"}: raise ValueError("Fonte de cruzamento inválida")
+        k=(f["digest"],f["ext"])
+        if k in seen: raise ValueError("Fonte repetida")
+        seen.add(k)
+    return t
+
+def tabular_sources(raw,ext):
+    if ext in {"xlsx","xlsm"}:
+        import openpyxl
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            if sum(x.file_size for x in z.infolist())>256*1024**2: raise ValueError("Planilha muito grande descompactada")
+        wb=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+        try:
+            for ws in wb.worksheets[:10]:
+                yield ws.title,ws.iter_rows(max_col=MAX_COLS,max_row=MAX_ROWS+2,values_only=True)
+        finally: wb.close()
+    else:
+        text=raw.decode("utf-8-sig",errors="strict")
+        if ext=="json":
+            obj=json.loads(text)
+            if not isinstance(obj,list) or not obj or not all(isinstance(v,dict) for v in obj[:MAX_ROWS+1]):
+                raise ValueError("JSON tabular precisa ser lista de objetos")
+            keys=list(obj[0])[:MAX_COLS]
+            import itertools
+            yield "JSON",itertools.chain([keys],([r.get(k) for k in keys] for r in obj[:MAX_ROWS+1]))
+        else:
+            try: delim=csv.Sniffer().sniff(text[:8192],delimiters=",;\t").delimiter
+            except csv.Error: delim="\t" if ext=="tsv" else ";"
+            yield "Tabela",csv.reader(io.StringIO(text),delimiter=delim)
+
+def keyed_table(rows,key):
+    it=iter(rows); header=next(it,None)
+    if header is None: raise ValueError("Sem cabeçalho")
+    names=[str(x).strip() for x in list(header)[:MAX_COLS]]
+    where=[i for i,x in enumerate(names) if x.casefold()==key.casefold()]
+    if len(where)!=1: raise ValueError("Chave ausente ou ambígua")
+    ki=where[0]; entries={}; duplicates=set(); missing=0; truncated=False
+    for i,row in enumerate(it):
+        if i>=MAX_ROWS: truncated=True;break
+        if ki>=len(row) or row[ki] is None or not str(row[ki]).strip(): missing+=1;continue
+        k=str(row[ki]).strip()
+        if k in entries: duplicates.add(k);continue
+        vals={}
+        for j,n in enumerate(names):
+            if j==ki or not n or names.count(n)>1 or j>=len(row) or isinstance(row[j],bool):continue
+            try: v=float(str(row[j]).replace(",","."))
+            except (TypeError,ValueError):continue
+            if math.isfinite(v): vals[n]=v
+        entries[k]=vals
+    if duplicates: raise ValueError(f"Chaves duplicadas ({len(duplicates)}); agregue ou corrija antes de cruzar")
+    if not entries: raise ValueError("Sem chaves válidas")
+    return entries,{"chaves":len(entries),"sem_chave":missing,"truncado":truncated}
+
+def cross(e,t):
+    import numpy as np
+    from scipy.stats import pearsonr
+    validate_cross(t);pid=t["projeto"]
+    if "valores" not in require(e,pid)["types"]: raise ValueError("Projeto não numérico")
+    records={(s["digest"],s["ext"]):s for s in sources(e,pid)}
+    tables=[]; issues=[]; budget=2_000_000; cells=0
+    for f in t["fontes"]:
+        ident=(f["digest"],f["ext"]);rec=records.get(ident)
+        if not rec: raise ValueError("Fonte fora do projeto")
+        path=e.HOME/"fontes"/pid/(ident[0]+"."+ident[1])
+        raw=path.read_bytes()
+        if len(raw)>MAX_FILE or hashlib.sha256(raw).hexdigest()!=ident[0]: raise ValueError("Fonte corrompida")
+        try:
+            for sheet,rows in tabular_sources(raw,ident[1]):
+                label=rec["name"]+" / "+sheet
+                try:
+                    data,meta=keyed_table(rows,t["chave"])
+                    cells+=sum(len(v) for v in data.values())
+                    if cells>budget: raise OverflowError("Cruzamento acima de 2 milhões de células numéricas; divida as fontes")
+                    tables.append((ident,label,data,meta))
+                except ValueError as exc:issues.append({"fonte":label,"erro":str(exc)})
+        except (ValueError,UnicodeError,zipfile.BadZipFile) as exc:issues.append({"fonte":rec["name"],"erro":str(exc)})
+    pairs=[]; tested=0; skipped=0; alignment=[]
+    from itertools import combinations
+    # Limite explícito; nenhuma inferência automática de correspondência por ordem.
+    for (ida,la,a,ma),(idb,lb,b,mb) in combinations(tables,2):
+        if ida==idb:continue
+        common=sorted(a.keys()&b.keys())
+        alignment.append({"a":la,"b":lb,"chaves_em_comum":len(common),"somente_a":len(a)-len(common),"somente_b":len(b)-len(common)})
+        if len(common)<10:continue
+        ca=sorted({k for row in a.values() for k in row});cb=sorted({k for row in b.values() for k in row})
+        # Mantém NaN como ausência, sem preencher com valores futuros ou zeros.
+        A=np.array([[a[k].get(x,np.nan) for x in ca] for k in common],dtype=float)
+        B=np.array([[b[k].get(x,np.nan) for x in cb] for k in common],dtype=float)
+        for i,x in enumerate(ca):
+            for j,y in enumerate(cb):
+                if tested>=20000: raise ValueError("Mais de 20 mil pares válidos; divida as fontes")
+                ok=np.isfinite(A[:,i])&np.isfinite(B[:,j])
+                if ok.sum()<10:skipped+=1;continue
+                v,w=A[ok,i],B[ok,j]
+                if np.std(v)==0 or np.std(w)==0:skipped+=1;continue
+                r,p=pearsonr(v,w)
+                if math.isfinite(r) and math.isfinite(p):
+                    tested+=1;pairs.append({"fonte_a":la,"coluna_a":x,"fonte_b":lb,"coluna_b":y,"r":float(r),"p":float(p),"n":int(ok.sum())})
+    pairs.sort(key=lambda x:x["p"])
+    for x in pairs:x["p_bonferroni"]=min(1.,x["p"]*tested)
+    return {"operacao":"cruzamento_por_chave","chave":t["chave"],"estado":"exploratorio" if tested else "sem_pares_validos","pares_testados":tested,"pares_descartados":skipped,"correlacoes":pairs[:50],"alinhamento":alignment,"fontes_validas":[{"fonte":x[1],**x[3]} for x in tables],"falhas":issues,"limitacao":"Chaves textuais exatas, pelo menos dez pares, sem imputação; p pressupõe independência; não é causalidade nem validação prospectiva."}

@@ -207,6 +207,8 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
             if self.path == "/api/create-project":
                 self.reply({"id":projetos.create(engine,obj)})
+            elif self.path == "/api/cross-project":
+                self.reply({"id":projetos.prepare_cross(engine,obj["project"],obj["key"])})
             elif self.path == "/api/analyze-project":
                 self.reply({"id":projetos.prepare(engine,obj["project"])})
             elif self.path == "/api/import":

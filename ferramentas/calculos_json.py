@@ -31,7 +31,7 @@ MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024**3
 RESERVE_BYTES = 256 * 1024**2
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte"}
+OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -56,6 +56,8 @@ def validate_task(t):
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "cruzar_fontes":
+        return projetos.validate_cross(t)
     if op == "analise_fonte":
         return projetos.validate(t)
     if op == "padrao_condicional":
@@ -178,7 +180,7 @@ def submit(project, doc):
                 signatures=[]
                 for _, spec in batch:
                     obj=json.loads(spec); obj.pop("nome",None)
-                    if obj["operacao"]=="analise_fonte" and obj["projeto"]!=project:
+                    if obj["operacao"] in ("analise_fonte","cruzar_fontes") and obj["projeto"]!=project:
                         raise ValueError("Fonte vinculada a outro projeto")
                     if obj["operacao"].startswith("simular_"): obj.setdefault("semente",0)
                     if "p" in obj: obj["p"]=float(obj["p"])
@@ -261,6 +263,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "cruzar_fontes":
+        return projetos.cross(sys.modules[__name__],t)
     if op == "analise_fonte":
         return projetos.analyze(sys.modules[__name__],t)
     if op == "padrao_condicional":
