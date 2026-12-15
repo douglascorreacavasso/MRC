@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-15",
+  "domain": "synthetic_optical_degradation",
+  "source": {
+    "path": "programa/ferramentas/aprendizado_local.py",
+    "blob": "b6f448b9d330aab2d469f07d519f33eaec930ce9",
+    "verified_fragment_fnv1a": "fff146cd",
+    "scope": "WIDTH/HIDDEN/LIMIT, fresh e update copiados literalmente e executados em Python"
+  },
+  "dataset": "https://github.com/douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes/blob/3df49512934be964ec0af6b8cebe8ef21e85a25b/experiments/origami_optics_20261215.py",
+  "before": {
+    "mse": 1.000690474630152,
+    "correct": 24,
+    "n": 72
+  },
+  "after": {
+    "mse": 0.003199923194742503,
+    "correct": 72,
+    "n": 72
+  },
+  "heuristic_correct": 72,
+  "train_unique": 72,
+  "updates": 7200,
+  "weights": {
+    "w": [
+      [
+        0.006138448904133162,
+        -0.06533733204308169,
+        -0.02586644070478289,
+        -0.21894558629108807,
+        0.04581449582411802,
+        -0.042354641914716426
+      ],
+      [
+        0.039312161030658585,
+        -0.06274551804026306,
+        -0.5423834788969576,
+        -2.153936161598679,
+        -0.029721002939741475,
+        0.028059630157991067
+      ],
+      [
+        -0.07596313014221642,
+        0.03200491217562432,
+        -0.2107803497158514,
+        -1.1398496823134632,
+        -0.049262109136059926,
+        -0.05625189949408663
+      ],
+      [
+        0.04807529174869747,
+        0.018611329656897435,
+        -0.02060095642803348,
+        -0.18652410870470912,
+        -0.010062602132217005,
+        0.04326453584526835
+      ]
+    ],
+    "b": [
+      -0.0008157782242903462,
+      0.7564007868244875,
+      0.2841720607870212,
+      0.00015346320141820677
+    ],
+    "v": [
+      0.21553581967075974,
+      2.512892088733394,
+      1.2310275541312006,
+      0.1833229811604673
+    ],
+    "c": 0.4480147858988343,
+    "n": 7200,
+    "sum": 2400,
+    "hold": 0,
+    "err": 0,
+    "baseline_err": 0
+  },
+  "promoted": false,
+  "limitations": "Treino em 72 exemplos de contornos de cinco vértices, 100 épocas. Avaliação em 72 exemplos de sete vértices, mesma geração sintética; não são fotos independentes. Empatou com a regra de Laplaciano já existente do VOTRA, sem evidência de ganho operacional. Pesos candidatos não carregados na produção. Não classifica topologia nem detecta cruzamentos."
+}
