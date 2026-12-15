@@ -72,7 +72,8 @@ def read_batch(e,j,last):
             if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogo'").fetchone():return []
             # Amostragem determinística rotativa de 1/100 das receitas, por bloco de IDs. Não muda a fila.
             lo=max(last,500000 if lea==2 else 1500000)
-            upper=1500000 if lea==2 else 6500000
+            upper=min(1500000 if lea==2 else 6500000,(500000 if lea==2 else 1500000)+int(j["finished"]))
+            if upper<=lo:return []
             rows=db.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo,resultado FROM catalogo WHERE id>? AND id<=? AND id%100=((id/100)*37+17)%100 AND resultado IS NOT NULL ORDER BY id LIMIT ?",(lo,upper,LIMIT)).fetchall()
         return [(r[0],dict(zip(("ausencia","curta","longa","regularizacao","peso","grupo"),r[1:7]),operacao="perfis_mega"),json.loads(r[7])) for r in rows]
     with contextlib.closing(sqlite3.connect((e.job_path(j["id"])/"job.sqlite").as_uri()+"?mode=ro",uri=True,timeout=1)) as db:

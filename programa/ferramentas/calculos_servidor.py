@@ -155,6 +155,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(projetos.evidence(engine,q["project"][0]))
             elif u.path == "/api/ideas":
                 self.reply(catalogos.list_ideas(engine,q["project"][0]))
+            elif u.path == "/api/library-count":
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply(catalogos.library_count(engine,project))
             elif u.path == "/api/pesquisar":
                 self.reply(catalogos.pesquisar(engine,q["project"][0],q.get("q",[""])[0],int(q.get("cursor",["0"])[0])))
             elif u.path == "/api/evidencias":

@@ -422,6 +422,9 @@ def queue_clear(project):
             if any(status(j)["state"]!="concluido" and status(j).get("kind")!="ideias" for j in ids):
                 raise ValueError("Há instruções não concluídas; a lista não será limpa.")
             db.execute("DELETE FROM entries WHERE project=?",(project,))
+        # Arquiva metadados do lote para não mostrar a barra da rodada anterior.
+        previous=batch_folder(project)/"batch.json"
+        if previous.is_file():previous.replace(previous.with_name("batch-"+str(time.time_ns())+".json"))
         # A lista é independente das filas e das evidências; nenhum resultado é apagado.
     return len(ids)
 

@@ -282,7 +282,7 @@
     const des = () => { $("#hip-grade").innerHTML = hs.filter(h => filtroHip === "todas" || h.classe === filtroHip).map(h => `<div class="vidro hip" data-id="${esc(h.id)}" data-dica="Clique para o detalhe e as ligações"><span class="tag ${h.classe}">${esc(h.veredito)}</span><b>${esc(h.rot)}</b><p>${esc(h.nota)}</p></div>`).join("") || `<p class="sub">Nenhuma com este veredito.</p>`; $$("#hip-grade .hip").forEach(e => e.onclick = () => detalheNo(e.dataset.id)); };
     $$("[data-f]", c).forEach(b => b.onclick = () => { filtroHip = b.dataset.f; $$("[data-f]", c).forEach(x => x.classList.toggle("off", x !== b)); des(); });
     des();
-    if(!emAula){const holder=document.createElement("section");holder.className="vidro painel";c.append(holder);window.MRC_HISTORICO_PESQUISA(holder);}
+    if(!emAula){const holder=document.createElement("section");holder.className="vidro painel";c.append(holder);window.MRC_HISTORICO_PESQUISA(holder);const imported=document.createElement("section");imported.className="vidro painel";c.append(imported);window.MRC_HIPOTESES_IMPORTADAS(imported,"mega");}
   };
 
   // --- Mesa de atacantes
@@ -527,7 +527,7 @@
   R.ajuda = c => {
     cabecalho(c, "Ajuda e manual", "O MCR procura padrões em dados grandes e mede cada um contra o acaso do mesmo tamanho. Nada é «achado» antes de passar da régua.");
     c.insertAdjacentHTML("beforeend", `<div class="g2"><div class="vidro painel"><h3>Primeiros passos</h3><ol>
-      <li>Abra <b>Projetos → + Novo projeto</b>, dê nome, objetivo e marque valores, textos, imagens ou código. Mega já está em Seus projetos.</li><li>Dentro do projeto, em <b>1 · Fontes de pesquisa</b>, vincule arquivos. Prepare uma análise ou, em <b>2 · Importar arquivo de padrões e executar</b>, clique Importar padrões, selecione um ou mais JSON/TXT e depois Calcular. O lote começa pelo menor número de instruções. Use Auditar duplicidades em Ver fila para comparar assinaturas JSON v1 entre arquivos; o relatório não remove instruções. Na Mega, os mesmos botões aparecem na Varredura, ao lado dos filtros. TXT desconhecido precisa de formalização. Os resultados e evidências permanecem no projeto.</li><li>Para acessar as telas históricas abaixo, abra especificamente o projeto Mega. Nenhum novo projeto recebe os dados da Mega.</li>
+      <li>Abra <b>Projetos → + Novo projeto</b>, dê nome, objetivo e marque valores, textos, imagens ou código. Mega já está em Seus projetos.</li><li>Dentro do projeto, em <b>1 · Fontes de pesquisa</b>, vincule arquivos. Prepare uma análise ou, em <b>2 · Importar arquivo de padrões e executar</b>, clique Importar padrões, selecione um ou mais JSON/TXT e depois Calcular. O lote começa pelo menor número de instruções. Cada linha concluída vai ao fim com ✓. Baixar todos gera arquivos separados; confirme os downloads para limpar somente a lista atual. Use Auditar duplicidades em Ferramentas avançadas de Ver fila para comparar assinaturas JSON v1 entre arquivos; o relatório não remove instruções. Na Mega, os mesmos botões aparecem na Varredura, ao lado dos filtros. TXT desconhecido precisa de formalização. Os resultados e evidências permanecem no projeto.</li><li>Para acessar as telas históricas abaixo, abra especificamente o projeto Mega. Nenhum novo projeto recebe os dados da Mega.</li>
       <li>Em <b>Fontes</b> confira o que foi lido (tudo só leitura) e o que a trava de vazamento tirou.</li>
       <li>Em <b>Tons de cinza</b> veja cada combinação de grupos nos níveis 2 a 6; clique numa linha para ver concurso a concurso.</li>
       <li>Em <b>Prova do acaso</b> veja se o conjunto inteiro passa do acaso (Higher Criticism) e se o escolhido no treino se repete no teste.</li>
@@ -557,7 +557,7 @@
       {alvo:"#pj-fontes",titulo:"Vincular fontes",texto:"Adicione arquivos de valores, textos, imagens ou código. Prepare a análise para criar uma fila.",antes:()=>window.MRC_PROJECTS.openMega()},
       {alvo:"#pj-arquivo-padroes",titulo:"Importar arquivo de padrões",texto:"Selecione o JSON de instruções (ou TXT de hipóteses). O projeto é fixo; nada será misturado."},
       {alvo:"#pj-importar-padroes",titulo:"Importar e executar",texto:"Clique Importar padrões e selecione vários arquivos. Clique Calcular para executar do menor para o maior. Pausar lote salva o progresso; TXT sem fórmula fica na biblioteca."},
-      {alvo:"#pj-instrucoes",titulo:"Monitor e resultados",texto:"Aqui ficam progresso, pausa, retomada, exportação e hipóteses."}
+      {alvo:"#pj-instrucoes",titulo:"Monitor e resultados",texto:"Aqui ficam linhas compactas com progresso, pausa, retomada e saída por arquivo. Concluídos descem. Baixar todos e confirmar downloads limpa apenas a lista atual."}
     ],aoSair:ok=>{if(ok)guardar("tour_ok",true);}});
   }
   function exigirTour() {

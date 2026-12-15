@@ -22,8 +22,8 @@
     panel.id="pj-instrucoes";panel.append(E("h3","Fila atual de padrões"));
     const actions=E("div");actions.className="controles";panel.append(actions);
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);label.hidden=true;panel.append(label);
-    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.margin="12px";file.setAttribute("aria-label","Arquivos de padrões");panel.append(file);
-    const importBtn=E("button","Importar padrões (JSON / TXT)");importBtn.id="pj-importar-padroes";importBtn.title="Selecione vários arquivos; a importação é automática. Depois clique Calcular";importBtn.className="bt prim";actions.append(importBtn);
+    const file=E("input");file.id="pj-arquivo-padroes";file.type="file";file.multiple=true;file.title="Selecione um ou mais arquivos JSON ou TXT";file.accept=".json,.txt,application/json,text/plain";file.style.display="none";file.setAttribute("aria-label","Arquivos de padrões");panel.append(file);
+    const importBtn=E("button","Importar padrões");importBtn.id="pj-importar-padroes";importBtn.title="Selecione vários arquivos; a importação é automática. Depois clique Calcular";importBtn.className="bt prim";actions.append(importBtn);
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
     const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";actions.append(batchBtn);
@@ -95,7 +95,8 @@
         const rows=await api("queue?project="+encodeURIComponent(projectId));
         const ended=j=>j.state==="concluido"||j.kind==="ideias";
         rows.sort((a,b)=>Number(ended(a))-Number(ended(b))||a.total-b.total||a.id.localeCompare(b.id));
-        const batch=rows.length?await api("batch-status?project="+encodeURIComponent(projectId)):null;
+        let batch=rows.length?await api("batch-status?project="+encodeURIComponent(projectId)):null;
+        if(batch&&!batch.jobs.some(id=>rows.some(j=>j.id===id)))batch=null;
         if(projectId!==input.value.trim()||!panel.isConnected)return;
         visibleRows=rows;downloadAll.disabled=downloading||!rows.some(ended);clear.disabled=busy||downloading||!rows.length||!rows.every(ended);
         batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
@@ -114,7 +115,7 @@
         for(const j of rows){
           const card=E("div");card.style.cssText="display:grid;grid-template-columns:minmax(140px,2fr) minmax(105px,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--borda);padding:9px 0";card.dataset.job=j.id;
           const done=j.state==="concluido",ideas=j.kind==="ideias";const info=E("div");info.append(E("strong",(done?"✓ ":ideas?"◇ ":"")+(j.filename||j.id.slice(0,12))),E("small"," · "+num(j.total)+(ideas?" hipóteses":" instruções")));card.append(info);
-          const statusBox=E("div");const progress=E("progress");progress.max=Math.max(1,j.total);progress.value=j.finished;progress.style.width="100%";statusBox.append(E("small",ideas?"Registrado na biblioteca":done?"100% · concluído":(100*j.finished/Math.max(1,j.total)).toLocaleString("pt-BR",{maximumFractionDigits:2})+"% · "+num(j.finished)+" / "+num(j.total)+" · "+j.state),progress);if(j.error)statusBox.append(E("p",j.error));card.append(statusBox);
+          const statusBox=E("div");const progress=E("progress");progress.max=Math.max(1,j.total);progress.value=j.finished;progress.style.width="100%";progress.hidden=ideas;statusBox.append(E("small",ideas?"Registrado na biblioteca":done?"100% · concluído":(100*j.finished/Math.max(1,j.total)).toLocaleString("pt-BR",{maximumFractionDigits:2})+"% · "+num(j.finished)+" / "+num(j.total)+" · "+j.state),progress);if(j.error)statusBox.append(E("p",j.error));card.append(statusBox);
           const controls=E("div");const out=E("button",ideas?"Baixar registro":"Baixar");out.className="bt";out.disabled=!done&&!ideas;out.onclick=async()=>{try{await download(j);notice.textContent="Download solicitado. Confira o arquivo salvo.";}catch(e){notice.textContent=e.message;}};controls.append(out);
           const more=E("details");more.append(E("summary","Detalhes"));more.append(E("p",j.backend+" · "+num(j.samples)+" amostras · "+new Date(Number(j.updated)*1000).toLocaleString("pt-BR")));for(const [name,route] of [["Executar / retomar","run"],["Pausar","pause"]]){const b=E("button",name);b.className="bt";if(route==="run")b.dataset.executar="1";b.disabled=batchActive||ideas||done||(route==="run"&&["executando","iniciando"].includes(j.state))||(route==="pause"&&!["executando","iniciando"].includes(j.state));b.onclick=async()=>{try{await api(route,{id:j.id});await refresh();}catch(e){notice.textContent=e.message;}};more.append(b);}controls.append(more);card.append(controls);list.append(card);
         }

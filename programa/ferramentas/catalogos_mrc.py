@@ -272,6 +272,10 @@ def evidencias(e,project,chave):
             out.append({"job":row["job"],"estado":"indisponivel"})
     return out
 
+def library_count(e,project):
+    with contextlib.closing(open_library(e,project_name(project))) as db:
+        return {"total":db.execute("SELECT COUNT(*) FROM ideias").fetchone()[0],"formalizadas":db.execute("SELECT COUNT(*) FROM ideias WHERE estado='formalizada'").fetchone()[0]}
+
 def pesquisar(e,project,query="",cursor=0,limit=25):
     """Paginação por chave estável; busca textual literal, sem interpolação SQL."""
     project=project_name(project)

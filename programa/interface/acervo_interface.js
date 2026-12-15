@@ -6,3 +6,14 @@ function draw(){const term=q.value.toLowerCase();const entries=[...data.reports.
 q.oninput=()=>{page=0;draw();};prev.onclick=()=>{page--;draw();};next.onclick=()=>{page++;draw();};draw();
 };
 })();
+(function(){
+window.MRC_HIPOTESES_IMPORTADAS=function(host,project){
+ const E=(t,v)=>{const x=document.createElement(t);if(v!==undefined)x.textContent=v;return x;};
+ const label=E("p"),q=E("input"),list=E("div"),next=E("button","Próxima página"),search=E("button","Pesquisar");q.type="search";q.placeholder="Pesquisar nas hipóteses importadas";q.maxLength=200;search.className=next.className="bt";next.disabled=true;host.append(E("h3","Biblioteca de hipóteses importadas"),label,q,search,next,list);let cursor=null,term="",busy=false;
+ async function load(start){if(busy)return;busy=true;next.disabled=search.disabled=true;try{const r=await window.MRC_API("pesquisar?project="+encodeURIComponent(project)+"&q="+encodeURIComponent(term)+"&cursor="+start);list.replaceChildren();for(const item of r.itens){const d=E("details"),out=E("pre");out.style.whiteSpace="pre-wrap";d.append(E("summary",(item.id??"")+" · "+item.estado+" · "+item.descricao.slice(0,100)),E("p",item.descricao));let evidence=null;
+ const consult=E("button","Consultar evidências"),download=E("button","Baixar hipótese e evidências");consult.className=download.className="bt";consult.onclick=async()=>{try{evidence=await window.MRC_API("evidencias?project="+encodeURIComponent(project)+"&chave="+encodeURIComponent(item.chave));out.textContent=evidence.length?JSON.stringify(evidence,null,2):"Sem fórmula vinculada ou evidência disponível.";}catch(e){out.textContent=e.message;}};
+ download.onclick=async()=>{try{if(evidence===null)evidence=await window.MRC_API("evidencias?project="+encodeURIComponent(project)+"&chave="+encodeURIComponent(item.chave));const blob=new Blob([JSON.stringify({hipotese:item,evidencias:evidence,escopo:"amostra de resultados das filas vinculadas, não relatório integral"},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=E("a");a.href=url;a.download="hipotese-"+item.chave.slice(0,12)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){out.textContent=e.message;}};d.append(consult,download,out);list.append(d);}if(!r.itens.length)list.append(E("p","Nenhum registro encontrado."));cursor=r.proximo;}catch(e){list.textContent=e.message;cursor=null;}finally{busy=false;search.disabled=false;next.disabled=cursor===null;}}
+ search.onclick=()=>{term=q.value;load(0);};q.onkeydown=e=>{if(e.key==="Enter")search.click();};next.onclick=()=>{if(cursor!==null)load(cursor);};
+ window.MRC_API("library-count?project="+encodeURIComponent(project)).then(x=>{label.textContent=x.total.toLocaleString("pt-BR")+" hipóteses únicas cadastradas · "+x.formalizadas.toLocaleString("pt-BR")+" formalizadas. Não confundir com resultados executados."}).catch(e=>{label.textContent=e.message;});load(0);
+};
+})();
