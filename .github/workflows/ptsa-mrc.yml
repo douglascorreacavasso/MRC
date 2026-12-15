@@ -1,0 +1,87 @@
+name: MRC - reorganizacao e instalador Windows
+on:
+  push:
+    branches: ['ptsa/organizacao-mrc-20261215']
+    paths:
+      - 'programa/**'
+      - 'instaladores/**'
+      - '.github/workflows/ptsa-mrc.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: '85fc5d8feaf6e63b9b60c3c8254a7933a67b1f5b'
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - name: Comparar resultados antes e depois
+        run: |
+          python baseline/ferramentas/mega_cruzamentos_temporais.py > antes.json
+          python programa/ferramentas/mega_cruzamentos_temporais.py > depois.json
+          cmp antes.json depois.json
+          python baseline/ferramentas/mcr_sexta_dezena.py baseline/SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json antes-sexta.json
+          python programa/ferramentas/mcr_sexta_dezena.py programa/SIGNO_SORTE_HOLDOUT10_06DEZ/FUSAO_HISTORICA_20_36/CONCURSO_A_CONCURSO.json depois-sexta.json
+          cmp antes-sexta.json depois-sexta.json
+          for f in programa/APP_V3/*.js; do node --check "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRC-regressao
+          path: |
+            antes.json
+            depois.json
+            antes-sexta.json
+            depois-sexta.json
+  installer:
+    needs: regression
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Gerar icone
+        shell: powershell
+        run: ./instaladores/desktop/gerar_icone.ps1
+      - name: Compilar aplicativo nativo
+        run: dotnet publish instaladores/desktop/MRC.csproj -c Release -r win-x64 --self-contained true -o dist/publish
+      - name: Testar instalador único
+        shell: pwsh
+        run: ./instaladores/testar_instalador.ps1
+      - name: Evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MRC-evidencias-installer
+          path: evidencias-installer/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRC-Windows-x64-candidato
+          path: dist/installer/Instalar_Windows.exe
+          if-no-files-found: error
+      - name: Registrar binario candidato na raiz da branch de trabalho
+        if: github.ref == 'refs/heads/ptsa/organizacao-mrc-20261215'
+        shell: pwsh
+        run: |
+          $exe = Get-Item dist/installer/Instalar_Windows.exe
+          if ($exe.Length -gt 95000000) { throw 'Artefato excede limite definido para versionamento; usar Release após revisão.' }
+          Copy-Item $exe.FullName Instalar_Windows.exe
+          $hash = (Get-FileHash Instalar_Windows.exe -Algorithm SHA256).Hash.ToLower()
+          @{version='0.1.1'; os='windows'; arch='x64'; artifact='Instalar_Windows.exe'; sha256=$hash; bytes=$exe.Length; status='candidato_testado_ci'; source_commit=$env:GITHUB_SHA} | ConvertTo-Json | Set-Content -Encoding utf8 release.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Instalar_Windows.exe release.json
+          git commit -m "Empacotar instalador MRC candidato após regressão e teste Windows"
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin HEAD:refs/heads/ptsa/organizacao-mrc-20261215
+          if ($LASTEXITCODE -ne 0) { throw 'Push failed; preserve artifact' }
