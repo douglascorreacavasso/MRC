@@ -564,7 +564,7 @@
     $$("[data-ico-app]").forEach(e => e.innerHTML = svgAppTag());
     const h = REAL.historico.slice(-6).reverse();
     $("#ini-recentes").innerHTML = h.map((x, i) => `<li data-rec="${REAL.historico.length - 1 - i}" data-dica="${esc(x.texto.slice(0, 220))}"><b>${esc(x.quando.slice(0, 22))}</b>${esc(x.texto.slice(0, 80))}…</li>`).join("");
-     $("#ini-recentes li").forEach(li => li.onclick = () => { window.MRC_PROJECTS.openMega(); irPara("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
+     $$("#ini-recentes li").forEach(li => li.onclick = () => { window.MRC_PROJECTS.openMega(); irPara("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
     $("#ini-cont-resumo").textContent = `última tela: ${(TELAS.find(t => t.id === telaAtual) || TELAS[0]).nome}`;
     $("#bt-continuar").onclick = () => window.MRC_PROJECTS.openMega();
     $$("[data-modo]").forEach(b=>b.onclick=()=>{if(b.dataset.modo==="projetos")mostrarApp("projetos");else window.MRC_PROJECTS.createNew();});
@@ -615,7 +615,7 @@
     if (!ler("tour_ok", false)) setTimeout(() => Tour.iniciar("inicio"), 300);
   }
 
-  aplicarCfg(); montarAbas(); montarInicio(); registrarTours(); estado();
-  if (!REAL) { $("#splash-txt").textContent = "dados.js não foi encontrado: rode montar_dados.py"; return; }
-  abertura();
+  if (!REAL) { $("#splash-txt").textContent = "Histórico indisponível. Consulte a opção de recuperação abaixo."; return; }
+  try { aplicarCfg(); montarAbas(); montarInicio(); registrarTours(); estado(); abertura(); }
+  catch (err) { console.error(err); $("#splash-txt").textContent = "Falha na abertura: " + err.message + ". O importador de recuperação continua acessível abaixo."; throw err; }
 })();

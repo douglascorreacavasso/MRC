@@ -38,6 +38,7 @@ jobs:
             dist/smoke.json
             dist/installation-smoke.json
             dist/install-clean.log
+            dist/prints-projetos/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:

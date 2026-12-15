@@ -38,7 +38,7 @@ window.MCR_TELA_PROJETOS=function(c,H){
   async function show(p){
     current=p;detail.replaceChildren();window.MCR.setProjectScope(p.id==="mega",p.name);
     const head=block(p.name);head.append(E("p",p.objective||"Projeto de pesquisa"),button("Voltar a todos os projetos",()=>{current=null;detail.replaceChildren();window.MCR.setProjectScope(false);},"pj-voltar"));
-    head.append(button("Importar padrões / executar",()=>{detail.querySelector("#pj-instrucoes")?.scrollIntoView({block:"start"});detail.querySelector("#pj-arquivo-padroes")?.focus();},"pj-atalho-padroes"));
+    const importShortcut=button("Importar padrões / executar",()=>{detail.querySelector("#pj-instrucoes")?.scrollIntoView({block:"start"});detail.querySelector("#pj-arquivo-padroes")?.focus();},"pj-atalho-padroes");importShortcut.classList.add("prim");head.append(importShortcut);
     detail.append(head);
     const source=block("1 · Fontes de pesquisa");source.id="pj-fontes";
     source.append(E("p","Selecione os arquivos do projeto. O MRC guarda cópias locais identificadas por SHA-256; nunca modifica os originais. Valores, texto, imagem e código são modalidades distintas."));
