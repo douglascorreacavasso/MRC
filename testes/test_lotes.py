@@ -32,6 +32,20 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(e.status(other)["finished"],0)
         with self.assertRaises(ValueError):e.prepare_batch("mega")
 
+    def test_startup_archives_only_settled_rounds(self):
+        from ferramentas import catalogos_mrc as c
+        j=self.job(1)
+        f=e.HOME/"ideas.txt";f.write_text("Hipótese sem fórmula",encoding="utf8")
+        ideas=c.submit_text(e,"mega",f);e.queue_add("mega",ideas)
+        other=self.job(2,"other")
+        e.prepare_batch("mega");e.process_batch("mega")
+        self.assertEqual(e.archive_settled_queues(),2)
+        self.assertEqual(e.queue_rows("mega"),[])
+        self.assertIsNone(e.batch_status("mega"))
+        self.assertEqual(e.status(j)["finished"],1)
+        self.assertEqual(e.status(ideas)["kind"],"ideias")
+        self.assertEqual(e.queue_rows("other")[0]["id"],other)
+        self.assertEqual(e.archive_settled_queues(),0)
     def test_pause_before_start(self):
         j=self.job(1); e.prepare_batch("mega")
         self.assertTrue(e.pause_batch("mega"))

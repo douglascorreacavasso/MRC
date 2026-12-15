@@ -17,7 +17,7 @@
     <p>Laboratório de Padrões</p>
     <div class="barra"><i id="splash-barra"></i></div>
     <small id="splash-txt">carregando os resultados medidos… 0%</small>
-    <p><a class="bt" href="calculos.html">Recuperação: abrir importador Mega diretamente</a></p>
+    <div id="splash-recuperacao" hidden><a class="bt" href="calculos.html">Abrir importador de recuperação</a></div>
   </div>
 </div>
 
@@ -94,6 +94,7 @@
 
 <div id="dica" role="tooltip" hidden></div>
 
+<script>setTimeout(()=>{const s=document.getElementById("splash-recuperacao");if(s)s.hidden=false;},8000);</script>
 <script src="dados.js"></script>
 <script src="dados_dobro.js"></script>
 <script src="dados_projetos.js"></script>

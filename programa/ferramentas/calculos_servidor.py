@@ -360,6 +360,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     server = ThreadingHTTPServer(("127.0.0.1",PORT),Handler)
+    # Bind before maintenance; another application cannot archive the current list.
+    try:
+        print("Rodadas antigas arquivadas:",engine.archive_settled_queues(),flush=True)
+    except (ValueError,OSError,sqlite3.Error) as exc:
+        print("Lista preservada; manutenção não concluída:",exc,flush=True)
     print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
     if "--sem-navegador" not in sys.argv:
         webbrowser.open(ORIGIN+"/index.html")

@@ -637,7 +637,7 @@
     }
   }
 
-  if (!REAL) { $("#splash-txt").textContent = "Histórico indisponível. Consulte a opção de recuperação abaixo."; return; }
+  if (!REAL) { $("#splash-txt").textContent = "Histórico indisponível."; $("#splash-recuperacao").hidden=false; return; }
   try { aplicarCfg(); montarAbas(); montarInicio(); registrarTours(); estado(); abertura(); }
-  catch (err) { console.error(err); $("#splash-txt").textContent = "Falha na abertura: " + err.message + ". O importador de recuperação continua acessível abaixo."; throw err; }
+  catch (err) { console.error(err); $("#splash-txt").textContent = "Falha na abertura: " + err.message; $("#splash-recuperacao").hidden=false; throw err; }
 })();
