@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "round": "R6",
+  "execution": "Python local, NumPy 2.3.5, OpenCV 4.13.0; transcribed retrieved routines with locally supplied OTA RGB helper; assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only, no neural weights updated",
+  "scope": "synthetic box shift, scalar regime change, depth discrepancy; not actual capture or verification of torn paper",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "320 samples .02",
+    "fault": "160 samples .02 then 160 samples .05",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        320
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        160
+      ],
+      [
+        160,
+        320
+      ]
+    ]
+  }
+}
