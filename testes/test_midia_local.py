@@ -55,6 +55,23 @@ class Media(unittest.TestCase):
         self.assertAlmostEqual(result["r_teste"],1)
         v["medidas"]=[{"t_s":i/2,"mudanca_visual":.2} for i in range(60)]
         self.assertEqual(m.estimate_offset(a,v)["canais"][0]["estado"],"inconclusivo")
+    def test_dominant_motion_100_translations(self):
+        import cv2
+        rng=np.random.default_rng(123);im=np.zeros((90,160),np.uint8)
+        for x,y in rng.integers([8,8],[152,82],size=(100,2)):
+            cv2.rectangle(im,(int(x)-2,int(y)-2),(int(x)+2,int(y)+2),int(rng.integers(80,255)),-1)
+        rng=np.random.default_rng(8)
+        for _ in range(100):
+            dx,dy=rng.integers(-5,6,2)
+            shifted=cv2.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(160,90))
+            r=m.motion_pair(im,shifted)
+            self.assertEqual(r["estado"],"estimado")
+            self.assertTrue(np.allclose(r["translacao_px"],[dx,dy],atol=.5))
+            self.assertLess(r["residual_mediano_px"],.5)
+    def test_motion_inconclusive(self):
+        blank=np.zeros((90,160),np.uint8)
+        self.assertEqual(m.motion_pair(blank,blank)["estado"],"inconclusivo")
+        with self.assertRaises(ValueError):m.motion_pair(blank,np.zeros((50,50),np.uint8))
     def test_invalid_wav(self):
         with self.assertRaises((ValueError,EOFError,wave.Error)):m.audio(b"invalid")
 if __name__=="__main__":unittest.main()

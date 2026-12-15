@@ -120,6 +120,11 @@ def audit_result(e,spec,result):
             v=sub["video"]; rows=v["medidas"]
             boolean("metricas","quadros e intervalos",len(rows)==v["quadros_amostrados"] and len(rows)<=120 and all(0<=x["brilho"]<=1 and (x["mudanca_visual"] is None or 0<=x["mudanca_visual"]<=1) for x in rows),"descritores limitados; sem validar causalidade ou relógio")
             boolean("formulas","ordem temporal nominal",all(a["t_s"]<b["t_s"] for a,b in zip(rows,rows[1:])),"timestamps estimados pelo FPS")
+            for row in rows:
+                mv=row.get("movimento")
+                if mv and mv["estado"]=="estimado":
+                    n=mv["pontos_validos"];k=mv["pontos_consenso"]
+                    boolean("metricas","consenso do fluxo local",12<=n<=120 and 10<=k<=n and len(mv["vetores"])==n and math.isclose(mv["fracao_consenso"],k/n,abs_tol=1e-12) and mv["fracao_consenso"]>=.6 and 0<=mv["fracao_residual_maior_2px"]<=1 and .5<=mv["escala"]<=2,"transformação dominante não prova movimento de câmera")
     elif op=="protocolo_permutacao":
         q=result.get("p_permutacao");adjusted=result.get("p_ajustado")
         boolean("metricas","permutação e família", (q is None and adjusted is None) or (result["independencia_declarada"] and 1/(spec["permutacoes"]+1)<=q<=1 and math.isclose(adjusted,min(1,q*spec["familia"]),abs_tol=1e-12)),"Reteste exploratório, sem confirmação de independência")
@@ -178,6 +183,10 @@ def evidence_proposals(job,task,spec,result,audit):
             v=sub["video"];rows=v["medidas"];changes=[x["mudanca_visual"] for x in rows if x["mudanca_visual"] is not None]
             if changes:
                 proposal(["video",spec["digest"]],"Mudanças visuais têm recorrência temporal","mudanças decorrem de câmera, iluminação ou compressão","comparar trechos reservados e controlar movimento de câmera",{"max_mudanca":max(changes),"quadros":len(rows)},["videos:movimento","videos:quadros","geral:robustez"])
+    if op=="analise_fonte" and "video" in result.get("resultados",{}):
+        motions=[r["movimento"] for r in result["resultados"]["video"]["medidas"] if r.get("movimento") and r["movimento"]["estado"]=="estimado"]
+        if motions and any(x["fracao_residual_maior_2px"]>.1 for x in motions):
+            proposal(["video-residual",spec["digest"]],"Vetores residuais podem indicar movimento local além da transformação dominante","resíduo explicado por oclusão, perspectiva, erro de rastreamento ou deformação","repetir em outros trechos e verificar correspondências com anotação independente",{"pares_estimados":len(motions),"fracao_residual_max":max(x["fracao_residual_maior_2px"] for x in motions)},["videos:movimento","videos:oclusao","videos:trajetoria"])
     for label,table in tables[:5]:
         for x in table.get("correlacoes",[])[:3]:
             if x.get("n",0)<10:continue

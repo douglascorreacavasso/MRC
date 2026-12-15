@@ -35,6 +35,38 @@ def audio(raw):
         metrics.append({"canal":i+1,"rms":float(np.sqrt(np.mean(y*y))),"pico_hz":peak,"energia_janelas":energies,"saturacao":float(np.mean(np.abs(y)>=.999))})
     return {"formato":"WAV PCM","taxa_hz":rate,"canais":channels,"duracao_s":total/rate,"analisados_s":count/rate,"truncado":count<total,"medidas":metrics,"status":"descritores exploratórios; pico dos primeiros 4 s, energia em janelas de 0,5 s"}
 
+def motion_pair(previous,current):
+    """Track local image points; compensate a dominant similarity transform, not proven camera motion."""
+    import cv2
+    def inconclusive(reason, n=0):
+        return {"estado":"inconclusivo","motivo":reason,"pontos_validos":n}
+    if previous.shape!=current.shape or previous.ndim!=2 or previous.dtype!=np.uint8 or current.dtype!=np.uint8:
+        raise ValueError("Quadros devem ser cinza uint8 de dimensões iguais")
+    h,w=previous.shape
+    if min(h,w)<32:return inconclusive("resolução insuficiente")
+    points=cv2.goodFeaturesToTrack(previous,maxCorners=120,qualityLevel=.01,minDistance=5,blockSize=5)
+    if points is None or len(points)<12:return inconclusive("textura insuficiente")
+    params=dict(winSize=(15,15),maxLevel=2,criteria=(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,30,.01))
+    nxt,st,_=cv2.calcOpticalFlowPyrLK(previous,current,points,None,**params)
+    if nxt is None or st is None:return inconclusive("fluxo indisponível")
+    back,stb,_=cv2.calcOpticalFlowPyrLK(current,previous,nxt,None,**params)
+    if back is None or stb is None:return inconclusive("fluxo reverso indisponível")
+    a=points.reshape(-1,2);b=nxt.reshape(-1,2);rev=back.reshape(-1,2)
+    ok=(st.ravel()==1)&(stb.ravel()==1)&np.isfinite(a).all(axis=1)&np.isfinite(b).all(axis=1)&np.isfinite(rev).all(axis=1)&(np.linalg.norm(a-rev,axis=1)<=1.)
+    ok&=(b[:,0]>=1)&(b[:,0]<w-1)&(b[:,1]>=1)&(b[:,1]<h-1)
+    a,b=a[ok],b[ok];n=len(a)
+    if n<12:return inconclusive("poucos pontos bidirecionais",n)
+    matrix,mask=cv2.estimateAffinePartial2D(a,b,method=cv2.RANSAC,ransacReprojThreshold=1.5,maxIters=1000,confidence=.99,refineIters=10)
+    if matrix is None or mask is None or not np.isfinite(matrix).all():return inconclusive("transformação dominante indisponível",n)
+    inside=mask.ravel().astype(bool);nin=int(inside.sum());fraction=nin/n
+    if nin<10 or fraction<.6:return inconclusive("consenso geométrico insuficiente",n)
+    span=np.ptp(a[inside],axis=0)
+    if span[0]<.35*w or span[1]<.35*h:return inconclusive("consenso espacial concentrado",n)
+    predicted=a@matrix[:,:2].T+matrix[:,2];res=np.linalg.norm(b-predicted,axis=1);flow=np.linalg.norm(b-a,axis=1)
+    scale=float(np.hypot(matrix[0,0],matrix[1,0]));angle=float(np.degrees(np.arctan2(matrix[1,0],matrix[0,0])))
+    if not .5<=scale<=2:return inconclusive("escala dominante fora da faixa",n)
+    return {"estado":"estimado","pontos_validos":n,"pontos_consenso":nin,"fracao_consenso":fraction,"translacao_px":[float(v) for v in matrix[:,2]],"rotacao_graus":angle,"escala":scale,"fluxo_mediano_px":float(np.median(flow)),"residual_mediano_px":float(np.median(res)),"fracao_residual_maior_2px":float(np.mean(res>2)),"vetores":[{"de":[float(v) for v in x],"para":[float(v) for v in y],"residual_px":float(z)} for x,y,z in zip(a,b,res)],"limite":"Transformação dominante pode ser câmera, fundo ou objeto; vetores entre dois quadros, sem identidade de objeto."}
+
 def video(path):
     import cv2
     cv2.setNumThreads(1)
@@ -53,11 +85,14 @@ def video(path):
             if idx%stride:continue
             gray=cv2.resize(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY),(160,90),interpolation=cv2.INTER_AREA)
             item={"t_s":idx/fps,"brilho":float(gray.mean()/255),"contraste":float(gray.std()/255),"mudanca_visual":None}
-            if prev is not None:item["mudanca_visual"]=float(np.abs(gray.astype(np.int16)-prev.astype(np.int16)).mean()/255)
+            if prev is not None:
+                item["mudanca_visual"]=float(np.abs(gray.astype(np.int16)-prev.astype(np.int16)).mean()/255)
+                item["movimento"]=motion_pair(prev,gray)
+            else:item["movimento"]=None
             frames.append(item);prev=gray
             if len(frames)>=MAX_FRAMES:break
         if not frames:raise ValueError("Nenhum quadro decodificado")
-        return {"fps_nominal":fps,"dimensoes":[int(width),int(height)],"quadros_decodificados":decoded,"quadros_amostrados":len(frames),"medidas":frames,"limite_s":MAX_SECONDS,"status":"amostra inicial; tempo aproximado por FPS nominal, mudança visual não equivale a movimento de objeto"}
+        return {"fps_nominal":fps,"dimensoes":[int(width),int(height)],"quadros_decodificados":decoded,"quadros_amostrados":len(frames),"medidas":frames,"limite_s":MAX_SECONDS,"grade_movimento_px":[160,90],"status":"amostra inicial; tempo aproximado por FPS nominal; fluxo local e transformação dominante, sem identificação de objetos"}
     finally:cap.release()
 
 
