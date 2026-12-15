@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "round": "R3",
+  "source": "ORIGAMI Physics",
+  "execution": "Python 3 local container; NumPy 2.3.5; OpenCV 4.13.0; isolated routines transcribed from repository source previously retrieved; not application runtime",
+  "status": "assertions_passed",
+  "training": "labeled synthetic evidence; no neural weight update",
+  "limitations": "synthetic injected faults, not laboratory or physical captures",
+  "tool": "MRC",
+  "repository": "MRC",
+  "routine": "MCR_V4/metodos_universais.py::detector_regime",
+  "input": {
+    "series": [
+      {
+        "count": 120,
+        "value": 0
+      },
+      {
+        "count": 120,
+        "value": 0.15
+      }
+    ],
+    "minimum": 30,
+    "threshold": 3
+  },
+  "observed": {
+    "regimes": [
+      [
+        0,
+        120
+      ],
+      [
+        120,
+        240
+      ]
+    ],
+    "cases": 240
+  }
+}
