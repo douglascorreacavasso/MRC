@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "round": "R9",
+  "execution": "Python local in container /tmp/aux_r9.py, NumPy 2.3.5, OpenCV 4.13.0; isolated transcribed routines reused from R8, current source blobs rechecked and unchanged; assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixtures, no neural weights updated",
+  "scope": "analytic orthographic projection, planted moment series and depth error; not actual ORIGAMI frames or laboratory measurements",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "480 samples .001",
+    "fault": "240 samples .001 then 240 samples .004",
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        480
+      ]
+    ],
+    "fault": [
+      [
+        0,
+        240
+      ],
+      [
+        240,
+        480
+      ]
+    ]
+  }
+}
