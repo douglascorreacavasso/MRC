@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "source": {
+    "repository": "douglascorreacavasso/MRC",
+    "path": "programa/motores/MCR_V4/perfis_recorrentes.py",
+    "blob": "2c868a6a46703f47aea6a34b506345d1e8b68095",
+    "function": "combinar_perfis",
+    "integrity": "Local full module copied from connector and exact git blob SHA verified."
+  },
+  "input": "24 historical mesh-derived orthographic renders reported in mesa_mascaras_3d_v1_auxiliares_rodada4.json; profiles at 0–150° used to predict 180–330° by angle modulo 180. No generalization to other meshes demonstrated.",
+  "rows": [
+    {
+      "id": "v01-raposa",
+      "heldout_views": 6,
+      "foreground_mae_px": 0,
+      "baseline_foreground_mae_px": 1137.6666666666667,
+      "usable_fraction_mae": 0.008999206607803326,
+      "baseline_usable_fraction_mae": 0.007530236176765663
+    },
+    {
+      "id": "v01-morcego",
+      "heldout_views": 6,
+      "foreground_mae_px": 0,
+      "baseline_foreground_mae_px": 390.5,
+      "usable_fraction_mae": 0.005894962486602355,
+      "baseline_usable_fraction_mae": 0.018220793140407348
+    }
+  ],
+  "interpretation": "Opposite orthographic views necessarily share silhouette area for opaque two-sided triangles; not evidence of anatomical symmetry. Depth usability prediction worse than baseline for fox, better for bat. Preserve both outcomes; no promotion to general rule, no neural training.",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/mesa-mascaras-3d-v1-20261215/auditoria/mesa_mascaras_3d_v1_mrc_rodada4.json",
+  "training": "record_only_no_weights_updated"
+}
