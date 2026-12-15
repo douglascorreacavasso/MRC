@@ -27,6 +27,16 @@
     const example=E("a","Baixar exemplo JSON");example.href="calculos_exemplo.json";example.download="calculos_exemplo.json";example.style.margin="12px";panel.append(example);
     const notice=E("p");notice.setAttribute("role","status");panel.append(notice);
     const batchBtn=E("button","Calcular");batchBtn.id="pj-calcular-lote";batchBtn.className="bt prim";batchBtn.title="Executa todas as filas elegíveis, do menor número de cálculos ao maior";panel.append(batchBtn);
+    const summary=E("p");summary.id="pj-resumo-filas";panel.append(summary);
+    const audit=E("button","Auditar duplicidades");audit.className="bt";audit.id="pj-auditar-duplicidades";panel.append(audit);
+    const auditOut=E("div");auditOut.setAttribute("role","status");panel.append(auditOut);
+    audit.onclick=async()=>{audit.disabled=true;auditOut.textContent="Comparando assinaturas das instruções em disco. Nenhuma fila será alterada.";try{
+      const projectId=input.value.trim();const r=await api("audit-duplicates?project="+encodeURIComponent(projectId));if(projectId!==input.value.trim())return;
+      auditOut.replaceChildren(E("strong",num(r.repeticoes)+" instruções repetidas · "+num(r.assinaturas_distintas)+" distintas · "+num(r.instrucoes_verificadas)+" verificadas"),E("p",r.escopo));
+      for(const f of r.arquivos)auditOut.append(E("p",f.arquivo+": "+num(f.repetidas)+" repetidas de "+num(f.instrucoes)));
+      for(const f of r.excluidos)auditOut.append(E("p",f.arquivo+": "+num(f.total)+" fora do escopo ("+f.tipo+")"));
+      if(r.exemplos.length){const d=E("details");d.append(E("summary","Exemplos de repetições (até 20)"));for(const x of r.exemplos)d.append(E("p",x.primeira_fila.slice(0,12)+"/"+x.primeira_instrucao+" = "+x.fila_repetida.slice(0,12)+"/"+x.instrucao_repetida));auditOut.append(d);}
+    }catch(e){auditOut.textContent=e.message;}finally{audit.disabled=false;}};
     const batchInfo=E("p");batchInfo.setAttribute("role","status");panel.append(batchInfo);
     const batchProgress=E("progress");batchProgress.style.cssText="width:100%;display:block;margin:8px 0";batchProgress.hidden=true;panel.append(batchProgress);
     const currentInfo=E("p");panel.append(currentInfo);
@@ -83,6 +93,8 @@
         batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
         batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos concluídos"+(batch.pause_requested?" · pausa solicitada":"")+(batch.error?" · "+batch.error:"")):"";
         pauseAll.disabled=!batchActive||!!batch?.pause_requested;
+        const executable=rows.filter(j=>j.kind!=="ideias");const pending=executable.reduce((n,j)=>n+Math.max(0,j.total-j.finished),0);const complete=executable.reduce((n,j)=>n+j.finished,0);const ideas=rows.filter(j=>j.kind==="ideias").reduce((n,j)=>n+j.total,0);
+        summary.textContent=num(executable.length)+" filas executáveis · "+num(pending)+" instruções pendentes · "+num(complete)+" concluídas · "+num(ideas)+" hipóteses TXT (contagem importada, não executada).";
         const byId=new Map(rows.map(j=>[j.id,j]));
         const total=batch?batch.totals.reduce((sum,n)=>sum+n,0):0;
         const done=batch?batch.jobs.reduce((sum,id,i)=>sum+Math.min(batch.totals[i],Number(byId.get(id)?.finished||0)),0):0;
@@ -166,7 +178,7 @@
         await refresh();
       }catch(e){notice.textContent=e.message;batchBtn.disabled=false;}
     };
-    input.onchange=()=>{preview.replaceChildren();nextCursor=null;more.hidden=true;refresh();};
+    input.onchange=()=>{preview.replaceChildren();auditOut.replaceChildren();nextCursor=null;more.hidden=true;refresh();};
     refresh();
     const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
   };

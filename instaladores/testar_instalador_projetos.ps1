@@ -9,8 +9,8 @@ if(!(Test-Path $compiler)){choco install innosetup --no-progress -y;if($LASTEXIT
 $root=(Get-Location).Path
 $logs=Join-Path $root "evidencias-installer"
 New-Item -ItemType Directory -Force $logs | Out-Null
-Set-Content -LiteralPath dist/publish/package-version.txt -Value '0.1.3' -Encoding ascii
-& $compiler "/DPackageVersion=0.1.3" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
+Set-Content -LiteralPath dist/publish/package-version.txt -Value '0.1.4' -Encoding ascii
+& $compiler "/DPackageVersion=0.1.4" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
 if($LASTEXITCODE -ne 0){throw "Compilacao Inno Setup falhou"}
 $installer=(Resolve-Path dist/installer/Instalar_Windows.exe).Path
 $target=Join-Path $env:RUNNER_TEMP "MRC-projetos-instalado"
@@ -28,19 +28,19 @@ function Confirm-Version([string]$Expected){
 }
 $old=(Resolve-Path Instalar_Windows.exe).Path
 Run-Setup $old "01-versao-anterior.log" @(('/DIR="'+$target+'"'))
-Confirm-Version "0.1.1"
-Run-Setup $installer "02-update.log"
 Confirm-Version "0.1.3"
+Run-Setup $installer "02-update.log"
+Confirm-Version "0.1.4"
 $env:MRC_SMOKE_PRINT=Join-Path $logs "03-importador-webview2.png"
 $p=Start-Process -FilePath (Join-Path $target "MRC.exe") -ArgumentList "--smoke" -PassThru
 if(!$p.WaitForExit(120000)){ $p.Kill();throw "Smoke WebView2 expirou"}
 if($p.ExitCode -ne 0 -or !(Test-Path $env:MRC_SMOKE_PRINT)){throw "Smoke WebView2 falhou"}
 Run-Setup $old "04-downgrade.log" @() $false
-Confirm-Version "0.1.3"
+Confirm-Version "0.1.4"
 Run-Setup $installer "05-repair.log"
-Confirm-Version "0.1.3"
+Confirm-Version "0.1.4"
 Run-Setup (Join-Path $target "unins000.exe") "06-uninstall.log"
 if(Test-Path (Join-Path $target "MRC.exe")){throw "Desinstalacao incompleta"}
 if((Get-Content -Raw $fixture).Trim() -ne "dados-preservados"){throw "Perda de dados"}
 Get-FileHash $installer -Algorithm SHA256 | Format-List | Out-File (Join-Path $logs "SHA256.txt")
-"PASS: upgrade de 0.1.1 real, WebView2/importador, reparo, bloqueio downgrade, desinstalacao e fixture preservada." | Set-Content (Join-Path $logs "resultado.txt")
+"PASS: upgrade de 0.1.3 real, WebView2/importador, reparo, bloqueio downgrade, desinstalacao e fixture preservada." | Set-Content (Join-Path $logs "resultado.txt")

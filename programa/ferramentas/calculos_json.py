@@ -11,6 +11,7 @@ import sqlite3
 import shutil
 import sys
 import time
+import tempfile
 
 try:
     from . import auditoria_temporal as auditoria
@@ -137,6 +138,15 @@ def job_path(job):
         raise ValueError("ID inválido")
     return HOME / job
 
+def signature(spec):
+    """Identidade estrutural declarativa, não equivalência algébrica geral."""
+    obj=dict(spec); obj.pop("nome",None)
+    if obj["operacao"].startswith("simular_"): obj.setdefault("semente",0)
+    if "p" in obj: obj["p"]=float(obj["p"]) or 0.0
+    if "limiar" in obj: obj["limiar"]=float(obj["limiar"]) or 0.0
+    if obj["operacao"]=="frequencia": obj["valores"]=[float(v) or 0.0 for v in obj["valores"]]
+    return hashlib.sha256(canonical(obj).encode()).hexdigest()
+
 def submit(project, doc):
     if isinstance(doc,dict) and doc.get("versao")==2:
         try:
@@ -182,11 +192,7 @@ def submit(project, doc):
                     obj=json.loads(spec); obj.pop("nome",None)
                     if obj["operacao"] in ("analise_fonte","cruzar_fontes") and obj["projeto"]!=project:
                         raise ValueError("Fonte vinculada a outro projeto")
-                    if obj["operacao"].startswith("simular_"): obj.setdefault("semente",0)
-                    if "p" in obj: obj["p"]=float(obj["p"])
-                    if "limiar" in obj: obj["limiar"]=float(obj["limiar"])
-                    if obj["operacao"]=="frequencia": obj["valores"]=[float(v) for v in obj["valores"]]
-                    signatures.append((hashlib.sha256(canonical(obj).encode()).hexdigest(),))
+                    signatures.append((signature(obj),))
                 try:
                     db.executemany("INSERT INTO assinaturas VALUES (?)",signatures)
                 except sqlite3.IntegrityError as exc:
@@ -334,6 +340,43 @@ def gpu_chunk(t, offset, count, cp):
         for i in range(n):
             x += (rng.random_sample(count) < (K-x)/(N-i))
     return int((x >= t["minimo"]).sum().item())
+
+def audit_duplicates(project):
+    """Somente leitura das filas. Índice descartável em disco, sem alterar resultados."""
+    if not isinstance(project,str) or not 1<=len(project)<=160: raise ValueError("projeto inválido")
+    HOME.mkdir(parents=True,exist_ok=True)
+    lockdir=HOME/".auditoria"; lockdir.mkdir(exist_ok=True)
+    with worker_lock(lockdir) as own:
+        if not own: raise ValueError("Já existe uma auditoria de duplicidades em execução")
+        rows=sorted(jobs(project),key=lambda x:(x["total"],x["id"]))
+        examples=[]; summaries=[]; excluded=[]; seen=0; duplicates=0
+        with tempfile.TemporaryDirectory(prefix="mrc-auditoria-",dir=lockdir) as tmp:
+            with contextlib.closing(connect(Path(tmp)/"indice.sqlite")) as index:
+                index.execute("PRAGMA cache_size=-8192")
+                index.execute("CREATE TABLE sig(hash TEXT PRIMARY KEY, job TEXT NOT NULL, task INTEGER NOT NULL)")
+                for row in rows:
+                    jid=row["id"]
+                    if row.get("kind") in ("perfis","ideias"):
+                        excluded.append({"id":jid,"arquivo":row.get("filename",jid[:12]),"tipo":row["kind"],"total":row["total"]})
+                        continue
+                    count=repeat=0
+                    path=job_path(jid)/"job.sqlite"
+                    with contextlib.closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=30)) as src:
+                        for task,spec in src.execute("SELECT id,spec FROM tasks ORDER BY id"):
+                            if seen%10000==0 and shutil.disk_usage(HOME).free<RESERVE_BYTES:
+                                raise ValueError("Espaço insuficiente para auditoria; filas preservadas")
+                            key=signature(json.loads(spec))
+                            cur=index.execute("INSERT OR IGNORE INTO sig VALUES (?,?,?)",(key,jid,task))
+                            seen+=1; count+=1
+                            if not cur.rowcount:
+                                duplicates+=1;repeat+=1
+                                if len(examples)<20:
+                                    first=index.execute("SELECT job,task FROM sig WHERE hash=?",(key,)).fetchone()
+                                    examples.append({"primeira_fila":first[0],"primeira_instrucao":first[1],"fila_repetida":jid,"instrucao_repetida":task,"assinatura":key})
+                            if seen%10000==0:index.commit()
+                    index.commit()
+                    summaries.append({"id":jid,"arquivo":row.get("filename",jid[:12]),"instrucoes":count,"repetidas":repeat})
+        return {"projeto":project,"instrucoes_verificadas":seen,"assinaturas_distintas":seen-duplicates,"repeticoes":duplicates,"arquivos":summaries,"excluidos":excluded,"exemplos":examples,"escopo":"JSON v1: igualdade estrutural normalizada; não compara equivalência algébrica, resultados, catálogos v2 ou hipóteses TXT. Não elimina nem altera filas."}
 
 def batch_folder(project):
     if not isinstance(project,str) or not 1<=len(project)<=160: raise ValueError("projeto inválido")

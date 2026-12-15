@@ -135,6 +135,10 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/jobs":
                 self.reply([observed(x["id"]) for x in engine.jobs(q.get("project",[None])[0])])
+            elif u.path == "/api/audit-duplicates":
+                project=q["project"][0]
+                projetos.require(engine,project)
+                self.reply(engine.audit_duplicates(project))
             elif u.path == "/api/batch-status":
                 self.reply(engine.batch_status(q["project"][0]))
             elif u.path == "/api/projects":

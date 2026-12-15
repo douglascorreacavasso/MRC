@@ -70,6 +70,8 @@ with tempfile.TemporaryDirectory() as tmp:
             page.locator("#pj-arquivo-padroes").set_input_files([fixture(3),fixture(1),fixture(2)])
             expect(page.locator("#pj-instrucoes")).to_contain_text("3 arquivo(s) importado(s)",timeout=20000)
             expect(page.locator("#pj-calcular-lote")).to_be_enabled(timeout=10000)
+            page.locator("#pj-auditar-duplicidades").click()
+            expect(page.locator("#pj-instrucoes")).to_contain_text("3 instruções repetidas · 3 distintas · 6 verificadas",timeout=20000)
             page.screenshot(path=str(PRINTS/"06-varredura-multi-importacao.png"))
             page.locator("#pj-calcular-lote").click()
             expect(page.locator("#pj-instrucoes")).to_contain_text("Lote: concluido",timeout=30000)

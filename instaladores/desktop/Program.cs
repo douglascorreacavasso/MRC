@@ -29,7 +29,7 @@ sealed class MainWindow : Form
         this.smoke=smoke; this.reselect=reselect;
         localRoot=smoke?Path.Combine(Path.GetTempPath(),"MRC-smoke-"+Guid.NewGuid().ToString("N")):Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         data=Path.Combine(localRoot,"MRC","dados");
-        Text="MRC — Laboratório de Padrões | 0.1.3 candidata";
+        Text="MRC — Laboratório de Padrões | 0.1.4 candidata";
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width=1400; Height=950; MinimumSize=new Size(880,650);
         Controls.Add(view);
