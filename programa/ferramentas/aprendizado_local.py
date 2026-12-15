@@ -70,10 +70,10 @@ def read_batch(e,j,last):
         if not path.is_file():return []
         with contextlib.closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True,timeout=1)) as db:
             if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogo'").fetchone():return []
-            # Amostragem determinística de 1/100 das receitas, por ID. Não muda a fila.
+            # Amostragem determinística rotativa de 1/100 das receitas, por bloco de IDs. Não muda a fila.
             lo=max(last,500000 if lea==2 else 1500000)
             upper=1500000 if lea==2 else 6500000
-            rows=db.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo,resultado FROM catalogo WHERE id>? AND id<=? AND id%100=0 AND resultado IS NOT NULL ORDER BY id LIMIT ?",(lo,upper,LIMIT)).fetchall()
+            rows=db.execute("SELECT id,ausencia,janela_curta,janela_longa,regularizacao,peso,grupo,resultado FROM catalogo WHERE id>? AND id<=? AND id%100=((id/100)*37+17)%100 AND resultado IS NOT NULL ORDER BY id LIMIT ?",(lo,upper,LIMIT)).fetchall()
         return [(r[0],dict(zip(("ausencia","curta","longa","regularizacao","peso","grupo"),r[1:7]),operacao="perfis_mega"),json.loads(r[7])) for r in rows]
     with contextlib.closing(sqlite3.connect((e.job_path(j["id"])/"job.sqlite").as_uri()+"?mode=ro",uri=True,timeout=1)) as db:
         rows=db.execute("SELECT id,spec,result FROM tasks WHERE id>? AND result IS NOT NULL ORDER BY id LIMIT ?",(last,LIMIT)).fetchall()
@@ -99,7 +99,8 @@ def train_pass(e,job):
                     saved=db.execute("SELECT state FROM model WHERE scope=? AND metric=?",key).fetchone()
                     models[key]=json.loads(saved[0]) if saved else fresh(metric)
                 update(models[key],x,y,hold)
-            db.execute("INSERT INTO links VALUES (?,?,?,?,?,?) ON CONFLICT(project,method,metric) DO UPDATE SET n=n+1,positive=positive+excluded.positive,negative=negative+excluded.negative",(pid,method,metric,1,int(y>0),int(y<0)))
+            for scope in (pid,"@global"):
+                db.execute("INSERT INTO links VALUES (?,?,?,?,?,?) ON CONFLICT(project,method,metric) DO UPDATE SET n=n+1,positive=positive+excluded.positive,negative=negative+excluded.negative",(scope,method,metric,1,int(y>0),int(y<0)))
         for (scope,metric),m in models.items():
             db.execute("INSERT OR REPLACE INTO model VALUES (?,?,?)",(scope,metric,json.dumps(m,allow_nan=False)))
         db.execute("INSERT OR REPLACE INTO cursor VALUES (?,?)",(job,rows[-1][0]))

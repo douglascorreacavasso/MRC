@@ -58,6 +58,7 @@ window.MCR_TELA_PROJETOS=function(c,H){
     const learning=E("pre");learning.style.whiteSpace="pre-wrap";
     knowledge.append(button("Atualizar aprendizado dos resultados salvos",async()=>{try{const x=await api("learning-refresh",{project:p.id});learning.textContent=JSON.stringify(x,null,2);}catch(e){learning.textContent=e.message;}}),button("Consultar avaliação do aprendizado",async()=>{try{learning.textContent=JSON.stringify(await api("learning?project="+encodeURIComponent(p.id)),null,2);}catch(e){learning.textContent=e.message;}}),learning);
     knowledge.append(E("p","Grafo local de proveniência e aprendizado incremental: relações medidas por projeto, sem exibir a memória global."),button("Consultar grafo de conhecimento",async()=>{try{const g=await api("knowledge?project="+encodeURIComponent(p.id));drawGraph(g);}catch(e){out.textContent=e.message;}}),out);
+    const graphHost=E("div");knowledge.append(graphHost);window.MRC_PROJECT_GRAPH(graphHost,p.id);
     detail.append(knowledge);
     if(p.id==="mega"){
       const hist=block("4 · Histórico Mega — resultados e cruzamentos já realizados");

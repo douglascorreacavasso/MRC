@@ -10,6 +10,7 @@ foreach($x in 9,19,29,39){foreach($y in 9,19,29,39){$g.FillEllipse($brush,$x-2,$
 $ms = [System.IO.MemoryStream]::new()
 $bmp.Save($ms,[System.Drawing.Imaging.ImageFormat]::Png)
 $bytes = $ms.ToArray()
+[System.IO.File]::WriteAllBytes((Join-Path $PSScriptRoot "../../programa/interface/mrc-logo.png"),$bytes)
 $target = Join-Path $PSScriptRoot 'MRC.ico'
 $writer = [System.IO.BinaryWriter]::new([System.IO.File]::Create($target))
 try {

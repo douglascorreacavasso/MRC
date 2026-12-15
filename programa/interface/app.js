@@ -74,7 +74,7 @@
     });
     return s;
   }
-  const svgAppTag = () => `<svg viewBox="0 0 120 120">${svgApp(1)}</svg>`;
+  const svgAppTag = () => `<img src="mrc-logo.png" alt="MRC" style="width:100%;height:100%;object-fit:contain">`;
 
   // ------------------------------------------------------------------ balões de dica (passar o mouse ou segurar o dedo)
   const dica = $("#dica"); let tDica = null;
@@ -421,6 +421,7 @@
     const check=document.createElement("button");check.className="bt";check.textContent="Revarrer e autocruzar evidências";check.onclick=()=>irPara("grafo");diag.append(document.createElement("br"),check);
     const orphan=document.createElement("details");const title=document.createElement("summary");title.textContent="Nós ainda sem ligação comprovada";orphan.append(title);for(const id of d.isolados){const b=document.createElement("button");b.className="bt";b.textContent=g.nos.find(n=>n.id===id).rot;b.onclick=()=>detalheNo(id);orphan.append(b);}diag.append(orphan);c.insertBefore(diag,$("#grafo-caixa"));
     iniciarGrafo($("#grafo-canvas"), g);
+    if(!emAula){const live=document.createElement("section");live.className="vidro painel";c.append(live);window.MRC_PROJECT_GRAPH(live,"mega");}
   };
   function iniciarGrafo(cv, g) {
     const ctx = cv.getContext("2d"); let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
@@ -615,7 +616,7 @@
     const passos = ["carregando o laboratório", "preparando projetos", "carregando histórico", "preparando ferramentas"];
     function f(t) {
       const p = Math.min(1, (t - t0) / dur);
-      sv.innerHTML = svgApp(p); bar.style.width = (p * 100).toFixed(0) + "%"; txt.textContent = `${passos[Math.min(3, Math.floor(p * 4))]}… ${(p * 100).toFixed(0)}%`;
+      sv.innerHTML = `<image href="mrc-logo.png" x="0" y="0" width="120" height="120" opacity="${Math.max(.15,p)}"/>`; bar.style.width = (p * 100).toFixed(0) + "%"; txt.textContent = `${passos[Math.min(3, Math.floor(p * 4))]}… ${(p * 100).toFixed(0)}%`;
       if (p < 1) requestAnimationFrame(f);
       else { const s = $("#splash"); s.classList.add("saindo"); setTimeout(() => { s.remove(); depoisDaAbertura(); }, 450); }
     }
