@@ -1,6 +1,7 @@
 import json
 import math
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,9 +34,14 @@ class Teste(unittest.TestCase):
         job=m.submit("teste",doc)
         m.process(job)
         self.assertEqual(m.status(job)["samples"],50001)
-        with sqlite3.connect(m.job_path(job)/"job.sqlite") as db:
+        with closing(sqlite3.connect(m.job_path(job)/"job.sqlite")) as db:
             result=json.loads(db.execute("SELECT result FROM tasks").fetchone()[0])
         self.assertEqual(result["favoraveis"],50001)
+        # Windows deve permitir renomear o banco após o encerramento do leitor.
+        original=m.job_path(job)/"job.sqlite"
+        moved=original.with_suffix(".verified")
+        original.rename(moved)
+        moved.rename(original)
     def test_rejeita_codigo(self):
         with self.assertRaises(ValueError):
             m.submit("teste",{"versao":1,"calculos":[{"operacao":"exec","codigo":"print(1)"}]})

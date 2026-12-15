@@ -29,6 +29,16 @@ jobs:
       - name: Build e smoke test nativo
         shell: pwsh
         run: ./build_windows.ps1
+      - name: Guardar diagnostico da instalacao
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MRC-Windows-diagnostico
+          path: |
+            dist/smoke.json
+            dist/installation-smoke.json
+            dist/install-clean.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: MRC-Windows-x64-beta

@@ -1,4 +1,4 @@
-MRC - Laboratorio de Padroes | Desktop beta 0.1.0
+MRC - Laboratorio de Padroes | Desktop beta 0.1.1
 Autor: Douglas Correa Cavasso
 1. Extraia todos os arquivos deste kit.
 2. Instalar_MRC.exe: assistente de instalacao Windows.

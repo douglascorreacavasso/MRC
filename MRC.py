@@ -11,7 +11,7 @@ import threading
 import traceback
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 BUNDLE = Path(getattr(sys,"_MEIPASS",Path(__file__).resolve().parent))
 STATE = Path(os.environ.get("LOCALAPPDATA",str(Path.home()/".local/share")))/"MRC"
 CONFIG = STATE/"desktop.json"
@@ -116,6 +116,9 @@ def self_test(out):
         from ferramentas import catalogos_mrc as c, mrc_duas_levas as l
         assert c.manifest(3)["total"]==5000000
         assert l.TOTAL==1000000
+        test=e.exact({"operacao":"padrao_condicional","serie":[0,1]*60,"corte":60,"janela":30,"ordem":2,"regularizacao":3})
+        assert test["teste"]["ganho_brier"]>0
+        assert (BUNDLE/"seed"/"sorteios.csv").is_file() or (BUNDLE/"MEGA_REAL"/"entradas"/"real"/"sorteios.csv").is_file()
         assert (BUNDLE/"APP_V3"/"index.html").is_file()
         assert (BUNDLE/"APP_V3"/"calculos.js").is_file()
     Path(out).write_text(json.dumps({"version":VERSION,"status":"ok","scope":"CPU, imports, assets; no GUI"}),encoding="utf-8")

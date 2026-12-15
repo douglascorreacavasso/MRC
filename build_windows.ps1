@@ -6,7 +6,7 @@ function Assert-Exit([string]$Stage) { if ($LASTEXITCODE -ne 0) { throw "$Stage 
 Assert-Exit "Versao Python"
 & $Python -m pip install -r desktop/requirements-build.txt
 Assert-Exit "Dependencias"
-& $Python -m unittest discover -s testes
+& $Python -m unittest discover -s testes -v
 Assert-Exit "Testes"
 & $Python desktop/gerar_icone.py
 Assert-Exit "Icone"
@@ -25,14 +25,16 @@ if ($iscc) {$compiler=$iscc.Source} else {$compiler=Join-Path $([Environment]::G
 if (!(Test-Path $compiler)) { throw "Inno Setup 6 nao encontrado. Instale-o pelo fornecedor oficial." }
 & $compiler "Instalar_MRC.iss"
 Assert-Exit "Instalador"
+& "$PSScriptRoot/desktop/testar_instalador.ps1"
 $kit=Join-Path $PSScriptRoot "dist/Kit_MRC"
 New-Item -ItemType Directory -Force $kit | Out-Null
 Copy-Item dist/MRC/* $kit -Recurse -Force
 Copy-Item dist/Instalar_MRC.exe $kit -Force
+Copy-Item dist/installation-smoke.json $kit -Force
 Copy-Item dist/smoke.json $kit -Force
 Copy-Item desktop/LEIA-ME.txt $kit -Force
 $commit=git rev-parse HEAD
 & $Python -m pip freeze | Set-Content -Encoding utf8 "$kit/dependencias-build.txt"
-@{schema=1;product_id="MRC.Desktop";version="0.1.0";commit="$commit";channel="beta";os="windows";arch="x64";entrypoint="MRC.exe";data_schema=1;min_data_schema=1;signature_ref=$null;health_check="MRC.exe --self-test <arquivo.json>"} | ConvertTo-Json | Set-Content -Encoding utf8 "$kit/manifesto.json"
+@{schema=1;product_id="MRC.Desktop";version="0.1.1";commit="$commit";channel="beta";os="windows";arch="x64";entrypoint="MRC.exe";data_schema=1;min_data_schema=1;signature_ref=$null;health_check="MRC.exe --self-test <arquivo.json>"} | ConvertTo-Json | Set-Content -Encoding utf8 "$kit/manifesto.json"
 Get-ChildItem $kit -File -Recurse | Sort-Object FullName | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.FullName.Substring($kit.Length+1).Replace('\','/'))" } | Set-Content -Encoding utf8 "$kit/SHA256SUMS.txt"
 Write-Host "Kit pronto em dist/Kit_MRC. Nao mova apenas o EXE: _internal e parte do programa."

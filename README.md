@@ -2,6 +2,8 @@
 
 ## Entrada do programa Windows
 
+[Manual e histórico consolidado de homologação](documentos/MRC.md) — beta 0.1.1.
+
 **Distribuição desktop beta:** [consultar execução e artefatos do build](https://github.com/douglascorreacavasso/MRC/actions/workflows/windows-beta.yml). O kit, quando gerado com sucesso, contém `MRC.exe` e `Instalar_MRC.exe` na raiz. Veja [organização e limites](desktop/ORGANIZACAO.md). Para compilar a partir do código use Python 3.12 x64 e Inno Setup 6, então `./build_windows.ps1` no PowerShell. Os BAT abaixo são legados, não a entrega desktop. Não mova os diretórios de pesquisa existentes.
 
 

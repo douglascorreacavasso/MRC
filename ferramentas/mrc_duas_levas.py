@@ -6,6 +6,7 @@ resumo que ele grava). A segunda e a terceira são catálogos determinísticos d
 processo cair, a próxima execução continua exatamente de onde parou.
 """
 import csv
+from contextlib import closing
 import hashlib
 import json
 import os
@@ -334,7 +335,7 @@ def executar_primeira():
         universo = int(documento.get("universo") or 0)
     except (OSError, ValueError):
         registrar("Resumo da primeira leva ilegível; uso a contagem da fila como universo.")
-    with sqlite3.connect(FIRST) as fila:
+    with closing(sqlite3.connect(FIRST)) as fila:
         executadas = fila.execute("SELECT count(resultado) FROM ideias").fetchone()[0]
     return (universo or max(executadas, 540)), executadas
 
@@ -356,10 +357,10 @@ def processar():
         registrar(f"Primeira leva concluída: {executadas}/{universo}.")
     escrever_relatorio("Primeira leva concluída. Preparando a segunda leva.")
 
-    with sqlite3.connect(SECOND) as segunda:
+    with closing(sqlite3.connect(SECOND)) as segunda:
         create_catalog(segunda)
         total_segunda = rodar_segunda(segunda)
-    with sqlite3.connect(THIRD) as terceira:
+    with closing(sqlite3.connect(THIRD)) as terceira:
         create_catalog(terceira, third=True)
         total_terceira = rodar_segunda(terceira, third=True)
         detalhes = melhores(terceira)

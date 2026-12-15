@@ -9,3 +9,5 @@ A raiz de distribuição (dist/Kit_MRC) contém MRC.exe, Instalar_MRC.exe, _inte
 - iniciar_mrc_local.bat e rodar_*.bat: atalhos legados de desenvolvimento, não aplicativos finais.
 O novo kit não é uma substituição integral do ambiente de pesquisa V5/V6; empacota a interface existente, executor JSON e levas Mega. O inventário privado não é embalado; se existir na pasta original vinculada, o servidor local o lê.
 A instalação é por usuário, usa a pasta própria, não força encerramento do trabalhador e não remove dados. WebView2 deve estar instalado; a configuração vincula explicitamente a pasta do usuário. O kit ainda não possui rollback transacional, verificação de assinatura, instaladores Linux/macOS ou tela completa de atualização. Status beta: verificar resultado do workflow, testar UI e instalação/upgrade em Windows antes de homologar. Nenhum binário deve ser anunciado como disponível antes de conferir o artefato.
+
+Beta 0.1.1: gate de instalação automatizado em Windows e registro em documentos/MRC.md; nenhuma homologação visual implícita.

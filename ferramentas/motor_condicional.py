@@ -28,7 +28,7 @@ def previsoes(t):
     for i, event in enumerate(y):
         if i >= k:
             contexts[i] = state
-        # Exclui resultados fora da janela antes de estimar o próximo caso.
+        # Janela [max(0,i-w), i): i-w ainda pertence à janela; i-w-1 sai.
         old = i-w-1
         if old >= 0:
             total -= 1; successes -= y[old]
