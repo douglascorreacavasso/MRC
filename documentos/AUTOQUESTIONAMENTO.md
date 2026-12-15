@@ -24,3 +24,6 @@ Adicionados WAV PCM (8/16/32 bits) e vídeo via OpenCV/FFmpeg, 64 MiB por arquiv
 
 ### Primeiro cruzamento audiovisual executável
 Seleção explícita de WAV e vídeo pertencentes ao mesmo projeto e deslocamento informado pelo pesquisador. A operação declarativa `cruzar_audiovisual` entra na fila persistente, compara energia RMS e diferença visual em janelas de 0,5 s, informa suporte e correlação separadamente nas duas metades, rejeita séries constantes/insuficientes. Sem p-valores indevidos para séries autocorrelacionadas. Não estima sincronização, nem comprova causalidade. Teste sintético de alinhamento e suporte incluído. Permanecem pendentes outros cruzamentos multimodais, execução científica independente e integração Nerael.
+
+## Estimativa de alinhamento audiovisual
+Modo opcional `offset_s: "auto"`, procura 21 deslocamentos predefinidos de -5 a +5 s, passo 0,5 s, com suporte comum no trecho inicial de 20 s e avaliação no trecho posterior. Rejeita constantes, suporte insuficiente, pico pouco distinto ou baixa replicação. O candidato é uma associação exploratória, não confirmação física; não é aplicado automaticamente. Testes sintéticos de deslocamento conhecido e ausência de informação. CI do commit 3d42f25 aprovado: 43 testes, Chromium e instalador; artefato 16907008248. Novo código de estimativa ainda não validado por CI.

@@ -352,7 +352,7 @@ def validate_media_cross(t):
         x=t.get(kind)
         if not isinstance(x,dict) or set(x)!={"digest","ext"} or not isinstance(x["digest"],str) or not re.fullmatch(r"[a-f0-9]{64}",x["digest"]) or x["ext"] not in allowed:raise ValueError("Fonte audiovisual inválida")
     off=t.get("offset_s")
-    if type(off) not in (int,float) or not math.isfinite(off) or abs(off)>30:raise ValueError("Offset explícito de -30 a 30 segundos")
+    if off!="auto" and (type(off) not in (int,float) or not math.isfinite(off) or abs(off)>30):raise ValueError("Offset explícito de -30 a 30 segundos ou auto")
     return t
 
 def prepare_media_cross(e,pid,audio,video,offset):
@@ -376,5 +376,8 @@ def media_cross(e,t):
         f=t[kind]
         out=analyze(e,{"operacao":"analise_fonte","projeto":t["projeto"],"digest":f["digest"],"ext":f["ext"],"tipos":pr["types"]})
         return out["resultados"][kind]
-    result=midia.cross_audio_video(extract("audio"),extract("video"),t["offset_s"])
+    audio,video=extract("audio"),extract("video")
+    if t["offset_s"]=="auto":
+        result={"operacao":"estimativa_alinhamento_audiovisual",**midia.estimate_offset(audio,video)}
+    else:result=midia.cross_audio_video(audio,video,t["offset_s"])
     return {**result,"fontes":{"audio":t["audio"],"video":t["video"]}}

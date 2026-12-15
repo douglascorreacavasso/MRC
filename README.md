@@ -17,13 +17,9 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
-## Baixar MRC 0.1.3 — candidato aprovado em CI Windows
+## Baixar MRC 0.1.6 — aprovado em CI Windows
 
-**[Baixar instalador 0.1.3 com os botões na Varredura](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599/artifacts/16853966479)** (ZIP do GitHub Actions; exige login). Extraia e execute `Instalar_Windows.exe`. [Testes e evidências reais](https://github.com/douglascorreacavasso/MRC/actions/runs/49485921599). O mesmo instalador aprovado também está disponível na raiz.
-
-## Projetos e importação de padrões — candidato 0.1.3
-
-O código da nova funcionalidade foi integrado à `main`, na estrutura organizada `programa/`. **O instalador 0.1.3 da raiz contém o importador e o motor local.** Consulte [a compilação do candidato](https://github.com/douglascorreacavasso/MRC/actions/workflows/projetos-candidato.yml) e [o estado da correção](documentos/PROJETOS_CANDIDATO.md). O binário anterior permanece preservado no histórico Git.
+**[Baixar instalador 0.1.6 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49597333703/artifacts/16907008248)** — extraia e execute Instalar_Windows.exe. [43 testes, navegação, compilação e instalação aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49597333703). O arquivo antigo na raiz é 0.1.3; o pacote novo excede o limite de 100 MiB por arquivo GitHub Git. A versão testada permanece disponível como artefato enquanto não publicada em Releases. O código posterior ao commit 3d42f25 ainda exige validação.
 
 ## Estrutura organizada (15/12/2026)
 

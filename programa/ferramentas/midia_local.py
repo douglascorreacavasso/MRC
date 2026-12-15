@@ -88,3 +88,40 @@ def cross_audio_video(a,v,offset):
         out.append({"canal":ch["canal"],"janelas_pareadas":len(pairs),"primeira_metade":train,"segunda_metade":test})
     return {"operacao":"cruzamento_audiovisual","offset_s":offset,"canais":out,"estado":"exploratorio",
             "limite":"RMS versus diferença de quadros em janelas de 0,5 s; tempo nominal e offset informado, sem sincronização certificada, p-valor ou inferência causal. Segunda metade não é fonte independente."}
+
+
+def estimate_offset(a,v):
+    """Exploratory lag search. Freeze search on first 20 s; test on later audio time.
+    Equal support across lags in each partition, no claim of physical synchrony.
+    """
+    candidates=list(range(-10,11))
+    bins={}
+    for row in v["medidas"]:
+        if row["mudanca_visual"] is None:continue
+        k=math.floor(row["t_s"]*2+1e-9)
+        bins.setdefault(k,[]).append(row["mudanca_visual"])
+    y={k:float(np.mean(x)) for k,x in bins.items()}
+    reports=[]
+    def corr(xs,ys):
+        if len(xs)<10:return None
+        x=np.asarray(xs,dtype=float);z=np.asarray(ys,dtype=float)
+        if x.std()<1e-12 or z.std()<1e-12:return None
+        return float(np.clip(np.corrcoef(x,z)[0,1],-1,1))
+    for ch in a["medidas"]:
+        x={round(row["t_s"]*2):row["rms"] for row in ch["energia_janelas"] if row["t_s"]+.5<=a["analisados_s"]+1e-9}
+        # Fixed common discovery support prevents boundary effects from choosing a lag.
+        train=[k for k in sorted(x) if k<40 and all(k+lag in y and k+lag<40 for lag in candidates)]
+        scores=[(lag,corr([x[k] for k in train],[y[k+lag] for k in train])) for lag in candidates]
+        scores=[(lag,r) for lag,r in scores if r is not None]
+        if not scores:
+            reports.append({"canal":ch["canal"],"estado":"inconclusivo","motivo":"suporte comum insuficiente ou série constante","n_treino":len(train)})
+            continue
+        # Positive co-occurrence only, not absolute correlation.
+        scores.sort(key=lambda q:(-q[1],abs(q[0]),q[0]))
+        lag,r=scores[0];second=scores[1][1] if len(scores)>1 else r
+        test=[k for k in sorted(x) if k>=40 and k+lag>=40 and k+lag in y]
+        rt=corr([x[k] for k in test],[y[k+lag] for k in test])
+        accepted=r>=.55 and r-second>=.10 and rt is not None and rt>=.50
+        reports.append({"canal":ch["canal"],"estado":"candidato_replicado" if accepted else "inconclusivo","offset_candidato_s":lag/2,"r_treino":r,"r_teste":rt,"n_treino":len(train),"n_teste":len(test),"margem":r-second,"curva_treino":[{"offset_s":i/2,"r":j} for i,j in scores]})
+    return {"estado":"exploratorio","canais":reports,"grade_s":[-5,5,.5],"corte_s":20,
+            "limite":"Candidato por associação positiva de RMS e diferença visual; grade predefinida, suporte comum no treino, validação posterior não independente. Limiar heurístico, não certifica sincronização."}

@@ -45,6 +45,16 @@ class Media(unittest.TestCase):
         self.assertAlmostEqual(r["segunda_metade"]["r"],1)
         self.assertEqual(m.cross_audio_video(a,v,-30)["canais"][0]["janelas_pareadas"],0)
         with self.assertRaises(ValueError):m.cross_audio_video(a,v,31)
+    def test_auto_alignment(self):
+        rng=np.random.default_rng(83);values=rng.uniform(.05,.9,60)
+        a={"analisados_s":30,"medidas":[{"canal":1,"energia_janelas":[{"t_s":i/2,"rms":float(x)} for i,x in enumerate(values)]}]}
+        v={"medidas":[{"t_s":i/2,"mudanca_visual":float(values[i-2]) if i>=2 else 0.} for i in range(60)]}
+        result=m.estimate_offset(a,v)["canais"][0]
+        self.assertEqual(result["estado"],"candidato_replicado")
+        self.assertEqual(result["offset_candidato_s"],1)
+        self.assertAlmostEqual(result["r_teste"],1)
+        v["medidas"]=[{"t_s":i/2,"mudanca_visual":.2} for i in range(60)]
+        self.assertEqual(m.estimate_offset(a,v)["canais"][0]["estado"],"inconclusivo")
     def test_invalid_wav(self):
         with self.assertRaises((ValueError,EOFError,wave.Error)):m.audio(b"invalid")
 if __name__=="__main__":unittest.main()
