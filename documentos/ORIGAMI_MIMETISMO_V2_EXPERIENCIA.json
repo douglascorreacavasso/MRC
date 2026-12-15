@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "project": "ORIGAMI Mesa de Mimetismo Fotográfico V2",
+  "source": "Funções individuais copiadas dos arquivos oficiais consultados e executadas com NumPy 2.3.5 / OpenCV 4.13.0. Não foram executados os aplicativos completos.",
+  "scenes": 27,
+  "design": "Hexágonos sintéticos sobre fundo uniforme, 3 intensidades de fundo, 3 contrastes, 3 deslocamentos. Dois pixels artificiais; restauração ideal conhecida por construção.",
+  "training": false,
+  "real_photos": 0,
+  "origami_pr": "https://github.com/douglascorreacavasso/ORIGAMI/pull/20",
+  "repository": "MRC",
+  "source_file": "programa/motores/MCR_V6/mcr6_extratores.py",
+  "source_blob": "0b10325acfb8c539d47c2f639ea50f006fae5da0",
+  "result": {
+    "functions": [
+      "_cinza",
+      "extrair_imagem"
+    ],
+    "finite_feature_matrices": 27,
+    "limitation": "Valida saída finita do extrator, não comprova reconhecimento semântico ou aprendizado."
+  }
+}
