@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "domain": "geometria_3d_validacao_de_trajetoria",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/ed03719e9ada1b9bf32965bb962aedddc8dd3695/auditoria/montagem_colisao_integridade_v1_2026-12-15.json",
+  "foldAuditOrigin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/ca421b370b2bc63fbefe934ef9e0d9063f4a2b65/auditoria/montagem_colisao_integridade_v1_dobramento.json",
+  "observed": {
+    "invalid_cases": 23,
+    "accepted_before": 20,
+    "accepted_after": 0,
+    "valid_checks": 2003,
+    "real_fold_paths_passed": 27,
+    "real_translation_paths_passed": 25
+  },
+  "patterns": [
+    "Entradas não finitas devem ser recusadas antes de projeções geométricas.",
+    "Orçamento não finito não pode permitir conclusão positiva.",
+    "Plano com peças ausentes não pode ser aprovado como completo."
+  ],
+  "training_status": "record_only_no_weights_updated",
+  "limits": "Casos adversariais dirigidos e duas escalas de uma base humanoide. Não representam validação independente de generalização, treino neural, execução do MRC ou certificação de montagem física."
+}
