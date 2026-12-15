@@ -99,6 +99,8 @@ def open_library(e,project):
     db.execute("CREATE TABLE IF NOT EXISTS ideias(chave TEXT PRIMARY KEY, origem TEXT, id_original INTEGER, descricao TEXT NOT NULL, campos TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'aguarda_formalizacao')")
     db.execute("CREATE TABLE IF NOT EXISTS importacoes(digest TEXT PRIMARY KEY, total INTEGER, novas INTEGER)")
     db.execute("CREATE TABLE IF NOT EXISTS formalizacoes(chave TEXT NOT NULL,job TEXT NOT NULL,criado REAL NOT NULL,PRIMARY KEY(chave,job))")
+    db.execute("CREATE TABLE IF NOT EXISTS formalizacao_tarefas(chave TEXT NOT NULL,job TEXT NOT NULL,task INTEGER NOT NULL,PRIMARY KEY(chave,job))")
+    db.execute("CREATE TABLE IF NOT EXISTS receitas_explicitas(assinatura TEXT PRIMARY KEY,job TEXT NOT NULL,task INTEGER NOT NULL)")
     return db
 
 def submit_text(e,project,path):
@@ -256,16 +258,99 @@ def formalizar(e,project,chave,doc):
         db.execute("UPDATE ideias SET estado='formalizada' WHERE chave=?",(chave,))
     return job
 
+def receita_explicita(e,text):
+    """Translate only complete, unambiguous declarations. Never infer missing parameters."""
+    if not isinstance(text,str) or len(text)>16384:return None
+    def pairs(items):
+        out={}
+        for k,v in items:
+            if k in out:raise ValueError("chave JSON duplicada")
+            out[k]=v
+        return out
+    def invalid_constant(v):raise ValueError("número não finito: "+v)
+    text=text.strip()
+    if text.startswith("MRC:"):
+        spec=json.loads(text[4:].strip(),object_pairs_hook=pairs,parse_constant=invalid_constant)
+    else:
+        n=r"(0|[1-9][0-9]{0,5})"
+        prob=r"(0(?:\.[0-9]{1,12})?|1(?:\.0{1,12})?)"
+        b=re.fullmatch(r"Binomial: n="+n+r"; p="+prob+r"; minimo="+n,text,re.IGNORECASE)
+        h=re.fullmatch(r"Hipergeometrica: populacao="+n+r"; favoraveis="+n+r"; n="+n+r"; minimo="+n,text,re.IGNORECASE)
+        if b:spec={"operacao":"binomial","n":int(b[1]),"p":float(b[2]),"minimo":int(b[3])}
+        elif h:spec={"operacao":"hipergeometrica","populacao":int(h[1]),"favoraveis":int(h[2]),"n":int(h[3]),"minimo":int(h[4])}
+        else:return None
+    if not isinstance(spec,dict) or spec.get("operacao") not in ("binomial","hipergeometrica","frequencia"):
+        raise ValueError("Formalização automática admite apenas binomial, hipergeométrica e frequência exatas")
+    # Restrict memory, work and serialization. No arbitrary code, source paths or simulation.
+    if spec["operacao"]=="frequencia" and (not isinstance(spec.get("valores"),list) or len(spec["valores"])>1000):raise ValueError("Frequência explícita limitada a 1000 valores")
+    spec=dict(e.validate_task(spec));spec.pop("nome",None)
+    return spec
+
+def formalizar_lote(e,project,cursor=0,aplicar=False,limite=500):
+    e.projetos.require(e,project)
+    if type(cursor) is not int or cursor<0 or type(aplicar) is not bool or type(limite) is not int or not 1<=limite<=500:
+        raise ValueError("Parâmetros de formalização inválidos")
+    with contextlib.closing(open_library(e,project)) as db,db:
+        # Serialize applications; a preview does not mark any hypothesis.
+        if aplicar:db.execute("BEGIN IMMEDIATE")
+        rows=db.execute("SELECT rowid,chave,descricao,estado FROM ideias WHERE rowid>? ORDER BY rowid LIMIT ?",(cursor,limite+1)).fetchall()
+        page=rows[:limite];pending={};links=[];invalid=unmatched=already=eligible=0;examples=[]
+        for row in page:
+            if row["estado"]=="formalizada":already+=1;continue
+            try:
+                spec=receita_explicita(e,row["descricao"])
+            except (ValueError,TypeError,OverflowError,RecursionError) as exc:
+                invalid+=1
+                if len(examples)<10:examples.append({"chave":row["chave"],"estado":"invalida","motivo":str(exc)[:250]})
+                continue
+            if spec is None:
+                unmatched+=1;continue
+            sig=e.signature(spec);eligible+=1
+            links.append((row["chave"],sig))
+            if sig not in pending:pending[sig]=spec
+            if len(examples)<10:examples.append({"chave":row["chave"],"estado":"elegivel","formula":spec})
+        jobs=set();new_job=None
+        if aplicar and pending:
+            known={}
+            for sig in pending:
+                rec=db.execute("SELECT job,task FROM receitas_explicitas WHERE assinatura=?",(sig,)).fetchone()
+                if rec:
+                    job,task=rec
+                    # Never link to absent or changed instructions.
+                    if e.status(job)["project"]!=project:raise ValueError("Receita cadastrada em outro projeto")
+                    with contextlib.closing(e.connect(e.job_path(job)/"job.sqlite")) as jdb:
+                        raw=jdb.execute("SELECT spec FROM tasks WHERE id=?",(task,)).fetchone()
+                    if raw is None or e.signature(json.loads(raw[0]))!=sig:raise ValueError("Receita anterior alterada")
+                    known[sig]=(job,task)
+            fresh=sorted(set(pending)-set(known))
+            if fresh:
+                new_job=e.submit(project,{"versao":1,"recursos":"cpu","calculos":[pending[sig] for sig in fresh]})
+                for task,sig in enumerate(fresh,1):
+                    known[sig]=(new_job,task)
+                    db.execute("INSERT INTO receitas_explicitas VALUES (?,?,?)",(sig,new_job,task))
+            jobs={known[sig][0] for _,sig in links}
+            for job in sorted(jobs):
+                if e.status(job)["state"]!="concluido":e.queue_add(project,job)
+            for key,sig in links:
+                job,task=known[sig]
+                db.execute("INSERT OR IGNORE INTO formalizacoes VALUES (?,?,?)",(key,job,time.time()))
+                db.execute("INSERT OR REPLACE INTO formalizacao_tarefas VALUES (?,?,?)",(key,job,task))
+                db.execute("UPDATE ideias SET estado='formalizada' WHERE chave=?",(key,))
+        return {"lidas":len(page),"elegiveis":eligible,"assinaturas_distintas":len(pending),"ja_formalizadas":already,"sem_receita_explicita":unmatched,"invalidas":invalid,"formalizadas":eligible if aplicar else 0,"filas":sorted(jobs),"nova_fila":new_job,"proximo":page[-1]["rowid"] if len(rows)>limite else None,"exemplos":examples,"escopo":"Somente gramática explícita; descrições ambíguas não são convertidas. Formalização não é execução nem comprovação."}
+
 def evidencias(e,project,chave):
     project=project_name(project)
     with contextlib.closing(open_library(e,project)) as db:
-        links=list(db.execute("SELECT job,criado FROM formalizacoes WHERE chave=? ORDER BY criado DESC LIMIT 20",(chave,)))
+        links=list(db.execute("SELECT f.job,f.criado,t.task FROM formalizacoes f LEFT JOIN formalizacao_tarefas t ON f.chave=t.chave AND f.job=t.job WHERE f.chave=? ORDER BY f.criado DESC LIMIT 20",(chave,)))
     out=[]
     for row in links:
         try:
             s=e.status(row["job"])
             with contextlib.closing(e.connect(e.job_path(row["job"])/"job.sqlite")) as db:
-                sample=[{"id":r["id"],"resultado":json.loads(r["result"])} for r in db.execute("SELECT id,result FROM tasks WHERE result IS NOT NULL ORDER BY id LIMIT 10")]
+                sql="SELECT id,result FROM tasks WHERE result IS NOT NULL"
+                args=()
+                if row["task"] is not None:sql+=" AND id=?";args=(row["task"],)
+                sample=[{"id":r["id"],"resultado":json.loads(r["result"])} for r in db.execute(sql+" ORDER BY id LIMIT 10",args)]
             out.append({"job":row["job"],"estado":s["state"],"total":s["total"],"concluidos":s["finished"],"amostra":sample,
                         "classificacao":"evidência experimental; não é prova prospectiva"})
         except (OSError,ValueError,sqlite3.Error):

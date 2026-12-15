@@ -258,6 +258,9 @@ class Handler(SimpleHTTPRequestHandler):
                     if len(TICKETS)>=100: raise ValueError("muitos downloads pendentes")
                     TICKETS[ticket]=(s["id"],time.monotonic()+60)
                 self.reply({"ticket":ticket})
+            elif self.path == "/api/formalizar-lote":
+                project=obj["project"];projetos.require(engine,project)
+                self.reply(catalogos.formalizar_lote(engine,project,obj.get("cursor",0),obj.get("aplicar",False)))
             elif self.path == "/api/formalizar":
                 job=catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
             elif self.path == "/api/research-protocols":

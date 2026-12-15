@@ -1,4 +1,5 @@
 import unittest
+import contextlib
 import tempfile
 import hashlib
 import json
@@ -34,12 +35,12 @@ class Protocolos(unittest.TestCase):
                 j=e.submit("mega",{"versao":1,"recursos":"cpu","calculos":[t]})
                 # Fixture of a completed source, no false assertion that real media was decoded.
                 raw=json.dumps(self.result())
-                with e.connect(e.job_path(j)/"job.sqlite") as db:
+                with contextlib.closing(e.connect(e.job_path(j)/"job.sqlite")) as db,db:
                     db.execute("UPDATE tasks SET result=? WHERE id=1",(raw,));e.put(db,finished=1,state="concluido")
                 r=p.prepare(e,"mega",True,1);self.assertEqual(r,p.prepare(e,"mega",True,1))
                 e.process(r["id"])
                 self.assertEqual(e.status(r["id"])["state"],"concluido")
-                with e.connect(e.job_path(j)/"job.sqlite") as db:db.execute("UPDATE tasks SET result=? WHERE id=1",(raw+" ",))
+                with contextlib.closing(e.connect(e.job_path(j)/"job.sqlite")) as db,db:db.execute("UPDATE tasks SET result=? WHERE id=1",(raw+" ",))
                 with self.assertRaisesRegex(ValueError,"alterada"):p.run(e,{"operacao":"protocolo_permutacao","projeto":"mega","origem":j,"tarefa":1,"sha256":hashlib.sha256(raw.encode()).hexdigest(),"permutacoes":999,"semente":1,"familia":1,"independencia_declarada":True})
             finally:e.HOME=old
 if __name__=="__main__":unittest.main()
