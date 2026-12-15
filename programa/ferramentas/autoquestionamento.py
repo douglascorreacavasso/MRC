@@ -187,10 +187,22 @@ def refresh(e,project,domains=None):
     return {**planned,"amostras_auditadas_nesta_rodada":audited}
 
 def report(e,project):
-    e.projetos.require(e,project)
+    info=e.projetos.require(e,project)
     with contextlib.closing(db_open(e)) as db:
         proposals=[json.loads(r[0]) for r in db.execute("SELECT payload FROM proposals WHERE project=? ORDER BY id",(project,))]
         total=db.execute("SELECT COUNT(*) FROM audits WHERE project=?",(project,)).fetchone()[0]
         failures=db.execute("SELECT COUNT(*) FROM audits WHERE project=? AND json_extract(payload,'$.estado')='falha_detectada'",(project,)).fetchone()[0]
         recent=[{"job":r["job"],"task":r["task"],**json.loads(r["payload"])} for r in db.execute("SELECT job,task,payload FROM audits WHERE project=? ORDER BY rowid DESC LIMIT 20",(project,))]
-    return {"propostas":proposals,"total_auditado":total,"falhas_detectadas":failures,"auditorias_recentes":recent,"perguntas_base":BASE["autoquestionamento"],"referencias":BASE["referencias"],"escopo":"Amostragem limitada, verificações de fórmula e métrica; propostas não executadas automaticamente. Sem previsão garantida, sem alteração de resultados."}
+    # Simple lexical relevance only; scientific merit is not inferred from keywords.
+    import re
+    import unicodedata
+    def terms(text):
+        normalized="".join(c for c in unicodedata.normalize("NFKD",text.casefold()) if not unicodedata.combining(c))
+        return set(re.findall(r"[a-z0-9]{4,}",normalized))-{"para","sobre","dados","pesquisa","padrao","padroes","procurar","investigar","projeto"}
+    goal=terms(info["objective"])
+    for h in proposals:
+        h["relevancia_lexical"]=len(goal & terms(h["hipotese"]+" "+h["teste"]+" "+h["nula"]))
+    proposals.sort(key=lambda x:(-x["relevancia_lexical"],0 if x.get("referencia") else 1,x["id"]))
+    ids={h["id"] for h in proposals}
+    relations=[{"de":h["id"],"para":k,"tipo":"contraponto a testar"} for h in proposals for k in h.get("contrapontos",[]) if k in ids]
+    return {"propostas":proposals,"relacoes":relations,"total_auditado":total,"falhas_detectadas":failures,"auditorias_recentes":recent,"perguntas_base":BASE["autoquestionamento"],"referencias":BASE["referencias"],"escopo":"Amostragem limitada, verificações de fórmula e métrica; propostas não executadas automaticamente. Sem previsão garantida, sem alteração de resultados."}

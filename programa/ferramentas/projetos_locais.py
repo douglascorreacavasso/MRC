@@ -194,8 +194,18 @@ def evidence(e,pid):
                 nodes.append({"id":rid,"tipo":"evidencia","nome":spec["operacao"],"resultado":json.loads(row["result"])})
                 edges.append({"de":jid,"para":rid,"tipo":"produziu"})
     research=e.autoquest.report(e,pid)
-    for h in research["propostas"][:40]:
+    chosen=research["propostas"][:40]
+    by_id={h["id"]:h for h in research["propostas"]}
+    ids={h["id"] for h in chosen}
+    for h in list(chosen):
+        for key in h.get("contrapontos",[]):
+            if key in by_id and key not in ids and len(chosen)<80:
+                chosen.append(by_id[key]);ids.add(key)
+    for h in chosen:
         hid="proposta:"+h["id"];nodes.append({"id":hid,"tipo":"hipotese_proposta","nome":h["hipotese"],"resultado":h});edges.append({"de":pid,"para":hid,"tipo":"propôs; não validada"})
+    for rel in research["relacoes"]:
+        if rel["de"] in ids and rel["para"] in ids:
+            edges.append({"de":"proposta:"+rel["de"],"para":"proposta:"+rel["para"],"tipo":rel["tipo"]})
     learned=e.aprendizado.summary(e,pid)
     for m in learned["relacoes"]:
         method="metodo:"+m["method"]; metric="objetivo:"+m["metric"]
