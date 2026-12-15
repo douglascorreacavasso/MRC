@@ -72,6 +72,41 @@ class Media(unittest.TestCase):
         blank=np.zeros((90,160),np.uint8)
         self.assertEqual(m.motion_pair(blank,blank)["estado"],"inconclusivo")
         with self.assertRaises(ValueError):m.motion_pair(blank,np.zeros((50,50),np.uint8))
+    def test_pcm24_signed_stereo(self):
+        rate=8000;time=np.arange(rate)/rate
+        left=np.rint(.5*8388607*np.sin(2*np.pi*440*time)).astype(np.int32)
+        right=np.rint(.25*8388607*np.sin(2*np.pi*660*time)).astype(np.int32)
+        flat=np.column_stack((left,right)).ravel()
+        packed=np.column_stack((flat&255,(flat>>8)&255,(flat>>16)&255)).astype(np.uint8)
+        buf=io.BytesIO()
+        with wave.open(buf,"wb") as w:
+            w.setparams((2,3,rate,0,"NONE","not compressed"));w.writeframes(packed.tobytes())
+        a=m.audio(buf.getvalue())
+        self.assertEqual(a["bits_pcm"],24)
+        for i,freq,amp in [(0,440,.5),(1,660,.25)]:
+            self.assertAlmostEqual(a["medidas"][i]["pico_hz"],freq,places=1)
+            self.assertAlmostEqual(a["medidas"][i]["rms"],amp/np.sqrt(2),places=4)
+    def test_persistent_points_and_loss(self):
+        import cv2
+        rng=np.random.default_rng(71);im=np.zeros((90,160),np.uint8)
+        for x,y in rng.integers([12,12],[148,78],size=(100,2)):
+            cv2.rectangle(im,(int(x)-2,int(y)-2),(int(x)+2,int(y)+2),int(rng.integers(80,255)),-1)
+        tracker=m.PointTrajectories()
+        frames=[cv2.warpAffine(im,np.float32([[1,0,i],[0,1,0]]),(160,90)) for i in range(6)]
+        for i in range(1,len(frames)):
+            self.assertEqual(tracker.step(frames[i-1],frames[i],(i-1)/4,i/4)["estado"],"estimado")
+        before=tracker.summary()
+        long=[x for x in before["trajetorias"] if len(x["pontos"])==6]
+        self.assertGreater(len(long),10)
+        self.assertAlmostEqual(float(np.median([x["comprimento_px"] for x in long])),5,delta=.5)
+        previous_ids=set(tracker.active)
+        blank=np.zeros_like(im)
+        tracker.step(frames[-1],blank,1.25,1.5)
+        self.assertEqual(tracker.active,{})
+        tracker.step(blank,im,1.5,1.75)
+        tracker.step(im,frames[1],1.75,2)
+        self.assertFalse(previous_ids&set(tracker.active))
+        self.assertGreater(tracker.summary()["interrupcoes"],0)
     def test_invalid_wav(self):
         with self.assertRaises((ValueError,EOFError,wave.Error)):m.audio(b"invalid")
 if __name__=="__main__":unittest.main()
