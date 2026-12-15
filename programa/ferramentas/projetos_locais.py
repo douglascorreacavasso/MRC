@@ -193,7 +193,14 @@ def evidence(e,pid):
                 spec=json.loads(row["spec"]); rid=jid+":"+str(row["id"])
                 nodes.append({"id":rid,"tipo":"evidencia","nome":spec["operacao"],"resultado":json.loads(row["result"])})
                 edges.append({"de":jid,"para":rid,"tipo":"produziu"})
-    return {"nos":nodes,"arestas":edges,"limites":"até 100 filas e 5 evidências por fila; catálogo Mega legado permanece no histórico","modelo":"grafo local de proveniência; não é rede neural Nerael"}
+    learned=e.aprendizado.summary(e,pid)
+    for m in learned["relacoes"]:
+        method="metodo:"+m["method"]; metric="objetivo:"+m["metric"]
+        if not any(n["id"]==method for n in nodes):
+            nodes.append({"id":method,"tipo":"metodo","nome":m["method"]});edges.append({"de":pid,"para":method,"tipo":"aprendeu com"})
+        if not any(n["id"]==metric for n in nodes): nodes.append({"id":metric,"tipo":"objetivo","nome":m["metric"]})
+        edges.append({"de":method,"para":metric,"tipo":"medidas amostradas","n":m["n"],"positivas":m["positive"],"negativas":m["negative"]})
+    return {"nos":nodes,"arestas":edges,"limites":"até 100 filas e 5 evidências por fila; relações amostradas de aprendizado; catálogo Mega legado permanece no histórico","modelo":"grafo local de proveniência e aprendizado incremental; não é rede neural Nerael"}
 
 def prepare_cross(e,pid,key):
     pr=require(e,pid)

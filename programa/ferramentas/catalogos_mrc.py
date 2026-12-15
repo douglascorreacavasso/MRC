@@ -231,7 +231,7 @@ def process_profiles(e,job):
                                 last=now
                             return not stop
                         n=legacy.rodar_segunda(target,third=lea==3,monitor=monitor)
-                        with db: e.put(db,finished=n,state="concluido" if n==total else "pausado",updated=time.time())
+                        with db: e.put(db,finished=n,state="concluido" if n==total else "pausado",fase="concluído" if n==total else "pausado",updated=time.time())
             except Exception as exc:
                 with db: e.put(db,state="erro",error=str(exc),updated=time.time())
                 raise

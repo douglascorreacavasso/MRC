@@ -17,10 +17,12 @@ try:
     from . import auditoria_temporal as auditoria
     from . import motor_condicional as condicional
     from . import projetos_locais as projetos
+    from . import aprendizado_local as aprendizado
 except ImportError:
     import auditoria_temporal as auditoria
     import motor_condicional as condicional
     import projetos_locais as projetos
+    import aprendizado_local as aprendizado
 from pathlib import Path
 
 ROOT = Path(os.environ.get("MRC_PROGRAM_ROOT",str(Path(__file__).resolve().parents[1]))).resolve()
@@ -528,6 +530,10 @@ def process(job):
         return process_one(job)
 
 def process_one(job):
+    with aprendizado.observe(sys.modules[__name__],job):
+        return process_core(job)
+
+def process_core(job):
     folder = job_path(job)
     initial = status(job)
     if initial.get("kind") == "ideias":

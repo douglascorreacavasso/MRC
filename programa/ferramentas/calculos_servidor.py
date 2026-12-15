@@ -148,6 +148,9 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(projetos.list_projects(engine))
             elif u.path == "/api/sources":
                 self.reply(projetos.sources(engine,q["project"][0]))
+            elif u.path == "/api/learning":
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply(engine.aprendizado.summary(engine,project))
             elif u.path == "/api/knowledge":
                 self.reply(projetos.evidence(engine,q["project"][0]))
             elif u.path == "/api/ideas":
@@ -248,6 +251,10 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"ticket":ticket})
             elif self.path == "/api/formalizar":
                 job=catalogos.formalizar(engine,obj["project"],obj["chave"],obj["document"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
+            elif self.path == "/api/learning-refresh":
+                project=obj["project"];projetos.require(engine,project)
+                count=engine.aprendizado.refresh_project(engine,project)
+                self.reply({"amostras_lidas":count,**engine.aprendizado.summary(engine,project)})
             elif self.path == "/api/queue-clear":
                 if obj.get("confirmado") is not True: raise ValueError("Confirme os downloads antes de limpar")
                 project=obj["project"];projetos.require(engine,project)
