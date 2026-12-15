@@ -87,6 +87,28 @@ def audit_result(e,spec,result):
         f=result.get("fechamentos",-1);c=result.get("fechamentos_controle",-1);g=result.get("ganhos",-1);l=result.get("perdas",-1)
         boolean("formulas","identidade pareada",n>0 and all(0<=x<=n for x in (f,c,g,l)) and f-c==g-l,{"saldo":f-c,"ganhos_menos_perdas":g-l})
         add("hipoteses","seleção retrospectiva","pendente","Receitas selecionadas no histórico não demonstram vantagem futura; congelar e avaliar eventos posteriores.")
+    elif op=="padrao_condicional":
+        for stage in ("exploracao","teste"):
+            x=result.get(stage,{})
+            a=x.get("brier_candidato",-1);b=x.get("brier_controle",-1);g=x.get("ganho_brier",2)
+            expected=len(spec["serie"])-spec["corte"] if stage=="teste" else spec["corte"]-max(spec["ordem"],10)
+            boolean("metricas","Brier e suporte "+stage,0<=a<=1 and 0<=b<=1 and x.get("n")==expected and math.isclose(g,b-a,abs_tol=1e-10),{"ganho":g,"referencia":b-a,"n_esperado":expected})
+        # A previsão de um prefixo não pode mudar quando o futuro é alterado.
+        from itertools import islice
+        k=min(spec["corte"],128)
+        altered={**spec,"serie":spec["serie"][:k]+[1-v for v in spec["serie"][k:]]}
+        first=list(islice(e.condicional.previsoes(spec),k))
+        other=list(islice(e.condicional.previsoes(altered),k))
+        boolean("padroes","invariancia ao futuro",first==other,"alteração do sufixo não altera previsões anteriores; não verifica proveniência externa")
+    elif op=="auditoria_temporal":
+        from scipy.stats import binom
+        c=spec["corte"];a=spec["candidato"][c:];b=spec["controle"][c:]
+        x=result.get("teste",{});g=sum(i>j for i,j in zip(a,b));l=sum(i<j for i,j in zip(a,b))
+        boolean("metricas","saldo pareado e denominador",x.get("n")==len(a) and x.get("ganhos")==g and x.get("perdas")==l and x.get("saldo")==g-l,"recontagem independente da janela de teste")
+        w=spec["bloco"];d=[sum(a[i:i+w])-sum(b[i:i+w]) for i in range(0,len(a)-w+1,w)]
+        pos=sum(v>0 for v in d);neg=sum(v<0 for v in d);n=pos+neg
+        q=float(binom.sf(pos-1,n,.5)) if n else 1.
+        boolean("formulas","teste de sinal e ajuste",result.get("blocos_positivos")==pos and result.get("blocos_negativos")==neg and math.isclose(result.get("p_sinal_unilateral",-1),q,abs_tol=1e-12) and math.isclose(result.get("p_bonferroni",-1),min(1,q*spec["hipoteses"]),abs_tol=1e-12),"oráculo binomial; independência dos blocos não demonstrada")
     elif op=="cruzar_fontes":
         total=result.get("pares_testados",0)
         for x in result.get("correlacoes",[])[:10]:
@@ -97,6 +119,47 @@ def audit_result(e,spec,result):
         add("formulas","oráculo especializado","pendente","Não existe adaptador independente nesta rodada para "+str(op))
     return {"operacao":op,"checks":checks,"estado":"falha_detectada" if any(c["estado"]=="falhou" for c in checks) else "auditoria_parcial"}
 
+def evidence_proposals(job,task,spec,result,audit):
+    """Generate competing, falsifiable follow-ups from actual saved observations."""
+    op=spec.get("operacao");out=[]
+    def proposal(key,statement,null,test,observation,related):
+        ident="evidencia:"+hashlib.sha256(json.dumps([op,key],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        out.append({"id":ident,"dominio":"resultado","hipotese":statement,"nula":null,"teste":test,"estado":"proposta",
+                    "origem":"resultado persistido; hipótese derivada, não confirmação","referencia":{"job":job,"task":task},
+                    "observacao":observation,"contrapontos":related,"capacidade":"requer confirmação independente"})
+    if audit["estado"]=="falha_detectada":
+        for check in audit["checks"]:
+            if check["estado"]=="falhou":
+                proposal(["falha",check["check"]],"A inconsistência em "+check["check"]+" pode ser reproduzida",
+                         "o erro não se reproduz em fixture independente",
+                         "congelar entrada e resultado; reproduzir com oráculo separado; não sobrescrever cálculo",check,["codigo:regressao","codigo:invariancia"])
+    tables=[]
+    if op=="cruzar_fontes":tables=[("cruzamento",result)]
+    if op=="analise_fonte":
+        sub=result.get("resultados",{})
+        if isinstance(sub.get("valores"),dict):tables.append(("valores",sub["valores"]))
+        tables.extend((str(k),v) for k,v in sub.get("planilhas",{}).items())
+    for label,table in tables[:5]:
+        for x in table.get("correlacoes",[])[:3]:
+            if x.get("n",0)<10:continue
+            key=[spec.get("digest"),spec.get("fontes"),label,x.get("fonte_a"),x.get("fonte_b"),x.get("a",x.get("coluna_a")),x.get("b",x.get("coluna_b"))]
+            a=str(x.get("a",x.get("coluna_a")));b=str(x.get("b",x.get("coluna_b")))
+            proposal(key,"A associação observada entre "+a+" e "+b+" é replicável",
+                     "a associação desaparece após controle de fonte, tendência ou seleção",
+                     "congelar par e direção; avaliar amostra independente e controles de confundimento",x,
+                     ["geral:confundimento","geral:comparacoes","geral:integridade","geral:transferencia"])
+    if op=="padrao_condicional" and result.get("teste",{}).get("ganho_brier",0)>0:
+        proposal(["condicional",spec["ordem"]],"O contexto de ordem "+str(spec["ordem"])+" melhora a previsão fora da amostra de descoberta",
+                 "ganho Brier não positivo em sequência independente","congelar parâmetros e validar em eventos posteriores",result["teste"],
+                 ["geral:vazamento","geral:baseline","geral:comparacoes"])
+    if op=="perfis_mega" and result.get("acertos",0)>result.get("acertos_controle",0):
+        # Group by recipe family, not millions of identical follow-up questions.
+        proposal(["mega",spec["peso"]//10,spec["grupo"]],"O ganho retrospectivo de uma família de perfis merece teste independente",
+                 "não há ganho sobre conjunto de mesma cardinalidade em eventos posteriores",
+                 "congelar família, tamanho e regra de seleção; comparar com referência uniforme e histórica",
+                 {k:result.get(k) for k in ("n","acertos","acertos_controle","ganhos","perdas")},["mega:ganho","mega:cobertura","mega:futuro","geral:comparacoes"])
+    return out
+
 def observe_pass(e,job):
     j=e.status(job)
     if j.get("kind")=="ideias":return 0
@@ -104,8 +167,14 @@ def observe_pass(e,job):
         db.execute("BEGIN IMMEDIATE")
         old=db.execute("SELECT last FROM cursors WHERE job=?",(job,)).fetchone()
         rows=e.aprendizado.read_batch(e,j,old[0] if old else 0)[:MAX_PER_PASS]
+        count=db.execute("SELECT COUNT(*) FROM proposals WHERE project=? AND id LIKE 'evidencia:%'",(j["project"],)).fetchone()[0]
         for i,spec,result in rows:
             audit=audit_result(e,spec,result)
+            if count<300:
+                for item in evidence_proposals(job,i,spec,result,audit):
+                    if count>=300:break
+                    cur=db.execute("INSERT OR IGNORE INTO proposals VALUES (?,?,?)",(j["project"],item["id"],json.dumps(item,ensure_ascii=False,allow_nan=False)))
+                    count+=cur.rowcount
             db.execute("INSERT OR IGNORE INTO audits VALUES (?,?,?,?)",(j["project"],job,i,json.dumps(audit,ensure_ascii=False,allow_nan=False)))
         if rows:db.execute("INSERT OR REPLACE INTO cursors VALUES (?,?)",(job,rows[-1][0]))
         return len(rows)

@@ -29,6 +29,23 @@ class AutoQuestionamento(unittest.TestCase):
         t={"operacao":"frequencia","valores":[0,2,1],"limiar":1}
         self.assertEqual(a.audit_result(e,t,e.exact(t))["estado"],"auditoria_parcial")
         self.assertEqual(a.audit_result(e,{"operacao":"perfis_mega"},{"n":10,"acertos":20,"acertos_controle":21,"fechamentos":2,"fechamentos_controle":1,"ganhos":0,"perdas":0})["estado"],"falha_detectada")
+    def test_derived_hypotheses(self):
+        t={"operacao":"cruzar_fontes"}
+        result={"pares_testados":2,"correlacoes":[{"coluna_a":"x","coluna_b":"y","r":.8,"p":.01,"p_bonferroni":.02,"n":30}]}
+        audit=a.audit_result(e,t,result)
+        rows=a.evidence_proposals("a"*64,1,t,result,audit)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["estado"],"proposta")
+        self.assertIn("geral:confundimento",rows[0]["contrapontos"])
+        self.assertEqual(rows[0]["id"],a.evidence_proposals("b"*64,2,t,result,audit)[0]["id"])
+    def test_temporal_and_conditional(self):
+        t={"operacao":"padrao_condicional","serie":[0,1]*60,"corte":60,"janela":30,"ordem":2,"regularizacao":3}
+        result=e.exact(t)
+        self.assertEqual(a.audit_result(e,t,result)["estado"],"auditoria_parcial")
+        result["teste"]["ganho_brier"]=1.5
+        self.assertEqual(a.audit_result(e,t,result)["estado"],"falha_detectada")
+        t={"operacao":"auditoria_temporal","candidato":[1,0]*40,"controle":[0]*80,"corte":40,"bloco":2,"hipoteses":10}
+        self.assertEqual(a.audit_result(e,t,e.exact(t))["estado"],"auditoria_parcial")
     def test_worker_and_idempotence(self):
         j=e.submit("mega",{"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":10,"p":.5,"minimo":4}]})
         e.process(j)

@@ -12,3 +12,6 @@ Referências de pesquisa:
 - https://librosa.org/doc/latest/feature.html — descritores acústicos
 - https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html — movimento aparente
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC7252536/ — testes metamórficos de software científico
+
+## Geração baseada em evidências e validação adicional
+A geração automática inicia junto ao trabalhador (projeto cadastrado). O motor deriva hipóteses concorrentes dos resultados persistidos: correlações tabulares, ganho Brier, perfis retrospectivos e falhas de auditoria; registra job/task de origem, hipótese nula, protocolo e contrapontos. Limite de 300 propostas derivadas por projeto, até 8 resultados por passagem; deduplicação por estrutura. Audita o Brier, o suporte, invariância ao futuro no motor condicional e reconta saldo e teste de sinal no motor temporal. O resultado observado não confirma a nova hipótese. O objetivo informado é registrado, não interpretado por um LLM; seleção por modalidades e inventário de fontes. A execução dos novos protocolos científicos completos permanece manual. Testes de unidade e de navegador adicionados.

@@ -124,14 +124,19 @@ def summary(e,project):
 @contextlib.contextmanager
 def observe(e,job):
     stop=threading.Event()
-    def step():
-        try:train_pass(e,job);e.autoquest.observe_pass(e,job)
-        except Exception as exc:
+    def log(exc):
             # A aprendizagem é auxiliar e não deve interromper o cálculo principal.
             try:
                 with (e.HOME/"aprendizado-erros.log").open("a",encoding="utf8") as f:f.write(f"{time.time()} {job[:12]} {type(exc).__name__}: {exc}\n")
             except OSError:pass
+    def step():
+        for fn in (train_pass,e.autoquest.observe_pass):
+            try:fn(e,job)
+            except Exception as exc:log(exc)
     def loop():
+        try:e.autoquest.plan(e,e.status(job)["project"])
+        except ValueError:pass # legacy/test jobs without registered project
+        except Exception as exc:log(exc)
         while not stop.wait(2):step()
     thread=threading.Thread(target=loop,name="mrc-aprendizado",daemon=True);thread.start()
     try:yield
