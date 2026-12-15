@@ -166,6 +166,7 @@
     telaAtual = id; guardar("tela", id);
     $$("#abas button").forEach(b => b.classList.toggle("on", b.dataset.tela === id));
     fecharGaveta();
+    grafoAuditoria=null;
     const c = $("#conteudo"); c.innerHTML = ""; c.scrollTop = 0;
     R[id](c);
     aplicarCfg();
@@ -391,8 +392,9 @@
   const NOME_TIPO = { programa: "programa", fonte: "fontes", colunas: "grupos de colunas", vazamento: "vazamento", tipo_de_dado: "tipos de dado", familia: "famílias", ferramenta: "ferramentas",
     achado: "achados", atacante: "atacantes", tecnica: "técnicas", versao: "versões", hipotese: "hipóteses", concurso: "concursos", experimento: "experimentos", gep: "memória antiga (GEP)" };
   let G3 = null;
+  let grafoAuditoria=null;
   function detalheNo(id) {
-    const g = D().grafo; const n = g.nos.find(x => x.id === id); if (!n) return;
+    const g = grafoAuditoria || D().grafo; const n = g.nos.find(x => x.id === id); if (!n) return;
     const viz = g.arestas.filter(a => a.de === id || a.para === id);
     const nome = k => (g.nos.find(x => x.id === k) || { rot: k }).rot;
     abrirGaveta(`<h3>${esc(n.rot)}</h3><p><span class="tag ${n.classe || "acaso"}" style="color:${CORES_TIPO[n.tipo] || "var(--sub)"}">${esc(NOME_TIPO[n.tipo] || n.tipo)}</span> ${n.veredito ? `<span class="tag ${n.classe}">${esc(n.veredito)}</span>` : ""}</p>
@@ -406,13 +408,17 @@
   }
   let grafoFoco = null, tiposOff = new Set(ler("grafo_off", ["gep"]));
   R.grafo = c => {
-    const g = D().grafo;
-    cabecalho(c, "Grafo de aprendizado", `${nf(g.nos.length)} nós e ${nf(g.arestas.length)} ligações: o que o MCR lê, as famílias que abre, as ferramentas, os atacantes que testaram cada técnica, as hipóteses com o veredito, os concursos que explicam cada uma e a ordem dos experimentos. Arraste para mover, roda do mouse para aproximar, clique num nó para o detalhe.`);
+    const g=window.MRC_GRAPH.audit(D().grafo,emAula?null:D().leva?.ciclos);grafoAuditoria=g;
+    cabecalho(c, "Grafo do projeto", `${nf(g.nos.length)} nós e ${nf(g.arestas.length)} ligações: o que o MCR lê, as famílias que abre, as ferramentas, os atacantes que testaram cada técnica, as hipóteses com o veredito, os concursos que explicam cada uma e a ordem dos experimentos. Arraste para mover, roda do mouse para aproximar, clique num nó para o detalhe.`);
     const tipos = [...new Set(g.nos.map(n => n.tipo))];
     c.insertAdjacentHTML("beforeend", `<div class="grafo-filtros">${tipos.map(t => `<button class="chip ${tiposOff.has(t) ? "off" : ""}" data-tp="${t}" data-dica="Mostrar ou esconder: ${esc(NOME_TIPO[t] || t)}"><i style="background:${CORES_TIPO[t] || "#999"}"></i>${esc(NOME_TIPO[t] || t)} (${g.nos.filter(n => n.tipo === t).length})</button>`).join("")}
-      <input type="search" id="gr-busca" placeholder="procurar nó…" data-dica="Destaca os nós com este texto"><button class="bt" id="gr-centro" data-dica="Recentraliza e ajusta o zoom">Recentrar</button></div>
+      <input type="search" id="gr-busca" placeholder="procurar nó…" data-dica="Destaca os nós com este texto"><button class="bt" id="gr-centro" data-dica="Recentraliza e ajusta o zoom">Recentrar</button><button class="bt" id="gr-organizar">Organizar por componentes</button><button class="bt" id="gr-isolados">Mostrar isolados</button></div>
       <div id="grafo-caixa" class="vidro"><canvas id="grafo-canvas" aria-label="grafo de aprendizado"></canvas></div>`);
     $$("[data-tp]", c).forEach(b => b.onclick = () => { const t = b.dataset.tp; tiposOff.has(t) ? tiposOff.delete(t) : tiposOff.add(t); b.classList.toggle("off"); guardar("grafo_off", [...tiposOff]); });
+    const diag=document.createElement("div");diag.className="vidro painel";diag.id="gr-diagnostico";
+    const d=g.diagnostico;diag.textContent=`Autoauditoria: ${d.nos} nós · ${d.arestas} relações · ${d.componentes.length} componentes · ${d.isolados.length} isolados · ${d.reconstruidas} relações medidas recuperadas · ${d.duplicadas} duplicadas ocultadas · ${d.invalidas} inválidas excluídas da vista. Nenhuma conexão inventada.`;
+    const check=document.createElement("button");check.className="bt";check.textContent="Revarrer e autocruzar evidências";check.onclick=()=>irPara("grafo");diag.append(document.createElement("br"),check);
+    const orphan=document.createElement("details");const title=document.createElement("summary");title.textContent="Nós ainda sem ligação comprovada";orphan.append(title);for(const id of d.isolados){const b=document.createElement("button");b.className="bt";b.textContent=g.nos.find(n=>n.id===id).rot;b.onclick=()=>detalheNo(id);orphan.append(b);}diag.append(orphan);c.insertBefore(diag,$("#grafo-caixa"));
     iniciarGrafo($("#grafo-canvas"), g);
   };
   function iniciarGrafo(cv, g) {
@@ -422,7 +428,8 @@
     nos.forEach(n => n.grau = 0); ars.forEach(([a, b]) => { nos[a].grau++; nos[b].grau++; });
     const ang = {}; let k = 0; nos.forEach(n => { if (!(n.tipo in ang)) ang[n.tipo] = (k++) * 2.399; const r = 120 + 240 * Math.random(); n.x = Math.cos(ang[n.tipo]) * r + Math.random() * 40; n.y = Math.sin(ang[n.tipo]) * r + Math.random() * 40; n.vx = n.vy = 0; });
     let cam = { x: 0, y: 0, z: .55 }, sel = grafoFoco ? idx.get(grafoFoco) : null, sobre = null, busca = "", ticks = 0, arr = null, pan = null;
-    const vis = n => !tiposOff.has(n.tipo);
+    let onlyOrphans=false,arranged=false;
+    const vis = n => !tiposOff.has(n.tipo)&&(!onlyOrphans||n.grau===0);
     function tam() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
     tam(); new ResizeObserver(tam).observe(cv);
     function passo() {
@@ -437,7 +444,7 @@
     const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
     function desenhar() {
       if (!cv.isConnected) return;
-      if (ticks < 420) { for (let i = 0; i < 3; i++) passo(); ticks += 3; }
+      if (!arranged && ticks < 420) { for (let i = 0; i < 3; i++) passo(); ticks += 3; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const viz = new Set(); if (sel !== null) ars.forEach(([a, b]) => { if (a === sel) viz.add(b); if (b === sel) viz.add(a); });
       const bq = busca.toLowerCase();
@@ -457,14 +464,16 @@
     cv.onpointerdown = e => { const [x, y] = pos(e), i = achar(x, y); cv.setPointerCapture(e.pointerId); if (i !== null) { arr = nos[i]; arr._m = false; } else pan = { x, y, cx: cam.x, cy: cam.y }; cv.style.cursor = "grabbing"; };
     cv.onpointermove = e => { const [x, y] = pos(e); if (arr) { const [wx, wy] = mundo(x, y); arr.x = wx; arr.y = wy; arr._m = true; ticks = Math.min(ticks, 380); } else if (pan) { cam.x = pan.cx - (x - pan.x) / cam.z; cam.y = pan.cy - (y - pan.y) / cam.z; } else { sobre = achar(x, y); if (sobre !== null) { cv.title = nos[sobre].rot; } } };
     cv.onpointerup = e => { const [x, y] = pos(e); if (arr && !arr._m) { sel = idx.get(arr.id); detalheNo(arr.id); } else if (pan && Math.hypot(x - pan.x, y - pan.y) < 4) { sel = null; fecharGaveta(); } arr = null; pan = null; cv.style.cursor = "grab"; };
-    cv.onwheel = e => { e.preventDefault(); const [x, y] = pos(e), [wx, wy] = mundo(x, y); cam.z = Math.max(.25, Math.min(4, cam.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); cam.x = wx - (x - W / 2) / cam.z; cam.y = wy - (y - H / 2) / cam.z; };
+    cv.onwheel = e => { e.preventDefault(); const [x, y] = pos(e), [wx, wy] = mundo(x, y); cam.z = Math.max(.01, Math.min(4, cam.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); cam.x = wx - (x - W / 2) / cam.z; cam.y = wy - (y - H / 2) / cam.z; };
     $("#gr-busca").oninput = e => { busca = e.target.value; };
     $("#gr-centro").onclick = () => { sel = null; encaixar(); };
+    $("#gr-organizar").onclick=()=>{const pos=window.MRC_GRAPH.layout(g);for(const n of nos)Object.assign(n,pos.get(n.id),{vx:0,vy:0});arranged=true;encaixar();};
+    $("#gr-isolados").onclick=()=>{onlyOrphans=!onlyOrphans;$("#gr-isolados").textContent=onlyOrphans?"Mostrar todos":"Mostrar isolados";encaixar();};
     if (sel !== null && sel !== undefined) { setTimeout(() => { const n = nos[sel]; cam.x = n.x; cam.y = n.y; cam.z = 1.4; }, 900); }
     function encaixar() {   // enquadra todos os nós visíveis
       const vs = nos.filter(vis); if (!vs.length || !W) return;
-      const xs = vs.map(n => n.x).sort((a, b) => a - b), ys = vs.map(n => n.y).sort((a, b) => a - b), q = a => a[Math.floor(a.length * .03)], Q = a => a[Math.floor(a.length * .97)];
-      cam.x = (q(xs) + Q(xs)) / 2; cam.y = (q(ys) + Q(ys)) / 2; cam.z = Math.max(.25, Math.min(2, .92 * Math.min(W / (Q(xs) - q(xs) + 1), H / (Q(ys) - q(ys) + 1))));
+      const xs = vs.map(n => n.x).sort((a, b) => a - b), ys = vs.map(n => n.y).sort((a, b) => a - b), q = a => a[0], Q = a => a[a.length-1];
+      cam.x = (q(xs) + Q(xs)) / 2; cam.y = (q(ys) + Q(ys)) / 2; cam.z = Math.max(.01, Math.min(2, .88 * Math.min(W / (Q(xs) - q(xs) + 1), H / (Q(ys) - q(ys) + 1))));
     }
     for (let i = 0; i < 300; i++) passo(); ticks = 300; encaixar();   // arruma antes de mostrar (não depende da aba estar visível)
     grafoFoco = null;
