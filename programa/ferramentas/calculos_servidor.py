@@ -235,6 +235,8 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
             if self.path == "/api/create-project":
                 self.reply({"id":projetos.create(engine,obj)})
+            elif self.path == "/api/cross-entities":
+                job=projetos.prepare_paired(engine,obj["project"],obj["manifesto"],obj["lado_a"],obj["lado_b"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
             elif self.path == "/api/cross-media":
                 job=projetos.prepare_media_cross(engine,obj["project"],obj["audio"],obj["video"],obj["offset_s"]);engine.queue_add(obj["project"],job);self.reply({"id":job})
             elif self.path == "/api/cross-project":

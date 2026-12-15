@@ -59,6 +59,16 @@ window.MCR_TELA_PROJETOS=function(c,H){
       const cross=button("Preparar cruzamento audiovisual",async()=>{cross.disabled=true;try{if(!a.value||!v.value||(!auto.checked&&off.value.trim()===""))throw Error("Selecione as fontes e informe o deslocamento, inclusive zero quando sincronizadas.");const r=await api("cross-media",{project:p.id,audio:JSON.parse(a.value),video:JSON.parse(v.value),offset_s:auto.checked?"auto":Number(off.value)});msg.textContent="Fila "+r.id.slice(0,12)+" criada. Clique Calcular na fila atual.";}catch(e){msg.textContent=e.message;}finally{cross.disabled=false;}});
       source.append(E("p","Cruzamento audiovisual inicial: áudio RMS e mudança visual em janelas de 0,5 s. Tempo do vídeo = tempo do áudio + deslocamento informado. Estimativa opcional por associação, não certifica sincronização."),a,v,off,autoLabel,cross);
     }
+    const metricMap={imagem:["contraste","simetria_horizontal","simetria_vertical"],texto:["linhas","termos_distintos","termos_total"],audio:["rms_medio","pico_hz_medio"],video:["brilho_medio","contraste_medio","mudanca_media"]};
+    const typeMap={imagem:"imagens",texto:"textos",audio:"audios",video:"videos"};const enabled=Object.keys(metricMap).filter(k=>p.types.includes(typeMap[k]));
+    if(enabled.length>=2){
+      const box=E("details");box.append(E("summary","Cruzar modalidades por entidade"),E("p",'Vincule os arquivos e um JSON com 20 a 49 pares: [{"id":"entidade1","a":"foto.png","b":"descricao.txt"}, ...]. Nomes exatos, cada arquivo usado uma única vez. Compara medidas, não significado semântico.'));
+      const manifest=E("select");manifest.setAttribute("aria-label","Manifesto JSON de entidades");const old=mediaPick;
+      mediaPick=rows=>{if(old)old(rows);const prior=manifest.value;manifest.replaceChildren();const opt=E("option","Selecione manifesto JSON");opt.value="";manifest.append(opt);for(const x of rows.filter(x=>x.ext==="json")){const opt=E("option",x.name);opt.value=x.digest;manifest.append(opt);}manifest.value=[...manifest.options].some(x=>x.value===prior)?prior:"";};
+      function selector(label,initial){const type=E("select"),metric=E("select");type.setAttribute("aria-label","Tipo "+label);metric.setAttribute("aria-label","Métrica "+label);for(const k of enabled){const opt=E("option",k);opt.value=k;type.append(opt);}type.value=initial;type.onchange=()=>{metric.replaceChildren();for(const k of metricMap[type.value]){const opt=E("option",k);opt.value=k;metric.append(opt);}};type.onchange();box.append(type,metric);return ()=>({tipo:type.value,metrica:metric.value});}
+      box.append(manifest);const a=selector("A",enabled[0]),b=selector("B",enabled[1]);
+      const cross=button("Preparar cruzamento por entidade",async()=>{cross.disabled=true;try{if(!manifest.value)throw Error("Selecione manifesto");const r=await api("cross-entities",{project:p.id,manifesto:manifest.value,lado_a:a(),lado_b:b()});msg.textContent="Fila "+r.id.slice(0,12)+" criada. Clique Calcular.";}catch(e){msg.textContent=e.message;}finally{cross.disabled=false;}});box.append(cross);source.append(box);
+    }
     source.append(msg,files);detail.append(source);refreshSources();
     if(!document.body.classList.contains("em-aula"))window.MRC_CALCULOS(detail,p.id);
     const knowledge=block("3 · Aprendizado e evidências deste projeto");

@@ -9,8 +9,8 @@ if(!(Test-Path $compiler)){choco install innosetup --no-progress -y;if($LASTEXIT
 $root=(Get-Location).Path
 $logs=Join-Path $root "evidencias-installer"
 New-Item -ItemType Directory -Force $logs | Out-Null
-Set-Content -LiteralPath dist/publish/package-version.txt -Value '0.1.6' -Encoding ascii
-& $compiler "/DPackageVersion=0.1.6" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
+Set-Content -LiteralPath dist/publish/package-version.txt -Value '0.1.7' -Encoding ascii
+& $compiler "/DPackageVersion=0.1.7" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
 if($LASTEXITCODE -ne 0){throw "Compilacao Inno Setup falhou"}
 $installer=(Resolve-Path dist/installer/Instalar_Windows.exe).Path
 $target=Join-Path $env:RUNNER_TEMP "MRC-projetos-instalado"
@@ -30,15 +30,15 @@ $old=(Resolve-Path Instalar_Windows.exe).Path
 Run-Setup $old "01-versao-anterior.log" @(('/DIR="'+$target+'"'))
 Confirm-Version "0.1.3"
 Run-Setup $installer "02-update.log"
-Confirm-Version "0.1.6"
+Confirm-Version "0.1.7"
 $env:MRC_SMOKE_PRINT=Join-Path $logs "03-importador-webview2.png"
 $p=Start-Process -FilePath (Join-Path $target "MRC.exe") -ArgumentList "--smoke" -PassThru
 if(!$p.WaitForExit(120000)){ $p.Kill();throw "Smoke WebView2 expirou"}
 if($p.ExitCode -ne 0 -or !(Test-Path $env:MRC_SMOKE_PRINT)){throw "Smoke WebView2 falhou"}
 Run-Setup $old "04-downgrade.log" @() $false
-Confirm-Version "0.1.6"
+Confirm-Version "0.1.7"
 Run-Setup $installer "05-repair.log"
-Confirm-Version "0.1.6"
+Confirm-Version "0.1.7"
 Run-Setup (Join-Path $target "unins000.exe") "06-uninstall.log"
 if(Test-Path (Join-Path $target "MRC.exe")){throw "Desinstalacao incompleta"}
 if((Get-Content -Raw $fixture).Trim() -ne "dados-preservados"){throw "Perda de dados"}

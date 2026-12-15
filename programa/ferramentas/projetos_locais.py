@@ -17,6 +17,10 @@ try:
     from . import midia_local as midia
 except ImportError:
     import midia_local as midia
+try:
+    from . import pares_multimodais as pares
+except ImportError:
+    import pares_multimodais as pares
 
 TYPES={"valores","textos","imagens","codigo","audios","videos"}
 EXT={"csv","tsv","txt","json","xlsx","xlsm","png","jpg","jpeg","bmp","webp","py","js","ts","tsx","jsx","sql","java","cs","cpp","c","h","html","css","md","xml","yaml","yml","go","rs","php","rb","log"}
@@ -183,7 +187,7 @@ def analyze(e,t):
             words=Counter(w.casefold() for w in re.findall(r"\b[\w]{2,}\b",txt))
             lines=txt.splitlines()
             repeated=Counter(x.strip() for x in lines if len(x.strip())>=12)
-            result["texto"]={"linhas":len(lines),"termos_frequentes":words.most_common(30),"linhas_repetidas":[[x[:200],n] for x,n in repeated.most_common(30) if n>1]}
+            result["texto"]={"linhas":len(lines),"termos_distintos":len(words),"termos_total":sum(words.values()),"termos_frequentes":words.most_common(30),"linhas_repetidas":[[x[:200],n] for x,n in repeated.most_common(30) if n>1]}
         if "codigo" in kinds and ext=="py":
             import ast
             try: ast.parse(txt); result["sintaxe_python"]={"estado":"sem erro sintático encontrado"}
@@ -381,3 +385,58 @@ def media_cross(e,t):
         result={"operacao":"estimativa_alinhamento_audiovisual",**midia.estimate_offset(audio,video)}
     else:result=midia.cross_audio_video(audio,video,t["offset_s"])
     return {**result,"fontes":{"audio":t["audio"],"video":t["video"]}}
+
+
+def validate_paired(t):
+    if set(t)-{"operacao","nome","projeto","manifesto","lado_a","lado_b"}:raise ValueError("Campos inválidos")
+    if not isinstance(t.get("projeto"),str) or not re.fullmatch(r"[a-f0-9]{32}|mega",t["projeto"]):raise ValueError("Projeto inválido")
+    if not isinstance(t.get("manifesto"),str) or not re.fullmatch(r"[a-f0-9]{64}",t["manifesto"]):raise ValueError("Hash do manifesto inválido")
+    for k in ("lado_a","lado_b"):
+        v=t.get(k)
+        if not isinstance(v,dict) or set(v)!={"tipo","metrica"} or v["tipo"] not in pares.METRICS or v["metrica"] not in pares.METRICS[v["tipo"]]:raise ValueError("Métrica inválida")
+    if t["lado_a"]["tipo"]==t["lado_b"]["tipo"]:raise ValueError("Selecione modalidades distintas")
+    return t
+
+def prepare_paired(e,pid,manifest,a,b):
+    t=validate_paired({"operacao":"cruzar_entidades","projeto":pid,"manifesto":manifest,"lado_a":a,"lado_b":b})
+    require(e,pid)
+    if not any(s["digest"]==manifest and s["ext"]=="json" for s in sources(e,pid)):raise ValueError("Vincule o manifesto JSON ao projeto")
+    return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":[t]})
+
+def cross_paired(e,t):
+    validate_paired(t);pid=t["projeto"];pr=require(e,pid)
+    kinds={"imagem":"imagens","texto":"textos","audio":"audios","video":"videos"}
+    if any(kinds[t[k]["tipo"]] not in pr["types"] for k in ("lado_a","lado_b")):raise ValueError("Selecione ambas as modalidades no projeto")
+    records=sources(e,pid)
+    manifest=next((s for s in records if s["digest"]==t["manifesto"] and s["ext"]=="json"),None)
+    if not manifest or manifest["size"]>1024**2:raise ValueError("Manifesto ausente ou acima de 1 MiB")
+    raw=(e.HOME/"fontes"/pid/(manifest["digest"]+".json")).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=manifest["digest"]:raise ValueError("Manifesto alterado")
+    items=json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(items,list) or not 20<=len(items)<=49:raise ValueError("Manifesto exige 20 a 49 entidades emparelhadas")
+    byname={}
+    for s in records:byname.setdefault(s["name"],[]).append(s)
+    ids=set();used=set();pairspec=[]
+    for item in items:
+        if not isinstance(item,dict) or set(item)!={"id","a","b"} or any(not isinstance(v,str) or not 1<=len(v)<=240 for v in item.values()):raise ValueError("Cada entidade exige id, a e b (nomes exatos de arquivos)")
+        if item["id"] in ids:raise ValueError("Entidade repetida")
+        ids.add(item["id"]);pair=[]
+        for side in ("a","b"):
+            matches=byname.get(item[side],[])
+            if len(matches)!=1:raise ValueError("Arquivo ausente ou ambíguo: "+item[side])
+            rec=matches[0]
+            if rec["digest"]==manifest["digest"] or rec["digest"] in used:raise ValueError("Fonte repetida ou manifesto usado como evidência")
+            used.add(rec["digest"]);pair.append(rec)
+        pairspec.append((item["id"],pair))
+    rows=[]
+    for ident,items in pairspec:
+        row={"id":ident}
+        for side,rec in zip(("a","b"),items):
+            cfg=t["lado_"+side]
+            # Text descriptors must originate from actual textual formats.
+            if cfg["tipo"]=="texto" and rec["ext"] not in {"txt","md","log","csv","tsv","json","xml","yaml","yml"}|CODE:raise ValueError("Fonte textual inválida")
+            out=analyze(e,{"operacao":"analise_fonte","projeto":pid,"digest":rec["digest"],"ext":rec["ext"],"tipos":pr["types"]})
+            row[side]=pares.feature(out,cfg["tipo"],cfg["metrica"])
+            row["sha256_"+side]=rec["digest"]
+        rows.append(row)
+    return {"operacao":"cruzamento_por_entidade","manifesto":manifest["digest"],"lado_a":t["lado_a"],"lado_b":t["lado_b"],"medidas":rows,**pares.compare(rows)}

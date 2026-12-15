@@ -120,6 +120,10 @@ def audit_result(e,spec,result):
             v=sub["video"]; rows=v["medidas"]
             boolean("metricas","quadros e intervalos",len(rows)==v["quadros_amostrados"] and len(rows)<=120 and all(0<=x["brilho"]<=1 and (x["mudanca_visual"] is None or 0<=x["mudanca_visual"]<=1) for x in rows),"descritores limitados; sem validar causalidade ou relógio")
             boolean("formulas","ordem temporal nominal",all(a["t_s"]<b["t_s"] for a,b in zip(rows,rows[1:])),"timestamps estimados pelo FPS")
+    elif op=="cruzar_entidades":
+        x=result["descoberta"];y=result["reserva"]
+        boolean("hipoteses","separação por entidade",not set(result["entidades_descoberta"])&set(result["entidades_reserva"]) and x["n"]+y["n"]==result["pares"],"sem entidade repetida nas duas partições")
+        boolean("metricas","suporte e faixa",all(z["r"] is None or (z["n"]>=10 and -1<=z["r"]<=1) for z in (x,y)),"correlação descritiva; independência real não comprovada")
     elif op=="cruzar_audiovisual" and result.get("operacao")=="estimativa_alinhamento_audiovisual":
         for ch in result.get("canais",[]):
             if ch["estado"]=="candidato_replicado":
