@@ -1,4 +1,4 @@
-name: MRC - projetos e importador Windows candidato
+name: MRC - instalador Windows (build, homologação e Release)
 on:
   push:
     branches: [main]
@@ -9,6 +9,10 @@ on:
       - 'instaladores/**'
       - 'testes/**'
       - '.github/workflows/projetos-candidato.yml'
+  pull_request:
+    paths:
+      - 'instaladores/**'
+      - '.github/workflows/projetos-candidato.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +20,17 @@ jobs:
   build:
     runs-on: windows-2025
     timeout-minutes: 45
+    outputs:
+      versao: ${{ steps.versao.outputs.versao }}
     steps:
       - uses: actions/checkout@v4
+      - name: Versao
+        id: versao
+        shell: pwsh
+        run: |
+          $v = (Get-Content -Raw instaladores/versao.txt).Trim()
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "versao.txt invalido: $v" }
+          "versao=$v" >> $env:GITHUB_OUTPUT
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -25,8 +38,13 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Segurança do atualizador R4 (funções reais)
+        shell: powershell
+        run: ./instaladores/atualizador/testar_seguranca_atualizador.ps1
       - name: Regressao, compilacao e upgrade real
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: ./instaladores/build_projetos.ps1
       - name: Evidencias reais
         if: always()
@@ -40,6 +58,66 @@ jobs:
       - name: Instalador candidato (somente se aprovado)
         uses: actions/upload-artifact@v4
         with:
-          name: MRC-Windows-0.1.13-candidato
+          name: MRC-Windows-candidato
           path: dist/installer/Instalar_Windows.exe
           if-no-files-found: error
+
+  publicar:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: mrc-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MRC-Windows-candidato
+          path: /tmp/mrc-bin
+      - uses: actions/download-artifact@v4
+        with:
+          name: MRC-projetos-evidencias
+          path: /tmp/mrc-evidencias
+      - name: Conferir aprovacao e checksum
+        env:
+          VERSAO: ${{ needs.build.outputs.versao }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, shutil
+          from pathlib import Path
+          exe = list(Path('/tmp/mrc-bin').rglob('Instalar_Windows.exe'))
+          hashes = list(Path('/tmp/mrc-evidencias').rglob('SHA256.txt'))
+          report = list(Path('/tmp/mrc-evidencias').rglob('resultado.txt'))
+          assert len(exe) == len(hashes) == len(report) == 1
+          def read(p):
+              raw = p.read_bytes()
+              return raw.decode('utf-16') if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else raw.decode('utf-8-sig')
+          assert read(report[0]).strip().startswith('PASS:')
+          expected = re.search(r'(?im)^\s*Hash\s*:\s*([0-9a-f]{64})\s*$', read(hashes[0]))
+          assert expected
+          with exe[0].open('rb') as f:
+              assert f.read(2) == b'MZ'
+              f.seek(0)
+              digest = hashlib.file_digest(f,'sha256').hexdigest()
+          assert digest == expected.group(1).lower()
+          out = Path('/tmp/mrc-release'); out.mkdir()
+          shutil.copyfile(exe[0],out/'Instalar_Windows.exe')
+          (out/'SHA256.txt').write_text(f'{digest}  Instalar_Windows.exe\n')
+          (out/'HOMOLOGACAO.txt').write_text(read(report[0]))
+          (out/'release.json').write_text(json.dumps({'version':os.environ['VERSAO'],'sha256':digest,'bytes':exe[0].stat().st_size,'source_commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'status':'aprovado_ci','arch':'x64'},indent=2)+'\n')
+          PY
+      - name: Publicar Release (nunca sobrescreve)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ needs.build.outputs.versao }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSAO"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::Release $tag já existe; nada alterado."
+            exit 0
+          fi
+          cd /tmp/mrc-release
+          gh release create "$tag" Instalar_Windows.exe SHA256.txt release.json HOMOLOGACAO.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MRC $VERSAO — Windows x64" --notes-file HOMOLOGACAO.txt --latest

@@ -1,0 +1,9 @@
+{
+  "app_id": "DouglasCorreaCavasso.MRC",
+  "nome": "MRC",
+  "pasta": "MRC",
+  "versao": "0.1.13",
+  "repo": "douglascorreacavasso/MRC",
+  "instalador": "Instalar_Windows.exe",
+  "executavel": "MRC.exe"
+}
