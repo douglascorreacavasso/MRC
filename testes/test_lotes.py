@@ -32,20 +32,34 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(e.status(other)["finished"],0)
         with self.assertRaises(ValueError):e.prepare_batch("mega")
 
-    def test_startup_archives_only_settled_rounds(self):
+    def test_startup_clears_current_list(self):
         from ferramentas import catalogos_mrc as c
         j=self.job(1)
         f=e.HOME/"ideas.txt";f.write_text("Hipótese sem fórmula",encoding="utf8")
         ideas=c.submit_text(e,"mega",f);e.queue_add("mega",ideas)
-        other=self.job(2,"other")
         e.prepare_batch("mega");e.process_batch("mega")
-        self.assertEqual(e.archive_settled_queues(),2)
+        pending=self.job(2);e.queue_add("mega",pending)
+        other=self.job(2,"other")
+        self.assertEqual(e.archive_settled_queues(),4)
         self.assertEqual(e.queue_rows("mega"),[])
+        self.assertEqual(e.queue_rows("other"),[])
         self.assertIsNone(e.batch_status("mega"))
         self.assertEqual(e.status(j)["finished"],1)
         self.assertEqual(e.status(ideas)["kind"],"ideias")
-        self.assertEqual(e.queue_rows("other")[0]["id"],other)
+        self.assertEqual(e.status(pending)["finished"],0)
+        self.assertEqual(len(e.jobs("mega")),3)
         self.assertEqual(e.archive_settled_queues(),0)
+        # reimportar o mesmo arquivo devolve a mesma fila, com o progresso salvo
+        self.assertEqual(self.job(1),j);e.queue_add("mega",j)
+        self.assertEqual([x["id"] for x in e.queue_rows("mega")],[j])
+        self.assertEqual(e.queue_rows("mega")[0]["state"],"concluido")
+        self.assertEqual(e.status(other)["finished"],0)
+    def test_startup_keeps_list_of_active_batch(self):
+        a=self.job(1);b=self.job(1,"other")
+        e.prepare_batch("mega")
+        self.assertEqual(e.archive_settled_queues(),1)
+        self.assertEqual([x["id"] for x in e.queue_rows("mega")],[a])
+        self.assertEqual(e.queue_rows("other"),[])
     def test_pause_before_start(self):
         j=self.job(1); e.prepare_batch("mega")
         self.assertTrue(e.pause_batch("mega"))

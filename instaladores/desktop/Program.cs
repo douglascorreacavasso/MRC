@@ -29,7 +29,7 @@ sealed class MainWindow : Form
         this.smoke=smoke; this.reselect=reselect;
         localRoot=smoke?Path.Combine(Path.GetTempPath(),"MRC-smoke-"+Guid.NewGuid().ToString("N")):Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         data=Path.Combine(localRoot,"MRC","dados");
-        Text="MRC — Laboratório de Padrões | 0.1.12";
+        Text="MRC — Laboratório de Padrões | 0.1.13";
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width=1400; Height=950; MinimumSize=new Size(880,650);
         Controls.Add(view);
@@ -132,10 +132,10 @@ sealed class MainWindow : Form
                         if(!ok)throw new IOException("Tela inicial ausente.");
                         await core.ExecuteScriptAsync("window.MRC_PROJECTS.openMega();window.__smoke='pending';window.MRC_API('projects').then(p=>window.__smoke=p.some(x=>x.id==='mega')?'ok':'missing').catch(e=>window.__smoke=e.message);");
                         ok=false;
-                        for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && document.querySelector('#pj-atalho-padroes') && document.querySelector('#pj-arquivo-padroes') && document.querySelector('#pj-importar-padroes'))")=="true"){ok=true;break;}}
+                        for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && document.querySelector('#pj-atalho-padroes') && !document.querySelector('#pj-detalhe #pj-instrucoes'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Mega, API ou importador ausente.");
                         await core.ExecuteScriptAsync("window.MCR.irPara('varredura')");
-                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-acoes #pj-importar-padroes') && document.querySelector('#vr-padroes-acoes #pj-calcular-lote'))")!="true")throw new IOException("Botões de importação e cálculo ausentes na Varredura.");
+                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")!="true")throw new IOException("Botões de importação e cálculo ausentes na Varredura.");
                         var print=Environment.GetEnvironmentVariable("MRC_SMOKE_PRINT");
                         if(!string.IsNullOrEmpty(print)){await Task.Delay(500);using var stream=File.Create(print);await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);}
                         Environment.ExitCode=0;Close();

@@ -428,24 +428,24 @@ def queue_rows(project):
     return [status(j) for j in ids]
 
 def archive_settled_queues():
-    """On application startup only, remove finished rounds from the active list.
-    Keep every job database, library, and result export. Never touch a live or partial round."""
+    """MRC 0.1.13: na abertura do aplicativo, a lista atual de cada projeto começa vazia.
+    A lista mostra somente o que foi importado desde a abertura. Bancos das filas, progresso
+    parcial, biblioteca e resultados permanecem em disco: reimportar o mesmo arquivo retoma do
+    ponto salvo. Com processamento ativo (trava global ocupada ou lote em andamento), nada é limpo."""
     HOME.mkdir(parents=True,exist_ok=True)
     global_folder=HOME/".executor";global_folder.mkdir(exist_ok=True)
     with worker_lock(global_folder) as free:
         if not free:return 0
+        with contextlib.closing(queue_open()) as db:
+            listed={r[0] for r in db.execute("SELECT DISTINCT project FROM entries")}
         count=0
-        for project in sorted({j["project"] for j in jobs()}):
+        for project in sorted(listed|{j["project"] for j in jobs()}):
             queue_init(project)
             batch=batch_status(project)
             if batch and batch["state"] in ("iniciando","executando"):continue
             with contextlib.closing(queue_open()) as db,db:
                 db.execute("BEGIN IMMEDIATE")
-                ids=[r[0] for r in db.execute("SELECT job FROM entries WHERE project=?",(project,))]
-                rows=[status(j) for j in ids]
-                if not rows or any(j["state"]!="concluido" and j.get("kind")!="ideias" for j in rows):continue
-                db.execute("DELETE FROM entries WHERE project=?",(project,))
-                count+=len(rows)
+                count+=db.execute("DELETE FROM entries WHERE project=?",(project,)).rowcount
             previous=batch_folder(project)/"batch.json"
             if previous.is_file():previous.replace(previous.with_name("batch-"+str(time.time_ns())+".json"))
         return count

@@ -147,13 +147,16 @@
     { id: "garantia", nome: "Garantia t se m", ico: "garantia", dica: "Quantas linhas de 6 garantem t acertos se m caírem na união" },
     { id: "grafo", nome: "Grafo", ico: "grafo", dica: "Grafo de aprendizado: fontes, famílias, técnicas, atacantes, hipóteses e experimentos" },
     { id: "tempo", nome: "Linha do tempo", ico: "tempo", dica: "Cada experimento, na ordem em que foi feito" },
-    { id: "dobro", nome: "Dobro 07/12", ico: "dobro", dica: "O dobro de técnicas, fórmulas e receitas contra o acaso, e calculadoras ao vivo: conferir sorteio, melhor de N, último faltante" },
+    { id: "dobro", nome: "Técnicas × acaso", ico: "dobro", dica: "O dobro de técnicas, fórmulas e receitas contra o acaso, e calculadoras ao vivo: conferir sorteio, melhor de N, último faltante" },
     { id: "config", nome: "Configurações", ico: "config", dica: "Aparência, régua do acaso, leitura, grafo, exportação, privacidade" },
     { id: "ajuda", nome: "Ajuda e manual", ico: "ajuda", dica: "Manual curto, atalhos, passo a passo e aulas" }
   ];
   const MEGA_TELAS=new Set(["painel","fontes","cinza","hipoteses","mesa","acaso","fantasmas","varredura","garantia","grafo","tempo","dobro"]);
   let megaScope=false, projectTitle="";
-  const visibleTabs=()=>TELAS.filter(t=>emAula||megaScope||!MEGA_TELAS.has(t.id));
+  // 0.1.13: Varredura (importar e executar padrões) fica disponível em qualquer projeto aberto.
+  const projetoAberto=()=>!!(window.MRC_PROJECTS&&window.MRC_PROJECTS.current&&window.MRC_PROJECTS.current());
+  const telaPermitida=id=>emAula||megaScope||!MEGA_TELAS.has(id)||(id==="varredura"&&projetoAberto());
+  const visibleTabs=()=>TELAS.filter(t=>telaPermitida(t.id));
   let telaAtual = "projetos";
   const R = {};   // render de cada tela
 
@@ -162,7 +165,7 @@
     $$("#abas button").forEach(b => b.onclick = () => irPara(b.dataset.tela));
   }
   function irPara(id) {
-    if (!R[id] || (!emAula&&!megaScope&&MEGA_TELAS.has(id))) id = "projetos";
+    if (!R[id] || !telaPermitida(id)) id = "projetos";
     telaAtual = id; guardar("tela", id);
     $$("#abas button").forEach(b => b.classList.toggle("on", b.dataset.tela === id));
     fecharGaveta();
@@ -337,14 +340,21 @@
 
   // --- Varredura
   R.varredura = c => {
+    const pj = window.MRC_PROJECTS && window.MRC_PROJECTS.current && window.MRC_PROJECTS.current();
+    if (!emAula && pj && pj.id !== "mega") {
+      cabecalho(c, "Varredura · " + esc(pj.name), "Importe os arquivos de padrões deste projeto, execute e baixe os resultados. O processamento continua mesmo com esta tela fechada.");
+      const host = document.createElement("div"); host.id = "vr-padroes-painel"; c.append(host);
+      if (window.MRC_CALCULOS) window.MRC_CALCULOS(host, pj.id);
+      return;
+    }
     const v = REAL.varredura;
     cabecalho(c, "Varredura completa", `${nf(v.total_colunas)} colunas de 6 fontes, alinhadas por concurso, cruzadas no mesmo instante e com atraso de 1 a 12 concursos (resíduos sem a memória própria de cada coluna).`);
     const cab = v.atraso.cab;
-    c.insertAdjacentHTML("beforeend", `<div class="vidro painel"><h3>Maiores cruzamentos com atraso</h3><div class="controles"><input type="search" id="vr-busca" placeholder="procurar coluna…" data-dica="Filtra pelo nome da coluna"><label><input type="checkbox" id="vr-vaz" class="chave" ${CFG.travaVazamento ? "checked" : ""}> esconder vazamento</label><div id="vr-padroes-acoes" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div></div><div id="vr-padroes-painel"></div>
+    c.insertAdjacentHTML("beforeend", `<div id="vr-padroes-painel"></div><div class="vidro painel"><h3>Maiores cruzamentos com atraso</h3><div class="controles"><input type="search" id="vr-busca" placeholder="procurar coluna…" data-dica="Filtra pelo nome da coluna"><label><input type="checkbox" id="vr-vaz" class="chave" ${CFG.travaVazamento ? "checked" : ""}> esconder vazamento</label></div>
       <div class="tab-rola"><table><thead><tr><th class="n">|r|</th><th class="n">atraso</th><th>coluna em t</th><th>coluna em t + atraso</th><th class="n">z</th><th>fontes</th></tr></thead><tbody id="vr-corpo"></tbody></table></div></div>
       <div class="g2"><div class="vidro painel"><h3>Laboratório Esotérico: teste exato (99 técnicas)</h3><div class="tab-rola" style="max-height:44vh"><table><thead><tr><th>técnica</th><th class="n">z</th><th class="n">1ª metade</th><th class="n">2ª metade</th></tr></thead><tbody>${v.lab.slice().sort((a, b) => Math.abs(b.z) - Math.abs(a.z)).slice(0, 40).map(r => `<tr data-lab="${esc(r.tecnica)}"><td style="font-size:12.5px">${esc(r.tecnica)}</td><td class="n"><span class="cel" style="background:${corZ(+r.z)}">${nf(+r.z, 2)}</span></td><td class="n">${nf(+r.z_1a_metade, 1)}</td><td class="n">${nf(+r.z_2a_metade, 1)}</td></tr>`).join("")}</tbody></table></div><p class="sub">0 de 99 passam da régua de Bonferroni (|z| > 3,35).</p></div>
       <div class="vidro painel"><h3>O que as ferramentas acharam</h3><div id="vr-ferr"></div></div></div>`);
-    if(!emAula && window.MRC_CALCULOS) window.MRC_CALCULOS($("#vr-padroes-painel",c),"mega",{toolbar:$("#vr-padroes-acoes",c)});
+    if(!emAula && window.MRC_CALCULOS) window.MRC_CALCULOS($("#vr-padroes-painel",c),"mega");
     const desTab = () => {
       const b = ($("#vr-busca").value || "").toLowerCase(), sv = $("#vr-vaz").checked;
       $("#vr-corpo").innerHTML = v.atraso.linhas.filter(r => (!b || (r[2] + r[3]).toLowerCase().includes(b)) && (!sv || !/Sugestao Fut/.test(r[2] + r[3]))).slice(0, 120).map((r, i) => { const vz = /Sugestao Fut/.test(r[2] + r[3]);
@@ -381,9 +391,9 @@
     window.MCR_TELA_PROJETOS && window.MCR_TELA_PROJETOS(c, { $: (s,r=c)=>$(s,r), $$: (s,r=c)=>$$(s,r), esc, nf, pct, linha, abrirGaveta, irPara });
   };
 
-  // --- Dobro 07/12 (técnicas B, fórmulas afins, receitas novas, calculadoras ao vivo)
+  // --- Técnicas × acaso (antiga aba "Dobro 07/12": técnicas B, fórmulas afins, receitas novas, calculadoras ao vivo)
   R.dobro = c => {
-    cabecalho(c, "Dobro 07/12", "Mais que o dobro de técnicas, fórmulas e receitas, tudo medido contra mundos simulados ao acaso. Embaixo, calculadoras que rodam na hora: conferir um sorteio, o valor do melhor de N e o último faltante.");
+    cabecalho(c, "Técnicas × acaso", "Mais que o dobro de técnicas, fórmulas e receitas, tudo medido contra mundos simulados ao acaso. Embaixo, calculadoras que rodam na hora: conferir um sorteio, o valor do melhor de N e o último faltante.");
     window.MCR_TELA_DOBRO && window.MCR_TELA_DOBRO(c, { $, $$, esc, nf, pct, linha, cauda });
   };
 
@@ -527,7 +537,7 @@
   R.ajuda = c => {
     cabecalho(c, "Ajuda e manual", "O MCR procura padrões em dados grandes e mede cada um contra o acaso do mesmo tamanho. Nada é «achado» antes de passar da régua.");
     c.insertAdjacentHTML("beforeend", `<div class="g2"><div class="vidro painel"><h3>Primeiros passos</h3><ol>
-      <li>Abra <b>Projetos → + Novo projeto</b>, dê nome, objetivo e marque valores, textos, imagens ou código. Mega já está em Seus projetos.</li><li>Dentro do projeto, em <b>1 · Fontes de pesquisa</b>, vincule arquivos. Prepare uma análise ou, em <b>2 · Importar arquivo de padrões e executar</b>, clique Importar padrões, selecione um ou mais JSON/TXT e depois Calcular. O lote começa pelo menor número de instruções. Cada linha concluída vai ao fim com ✓. Baixar todos gera arquivos separados; confirme os downloads para limpar somente a lista atual. Use Auditar duplicidades em Ferramentas avançadas de Ver fila para comparar assinaturas JSON v1 entre arquivos; o relatório não remove instruções. Na Mega, os mesmos botões aparecem na Varredura, ao lado dos filtros. TXT desconhecido precisa de formalização. Os resultados e evidências permanecem no projeto.</li><li>Para acessar as telas históricas abaixo, abra especificamente o projeto Mega. Nenhum novo projeto recebe os dados da Mega.</li>
+      <li>Abra <b>Projetos → + Novo projeto</b>, dê nome, objetivo e marque valores, textos, imagens ou código. Mega já está em Seus projetos.</li><li>Dentro do projeto, em <b>1 · Fontes de pesquisa</b>, vincule arquivos. Prepare uma análise ou abra a aba <b>Varredura</b>: clique Procurar arquivos…, selecione um ou mais JSON/TXT e eles entram na lista. Use Executar todos (do menor número de instruções ao maior) ou Executar em cada item. Cada linha concluída vai ao fim com ✓. Baixar resultados de todos gera um arquivo por execução; confirme os downloads para limpar somente a lista atual. A lista vale só enquanto o MRC está aberto: ao reabrir, ela começa vazia e os resultados continuam no Histórico. Use Auditar duplicidades em Ferramentas avançadas para comparar assinaturas JSON v1 entre arquivos; o relatório não remove instruções. TXT desconhecido precisa de formalização. Os resultados e evidências permanecem no projeto.</li><li>Para acessar as telas históricas abaixo, abra especificamente o projeto Mega. Nenhum novo projeto recebe os dados da Mega.</li>
       <li>Em <b>Fontes</b> confira o que foi lido (tudo só leitura) e o que a trava de vazamento tirou.</li>
       <li>Em <b>Tons de cinza</b> veja cada combinação de grupos nos níveis 2 a 6; clique numa linha para ver concurso a concurso.</li>
       <li>Em <b>Prova do acaso</b> veja se o conjunto inteiro passa do acaso (Higher Criticism) e se o escolhido no treino se repete no teste.</li>

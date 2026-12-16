@@ -21,6 +21,13 @@ Rotinas legadas e geradores do painel em `programa/interface` ainda têm depend�
 
 **[Baixar instalador 0.1.11 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697/artifacts/16933140119)** — extraia e execute Instalar_Windows.exe. [60 testes e instalação Windows aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697). O executável da raiz é legado 0.1.3, não é o instalador atual. A tentativa de publicação no Releases retornou HTTP 403. A revisão 0.1.12 de interface e lista ativa ainda exige validação; não confundir as versões. Resultados históricos permanecem preservados.
 
+## MRC 0.1.13 — importar e executar na Varredura (16/12/2026)
+
+- Importar e executar padrões saiu de dentro do projeto e foi para a aba **Varredura**, disponível em qualquer projeto aberto. A tela mostra: Procurar arquivos…, a lista dos itens importados com Executar/Retomar em cada item, Executar todos e Baixar resultados de todos (um arquivo por execução, numerado).
+- A lista vale só enquanto o MRC está aberto: ao reabrir, ela começa vazia. Progresso e resultados continuam em disco e no Histórico; reimportar o mesmo arquivo retoma do ponto salvo. Com lote em execução, a lista não é limpa.
+- A aba "Dobro 07/12" passou a se chamar **Técnicas × acaso**.
+- Instalador 0.1.13 é gerado pelo workflow Windows a cada push em `main`; homologação física pendente.
+
 ## Estrutura organizada (15/12/2026)
 
 - `programa/interface/`: painel APP_V3 e geradores de dados.
