@@ -46,10 +46,11 @@ function Perguntar([string]$Texto, [string]$Icone = 'Information', [string]$Boto
 function Emitir([hashtable]$Dados) { [Console]::Out.WriteLine(([pscustomobject]$Dados | ConvertTo-Json -Compress)) }
 
 function Converter-Versao([string]$Texto) {
-    $t = ($Texto.Trim() -replace '^[vV]', '') -split '[-+ ]' | Select-Object -First 1
-    $partes = @($t.Split('.') | ForEach-Object { [int]$_ })
-    while ($partes.Count -lt 3) { $partes += 0 }
-    return [version]::new($partes[0], $partes[1], $partes[2])
+    # Aceita as tags estáveis X.Y.Z e vX.Y.Z-windows (legado ESCRIBA).
+    # Não interpreta alpha/beta/rc como se fossem a versão final.
+    $m = [regex]::Match($Texto.Trim(), '^[vV]?((?:0|[1-9]\d{0,3})\.(?:0|[1-9]\d{0,3})\.(?:0|[1-9]\d{0,3}))(?:-windows)?$', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if (-not $m.Success) { throw "Versão estável inválida: $Texto" }
+    return [version]$m.Groups[1].Value
 }
 
 function Versao-Instalada {
@@ -57,6 +58,23 @@ function Versao-Instalada {
     catch { return Converter-Versao ([string]$cfg.versao) }
 }
 
+function Validar-Asset($Release,[string]$Nome) {
+    $ativos = @($Release.assets | Where-Object { $_.name -ceq $Nome })
+    if ($ativos.Count -ne 1) { throw "Release $($Release.tag_name) sem asset único: $Nome." }
+    $esperada = "https://github.com/$($cfg.repo)/releases/download/$($Release.tag_name)/$([uri]::EscapeDataString($Nome))"
+    if ([string]$ativos[0].browser_download_url -cne $esperada) { throw "URL do asset divergente: $Nome." }
+    if ([long]$ativos[0].size -le 0) { throw "Asset vazio: $Nome." }
+    return $ativos[0]
+}
+function Validar-SHA256([string]$Arquivo,[string]$Lista,[string]$Nome) {
+    $padrao = '^([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($Nome) + '\s*$'
+    $linhas = @(Get-Content -LiteralPath $Lista | Where-Object { [regex]::IsMatch($_,$padrao) })
+    if ($linhas.Count -ne 1) { throw "SHA256.txt precisa conter exatamente um hash para $Nome." }
+    $esperado = [regex]::Match($linhas[0],$padrao).Groups[1].Value.ToLowerInvariant()
+    $obtido = (Get-FileHash -LiteralPath $Arquivo -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($esperado -ne $obtido) { throw "SHA-256 divergente (esperado $esperado, obtido $obtido). Nada foi instalado." }
+    return $obtido
+}
 function Programa-Aberto {
     $raiz = $pastaApp.TrimEnd('\') + '\'
     return @(Get-Process -ErrorAction SilentlyContinue | Where-Object {
@@ -90,6 +108,8 @@ function Remover-Tarefa {
 
 function Consultar-Release {
     $cabecalho = @{ 'User-Agent' = "atualizador-$($cfg.app_id)"; 'Accept' = 'application/vnd.github+json' }
+    # Token efêmero do runner: somente na prova de consulta em CI. Nunca é gravado nem usado no PC do usuário.
+    if ($SomenteVerificar -and $env:GITHUB_ACTIONS -eq 'true' -and $env:GH_TOKEN) { $cabecalho['Authorization'] = "Bearer $env:GH_TOKEN" }
     try {
         return Invoke-RestMethod -Uri "https://api.github.com/repos/$($cfg.repo)/releases/latest" -Headers $cabecalho -TimeoutSec 30
     } catch {
@@ -109,6 +129,7 @@ function Atualizar {
         else { Perguntar "Ainda não há versão publicada para $($cfg.nome)." | Out-Null }
         return 0
     }
+    if ($release.draft -or $release.prerelease) { throw 'A Release não é estável; nada foi alterado.' }
     $disponivel = Converter-Versao ([string]$release.tag_name)
     $atualizar = $disponivel -gt $instalada
     if ($SomenteVerificar) {
@@ -142,9 +163,8 @@ function Atualizar {
         if ($r -ne 'Yes') { Escrever-Log 'Usuário adiou.'; return 0 }
     }
 
-    $ativoSetup = @($release.assets | Where-Object { $_.name -eq $cfg.instalador }) | Select-Object -First 1
-    $ativoHash = @($release.assets | Where-Object { $_.name -eq 'SHA256.txt' }) | Select-Object -First 1
-    if (-not $ativoSetup -or -not $ativoHash) { throw "Release $($release.tag_name) sem $($cfg.instalador) ou SHA256.txt." }
+    $ativoSetup = Validar-Asset $release $cfg.instalador
+    $ativoHash = Validar-Asset $release 'SHA256.txt'
 
     $temp = Join-Path $env:TEMP ("atualizacao-{0}-{1}" -f $cfg.pasta, [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force -Path $temp | Out-Null
@@ -153,18 +173,25 @@ function Atualizar {
         $hashArq = Join-Path $temp 'SHA256.txt'
         Invoke-WebRequest -Uri $ativoHash.browser_download_url -OutFile $hashArq -UseBasicParsing -TimeoutSec 60
         Invoke-WebRequest -Uri $ativoSetup.browser_download_url -OutFile $setup -UseBasicParsing -TimeoutSec 1800
-        $linha = Get-Content -LiteralPath $hashArq | Where-Object { $_ -match [regex]::Escape($cfg.instalador) } | Select-Object -First 1
-        if (-not $linha) { $linha = (Get-Content -LiteralPath $hashArq -Raw) }
-        $esperado = [regex]::Match($linha, '[0-9a-fA-F]{64}').Value.ToLowerInvariant()
-        $obtido = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant()
-        if (-not $esperado -or $esperado -ne $obtido) { throw "SHA-256 divergente (esperado $esperado, obtido $obtido). Nada foi instalado." }
+        if ((Get-Item -LiteralPath $setup).Length -ne [long]$ativoSetup.size -or (Get-Item -LiteralPath $hashArq).Length -ne [long]$ativoHash.size) { throw 'Tamanho de asset divergente.' }
+        $obtido = Validar-SHA256 $setup $hashArq $cfg.instalador
+        Escrever-Log "SHA-256 verificado: $obtido."
 
+        # O programa pode ter sido reaberto enquanto o download estava em andamento.
+        if (@(Programa-Aberto).Count -gt 0) {
+            Escrever-Log 'Cancelado: programa reaberto durante o download.'
+            Perguntar 'O programa foi reaberto. Feche-o para tentar atualizar novamente.' 'Warning' | Out-Null
+            return 0
+        }
         $logSetup = Join-Path $pastaDados ("setup-{0}.log" -f $disponivel)
         $argumentos = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', ('/LOG="{0}"' -f $logSetup))
         $argumentos += '/NOCLOSEAPPLICATIONS'
         Escrever-Log "Instalando $instalada -> $disponivel"
         $p = Start-Process -FilePath $setup -ArgumentList $argumentos -Wait -PassThru
         if ($p.ExitCode -ne 0) { throw "Instalador retornou $($p.ExitCode). Veja $logSetup" }
+        $registro = Get-ItemProperty -LiteralPath $chaveRegistro
+        if ((Converter-Versao ([string]$registro.DisplayVersion)) -ne $disponivel) { throw 'O instalador encerrou sem registrar a versão esperada.' }
+        if (-not (Test-Path -LiteralPath (Join-Path $pastaApp $cfg.executavel) -PathType Leaf)) { throw 'Executável não encontrado após a atualização.' }
         Escrever-Log "Atualizado para $disponivel."
         if (-not $Silencioso) {
             Perguntar "$($cfg.nome) atualizado para $disponivel." | Out-Null
@@ -177,11 +204,25 @@ function Atualizar {
     }
 }
 
-$trava = New-Object System.Threading.Mutex($false, "Local\Atualizador.$($cfg.app_id)")
-if (-not $trava.WaitOne(0)) { exit 0 }
+$trava = $null
+$possuiTrava = $false
 try {
+    # O setup disparado por Atualizar chama -Registrar/-Remover em outro processo.
+    # O ciclo de vida da tarefa não pode ser bloqueado pela própria trava do update.
     if ($Registrar) { Registrar-Tarefa; exit 0 }
     if ($Remover) { Remover-Tarefa; exit 0 }
+    $trava = New-Object System.Threading.Mutex($false, "Local\Atualizador.$($cfg.app_id)")
+    try { $possuiTrava = $trava.WaitOne(0) }
+    catch [System.Threading.AbandonedMutexException] { $possuiTrava = $true }
+    if (-not $possuiTrava) {
+        Escrever-Log 'Outra verificação/atualização em andamento.'
+        if ($SomenteVerificar) {
+            Emitir @{ instalada = $null; disponivel = $null; atualizar = $false; estado = 'ocupado' }
+            exit 4
+        }
+        Perguntar 'Já existe uma atualização ou verificação em andamento.' | Out-Null
+        exit 0
+    }
     exit (Atualizar)
 } catch {
     Escrever-Log "ERRO: $($_.Exception.Message)"
@@ -192,6 +233,6 @@ try {
     Perguntar "Não foi possível atualizar:`n$($_.Exception.Message)" 'Error' | Out-Null
     exit 1
 } finally {
-    $trava.ReleaseMutex()
-    $trava.Dispose()
+    if ($possuiTrava) { $trava.ReleaseMutex() }
+    if ($null -ne $trava) { $trava.Dispose() }
 }

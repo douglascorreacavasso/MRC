@@ -38,6 +38,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Segurança do atualizador R4 (funções reais)
+        shell: powershell
+        run: ./instaladores/atualizador/testar_seguranca_atualizador.ps1
       - name: Regressao, compilacao e upgrade real
         shell: pwsh
         env:

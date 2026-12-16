@@ -68,12 +68,31 @@ Run-Setup $installer "02-update.log"
 Confirm-Version $version
 $task=Tarefa
 if(!$task){throw 'Tarefa de atualizacao nao registrada'}
+$tipos=@($task.Triggers|ForEach-Object {$_.CimClass.CimClassName})
+if('MSFT_TaskDailyTrigger' -notin $tipos -or 'MSFT_TaskLogonTrigger' -notin $tipos){throw "Gatilhos incorretos: $tipos"}
+$diario=@($task.Triggers|Where-Object {$_.CimClass.CimClassName -eq 'MSFT_TaskDailyTrigger'})[0]
+if([datetime]::Parse([string]$diario.StartBoundary).ToString('HH:mm') -ne '12:30' -or $diario.DaysInterval -ne 1){throw 'Horario da tarefa divergente'}
 $task|ConvertTo-Json -Depth 8|Set-Content (Join-Path $logs '02a-tarefa.json')
+$atualizador=Join-Path $target '_atualizador\atualizador.ps1'
+$travaTeste=New-Object System.Threading.Mutex($false,"Local\Atualizador.DouglasCorreaCavasso.MRC")
+if(!$travaTeste.WaitOne(0)){$travaTeste.Dispose();throw 'Trava de teste ocupada'}
+try{
+  $ocupado=& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $atualizador -SomenteVerificar
+  $codigoOcupado=$LASTEXITCODE
+  $estadoOcupado=($ocupado|Select-Object -Last 1)|ConvertFrom-Json
+  if($codigoOcupado -ne 4 -or $estadoOcupado.estado -ne 'ocupado'){throw 'Consulta concorrente nao informou ocupado'}
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $atualizador -Remover
+  if($LASTEXITCODE -ne 0 -or (Tarefa)){throw 'Remocao bloqueada pela trava'}
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $atualizador -Registrar
+  if($LASTEXITCODE -ne 0 -or !(Tarefa)){throw 'Registro bloqueado pela trava'}
+  $ocupado|Set-Content (Join-Path $logs '02c-concorrencia.json')
+  Write-Host 'OK: concorrencia, remocao e registro da tarefa sob trava'
+}finally{$travaTeste.ReleaseMutex();$travaTeste.Dispose()}
 $saida=$null;$codigo=-1
 for($tentativa=1;$tentativa -le 3;$tentativa++){
   $saida=& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $target '_atualizador\atualizador.ps1') -SomenteVerificar
   $codigo=$LASTEXITCODE
-  if($codigo -ne 3 -or ($saida -join ' ') -notmatch '502|503|504|timed out'){break}
+  if($codigo -ne 3 -or ($saida -join ' ') -notmatch '403|429|rate limit|502|503|504|timed out'){break}
   if($tentativa -lt 3){Start-Sleep -Seconds (5*$tentativa)}
 }
 $saida|Set-Content (Join-Path $logs '02b-atualizador.json')
@@ -97,5 +116,6 @@ if(Tarefa){throw 'Tarefa permaneceu'}
 if(Test-Path (Join-Path $target "MRC.exe")){throw "Desinstalacao incompleta"}
 if((Get-Content -Raw $fixture).Trim() -ne "dados-preservados"){throw "Perda de dados"}
 Get-FileHash $installer -Algorithm SHA256 | Format-List | Out-File (Join-Path $logs "SHA256.txt")
-"PASS: MRC $version; upgrade de $oldVersion real, tarefa e atualizador, WebView2/importador, reparo, downgrade, desinstalacao e dados preservados." | Set-Content (Join-Path $logs "resultado.txt")
+"PASS: MRC $version; upgrade de $oldVersion real, tarefa, concorrencia e atualizador R4, WebView2/importador, reparo, downgrade, desinstalacao e dados preservados." | Set-Content (Join-Path $logs "resultado.txt")
 Get-Content (Join-Path $logs 'resultado.txt')
+exit 0
