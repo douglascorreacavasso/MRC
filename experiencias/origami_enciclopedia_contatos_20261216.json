@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-16",
+  "origin": "https://github.com/douglascorreacavasso/ORIGAMI/blob/efbe556e04f9c77023afd8484eedb60e50b6c133/auditoria/enciclopedia_contatos_consolidado_20261216.json",
+  "summary": {
+    "variants": 1200,
+    "states": {
+      "no_proximity_detected": 167,
+      "contacts_to_review": 327,
+      "inconclusive": 706
+    },
+    "examinedPairs": 7943231,
+    "internalSignals": 116,
+    "completed": 494
+  },
+  "byStyle": [
+    {
+      "v": 1,
+      "variants": 240,
+      "states": {
+        "no_proximity_detected": 141,
+        "contacts_to_review": 99
+      },
+      "pairs": 75710
+    },
+    {
+      "v": 2,
+      "variants": 240,
+      "states": {
+        "contacts_to_review": 215,
+        "no_proximity_detected": 25
+      },
+      "pairs": 737455
+    },
+    {
+      "v": 3,
+      "variants": 240,
+      "states": {
+        "inconclusive": 226,
+        "contacts_to_review": 13,
+        "no_proximity_detected": 1
+      },
+      "pairs": 2330066
+    },
+    {
+      "v": 4,
+      "variants": 240,
+      "states": {
+        "inconclusive": 240
+      },
+      "pairs": 2400000
+    },
+    {
+      "v": 5,
+      "variants": 240,
+      "states": {
+        "inconclusive": 240
+      },
+      "pairs": 2400000
+    }
+  ],
+  "pattern": "A complexidade das variações V3–V5 excede frequentemente o orçamento de pares; nunca converter resultados inconclusivos em aprovação. Sinais internos merecem revisão, contatos entre grupos podem ser colagens.",
+  "training_status": "record_only_no_mrc_execution_or_neural_update",
+  "limits": "Dados derivados da auditoria ORIGAMI, não execução do MRC, nem conjunto independente de treinamento."
+}
