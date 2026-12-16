@@ -15,6 +15,8 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UsePreviousAppDir=yes
+DisableDirPage=auto
+DisableReadyPage=no
 UsePreviousTasks=yes
 DisableProgramGroupPage=yes
 WizardStyle=modern
@@ -43,6 +45,9 @@ Filename: "{app}\MRC.exe"; Description: "{cm:LaunchProgram,MRC}"; Flags: nowait 
 [Code]
 const
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\DouglasCorreaCavasso.MRC_is1';
+var
+  IsUpdate: Boolean;
+  OldVersion: String;
 function ParsePart(var S: String; var Value: Integer; NeedDot: Boolean): Boolean;
 var P, I: Integer; Part: String;
 begin
@@ -81,6 +86,22 @@ begin
       if not WizardSilent then MsgBox('Uma versao superior ja esta instalada. Downgrade bloqueado.', mbInformation, MB_OK);
       Result := False; Exit;
     end;
-    Log('MRC: existing installation detected; reuse previous directory.');
+    if (CA = NA) and (CB = NB) and (CC = NC) then begin
+      Log('MRC: same version installed; repair only if confirmed.');
+      if (not WizardSilent) and (MsgBox('MRC ' + Current + ' ja esta instalado. Reinstalar mesmo assim (reparar)?', mbConfirmation, MB_YESNO) = IDNO) then begin
+        Result := False; Exit;
+      end;
+    end;
+    IsUpdate := True; OldVersion := Current;
+    Log('MRC: existing installation detected; update in place without wizard pages.');
   end;
+end;
+{ 0.1.13: atualizacao detectada pula pasta, tarefas e confirmacao; instala direto na mesma pasta. }
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := IsUpdate and ((PageID = wpWelcome) or (PageID = wpSelectDir) or (PageID = wpSelectProgramGroup) or (PageID = wpSelectTasks) or (PageID = wpReady));
+end;
+procedure InitializeWizard();
+begin
+  if IsUpdate then WizardForm.Caption := 'Atualizar MRC ' + OldVersion + ' para {#PackageVersion}';
 end;
