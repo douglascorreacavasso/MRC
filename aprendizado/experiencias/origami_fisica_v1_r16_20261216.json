@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "round": "R16",
+  "execution": "Python local /tmp/r16aux.py actually executed, NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines from R15 reused, source hashes checked",
+  "scope": "synthetic magnified thickness boxes, reaction-force regime and planted depth fault; not actual simulator captures",
+  "training": "labeled fixtures only; no neural weight updates",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "400 zeros",
+    "transition": [
+      0,
+      0.003924
+    ],
+    "countPerRegime": 200,
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "transition": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
