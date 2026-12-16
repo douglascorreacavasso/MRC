@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "round": "R14",
+  "execution": "Python local /tmp/r14aux.py, NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines reused from R13, current source hashes checked; assertions executed",
+  "scope": "synthetic displacement and depth faults, synthetic regime seeded by R14 released hinge energy; not actual simulator captures",
+  "training": "labeled fixtures only; no neural weight updates",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "400 copies of .00006749999999999996 J",
+    "transition": [
+      0.00006749999999999996,
+      0
+    ],
+    "countPerRegime": 200,
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "transition": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
