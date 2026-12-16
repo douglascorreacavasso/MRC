@@ -1,0 +1,2 @@
+# Grafo de experiência — MRC
+Registro comum R1–R5.1 com foco local, 14 nós e 15 relações. Inclui erros, decisões, métricas históricas, links versionados e checkpoint condicional do usuário. Valores transcritos dos relatórios anteriores, não novos benchmarks. Nenhum peso neural alterado; não alimentar modelos de outros domínios nem promover hipóteses a fatos. Sem imagens de terceiros. Consulta: python experiencias/query_player_learning_graph.py --node r51 . Memória anterior preservada; adaptador de leitura independente, ainda não integrado ao grafo de produção.
