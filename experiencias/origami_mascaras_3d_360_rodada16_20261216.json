@@ -1,0 +1,50 @@
+{
+  "schema": "origami-auxiliary-experience-v1",
+  "date": "2026-12-16",
+  "project": "ORIGAMI Mesa de Máscaras 3D",
+  "round": 16,
+  "run": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49928378107",
+  "artifact": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49928378107/artifacts/17059456385",
+  "originCommit": "bec84da3487b5ef9a7000b1f934a65d158b78dc6",
+  "models": 36,
+  "views": 432,
+  "emptyViews": 2,
+  "scope": "Render sintético de malhas históricas, não câmera nem homologação anatômica. Resultados confirmados nos logs do job auxiliares360.",
+  "modules": [
+    {
+      "path": "programa/motores/MCR_V4/perfis_recorrentes.py",
+      "blob": "2c868a6a46703f47aea6a34b506345d1e8b68095"
+    },
+    {
+      "path": "programa/ferramentas/aprendizado_local.py",
+      "blob": "4b774c07f6b365eec48d045f709113a90ba03b87"
+    }
+  ],
+  "recurrence": {
+    "evaluatedModels": 36,
+    "betterThanMeanModels": 6
+  },
+  "neural": {
+    "trainViews": 334,
+    "testViews": 96,
+    "epochs": 30,
+    "updates": 10020,
+    "trainGroups": 22,
+    "testGroups": 8,
+    "heldOut": [
+      "v01-anubis",
+      "v01-batman",
+      "v01-capacete_mercenario",
+      "v01-coruja",
+      "v01-dragao",
+      "v01-morcego",
+      "v01-panda",
+      "v01-vasto_lorde"
+    ],
+    "mse": 0.0003491581576020836,
+    "baselineMse": 0.0003273397899148022,
+    "beatsMean": false,
+    "promoted": false
+  },
+  "learning": "Treinamento real do núcleo neural em objetivo isolado; pior que média no holdout, pesos descartados. Registrar experiência negativa, não alterar modelos de produção."
+}
