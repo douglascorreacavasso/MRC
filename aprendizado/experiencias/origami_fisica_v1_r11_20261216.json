@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-16",
+  "round": "R11",
+  "execution": "Actual local Python /tmp/origami_r11_aux.py, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed isolated routines from unchanged source blobs, assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only; no neural weights trained",
+  "scope": "numerical R11 positions and drift used as seeds, synthetic boxes, time series and depth maps with planted faults; not actual renderer captures or whole applications",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "count": 400,
+    "control": 0,
+    "fault_start": 200,
+    "fault_value_m_s": 0.00016048031784644617,
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "planted_fault": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
