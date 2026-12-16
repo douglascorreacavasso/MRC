@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "round": "R13",
+  "execution": "Python local /tmp/r13aux.py; NumPy 2.3.5 OpenCV 4.13.0; isolated manually transcribed routines from R12 reused after source SHA check; assertions executed",
+  "scope": "synthetic boxes derived from seam diagnostic, synthetic regime from two computed energies, planted depth maps; not actual renderer captures",
+  "training": "labeled fixtures only, no neural weight updates",
+  "tool": "MRC",
+  "repo": "MRC",
+  "path": "programa/motores/MCR_V4/metodos_universais.py",
+  "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+  "routine": "detector_regime",
+  "input": {
+    "control": "400 copies of .006468140322580648 J",
+    "transition": [
+      0.006468140322580648,
+      0.0064294078452783775
+    ],
+    "countPerRegime": 200,
+    "minimo": 30,
+    "limiar": 3
+  },
+  "observed": {
+    "control": [
+      [
+        0,
+        400
+      ]
+    ],
+    "transition": [
+      [
+        0,
+        200
+      ],
+      [
+        200,
+        400
+      ]
+    ]
+  }
+}
