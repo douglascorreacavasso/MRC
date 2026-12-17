@@ -3,7 +3,7 @@ import hashlib
 import math
 import numpy as np
 
-METRICS={"imagem":{"contraste","simetria_horizontal","simetria_vertical"},
+METRICS={"imagem":{"contraste","simetria_horizontal","simetria_vertical","curvatura_media","fracao_bordas_retas","k1_distorcao","fracao_iluminacao","fracao_sombra","retidao_contornos"},
          "texto":{"linhas","termos_distintos","termos_total"},
          "audio":{"rms_medio","pico_hz_medio"},
          "video":{"brilho_medio","contraste_medio","mudanca_media"}}

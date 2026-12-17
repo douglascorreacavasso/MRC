@@ -247,3 +247,8 @@ progress{accent-color:var(--gelo);max-width:100%;height:10px}
 .lista-compacta{margin:4px 0;padding-left:18px}
 .lista-compacta li{line-height:1.5}
 .cartao.on{outline:2px solid var(--acento,#8fc6dc)}
+/* 0.1.15: número da fila do cruzamento total */
+.fila-num{display:inline-block;min-width:1.4em;margin-left:6px;padding:0 5px;border-radius:9px;background:var(--acento,#8fc6dc);color:#061122;font-weight:700;font-size:.8em;text-align:center}
+.mrc-fila-nome{min-width:180px}
+.mrc-fila-actions details[open]{position:relative}
+.mrc-fila-actions details>*:not(summary){display:block;margin:4px 0}

@@ -23,6 +23,10 @@ except ImportError:
     import calculos_json as engine
     import catalogos_mrc as catalogos
     import projetos_locais as projetos
+try:
+    from . import fila_cruzamento
+except ImportError:
+    import fila_cruzamento
 
 APP = Path(os.environ.get("MRC_INTERFACE_DIR",str(engine.ROOT/"interface"))).resolve()
 PORT = int(os.environ.get("MRC_PORT","8765"))
@@ -168,6 +172,12 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(projetos.sources(engine,q["project"][0]))
             elif u.path == "/api/research-plan":
                 self.reply(engine.autoquest.report(engine,q["project"][0]))
+            elif u.path == "/api/cross-all-status":
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply(fila_cruzamento.status(engine,project))
+            elif u.path == "/api/cross-all-report":
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply(fila_cruzamento.report(engine,project,q["id"][0]))
             elif u.path == "/api/learning":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(engine.aprendizado.summary(engine,project))
@@ -318,6 +328,12 @@ class Handler(SimpleHTTPRequestHandler):
                 domains=obj.get("domains")
                 if domains is not None and (not isinstance(domains,list) or any(not isinstance(x,str) for x in domains)):raise ValueError("Modalidades inválidas")
                 self.reply(engine.autoquest.refresh(engine,project,domains))
+            elif self.path == "/api/cross-all":
+                project=obj["project"];projetos.require(engine,project)
+                self.reply(fila_cruzamento.enqueue(engine,project,obj["id"]))
+            elif self.path == "/api/cross-all-cancel":
+                project=obj["project"];projetos.require(engine,project)
+                self.reply(fila_cruzamento.cancel(engine,project,obj["id"]))
             elif self.path == "/api/learning-refresh":
                 project=obj["project"];projetos.require(engine,project)
                 count=engine.aprendizado.refresh_project(engine,project)
@@ -365,6 +381,10 @@ def main():
         print("Lista atual limpa na abertura (itens):",engine.archive_settled_queues(),flush=True)
     except (ValueError,OSError,sqlite3.Error) as exc:
         print("Lista preservada; manutenção não concluída:",exc,flush=True)
+    try:
+        fila_cruzamento.resume(engine)
+    except (ValueError,OSError) as exc:
+        print("Fila de cruzamento não retomada:",exc,flush=True)
     print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
     if "--sem-navegador" not in sys.argv:
         webbrowser.open(ORIGIN+"/index.html")

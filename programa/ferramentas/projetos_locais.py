@@ -156,9 +156,23 @@ def analyze(e,t):
         import numpy as np
         with Image.open(io.BytesIO(raw)) as im:
             if im.width*im.height>30_000_000: raise ValueError("Imagem acima de 30 milhões de pixels")
+            big=im.convert("RGB"); big.thumbnail((1024,1024)); rgb=np.asarray(big,dtype=np.uint8)
             im.thumbnail((512,512)); a=np.asarray(im.convert("L"),dtype=float)
         def sim(b): return float(1-np.abs(a-b).mean()/255)
         result["imagem"]={"dimensao_amostra":list(a.shape),"simetria_horizontal":sim(np.fliplr(a)),"simetria_vertical":sim(np.flipud(a)),"contraste":float(a.std()),"status":"descritores exploratórios, não confirmação de padrão"}
+        # 0.1.15: curvatura, retas, curva->reta, distorção focal, sombreamento, sombras, perspectiva, espectro
+        try:
+            try:
+                from . import geometria_imagem as geo
+            except ImportError:
+                import geometria_imagem as geo
+            g=geo.analisar(rgb);result["imagem"]["geometria_optica"]=g;d=g["descritores"]
+            for nome,chave in (("curvatura_media","curvatura.s2.media"),("fracao_bordas_retas","curvatura.s2.fracao_reta_k<0.05"),
+                               ("k1_distorcao","distorcao.k1_estimado"),("fracao_iluminacao","sombreamento.escala16.fracao_iluminacao"),
+                               ("fracao_sombra","sombra.lim0.65.fracao_sombra"),("retidao_contornos","contornos.retidao_corda_arco.q50")):
+                if isinstance(d.get(chave),(int,float)):result["imagem"][nome]=float(d[chave])
+        except Exception as exc:
+            result["imagem"]["geometria_optica"]={"erro":str(exc)[:300]}
     elif ext in {"xlsx","xlsm"}:
         if "valores" in kinds:
             import openpyxl

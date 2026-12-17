@@ -17,7 +17,7 @@ if (Test-Path dist/publish) { Remove-Item dist/publish -Recurse -Force }
 dotnet publish instaladores/desktop/MRC.csproj -c Release -r win-x64 --self-contained true -o dist/publish
 Check 'Aplicativo desktop'
 
-python -m PyInstaller --noconfirm --clean --onedir --name MrcBackend --paths programa/ferramentas --paths programa/motores --hidden-import MCR_V4.perfis_recorrentes --distpath dist/backend --workpath dist/backend-work --specpath dist programa/ferramentas/mrc_backend.py
+python -m PyInstaller --noconfirm --clean --onedir --name MrcBackend --paths programa/ferramentas --paths programa/motores --hidden-import MCR_V4.perfis_recorrentes --hidden-import fila_cruzamento --hidden-import cruzamento_total --hidden-import geometria_imagem --distpath dist/backend --workpath dist/backend-work --specpath dist programa/ferramentas/mrc_backend.py
 Check 'Motor'
 
 New-Item -ItemType Directory -Force dist/publish/motor, dist/publish/seed | Out-Null

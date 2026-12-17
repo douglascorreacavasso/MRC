@@ -21,6 +21,11 @@ Rotinas legadas e geradores do painel em `programa/interface` ainda têm depend�
 
 Na pasta do projeto, clique em **`GERAR_INSTALADOR.bat`**. Ele gera `instalador_gerado\MRC-Setup-<versão>.exe` com o código que está na pasta naquele momento; depois execute o instalador gerado. Os dados ficam em `%LOCALAPPDATA%\MRC` e não são apagados.
 
+## MRC 0.1.15 — cruzamento total em fila e geometria/óptica de imagem (16/12/2026)
+- **Varredura:** sem botões fixos de catálogo (só o que foi importado aparece); lista atualiza mesmo quando a importação termina durante outra atualização.
+- **Cruzar com toda a base** em cada resultado concluído, com **número da fila** ao lado (1 = próximo). Cruza o resultado com: efeitos de cada parâmetro e pares, correlação entre métricas, eventos por concurso × todas as colunas das bases (sorteios, céu detalhado, tabela astral) em transformações (identidade, posto, diferença, |diferença|, curvatura local e normalizada, resíduo da reta e da parábola, seno/cosseno/setor de ângulos, log) e atrasos só do passado (0–3), outros cálculos do projeto e as hipóteses computáveis. FDR de Benjamini-Hochberg; com dados aleatórios dá 0 achados, com sinal plantado acha a coluna e o atraso certos.
+- **Imagens:** ~140–220 descritores por imagem em 8 famílias: curvatura das isofotas (3 escalas), retas (Hough, orientações, ortogonalidade), curva→reta (retidão corda/arco, poligonalidade em 4 tolerâncias, inflexões), distorção focal radial k1 (método do fio de prumo, com indicador de confiança), sombreamento × textura (Retinex em 3 escalas, direção da luz, "só sombreamento"), sombras × escuro por cor e largura da penumbra, orientação/perspectiva e simetrias/espectro.
+
 ## MRC 0.1.14 — Projetos só lista projetos; cada bloco na sua aba (16/12/2026)
 - **Projetos** mostra apenas a lista; abrir um projeto leva ao **Painel** dele.
 - **Fontes** (arquivos do projeto e resultados salvos), **Varredura** (lista temporária: Procurar, Calcular por linha, Calcular todos, Baixar por linha e todos), **Hipóteses** e **Grafo** ficam cada um na sua aba, sem a numeração 1·2·3.
