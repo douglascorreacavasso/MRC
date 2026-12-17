@@ -9,5 +9,9 @@
     "comando": "& .\\instaladores\\build_local.ps1",
     "pasta_saida": "dist/publish",
     "iss": "instaladores/mrc.iss"
-  }
+  },
+  "requisitos": [
+    "dotnet8"
+  ],
+  "webview2": true
 }

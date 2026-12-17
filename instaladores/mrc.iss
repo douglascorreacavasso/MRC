@@ -101,6 +101,30 @@ function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   Result := IsUpdate and ((PageID = wpWelcome) or (PageID = wpSelectDir) or (PageID = wpSelectProgramGroup) or (PageID = wpSelectTasks) or (PageID = wpReady));
 end;
+function WebView2Instalado(): Boolean;
+var V: String;
+begin
+  Result :=
+    (RegQueryStringValue(HKLM, 'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', V) and (V <> '') and (V <> '0.0.0.0')) or
+    (RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', V) and (V <> '') and (V <> '0.0.0.0')) or
+    (RegQueryStringValue(HKCU, 'Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}', 'pv', V) and (V <> '') and (V <> '0.0.0.0'));
+end;
+{ 0.1.14: prepara o ambiente - instala o WebView2 Runtime se faltar (o MRC depende dele). }
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var Codigo: Integer;
+begin
+  Result := '';
+  if WebView2Instalado() then Exit;
+  try
+    DownloadTemporaryFile('https://go.microsoft.com/fwlink/p/?LinkId=2124703', 'MicrosoftEdgeWebview2Setup.exe', '', nil);
+    if not Exec(ExpandConstant('{tmp}\MicrosoftEdgeWebview2Setup.exe'), '/silent /install', '', SW_HIDE, ewWaitUntilTerminated, Codigo) then
+      Log('MRC: falha ao executar o instalador do WebView2');
+  except
+    Log('MRC: download do WebView2 falhou: ' + GetExceptionMessage);
+  end;
+  if not WebView2Instalado() then
+    Result := 'Nao foi possivel instalar o Microsoft Edge WebView2 Runtime, necessario para o MRC. Verifique a internet e tente de novo.';
+end;
 procedure InitializeWizard();
 begin
   if IsUpdate then WizardForm.Caption := 'Atualizar MRC ' + OldVersion + ' para {#PackageVersion}';

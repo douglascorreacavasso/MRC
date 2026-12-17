@@ -22,3 +22,7 @@ desktop.ini
 # --- fim do bloco ---
 instalador_gerado/
 _build_instalador/
+instaladores/desktop/bin/
+instaladores/desktop/obj/
+instaladores/desktop/MRC.ico
+programa/interface/mrc-logo.png

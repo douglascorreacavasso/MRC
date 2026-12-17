@@ -4,14 +4,8 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..'))
 function Check([string]$Etapa) { if ($LASTEXITCODE -ne 0) { throw "$Etapa falhou ($LASTEXITCODE)" } }
 
-$dotnet = Get-Command dotnet -ErrorAction SilentlyContinue
-$sdk = if ($dotnet) { (& dotnet --list-sdks 2>$null) -join "`n" } else { '' }
-if ($sdk -notmatch '(^|\n)([89]|1\d)\.') {
-    $r = Read-Host '.NET SDK 8 (ou mais novo) não encontrado. Instalar agora pelo winget? (S/N)'
-    if ($r -notmatch '^[sS]') { throw 'O MRC precisa do .NET SDK 8: https://dotnet.microsoft.com/download/dotnet/8.0' }
-    winget install -e --id Microsoft.DotNet.SDK.8 --accept-source-agreements --accept-package-agreements
-    $env:PATH = "$env:ProgramFiles\dotnet;$env:PATH"
-}
+# O .NET SDK 8 é instalado automaticamente pelo GERAR_INSTALADOR.bat ("requisitos": ["dotnet8"]).
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw '.NET SDK 8 ausente. Rode pelo GERAR_INSTALADOR.bat, que instala sozinho.' }
 
 $env:PYTHONPATH = "$PWD\programa;$PWD\programa\motores"
 python -m pip install --disable-pip-version-check -q -r instaladores/requirements-local.txt
