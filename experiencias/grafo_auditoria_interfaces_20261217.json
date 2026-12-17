@@ -1,0 +1,43 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "auditoria-interfaces-20261217-mrc",
+  "date": "2026-12-17",
+  "owner": "Douglas Corrêa Cavasso",
+  "role": "MRC: padrões de aparência e geometria de controles",
+  "nodes": [
+    {
+      "id": "capturas-49993999514",
+      "type": "evidence",
+      "label": "15 estados Tk e seis capturas principais",
+      "source": "https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49993999514/documentos/capturas/rodada-visual",
+      "status": "observed",
+      "tags": [
+        "ui",
+        "patterns",
+        "qa"
+      ]
+    },
+    {
+      "id": "checkbox-31",
+      "type": "lesson",
+      "label": "Controle de modo aula comprimido 31 px",
+      "rule": "Comparar largura solicitada e medida, separar ações da escolha de modo e testar a largura mínima. Não inferir ausência de bugs de ausência de achados.",
+      "status": "candidate_rule",
+      "tags": [
+        "ui",
+        "patterns",
+        "qa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "capturas-49993999514",
+      "to": "checkbox-31",
+      "relation": "supports"
+    }
+  ],
+  "training_status": "not_neural_training",
+  "gep_status": "not_imported",
+  "promotion": "candidate"
+}
