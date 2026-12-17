@@ -17,9 +17,15 @@ O primeiro comando de análise cruza frequência recente e transições entre so
 Rotinas legadas e geradores do painel em `programa/interface` ainda têm dependências e caminhos da estação original. O inventário local de projetos fica fora da publicação. Os resultados históricos são experimentais.
 
 
-## Baixar MRC 0.1.11 — aprovado em CI Windows
+## Instalar o MRC no Windows
 
-**[Baixar instalador 0.1.11 (ZIP)](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697/artifacts/16933140119)** — extraia e execute Instalar_Windows.exe. [60 testes e instalação Windows aprovados](https://github.com/douglascorreacavasso/MRC/actions/runs/49650552697). O executável da raiz é legado 0.1.3, não é o instalador atual. A tentativa de publicação no Releases retornou HTTP 403. A revisão 0.1.12 de interface e lista ativa ainda exige validação; não confundir as versões. Resultados históricos permanecem preservados.
+Na pasta do projeto, clique em **`GERAR_INSTALADOR.bat`**. Ele gera `instalador_gerado\MRC-Setup-<versão>.exe` com o código que está na pasta naquele momento; depois execute o instalador gerado. Os dados ficam em `%LOCALAPPDATA%\MRC` e não são apagados.
+
+## MRC 0.1.14 — Projetos só lista projetos; cada bloco na sua aba (16/12/2026)
+- **Projetos** mostra apenas a lista; abrir um projeto leva ao **Painel** dele.
+- **Fontes** (arquivos do projeto e resultados salvos), **Varredura** (lista temporária: Procurar, Calcular por linha, Calcular todos, Baixar por linha e todos), **Hipóteses** e **Grafo** ficam cada um na sua aba, sem a numeração 1·2·3.
+- Cada cálculo concluído soma automaticamente ao aprendizado/grafo do projeto e aparece em Fontes.
+- Linhas da Varredura compactas. Título sem "candidato". Versão única no arquivo `VERSION`.
 
 ## MRC 0.1.13 — importar e executar na Varredura (16/12/2026)
 
@@ -35,8 +41,7 @@ Rotinas legadas e geradores do painel em `programa/interface` ainda têm depend�
 - `programa/config/`: configuração da pesquisa.
 - `programa/ferramentas/`: utilitários de cálculo e auditoria.
 - `programa/pesquisas/`: experimentos, bases históricas e experiências externas, separados da interface e dos motores.
-- `Instalar_Windows.exe`: instalador candidato 0.1.3, testado no Windows CI; atualiza a mesma instalação, com motor local integrado. Requer WebView2 Runtime. Homologação física integral pendente.
-- `release.json`: versão, tamanho e SHA-256 do instalador.
+- **Instalar no Windows:** clique em `GERAR_INSTALADOR.bat` (raiz do projeto). Ele compila o que está na pasta e gera `instalador_gerado\MRC-Setup-<versão>.exe`. A versão vem do arquivo `VERSION`. Requer Python 3.12/3.13, .NET 8 SDK e Inno Setup 6 (o .bat avisa o que faltar).
 - `documentos/`: documentação e homologação.
 - `scripts/`: auditoria de manutenção.
 - `instaladores/`: fonte do instalador e testes, não entradas do usuário.

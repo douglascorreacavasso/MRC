@@ -9,9 +9,13 @@ if(!(Test-Path $compiler)){choco install innosetup --no-progress -y;if($LASTEXIT
 $root=(Get-Location).Path
 $logs=Join-Path $root "evidencias-installer"
 New-Item -ItemType Directory -Force $logs | Out-Null
-Set-Content -LiteralPath dist/publish/package-version.txt -Value '0.1.13' -Encoding ascii
-& $compiler "/DPackageVersion=0.1.13" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
+$version=(Get-Content -Raw VERSION).Trim()
+Set-Content -LiteralPath dist/publish/package-version.txt -Value $version -Encoding ascii
+& $compiler "/DPackageVersion=$version" "/DOutputFile=Instalar_Windows" 'instaladores\mrc.iss'
 if($LASTEXITCODE -ne 0){throw "Compilacao Inno Setup falhou"}
+# Versao anterior sintetica (0.0.1) gerada do mesmo pacote: testa atualizacao e bloqueio de downgrade
+& $compiler "/DPackageVersion=0.0.1" "/DOutputFile=Anterior_0.0.1" 'instaladores\mrc.iss'
+if($LASTEXITCODE -ne 0){throw "Compilacao da versao anterior falhou"}
 $installer=(Resolve-Path dist/installer/Instalar_Windows.exe).Path
 $target=Join-Path $env:RUNNER_TEMP "MRC-projetos-instalado"
 $fixture=Join-Path $env:LOCALAPPDATA "MRC\dados\fixture-projetos.txt"
@@ -26,19 +30,19 @@ function Confirm-Version([string]$Expected){
   if((Get-ItemProperty -LiteralPath $registry).DisplayVersion -ne $Expected){throw "Versao incorreta"}
   if((Get-Content -Raw $fixture).Trim() -ne "dados-preservados"){throw "Dados alterados"}
 }
-$old=(Resolve-Path Instalar_Windows.exe).Path
+$old=(Resolve-Path dist/installer/Anterior_0.0.1.exe).Path
 Run-Setup $old "01-versao-anterior.log" @(('/DIR="'+$target+'"'))
-Confirm-Version "0.1.3"
+Confirm-Version "0.0.1"
 Run-Setup $installer "02-update.log"
-Confirm-Version "0.1.13"
+Confirm-Version $version
 $env:MRC_SMOKE_PRINT=Join-Path $logs "03-importador-webview2.png"
 $p=Start-Process -FilePath (Join-Path $target "MRC.exe") -ArgumentList "--smoke" -PassThru
 if(!$p.WaitForExit(120000)){ $p.Kill();throw "Smoke WebView2 expirou"}
 if($p.ExitCode -ne 0 -or !(Test-Path $env:MRC_SMOKE_PRINT)){throw "Smoke WebView2 falhou"}
 Run-Setup $old "04-downgrade.log" @() $false
-Confirm-Version "0.1.13"
+Confirm-Version $version
 Run-Setup $installer "05-repair.log"
-Confirm-Version "0.1.13"
+Confirm-Version $version
 Run-Setup (Join-Path $target "unins000.exe") "06-uninstall.log"
 if(Test-Path (Join-Path $target "MRC.exe")){throw "Desinstalacao incompleta"}
 if((Get-Content -Raw $fixture).Trim() -ne "dados-preservados"){throw "Perda de dados"}

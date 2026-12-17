@@ -1,0 +1,13 @@
+{
+  "app_id": "DouglasCorreaCavasso.MRC",
+  "nome": "MRC",
+  "versao_arquivo": "VERSION",
+  "modo": "pronto",
+  "executavel": "MRC.exe",
+  "pasta": "MRC",
+  "pronto": {
+    "comando": "& .\\instaladores\\build_local.ps1",
+    "pasta_saida": "dist/publish",
+    "iss": "instaladores/mrc.iss"
+  }
+}

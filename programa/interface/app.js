@@ -153,9 +153,11 @@
   ];
   const MEGA_TELAS=new Set(["painel","fontes","cinza","hipoteses","mesa","acaso","fantasmas","varredura","garantia","grafo","tempo","dobro"]);
   let megaScope=false, projectTitle="";
-  // 0.1.13: Varredura (importar e executar padrões) fica disponível em qualquer projeto aberto.
-  const projetoAberto=()=>!!(window.MRC_PROJECTS&&window.MRC_PROJECTS.current&&window.MRC_PROJECTS.current());
-  const telaPermitida=id=>emAula||megaScope||!MEGA_TELAS.has(id)||(id==="varredura"&&projetoAberto());
+  // 0.1.14: com qualquer projeto aberto, Painel, Fontes, Hipóteses, Varredura e Grafo mostram o bloco desse projeto.
+  const projetoAtual=()=>(window.MRC_PROJECTS&&window.MRC_PROJECTS.current&&window.MRC_PROJECTS.current())||null;
+  const projetoAberto=()=>!!projetoAtual();
+  const TELAS_DO_PROJETO=new Set(["painel","fontes","hipoteses","varredura","grafo"]);
+  const telaPermitida=id=>emAula||megaScope||!MEGA_TELAS.has(id)||(TELAS_DO_PROJETO.has(id)&&projetoAberto());
   const visibleTabs=()=>TELAS.filter(t=>telaPermitida(t.id));
   let telaAtual = "projetos";
   const R = {};   // render de cada tela
@@ -433,6 +435,15 @@
     iniciarGrafo($("#grafo-canvas"), g);
     if(!emAula){const live=document.createElement("section");live.className="vidro painel";c.append(live);window.MRC_PROJECT_GRAPH(live,"mega");}
   };
+  // 0.1.14: blocos do projeto aberto dentro das próprias abas (sem os "1 · 2 · 3" na tela Projetos).
+  {
+    const base={painel:R.painel,fontes:R.fontes,hipoteses:R.hipoteses,grafo:R.grafo};
+    const local=p=>p&&p.id!=="mega";
+    R.painel=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Painel · "+esc(p.name),"Resumo do projeto aberto. Use as abas à esquerda: Fontes, Varredura, Hipóteses e Grafo.");window.MRC_PROJECT_PANEL(c,p,{irPara});return;}base.painel(c);};
+    R.fontes=c=>{const p=projetoAtual();if(!emAula&&p){if(local(p)){cabecalho(c,"Fontes · "+esc(p.name),"Arquivos deste projeto. Os originais nunca são alterados.");window.MRC_PROJECT_SOURCES(c,p);return;}base.fontes(c);const h=document.createElement("div");c.append(h);window.MRC_PROJECT_SOURCES(h,p);return;}base.fontes(c);};
+    R.hipoteses=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Hipóteses · "+esc(p.name),"Hipóteses refutáveis e autoquestionamento deste projeto.");const s=document.createElement("section");s.className="vidro painel";c.append(s);window.MRC_RESEARCH(s,p.id,p.types);return;}base.hipoteses(c);};
+    R.grafo=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Grafo · "+esc(p.name),"Aprendizado e evidências medidas neste projeto.");window.MRC_PROJECT_KNOWLEDGE(c,p,true);return;}base.grafo(c);if(!emAula&&p){const h=document.createElement("div");c.append(h);window.MRC_PROJECT_KNOWLEDGE(h,p,false);}};
+  }
   function iniciarGrafo(cv, g) {
     const ctx = cv.getContext("2d"); let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
     const nos = g.nos.map(n => Object.assign({}, n)); const idx = new Map(nos.map((n, i) => [n.id, i]));

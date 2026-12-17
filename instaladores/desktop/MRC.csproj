@@ -8,7 +8,8 @@
     <AssemblyName>MRC</AssemblyName>
     <RootNamespace>MrcDesktop</RootNamespace>
     <ApplicationIcon>MRC.ico</ApplicationIcon>
-    <Version>0.1.13</Version>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../VERSION').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
