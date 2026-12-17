@@ -28,11 +28,40 @@
         "patterns",
         "qa"
       ]
+    },
+    {
+      "id": "capturas-49994877755",
+      "type": "evidence",
+      "label": "20 estados Tk após revisão; zero controles mapeados comprimidos ou fora da janela",
+      "source": "https://github.com/douglascorreacavasso/Marketron/tree/evidencias/telas-49994877755/documentos/capturas/rodada-visual",
+      "status": "observed",
+      "tags": [
+        "ui",
+        "patterns",
+        "qa"
+      ],
+      "metrics": {
+        "antes": {
+          "telas": 15,
+          "achados": 1,
+          "perda_largura_px": 31
+        },
+        "depois": {
+          "telas": 20,
+          "achados": 0
+        }
+      },
+      "limite": "Amostras e dimensões mínimas mudaram; auditoria de controles mapeados não equivale a ausência de bugs."
     }
   ],
   "edges": [
     {
       "from": "capturas-49993999514",
+      "to": "checkbox-31",
+      "relation": "supports"
+    },
+    {
+      "from": "capturas-49994877755",
       "to": "checkbox-31",
       "relation": "supports"
     }
