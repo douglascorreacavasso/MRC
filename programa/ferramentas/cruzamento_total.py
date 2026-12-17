@@ -140,7 +140,7 @@ def _num(x):
 
 
 def _load_columns(e):
-    """Todas as colunas numéricas por concurso: sorteios (derivadas), céu detalhado e tabela astral."""
+    """Todas as colunas numéricas por concurso: sorteios (derivadas), céu detalhado, tabela astral e dados do legado."""
     try:
         from . import periodos_mega as periodos
     except ImportError:
@@ -178,6 +178,23 @@ def _load_columns(e):
                 if v is not None:
                     cols[f"{tag}.{col}"][int(k)] = v
                     origem[f"{tag}.{col}"] = name
+    # MRC 0.1.17: dados trazidos da pasta antiga do Mega (financeiro, ordem de saída, Lua 20h, calendário, técnicas)
+    legado = e.MEGA_DATA / "entradas/real/legado" if hasattr(e, "MEGA_DATA") else None
+    for arq in sorted(legado.glob("*.csv")) if legado and legado.is_dir() else []:
+        if arq.name in ("tecnicas_chutes.csv", "geradores_ger.csv", "datas_concursos.csv"):
+            continue                                   # formato longo/texto; as técnicas entram por tecnicas_cn.csv
+        tag = "legado." + arq.stem
+        for row in csv.DictReader(arq.read_text(encoding="utf-8").splitlines(), delimiter=";"):
+            k = _num(row.get("concurso"))
+            if k is None:
+                continue
+            for col, raw in row.items():
+                if col in ("concurso", None) or col.startswith("n_") or col in ("d1", "d2", "d3", "d4", "d5", "d6"):
+                    continue
+                v = _num(raw)
+                if v is not None:
+                    cols[f"{tag}.{col}"][int(k)] = v
+                    origem[f"{tag}.{col}"] = arq.name
     # descarta colunas constantes ou muito curtas
     keep = {}
     for c, m in cols.items():
@@ -423,6 +440,36 @@ def run(e, project, job, progress=None):
                     others.append({"outro_calculo": other.get("filename") or other["id"][:12], "id": other["id"],
                                    "chaves_em_comum": nn, "metrica_deste": primary, "metrica_do_outro": o_primary, "r": round(r, 4)})
 
+    # F. fórmulas que capturam os 6 por período/microperíodo, com contexto astral e financeiro
+    seis = None
+    if s.get("kind") in ("perfis", "periodos_astrais"):
+        if progress:
+            progress("identificando fórmulas que capturam os 6 por período e microperíodo")
+        try:
+            try:
+                from . import seis_periodos
+            except ImportError:
+                import seis_periodos
+            seis = seis_periodos.analisar(e, _iter_rows(e, job), progress=progress)
+        except Exception as exc:
+            seis = {"erro": str(exc)[:400]}
+
+    # G. MRC 0.1.17: grupos de técnicas da Machine_Learning_3 que fecham os 6, por período/microperíodo
+    tecnicas = None
+    if s.get("kind") in ("perfis", "periodos_astrais"):
+        if progress:
+            progress("técnicas da Machine_Learning_3: grupos que fecham os 6")
+        try:
+            try:
+                from . import seis_periodos as _sp, tecnicas_legado as _tl, tecnicas_fechamento as _tf
+            except ImportError:
+                import seis_periodos as _sp, tecnicas_legado as _tl, tecnicas_fechamento as _tf
+            _tl.calcular(e.MEGA_DATA, log=lambda *_: None)          # incremental: só concursos novos
+            tecnicas = _tf.analisar(e.MEGA_DATA, _sp.contexto(e)[4],
+                                    progress=(lambda m: progress(m)) if progress else None)
+        except Exception as exc:
+            tecnicas = {"erro": str(exc)[:400]}
+
     # E. hipóteses computáveis
     hyp = []
     try:
@@ -450,6 +497,11 @@ def run(e, project, job, progress=None):
         elif hid.endswith("redundancia") and seen_sets:
             res = {"teste": "receitas distintas com o mesmo conjunto de concursos fechados", "receitas_redundantes": dup,
                    "conjuntos_distintos": len(seen_sets)}
+        elif hid.endswith("seis_evento") and seis and "contextos" in seis:
+            res = {"teste": "fórmulas que fecharam os 6 × contexto dos concursos (período de atraso, astros, lua, mês, financeiro)",
+                   "formulas": seis["formulas_validas"], "concursos": seis["concursos_com_fechamento"],
+                   "contextos_significativos_fdr_5pct": seis["contextos"]["significativos_fdr_5pct"],
+                   "melhores": seis["contextos"]["melhores"][:5]}
         elif hid.endswith("periodo_futuro") or hid.endswith("dif_astro") or hid.endswith("seis_evento"):
             top = series.get("achados", [])[:3]
             res = {"teste": "eventos por concurso × colunas das bases (só passado)", "melhores": top} if top else None
@@ -466,6 +518,8 @@ def run(e, project, job, progress=None):
         "eventos_por_concurso_x_bases": series,
         "outros_calculos_do_projeto": others,
         "hipoteses": hyp,
+        "seis_por_periodo": seis,
+        "tecnicas_legado": tecnicas,
         "segundos": round(time.time() - t0, 1),
         "status_cientifico": "retrospectivo e exploratório; correlação não prova causa. Use q_fdr (Benjamini-Hochberg) como critério; o p por deslocamento circular de cada achado não está corrigido pela escolha dos melhores. Achado só vale depois de confirmado em concursos futuros.",
     }

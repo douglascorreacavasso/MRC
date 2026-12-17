@@ -1,0 +1,104 @@
+{
+ "concursos_no_mrc": 3097,
+ "primeiro": 1,
+ "ultimo": 3097,
+ "campos": {
+  "data": {
+   "com_valor": 3096,
+   "faltam": 1,
+   "ultimo_com_valor": 3096
+  },
+  "arrecadado": {
+   "com_valor": 1970,
+   "faltam": 1127,
+   "ultimo_com_valor": 3095
+  },
+  "valor_acumulado": {
+   "com_valor": 2996,
+   "faltam": 101,
+   "ultimo_com_valor": 3095
+  },
+  "estimativa_proximo": {
+   "com_valor": 1863,
+   "faltam": 1234,
+   "ultimo_com_valor": 3095
+  },
+  "acumulado_virada": {
+   "com_valor": 1716,
+   "faltam": 1381,
+   "ultimo_com_valor": 3095
+  },
+  "acumulou": {
+   "com_valor": 3095,
+   "faltam": 2,
+   "ultimo_com_valor": 3095
+  },
+  "ganhadores_6": {
+   "com_valor": 3095,
+   "faltam": 2,
+   "ultimo_com_valor": 3095
+  },
+  "premio_6": {
+   "com_valor": 3095,
+   "faltam": 2,
+   "ultimo_com_valor": 3095
+  },
+  "ganhadores_5": {
+   "com_valor": 3037,
+   "faltam": 60,
+   "ultimo_com_valor": 3095
+  },
+  "premio_5": {
+   "com_valor": 3037,
+   "faltam": 60,
+   "ultimo_com_valor": 3095
+  },
+  "ganhadores_4": {
+   "com_valor": 3037,
+   "faltam": 60,
+   "ultimo_com_valor": 3095
+  },
+  "premio_4": {
+   "com_valor": 3037,
+   "faltam": 60,
+   "ultimo_com_valor": 3095
+  },
+  "acumulados_seguidos": {
+   "com_valor": 3010,
+   "faltam": 87,
+   "ultimo_com_valor": 3033
+  },
+  "cidade_ganhador": {
+   "com_valor": 383,
+   "faltam": 2714,
+   "ultimo_com_valor": 3095
+  },
+  "uf_ganhador": {
+   "com_valor": 585,
+   "faltam": 2512,
+   "ultimo_com_valor": 3095
+  },
+  "local_sorteio": {
+   "com_valor": 2570,
+   "faltam": 527,
+   "ultimo_com_valor": 3095
+  },
+  "cidade_sorteio": {
+   "com_valor": 2634,
+   "faltam": 463,
+   "ultimo_com_valor": 3095
+  },
+  "ordem_saida": {
+   "com_valor": 2723,
+   "faltam": 374,
+   "ultimo_com_valor": 3095
+  },
+  "lua_20h": {
+   "com_valor": 3096
+  },
+  "calendario": {
+   "com_valor": 3096
+  }
+ },
+ "geradores_ger_linhas": 1845
+}

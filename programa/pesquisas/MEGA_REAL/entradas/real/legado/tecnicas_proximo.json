@@ -1,0 +1,390 @@
+{
+ "concurso": 3098,
+ "chutes": {
+  "TEC_Vizinhanca": [
+   9,
+   11,
+   13,
+   36,
+   38,
+   40
+  ],
+  "TEC_Quentes": [
+   6,
+   14,
+   27,
+   30,
+   43,
+   58
+  ],
+  "TEC_Ondulacao": [
+   3,
+   14,
+   25,
+   37,
+   48,
+   60
+  ],
+  "TEC_Osciladores": [
+   3,
+   8,
+   25,
+   38,
+   43,
+   58
+  ],
+  "TEC_Molas_Geometrica": [
+   8,
+   12,
+   15,
+   32,
+   34,
+   41
+  ],
+  "TEC_Particula_Direcional": [
+   7,
+   11,
+   32,
+   36,
+   38,
+   59
+  ],
+  "TEC_Geometria_M": [
+   1,
+   4,
+   10,
+   13,
+   29,
+   48
+  ],
+  "TEC_Caos_Modular": [
+   6,
+   10,
+   27,
+   31,
+   43,
+   58
+  ],
+  "TEC_Massas_ZonaFria": [
+   36,
+   37,
+   38,
+   39,
+   59,
+   60
+  ],
+  "TEC_Pendulo_Quente": [
+   6,
+   27,
+   30,
+   36,
+   40,
+   58
+  ],
+  "TEC_Ancora_Temporal": [
+   1,
+   4,
+   14,
+   17,
+   23,
+   49
+  ],
+  "TEC_ESPELHO": [
+   1,
+   3,
+   6,
+   21,
+   34,
+   35
+  ],
+  "TEC_EVIL_ODIOUS": [
+   6,
+   11,
+   14,
+   16,
+   30,
+   58
+  ],
+  "TEC_CLASSES_FELIZES": [
+   6,
+   14,
+   27,
+   28,
+   30,
+   58
+  ],
+  "TEC_LAPLACIANO": [
+   1,
+   12,
+   15,
+   26,
+   34,
+   52
+  ],
+  "TEC_GRADIENTE_CAMPO": [
+   17,
+   23,
+   36,
+   39,
+   43,
+   60
+  ],
+  "TEC_IA_COMBINADA": [
+   6,
+   14,
+   27,
+   36,
+   43,
+   58
+  ],
+  "TEC_IA_COMBINADA_SO_PASSADO": [
+   6,
+   14,
+   27,
+   36,
+   43,
+   58
+  ],
+  "VET_Vizinhos": [
+   22,
+   23,
+   28,
+   38,
+   48,
+   49
+  ],
+  "VET_Massas": [
+   5,
+   10,
+   27,
+   30,
+   37,
+   53
+  ],
+  "VET_Caos": [
+   1,
+   13,
+   25,
+   54,
+   57,
+   60
+  ],
+  "VET_FFT": [
+   10,
+   14,
+   17,
+   30,
+   36,
+   43
+  ],
+  "VET_Periodos": [
+   14,
+   21,
+   22,
+   23,
+   24,
+   58
+  ],
+  "VET_Frequencia": [
+   10,
+   28,
+   29,
+   37,
+   44,
+   59
+  ],
+  "VET_Atraso": [
+   15,
+   26,
+   45,
+   52,
+   55,
+   56
+  ],
+  "VET_Matriz_Modular": [
+   8,
+   30,
+   37,
+   43,
+   50,
+   58
+  ],
+  "VET_Centroide": [
+   25,
+   26,
+   27,
+   35,
+   36,
+   37
+  ],
+  "VET_Grafos": [
+   6,
+   10,
+   27,
+   30,
+   43,
+   58
+  ],
+  "VET_Diagonais": [
+   25,
+   28,
+   36,
+   37,
+   39,
+   46
+  ],
+  "VET_Espelhos": [
+   2,
+   17,
+   24,
+   32,
+   33,
+   51
+  ],
+  "VET_Primos": [
+   17,
+   23,
+   29,
+   37,
+   43,
+   59
+  ],
+  "VET_Fibonacci": [
+   1,
+   2,
+   3,
+   5,
+   13,
+   34
+  ],
+  "VET_Triangulares": [
+   1,
+   3,
+   6,
+   10,
+   28,
+   36
+  ],
+  "VET_Paridade": [
+   10,
+   28,
+   29,
+   37,
+   44,
+   59
+  ],
+  "VET_Soma_Alvo": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "VET_Repetidos": [
+   8,
+   12,
+   33,
+   37,
+   39,
+   60
+  ],
+  "VET_Terminacao": [
+   7,
+   9,
+   17,
+   19,
+   27,
+   29
+  ],
+  "VET_Quadrantes": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   16
+  ],
+  "VET_Onda_Senoidal": [
+   16,
+   26,
+   30,
+   32,
+   45,
+   53
+  ],
+  "VET_Coocorrencia_Ultimo": [
+   23,
+   27,
+   30,
+   36,
+   42,
+   52
+  ],
+  "VET_Excentricidade": [
+   1,
+   11,
+   21,
+   31,
+   41,
+   51
+  ],
+  "VET_Frios": [
+   1,
+   8,
+   11,
+   15,
+   26,
+   56
+  ],
+  "VET_Sequencia_Aritmetica": [
+   4,
+   16,
+   27,
+   29,
+   41,
+   45
+  ],
+  "VET_Moldura_Centro": [
+   10,
+   22,
+   28,
+   40,
+   57,
+   59
+  ],
+  "VET_Hash_Deterministico": [
+   7,
+   27,
+   30,
+   36,
+   42,
+   51
+  ],
+  "VET_Consecutivos_Historicos": [
+   29,
+   30,
+   37,
+   40,
+   46,
+   47
+  ],
+  "VET_Media_Movel": [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "VET_Amplitude_Extremos": [
+   8,
+   9,
+   10,
+   51,
+   52,
+   53
+  ]
+ },
+ "gerado_em": "2026-12-17 10:34:58"
+}

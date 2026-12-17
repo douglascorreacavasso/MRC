@@ -385,6 +385,17 @@ def main():
         fila_cruzamento.resume(engine)
     except (ValueError,OSError) as exc:
         print("Fila de cruzamento não retomada:",exc,flush=True)
+    def _legado():  # MRC 0.1.17: dados e técnicas da Machine_Learning_3 sempre até o último concurso (incremental)
+        try:
+            try:
+                from . import dados_legado_mega, tecnicas_legado
+            except ImportError:
+                import dados_legado_mega, tecnicas_legado
+            dados_legado_mega.garantir(engine.MEGA_DATA, engine.ROOT)
+            tecnicas_legado.calcular(engine.MEGA_DATA, log=lambda m: print(m, flush=True))
+        except Exception as exc:  # não impede o programa de abrir
+            print("Técnicas do legado não atualizadas:", exc, flush=True)
+    threading.Thread(target=_legado, daemon=True).start()
     print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
     if "--sem-navegador" not in sys.argv:
         webbrowser.open(ORIGIN+"/index.html")

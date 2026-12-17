@@ -31,8 +31,11 @@ class CruzamentoBasesTest(unittest.TestCase):
                 c[k + 1] = c.get(k + 1, 0) + 1
         r = ct._cross_series(e, c, None)
         top = r["achados"][0]
-        self.assertEqual(top["coluna"], "astral.lua_fase_angulo")
-        self.assertEqual(top["atraso"], 1)
+        # 0.1.17: as colunas da Lua às 20h do legado medem a mesma fase (elongação Sol-Lua) e podem empatar
+        fase = {"astral.lua_fase_angulo", "legado.lua_sp_20h.dist_sol_lua", "legado.lua_sp_20h.lua_fase_graus"}
+        # (a elongação Sol-Lua do próprio dia acompanha a fase do concurso anterior, por isso pode vir com atraso 0)
+        self.assertIn(top["coluna"], fase)
+        self.assertTrue(any(a["coluna"] == "astral.lua_fase_angulo" and a["atraso"] == 1 for a in r["achados"][:3]))
         self.assertGreater(r["significativos_fdr_5pct"], 0)
 
     def test_so_usa_passado(self):
@@ -122,3 +125,42 @@ class GeometriaImagemTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeisPorPeriodoTest(unittest.TestCase):
+    def test_recupera_concursos_exatos_da_formula(self):
+        # Fórmula real da leva 2 (grupo 16): 5 fechamentos gravados pelo MRC.
+        from ferramentas import seis_periodos as sp
+        rows = [{"id": 1, "calculo": {"ausencia": 2, "janela_curta": 48, "janela_longa": 280, "peso": 2, "regularizacao": 10, "grupo": 16},
+                 "resultado": {"fechamentos": 5, "fechamentos_controle": 2}}]
+        out = sp.analisar(e, rows, grupos=(16,))
+        self.assertEqual(out["descartadas_por_divergencia"], 0)
+        self.assertEqual(out["formulas"][0]["concursos"], [307, 804, 932, 1049, 1349])
+        self.assertEqual(out["concursos_com_fechamento"], 5)
+        self.assertGreater(out["contextos"]["testes"], 50)
+        self.assertGreater(out["detalhes_do_dia_usados"], 100)
+        self.assertEqual(out["rotas_multiplas"], [])          # uma fórmula só: nenhum concurso com 2+ rotas
+        self.assertIn("estado", out["validacao_assinaturas"])
+
+    def test_ascendente_e_meio_do_ceu(self):
+        from ferramentas import seis_periodos as sp
+        # Tempo sidéreo 0h no equador: MC em 0° (Áries) e ascendente em 90° (Câncer)
+        jd = 2451545.0 - 280.46061837 / 360.98564736629
+        asc, mc = sp._asc_mc(jd, lat=0.0, lon=0.0)
+        self.assertLess(min(mc, 360 - mc), 0.05)
+        self.assertAlmostEqual(asc, 90.0, delta=0.05)
+
+    def test_familias_vizinhas_nao_inflam_assinatura(self):
+        from ferramentas import seis_periodos as sp
+        _, _, _, _, ctx = sp.contexto(e)
+        val = [{"concursos": [2972, 2975], "calculo": {"ausencia": 8}}]
+        a = sp.assinaturas(val, ctx)[0]
+        self.assertLess(a["z"], 3)        # vizinhos compartilham céu lento; base à mesma distância corrige
+
+    def test_contagem_divergente_e_descartada(self):
+        from ferramentas import seis_periodos as sp
+        rows = [{"id": 2, "calculo": {"ausencia": 2, "janela_curta": 48, "janela_longa": 280, "peso": 2, "regularizacao": 10, "grupo": 16},
+                 "resultado": {"fechamentos": 4}}]
+        out = sp.analisar(e, rows, grupos=(16,))
+        self.assertEqual(out["descartadas_por_divergencia"], 1)
+        self.assertEqual(out["formulas_validas"], 0)
