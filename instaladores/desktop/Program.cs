@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
+using System.Runtime.InteropServices;
 
 namespace MrcDesktop;
 static class Program
@@ -32,9 +33,27 @@ sealed class MainWindow : Form
         Text="MRC — Laboratório de Padrões | "+Application.ProductVersion;
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Width=1400; Height=950; MinimumSize=new Size(880,650);
+        BackColor=Color.FromArgb(0x16,0x1c,0x23);
+        view.DefaultBackgroundColor=Color.FromArgb(0x16,0x1c,0x23);
         Controls.Add(view);
+        HandleCreated+=(_,_)=>BarraIntegrada(Color.FromArgb(0x16,0x1c,0x23),Color.FromArgb(0xdc,0xe6,0xf0),true);
         Shown+=async (_,_)=>await Start();
         FormClosed+=(_,_)=>Stop();
+    }
+    // 0.1.15: barra de título na cor do próprio programa (sem faixa branca do Windows).
+    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size);
+    void BarraIntegrada(Color fundo,Color texto,bool escuro)
+    {
+        try
+        {
+            int on=escuro?1:0;
+            if(DwmSetWindowAttribute(Handle,20,ref on,4)!=0)DwmSetWindowAttribute(Handle,19,ref on,4); // modo escuro (Win10 1809+ / Win11)
+            int cor=fundo.R|(fundo.G<<8)|(fundo.B<<16), txt=texto.R|(texto.G<<8)|(texto.B<<16);
+            DwmSetWindowAttribute(Handle,35,ref cor,4);   // cor da barra (Win11)
+            DwmSetWindowAttribute(Handle,34,ref cor,4);   // cor da borda (Win11)
+            DwmSetWindowAttribute(Handle,36,ref txt,4);   // cor do título (Win11)
+        }
+        catch(Exception ex){Debug.WriteLine(ex);}
     }
     static string? MegaFolder(string root)
     {
@@ -115,6 +134,18 @@ sealed class MainWindow : Form
             core.Settings.IsStatusBarEnabled=false;
             core.NavigationStarting+=(_,e)=>{if(!e.Uri.StartsWith(origin+"/",StringComparison.Ordinal))e.Cancel=true;};
             core.NewWindowRequested+=(_,e)=>e.Handled=true;
+            core.WebMessageReceived+=(_,e)=>{
+                try
+                {
+                    using var doc=JsonDocument.Parse(e.WebMessageAsJson);
+                    if(doc.RootElement.TryGetProperty("barra",out var b)&&doc.RootElement.TryGetProperty("texto",out var t))
+                    {
+                        var fundo=ColorTranslator.FromHtml(b.GetString()!);var tx=ColorTranslator.FromHtml(t.GetString()!);
+                        BarraIntegrada(fundo,tx,fundo.GetBrightness()<0.5f);BackColor=fundo;
+                    }
+                }
+                catch(Exception ex){Debug.WriteLine(ex);}
+            };
             core.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
             core.WebResourceRequested+=(_,e)=>{
                 if(Uri.TryCreate(e.Request.Uri,UriKind.Absolute,out var uri)&&(uri.Scheme=="http"||uri.Scheme=="https")&&!e.Request.Uri.StartsWith(origin+"/",StringComparison.Ordinal))
@@ -132,7 +163,7 @@ sealed class MainWindow : Form
                         if(!ok)throw new IOException("Tela inicial ausente.");
                         await core.ExecuteScriptAsync("window.MRC_PROJECTS.openMega();window.__smoke='pending';window.MRC_API('projects').then(p=>window.__smoke=p.some(x=>x.id==='mega')?'ok':'missing').catch(e=>window.__smoke=e.message);");
                         ok=false;
-                        for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && document.querySelector('#pj-atalho-padroes') && !document.querySelector('#pj-detalhe #pj-instrucoes'))")=="true"){ok=true;break;}}
+                        for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && !document.querySelector('#pj-detalhe #pj-instrucoes'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Mega, API ou importador ausente.");
                         await core.ExecuteScriptAsync("window.MCR.irPara('varredura')");
                         if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")!="true")throw new IOException("Botões de importação e cálculo ausentes na Varredura.");

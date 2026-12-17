@@ -158,6 +158,11 @@ try {
 
     Etapa 'Gerando o instalador'
     $NomeSaida = "{0}-Setup-{1}" -f $Cfg.pasta, $Cfg.versao
+    $Alvo = Join-Path $Saida "$NomeSaida.exe"
+    if (Test-Path $Alvo) {
+        try { $fs = [IO.File]::Open($Alvo, 'Open', 'ReadWrite', 'None'); $fs.Close() }
+        catch { $NomeSaida = "$NomeSaida-$Carimbo"; Write-Host "O instalador anterior está aberto/em uso; o novo sai como $NomeSaida.exe" -ForegroundColor Yellow }
+    }
     $IssProprio = ''
     if ($Cfg.modo -eq 'pronto' -and $Cfg.pronto.iss) { $IssProprio = Join-Path $Projeto $Cfg.pronto.iss }
     if ($IssProprio) {

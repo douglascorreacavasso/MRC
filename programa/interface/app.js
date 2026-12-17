@@ -29,6 +29,8 @@
   function aplicarCfg() {
     const r = document.documentElement;
     r.dataset.tema = CFG.tema; r.dataset.texto = CFG.texto; r.dataset.anim = CFG.anim;
+    // 0.1.15: pede ao programa desktop para pintar a barra de título com a cor do tema
+    try { if (window.chrome && window.chrome.webview) { const st = getComputedStyle(r); window.chrome.webview.postMessage({ barra: st.getPropertyValue("--fundo").trim() || "#161c23", texto: CFG.tema === "claro" ? "#1d2631" : "#dce6f0" }); } } catch (_) {}
     $$(".vidro,.vidro-barra,.cartao,.atalho,.bt").forEach(e => { e.style.backdropFilter = e.style.webkitBackdropFilter = CFG.vidro ? `blur(${CFG.vidro}px) saturate(125%)` : "none"; });
   }
 

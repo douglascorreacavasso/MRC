@@ -484,16 +484,16 @@ def batch_status(project):
     folder=batch_folder(project); target=folder/"batch.json"
     if not target.is_file(): return None
     data=json.loads(target.read_text(encoding="utf8"))
-    if data["state"] in ("iniciando","executando") and time.time()-data["updated"]>15:
+    if data["state"] in ("iniciando","executando","aguardando") and time.time()-data["updated"]>15:
         with worker_lock(folder) as owned:
             if owned: data={**data,"state":"interrompido","error":"Lote sem trabalhador ativo; clique Calcular para retomar."}
-    data["pause_requested"]=(folder/"pause.request").is_file() and data["state"] in ("iniciando","executando")
+    data["pause_requested"]=(folder/"pause.request").is_file() and data["state"] in ("iniciando","executando","aguardando")
     return data
 
 def pause_batch(project):
     folder=batch_folder(project)
     data=batch_status(project)
-    if not data or data["state"] not in ("iniciando","executando"): return False
+    if not data or data["state"] not in ("iniciando","executando","aguardando"): return False
     # Marcador independente: não disputa a gravação do estado pelo trabalhador.
     (folder/"pause.request").touch()
     # Releia após o marcador para acompanhar eventual troca de arquivo.
@@ -505,16 +505,19 @@ def pause_batch(project):
     return True
 
 def prepare_batch(project):
+    """0.1.15: "Calcular todos" com outro cálculo rodando não é recusado: o lote fica
+    "aguardando" e começa sozinho assim que o cálculo atual terminar."""
     folder=batch_folder(project)
     global_folder=HOME/".executor";global_folder.mkdir(parents=True,exist_ok=True)
+    old=batch_status(project)
+    if old and old["state"] in ("iniciando","executando","aguardando"): raise ValueError("Lote já iniciado")
+    pending=sorted((s for s in queue_rows(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
+    if not pending: raise ValueError("Nenhuma fila executável pendente")
     with worker_lock(global_folder) as free:
-        if not free: raise ValueError("Outro processamento está ativo. Pause ou aguarde antes de iniciar o lote.")
-        old=batch_status(project)
-        if old and old["state"] in ("iniciando","executando"): raise ValueError("Lote já iniciado")
-        pending=sorted((s for s in queue_rows(project) if s.get("kind")!="ideias" and s["state"]!="concluido"),key=lambda s:(s["total"],s["id"]))
-        if not pending: raise ValueError("Nenhuma fila executável pendente")
-        (folder/"pause.request").unlink(missing_ok=True)
-        return write_batch(project,{"project":project,"jobs":[s["id"] for s in pending],"totals":[s["total"] for s in pending],"done":0,"state":"iniciando","error":"","current":None})
+        pass
+    (folder/"pause.request").unlink(missing_ok=True)
+    return write_batch(project,{"project":project,"jobs":[s["id"] for s in pending],"totals":[s["total"] for s in pending],"done":0,
+                                "state":"iniciando" if free else "aguardando","error":"" if free else "Aguardando o cálculo em andamento terminar; o lote começa sozinho.","current":None})
 
 def process_batch(project):
     folder=batch_folder(project)
@@ -523,38 +526,46 @@ def process_batch(project):
         target=folder/"batch.json"
         if not target.is_file():return
         data=json.loads(target.read_text(encoding="utf8"))
-        if data["state"]!="iniciando":return
+        if data["state"] not in ("iniciando","aguardando"):return
         global_folder=HOME/".executor";global_folder.mkdir(parents=True,exist_ok=True)
-        with worker_lock(global_folder) as free:
-            if not free:
-                write_batch(project,{**data,"state":"bloqueado","error":"Outro processamento detém a trava."});return
-            data=write_batch(project,{**data,"state":"executando"})
-            try:
-                while True:
-                    # Reavalia a fila entre arquivos; novas importações entram por quantidade.
-                    remaining=sorted((j for j in queue_rows(project) if j.get("kind")!="ideias" and j["state"]!="concluido"),key=lambda j:(j["total"],j["id"]))
-                    done_ids=[jid for jid in data["jobs"] if status(jid)["state"]=="concluido"]
-                    ids=done_ids+[j["id"] for j in remaining]
-                    data=write_batch(project,{**data,"jobs":ids,"totals":[status(jid)["total"] for jid in ids],"done":len(done_ids)})
-                    if not remaining:break
-                    job=remaining[0]["id"]
-                    if (folder/"pause.request").exists():
-                        write_batch(project,{**data,"state":"pausado","current":None});return
-                    s=status(job)
-                    if s["project"]!=project or s.get("kind")=="ideias": raise ValueError("Fila incompatível com o lote")
-                    if s["state"]!="concluido":
-                        data=write_batch(project,{**data,"current":job})
-                        with contextlib.closing(connect(job_path(job)/"job.sqlite")) as db,db: put(db,pause=0)
-                        if (folder/"pause.request").exists():
-                            write_batch(project,{**data,"state":"pausado"});return
-                        process_one(job)
-                        s=status(job)
-                        if s["state"]!="concluido":
-                            write_batch(project,{**data,"state":s["state"] if s["state"] in ("pausado","erro","bloqueado") else "interrompido","error":s.get("error","")});return
-                    data=write_batch(project,{**data,"done":data["done"]+1})
-                write_batch(project,{**data,"state":"concluido","current":None})
-            except Exception as exc:
-                write_batch(project,{**data,"state":"erro","error":str(exc)});raise
+        while True:
+            with worker_lock(global_folder) as free:
+                if free:
+                    _run_batch(project,folder,data);return
+            # Outro cálculo ainda roda: espera em vez de desistir (mantém o lote vivo na tela).
+            if (folder/"pause.request").exists():
+                write_batch(project,{**data,"state":"pausado","current":None});return
+            data=write_batch(project,{**data,"state":"aguardando","error":"Aguardando o cálculo em andamento terminar; o lote começa sozinho."})
+            time.sleep(3)
+
+def _run_batch(project,folder,data):
+    data=write_batch(project,{**data,"state":"executando","error":""})
+    try:
+        while True:
+            # Reavalia a fila entre arquivos; novas importações entram por quantidade.
+            remaining=sorted((j for j in queue_rows(project) if j.get("kind")!="ideias" and j["state"]!="concluido"),key=lambda j:(j["total"],j["id"]))
+            done_ids=[jid for jid in data["jobs"] if status(jid)["state"]=="concluido"]
+            ids=done_ids+[j["id"] for j in remaining]
+            data=write_batch(project,{**data,"jobs":ids,"totals":[status(jid)["total"] for jid in ids],"done":len(done_ids)})
+            if not remaining:break
+            job=remaining[0]["id"]
+            if (folder/"pause.request").exists():
+                write_batch(project,{**data,"state":"pausado","current":None});return
+            s=status(job)
+            if s["project"]!=project or s.get("kind")=="ideias": raise ValueError("Fila incompatível com o lote")
+            if s["state"]!="concluido":
+                data=write_batch(project,{**data,"current":job})
+                with contextlib.closing(connect(job_path(job)/"job.sqlite")) as db,db: put(db,pause=0)
+                if (folder/"pause.request").exists():
+                    write_batch(project,{**data,"state":"pausado"});return
+                process_one(job)
+                s=status(job)
+                if s["state"]!="concluido":
+                    write_batch(project,{**data,"state":s["state"] if s["state"] in ("pausado","erro","bloqueado") else "interrompido","error":s.get("error","")});return
+            data=write_batch(project,{**data,"done":data["done"]+1})
+        write_batch(project,{**data,"state":"concluido","current":None})
+    except Exception as exc:
+        write_batch(project,{**data,"state":"erro","error":str(exc)});raise
 
 def process(job):
     folder = job_path(job)

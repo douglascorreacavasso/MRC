@@ -122,7 +122,7 @@
         // 0.1.14: cada cálculo concluído alimenta o aprendizado/grafo do projeto automaticamente.
         {const fresh=rows.filter(j=>ended(j)&&!learned.has(j.id));fresh.forEach(j=>learned.add(j.id));if(learnedInit&&fresh.length)api("learning-refresh",{project:projectId}).then(()=>{notice.textContent=fresh.length+" resultado(s) somado(s) ao aprendizado e ao grafo do projeto; aparecem também em Fontes.";}).catch(()=>{});learnedInit=true;}
         visibleRows=rows;downloadAll.disabled=downloading||!rows.some(ended);clear.disabled=busy||downloading||!rows.length||!rows.every(j=>ended(j)||j.kind==="ideias");
-        batchActive=["iniciando","executando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
+        batchActive=["iniciando","executando","aguardando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
         batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos executáveis concluídos"+(batch.pause_requested?" · pausa solicitada":"")+(batch.error?" · "+batch.error:"")):"";
         pauseAll.disabled=!batchActive||!!batch?.pause_requested;
         const executable=rows.filter(j=>j.kind!=="ideias");const pending=executable.reduce((n,j)=>n+Math.max(0,j.total-j.finished),0);const complete=executable.reduce((n,j)=>n+j.finished,0);const ideas=rows.filter(j=>j.kind==="ideias").reduce((n,j)=>n+j.total,0);

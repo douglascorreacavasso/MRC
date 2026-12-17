@@ -82,3 +82,28 @@ class BatchTest(unittest.TestCase):
         self.assertEqual(e.status(second)["finished"],2)
 
 if __name__=="__main__":unittest.main()
+
+
+class BatchWaitsForRunningJobTest(unittest.TestCase):
+    """0.1.15: "Calcular todos" com um cálculo individual em andamento espera e depois roda todos."""
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory(); self.old=e.HOME; e.HOME=Path(self.tmp.name)
+    def tearDown(self):
+        e.HOME=self.old; self.tmp.cleanup()
+    def test_espera_e_continua(self):
+        import threading, time
+        jobs=[e.submit("mega",{"versao":1,"recursos":"cpu","calculos":[{"operacao":"binomial","n":i+1,"p":.5,"minimo":1} for i in range(n)]}) for n in (3,1,2)]
+        g=e.HOME/".executor";g.mkdir(parents=True,exist_ok=True)
+        hold=threading.Event();release=threading.Event()
+        def ocupado():
+            with e.worker_lock(g) as own:
+                assert own;hold.set();release.wait(10)
+        t=threading.Thread(target=ocupado);t.start();hold.wait(5)
+        batch=e.prepare_batch("mega")
+        self.assertEqual(batch["state"],"aguardando")
+        w=threading.Thread(target=e.process_batch,args=("mega",));w.start()
+        time.sleep(1.5)
+        self.assertEqual(e.batch_status("mega")["state"],"aguardando")
+        release.set();t.join();w.join(30)
+        self.assertEqual(e.batch_status("mega")["state"],"concluido")
+        self.assertTrue(all(e.status(j)["state"]=="concluido" for j in jobs))
