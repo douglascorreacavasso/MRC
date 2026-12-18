@@ -26,6 +26,8 @@ _thread = None
 _lock = threading.Lock()
 
 
+MEMORIA_MINIMA_GB = 2.0      # 0.1.20: ciclo automático só roda com pelo menos isto de RAM livre
+
 def _pasta(e):
     p = Path(e.MEGA_DATA) / "automatico"
     p.mkdir(parents=True, exist_ok=True)
@@ -76,6 +78,17 @@ def ciclo(e, forcar=False, log=print):
         return {"ocupado": True}
     try:
         est = _ler_estado(e)
+        livre = None
+        try:                                    # 0.1.20: sem memória livre, pula a rodada (antes: MemoryError em cadeia)
+            livre = _imp("cobertura_mega").ram_livre_gb()
+        except Exception:
+            pass
+        if livre is not None and livre < MEMORIA_MINIMA_GB:
+            est["ultima_verificacao"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            est["aviso"] = f"rodada adiada: memória livre {livre:.1f} GB (mínimo {MEMORIA_MINIMA_GB} GB)"
+            _gravar_estado(e, est)
+            return {"memoria_baixa": round(livre, 2)}
+        est.pop("aviso", None)
         assin = _assinatura(e)
         if not forcar and est.get("assinatura") == assin:
             est["ultima_verificacao"] = time.strftime("%Y-%m-%d %H:%M:%S")

@@ -206,6 +206,7 @@ def _encode(mask):
 
 GB_POR_PROCESSO = 1.5      # 0.1.20: estimativa conservadora por processo da cobertura
 RESERVA_GB = 3.0           # deixa memória para o Windows, o ciclo automático e os outros programas
+RAM_MINIMA_GB = 1.0        # abaixo disto a leva pausa com checkpoint em vez de estourar (MemoryError)
 
 
 def ram_livre_gb():
@@ -306,6 +307,13 @@ def process(e, job):
                             cobertos = sum(1 for k in alvo if contagem_alvo.get(k))
                             e.put(db, finished=(pi + 1) * por_perfil, updated=time.time(),
                                   fase=f"perfil {pi + 1}/{P} · alvos cobertos {cobertos}/{len(alvo)}")
+                        livre = ram_livre_gb()          # 0.1.20: salvaguarda de memória (checkpoint já gravado)
+                        if livre is not None and livre < RAM_MINIMA_GB:
+                            pool.terminate()
+                            with db:
+                                e.put(db, state="pausado", updated=time.time(),
+                                      fase=f"pausado: memória livre baixa ({livre:.1f} GB); retoma sozinho com menos processos")
+                            return
                         if e.meta(db).get("pause") == "1":
                             pool.terminate()
                             with db:
