@@ -1,7 +1,8 @@
 """Grupos de técnicas do legado que fecham os 6 números de cada concurso, por período e microperíodo (MRC 0.1.17).
 
-Para cada concurso (do 11 ao último), com os chutes walk-forward das 47 técnicas (16 TEC + IA + 30 VET,
-tecnicas_legado.py) e, onde existem, dos 5 geradores reais GER_*:
+Para cada concurso (do 11 ao último), com os chutes walk-forward das técnicas TEC/VET (tecnicas_legado.py), dos
+geradores Mega Formula (formulas_ml3.py) e, onde existem, das séries gravadas na planilha antiga (chutes_planilha_ml3.csv,
+até 2955) e dos geradores reais GER_*:
   1. menor grupo de técnicas cuja UNIÃO contém as 6 dezenas sorteadas, com no máximo LIMITE_DEZENAS (20) dezenas
      na união; lista os grupos mínimos (nomes das técnicas) — "grupo pequeno de até 20 que pega os 6";
   2. agrupa por período e microperíodo: blocos de P concursos (P = 60…300, os mesmos tamanhos do catálogo de
@@ -29,7 +30,7 @@ MICROS = (4, 6, 8, 10, 12, 16, 20, 24, 30, 40)
 def carregar(mega_data):
     pasta = Path(mega_data) / "entradas/real/legado"
     chutes = defaultdict(dict)
-    for arq in ("tecnicas_chutes.csv", "geradores_ger.csv"):
+    for arq in ("tecnicas_chutes.csv", "geradores_ger.csv", "formulas_ml3_chutes.csv", "formulas_ml3_lab_chutes.csv", "chutes_planilha_ml3.csv"):
         p = pasta / arq
         if not p.is_file():
             continue
@@ -117,6 +118,7 @@ def _recorrencia(fech, ks):
 def analisar(mega_data, ctx=None, controles=6, progress=None):
     chutes, sorteios = carregar(mega_data)
     ks = sorted(k for k in chutes if k in sorteios and len(chutes[k]) >= 40)
+    fontes = Counter(t.split("_")[0] for k in ks for t in chutes[k])
     if len(ks) < 300:
         return {"erro": "chutes das técnicas do legado ausentes; rode tecnicas_legado.calcular"}
     if progress:
@@ -185,6 +187,8 @@ def analisar(mega_data, ctx=None, controles=6, progress=None):
     return {
         "concursos_avaliados": len(ks), "primeiro": ks[0], "ultimo": ks[-1],
         "tecnicas": len({t for k in ks for t in chutes[k]}), "limite_dezenas": LIMITE_DEZENAS, "k_maximo": MAX_K,
+        "chutes_por_familia": dict(fontes.most_common()),
+        "concursos_nao_fechados": [k for k in ks if k not in fech],
         "concursos_fechados": len(fech),
         "controle_concursos_fechados": {"media": round(float(np.mean(ctrl_n)), 1), "z": z(len(fech), ctrl_n)},
         "menor_numero_de_tecnicas": {str(k): n for k, n in sorted(dist_k.items())},

@@ -69,6 +69,18 @@ def _ler_existente(arq):
 
 
 def calcular(mega_data, progress=None, log=print):
+    try:
+        from .dados_legado_mega import trava
+    except ImportError:
+        from dados_legado_mega import trava
+    with trava(Path(mega_data) / "entradas/real/legado", "tecnicas_legado") as minha:
+        if not minha:
+            log("tecnicas_legado: outro processo já está atualizando; nada feito agora")
+            return {"ocupado": True}
+        return _calcular(mega_data, progress=progress, log=log)
+
+
+def _calcular(mega_data, progress=None, log=print):
     U, V = _modulos()
     mega_data = Path(mega_data)
     pasta = mega_data / "entradas/real/legado"

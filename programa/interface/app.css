@@ -252,3 +252,8 @@ progress{accent-color:var(--gelo);max-width:100%;height:10px}
 .mrc-fila-nome{min-width:180px}
 .mrc-fila-actions details[open]{position:relative}
 .mrc-fila-actions details>*:not(summary){display:block;margin:4px 0}
+/* MRC 0.1.19 — cruzamento automático */
+.mrc-auto{border:1px solid var(--borda,#2a3440);border-radius:8px;padding:8px 10px;margin:8px 0;display:flex;flex-direction:column;gap:4px}
+.mrc-auto small{opacity:.8}
+.mrc-auto .mrc-auto-prev{font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;opacity:.9}
+.mrc-auto>div:last-child{display:flex;gap:6px;flex-wrap:wrap}

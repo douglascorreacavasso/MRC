@@ -38,6 +38,12 @@ def _iter_rows(e, job):
         except ImportError:
             import periodos_mega as periodos
         yield from periodos.results(e, job)
+    elif kind == "cobertura":
+        try:
+            from . import cobertura_mega as cobertura
+        except ImportError:
+            import cobertura_mega as cobertura
+        yield from cobertura.results(e, job)
     elif kind == "perfis":
         try:
             from . import catalogos_mrc as catalogos
@@ -442,7 +448,7 @@ def run(e, project, job, progress=None):
 
     # F. fórmulas que capturam os 6 por período/microperíodo, com contexto astral e financeiro
     seis = None
-    if s.get("kind") in ("perfis", "periodos_astrais"):
+    if s.get("kind") in ("perfis", "periodos_astrais", "cobertura"):
         if progress:
             progress("identificando fórmulas que capturam os 6 por período e microperíodo")
         try:
@@ -456,7 +462,7 @@ def run(e, project, job, progress=None):
 
     # G. MRC 0.1.17: grupos de técnicas da Machine_Learning_3 que fecham os 6, por período/microperíodo
     tecnicas = None
-    if s.get("kind") in ("perfis", "periodos_astrais"):
+    if s.get("kind") in ("perfis", "periodos_astrais", "cobertura"):
         if progress:
             progress("técnicas da Machine_Learning_3: grupos que fecham os 6")
         try:
@@ -465,6 +471,12 @@ def run(e, project, job, progress=None):
             except ImportError:
                 import seis_periodos as _sp, tecnicas_legado as _tl, tecnicas_fechamento as _tf
             _tl.calcular(e.MEGA_DATA, log=lambda *_: None)          # incremental: só concursos novos
+            try:
+                from . import formulas_ml3 as _fm, formulas_ml3_lab as _fl
+            except ImportError:
+                import formulas_ml3 as _fm, formulas_ml3_lab as _fl
+            _fl.calcular(e.MEGA_DATA, log=lambda *_: None)
+            _fm.calcular(e.MEGA_DATA, log=lambda *_: None)
             tecnicas = _tf.analisar(e.MEGA_DATA, _sp.contexto(e)[4],
                                     progress=(lambda m: progress(m)) if progress else None)
         except Exception as exc:

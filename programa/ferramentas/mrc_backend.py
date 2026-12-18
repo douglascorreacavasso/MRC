@@ -42,4 +42,10 @@ def main():
             close(handle)
 
 if __name__=="__main__":
+    # 0.1.20: motor empacotado sem console (--noconsole); stdout/stderr vazios viram nulos para nada quebrar,
+    # inclusive nos processos da cobertura (antes cada um abria uma janela "MrcBackend.exe").
+    if sys.stdout is None: sys.stdout=open(os.devnull,"w",encoding="utf8")
+    if sys.stderr is None: sys.stderr=open(os.devnull,"w",encoding="utf8")
+    import multiprocessing
+    multiprocessing.freeze_support()   # 0.1.18: a leva de cobertura usa processos (PyInstaller exige isto primeiro)
     main()

@@ -10,6 +10,8 @@ Fontes lidas (todas da pasta antiga, sem alterar nada lá):
   * dados_lua/lua_sp_completa_1996-2030.xlsx → Lua às 20:00 de São Paulo, dia a dia (altitude, azimute, distância,
     declinação, paralaxe, velocidade angular, perigeu/apogeu, iluminação, idade, signo).
   * Resultado/EXCEL/CHUTES_POR_TECNICA.xlsx, abas GER_* (geradores reais do DATASET1 — dado histórico, não recalculável).
+  * Resultado/EXCEL/CHUTES_MEGA_SENA.xlsx → séries de chutes por concurso já gravadas pela ML3 (escoltas, massas,
+    caos, pêndulo triplo, laboratórios, meta 3 IAs, vetores, DATASET1/2) — dado histórico fixo, até 2955.
   * do próprio MRC: caixa_json/*.json (2933.. em diante), sorteios.csv e a tabela astral (datas).
 
 Saída em <MEGA_DATA>/entradas/real/legado/ (CSV ';' UTF-8), uma linha por concurso:
@@ -317,6 +319,104 @@ def importar(antiga, mega_data, log=print):
     return cobertura
 
 
+# ---- 0.1.18: séries históricas de chutes gravadas pela Machine_Learning_3 em CHUTES_MEGA_SENA.xlsx ----
+ABAS_CHUTES = {
+    # aba: (coluna do nome da técnica ou None, prefixo, colunas n1..n6 (índices), coluna do concurso, filtro de tipo)
+    "Backtest_Escolta_PorJogo": (1, "ESCOLTA_", (2, 8), 0, None),
+    "MEGA_ANALISE_Massas_PorJogo": (None, "MASSAS", (1, 7), 0, None),
+    "MEGA_ANALISE_Caos_PorJogo": (None, "CAOS", (1, 7), 0, None),
+    "LAB_Dinamica_Backtest": (None, "LAB_DINAMICA", (1, 7), 0, None),
+    "LAB_Extras_Backtest": (None, "LAB_EXTRAS", (1, 7), 0, None),
+    "Pendulo_Triplo_Backtest": (None, "PENDULO_TRIPLO", (1, 7), 0, None),
+    "MegaFormula_VetoresMovimento": (None, "VETORES_CONVERGENCIA", (2, 8), 1, "BACKTEST"),
+}
+
+
+def importar_chutes_planilha(antiga, mega_data, log=print):
+    """Copia como DADO (histórico fixo, até 2955) as séries de chutes por concurso da planilha antiga."""
+    import openpyxl
+    arq = Path(antiga) / ML2 / "Resultado/EXCEL/CHUTES_MEGA_SENA.xlsx"
+    saida = Path(mega_data) / "entradas/real/legado/chutes_planilha_ml3.csv"
+    if not arq.is_file():
+        log(f"planilha não encontrada: {arq}")
+        return 0
+    wb = openpyxl.load_workbook(arq, read_only=True, data_only=True)
+    linhas = set()
+
+    def ok(ns):
+        try:
+            ns = [int(x) for x in ns]
+        except (TypeError, ValueError):
+            return None
+        return sorted(ns) if len(set(ns)) == 6 and all(1 <= n <= 60 for n in ns) else None
+
+    for aba, (col_t, pref, (a, b), col_c, tipo) in ABAS_CHUTES.items():
+        if aba not in wb.sheetnames:
+            continue
+        for r in wb[aba].iter_rows(values_only=True):
+            if not r or (tipo and r[0] != tipo) or not isinstance(r[col_c], (int, float)):
+                continue
+            ns = ok(r[a:b])
+            if ns:
+                nome = pref + str(r[col_t]) if col_t is not None else pref
+                linhas.add((int(r[col_c]), nome, tuple(ns)))
+    if "META_3IAS_Backtest" in wb.sheetnames:
+        for r in wb["META_3IAS_Backtest"].iter_rows(min_row=2, values_only=True):
+            if r and isinstance(r[0], (int, float)):
+                for nome, (a, b) in (("META3IAS_L1", (2, 8)), ("META3IAS_L2", (8, 14))):
+                    ns = ok(r[a:b])
+                    if ns:
+                        linhas.add((int(r[0]), nome, tuple(ns)))
+    if "DATASET2" in wb.sheetnames:
+        for r in wb["DATASET2"].iter_rows(min_row=2, values_only=True):
+            if r and isinstance(r[0], (int, float)):
+                for j, a in enumerate((1, 9, 17)):
+                    ns = ok(r[a:a + 6])
+                    if ns:
+                        linhas.add((int(r[0]), f"DATASET2_{j + 1}", tuple(ns)))
+    if "DATASET1" in wb.sheetnames:
+        vistos = {}
+        for r in wb["DATASET1"].iter_rows(min_row=2, values_only=True):
+            if r and isinstance(r[0], (int, float)) and r[9]:
+                ns = ok(r[2:8])
+                if ns:
+                    k = (int(r[0]), str(r[9]))
+                    vistos[k] = vistos.get(k, 0) + 1
+                    linhas.add((int(r[0]), f"DATASET1_{r[9]}_{vistos[k]}", tuple(ns)))
+    wb.close()
+    with saida.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(("concurso", "tecnica", "n1", "n2", "n3", "n4", "n5", "n6"))
+        for c, t, ns in sorted(linhas):
+            w.writerow((c, t) + ns)
+    log(f"chutes da planilha antiga: {len(linhas)} linhas")
+    return len(linhas)
+
+
+import contextlib as _ctx
+
+
+@_ctx.contextmanager
+def trava(pasta, nome):
+    """Evita que o servidor e o Cruzar gravem o mesmo CSV ao mesmo tempo. Trava velha (>3 h) é descartada."""
+    import time as _t
+    p = Path(pasta) / f".{nome}.trava"
+    Path(pasta).mkdir(parents=True, exist_ok=True)
+    try:
+        if p.exists() and _t.time() - p.stat().st_mtime > 3 * 3600:
+            p.unlink()
+        fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        yield False
+        return
+    try:
+        os.close(fd)
+        yield True
+    finally:
+        with _ctx.suppress(OSError):
+            p.unlink()
+
+
 def garantir(mega_data, raiz_programa):
     """Instalação nova (espaço local): copia os CSVs do legado que vêm no pacote (seed/legado) se ainda não existem."""
     import shutil
@@ -339,3 +439,4 @@ if __name__ == "__main__":
     raiz = Path(__file__).resolve().parents[1]
     md = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(os.environ.get("MRC_MEGA_DATA", raiz / "pesquisas/MEGA_REAL"))
     importar(sys.argv[1], md)
+    importar_chutes_planilha(sys.argv[1], md)

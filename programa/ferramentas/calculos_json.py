@@ -160,6 +160,8 @@ def signature(spec):
     return hashlib.sha256(canonical(obj).encode()).hexdigest()
 
 def submit(project, doc):
+    if isinstance(doc,dict) and "faltam_301_a_3096_alvo_das_levas_6_e_7" in doc:
+        raise ValueError("Este arquivo é o MAPA de cobertura (relatório), não um cálculo. Importe só os arquivos MRC_LEVA_6 e MRC_LEVA_7.")
     if isinstance(doc,dict) and doc.get("versao")==2:
         try:
             from . import catalogos_mrc as catalogos
@@ -374,7 +376,7 @@ def audit_duplicates(project):
                 index.execute("CREATE TABLE sig(hash TEXT PRIMARY KEY, job TEXT NOT NULL, task INTEGER NOT NULL)")
                 for row in rows:
                     jid=row["id"]
-                    if row.get("kind") in ("perfis","ideias","periodos_astrais"):
+                    if row.get("kind") in ("perfis","ideias","periodos_astrais","cobertura"):
                         excluded.append({"id":jid,"arquivo":row.get("filename",jid[:12]),"tipo":row["kind"],"total":row["total"]})
                         continue
                     count=repeat=0
@@ -597,6 +599,12 @@ def process_core(job):
         except ImportError:
             import periodos_mega as periodos
         return periodos.process(sys.modules[__name__],job)
+    if initial.get("kind") == "cobertura":
+        try:
+            from . import cobertura_mega as cobertura
+        except ImportError:
+            import cobertura_mega as cobertura
+        return cobertura.process(sys.modules[__name__],job)
     if initial.get("kind") == "perfis":
         try:
             from . import catalogos_mrc as catalogos

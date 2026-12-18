@@ -48,7 +48,7 @@ def mark_tour_seen():
     return {"seen":True}
 
 def result_filename(job,status,compressed=False):
-    label=f"leva{status['leva']}-{status['total']}" if status.get("kind")=="perfis" else job[:12]
+    label=f"leva{status['leva']}-{status['total']}" if status.get("kind") in ("perfis","cobertura") else job[:12]
     return "MRC-resultados-"+label+".jsonl"+(".gz" if compressed else "")
 
 def record_filename(job,name):
@@ -207,6 +207,35 @@ class Handler(SimpleHTTPRequestHandler):
                 except ImportError:
                     import periodos_mega as periodos
                 self.reply(periodos.summary(engine,job))
+            elif u.path in ("/api/automatico", "/api/descobertas", "/api/previsao"):
+                try:
+                    from . import orquestrador, descobertas, previsao_mega
+                except ImportError:
+                    import orquestrador, descobertas, previsao_mega
+                pasta = engine.MEGA_DATA / "automatico"
+                def ler(n):
+                    p = pasta / n
+                    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+                if u.path == "/api/automatico":
+                    self.reply({**orquestrador.status(engine), "padroes": ler("padroes_ultimo.json")})
+                elif u.path == "/api/descobertas":
+                    self.reply(descobertas.listar(engine, int(q.get("limite", ["500"])[0])))
+                else:
+                    prev = None
+                    arq = pasta / "previsoes.jsonl"
+                    if arq.is_file():
+                        linhas = [l for l in arq.read_text(encoding="utf-8").splitlines() if l.strip()]
+                        prev = json.loads(linhas[-1]) if linhas else None
+                    self.reply({"ultima_previsao": prev, "placar": ler("placar.json"), "placar_retroativo": ler("placar_retroativo.json"),
+                                "portfolio": ler("portfolio.json")})
+            elif u.path == "/api/coverage-summary":
+                job=q["id"][0]
+                if engine.status(job).get("kind")!="cobertura":raise ValueError("Fila incompatível")
+                try:
+                    from . import cobertura_mega as cobertura
+                except ImportError:
+                    import cobertura_mega as cobertura
+                self.reply(cobertura.summary(engine,job))
             elif u.path == "/api/results":
                 job = q["id"][0]
                 folder = engine.job_path(job)
@@ -228,6 +257,12 @@ class Handler(SimpleHTTPRequestHandler):
                         yield from periodos.results(engine,job)
                     elif s.get("kind")=="perfis":
                         yield from catalogos.results(engine,int(s["leva"]))
+                    elif s.get("kind")=="cobertura":
+                        try:
+                            from . import cobertura_mega as cobertura
+                        except ImportError:
+                            import cobertura_mega as cobertura
+                        yield from cobertura.results(engine,job)
                     else:
                         with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
                             for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):
@@ -241,6 +276,7 @@ class Handler(SimpleHTTPRequestHandler):
             else:
                 self.reply({"erro":"Rota inexistente"},404)
         except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
+            print("MRC erro 400 em", self.path.split("?")[0], "->", repr(e), flush=True)   # 0.1.20: motivo no log
             self.reply({"erro":str(e)},400)
 
     def do_POST(self):
@@ -367,11 +403,18 @@ class Handler(SimpleHTTPRequestHandler):
                 with START_LOCK:
                     launch(obj["id"])
                 self.reply({"ok":True})
+            elif self.path == "/api/automatico-rodar":
+                try:
+                    from . import orquestrador
+                except ImportError:
+                    import orquestrador
+                self.reply(orquestrador.rodar_agora(engine))
             elif self.path == "/api/pause":
                 pause(obj["id"]); self.reply({"ok":True})
             else:
                 self.reply({"erro":"Rota inexistente"},404)
         except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as e:
+            print("MRC erro 400 em", self.path.split("?")[0], "->", repr(e), flush=True)   # 0.1.20: motivo no log
             self.reply({"erro":str(e)},400)
 
 def main():
@@ -385,17 +428,16 @@ def main():
         fila_cruzamento.resume(engine)
     except (ValueError,OSError) as exc:
         print("Fila de cruzamento não retomada:",exc,flush=True)
-    def _legado():  # MRC 0.1.17: dados e técnicas da Machine_Learning_3 sempre até o último concurso (incremental)
+    # MRC 0.1.19: cruzamento automático em segundo plano (séries do legado, base única, descobertas, previsão, busca)
+    try:
         try:
-            try:
-                from . import dados_legado_mega, tecnicas_legado
-            except ImportError:
-                import dados_legado_mega, tecnicas_legado
-            dados_legado_mega.garantir(engine.MEGA_DATA, engine.ROOT)
-            tecnicas_legado.calcular(engine.MEGA_DATA, log=lambda m: print(m, flush=True))
-        except Exception as exc:  # não impede o programa de abrir
-            print("Técnicas do legado não atualizadas:", exc, flush=True)
-    threading.Thread(target=_legado, daemon=True).start()
+            from . import dados_legado_mega, orquestrador
+        except ImportError:
+            import dados_legado_mega, orquestrador
+        dados_legado_mega.garantir(engine.MEGA_DATA, engine.ROOT)
+        orquestrador.iniciar(engine, log=lambda m: print(m, flush=True))
+    except Exception as exc:  # não impede o programa de abrir
+        print("Cruzamento automático não iniciado:", exc, flush=True)
     print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)
     if "--sem-navegador" not in sys.argv:
         webbrowser.open(ORIGIN+"/index.html")

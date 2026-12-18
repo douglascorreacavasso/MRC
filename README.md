@@ -2,6 +2,15 @@
 
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
+
+## MRC 0.1.20 — mapas das 08:00, memória e motor sem janelas (18/12/2026)
+
+- **Módulo astronômico das 08:00** (`programa/ferramentas/astro_mapas.py`): mapa natal (concurso 1), mapa do dia e do alvo, cruzamentos, espelhos, vizinhos, ponto de melhor reflexão, progressão, eclipses, acumulado e variável "quântica"; engenharia reversa com classes (igual, oposto, espelho, vizinho, próprio, natal, nenhum) contra céus falsos e datas embaralhadas. Roda sozinho no ciclo automático, entra na base única, nos cruzamentos com FDR e na previsão congelada. Especificação e status: `documentos/ESPEC_ASTRO_08H.md`.
+- **Memória:** a cobertura usa processos conforme a RAM livre (antes: até 12 fixos, causou MemoryError em 18/12).
+- **Motor sem console:** os processos `MrcBackend.exe` não abrem mais janelas.
+- **Erro 400** de importação/execução agora grava o motivo no log.
+- Primeiro resultado (3.096 concursos): classes × datas embaralhadas p = 0,34; séries ASTRO8 com acerto igual ao acaso (0,6 por palpite).
+
 ## Reproduzir os cálculos
 
 Instale NumPy em um ambiente Python e execute na raiz do repositório:
@@ -20,6 +29,49 @@ Rotinas legadas e geradores do painel em `programa/interface` ainda têm depend�
 ## Instalar o MRC no Windows
 
 Na pasta do projeto, clique em **`GERAR_INSTALADOR.bat`**. Ele gera `instalador_gerado\MRC-Setup-<versão>.exe` com o código que está na pasta naquele momento; depois execute o instalador gerado. Os dados ficam em `%LOCALAPPDATA%\MRC` e não são apagados.
+
+## MRC 0.1.19 — cruzamento automático, descobertas, previsão congelada e busca adaptativa (17/12/2026)
+
+Com o programa aberto, a aba de cálculos tem o painel **Cruzamento automático**. A cada 10 minutos (ou em "Rodar agora"), se algo mudou (concurso novo, cálculo que avançou ou terminou, dado novo), ele roda sozinho, nesta ordem:
+
+1. **Séries do legado**: técnicas TEC/VET, Mega Formula, pêndulo/laboratórios e **dinâmica** (`dinamica_mega.py`):
+   - **quântico**: caminhada quântica do `arch_modulo41` da ML3, T = 5…100, walk-forward, pools de 6/12/16/20/36;
+   - **movimentação em massa**, só com o passado: entropia, divergência entre janelas, centro de massa e velocidade, fluxo entre linhas do volante, caminhada quântica sobre a massa;
+   - **mapa de posições**: posição dos 6 no ranking dos perfis de referência e faixa ótima do grupo de 20.
+2. **Base única por concurso** (`base_concursos.py`, cerca de 470 colunas). Separa o que é conhecido **antes** do sorteio (`pre_`) do que só existe **depois** (`pos_`). Ganhou o financeiro do concurso anterior e o céu extra: ingressos de signo, estação e temporada de eclipse.
+3. **Cruzamentos automáticos** (`padroes_auto.py`), procurados nos 70% mais antigos e conferidos nos 30% finais, com correção por múltiplos testes:
+   - regras de 1 e 2 detalhes, informação mútua com embaralhamento, recorrência c→c+k, sequências que se repetem e mudança de regime;
+   - alvos: fechado por qualquer fonte ou pelas levas, por ≤3 técnicas, cabe em 20, faixa ótima, quântico, acumulou e cada dezena.
+4. **Base de descobertas** (`descobertas.py`), com ciclo de vida: candidata → confirmada na reserva → confirmada nos concursos seguintes → caiu. É reavaliada sozinha a cada concurso novo.
+5. **Previsão congelada do próximo concurso** (`previsao_mega.py`):
+   - palpites: todas as séries, pools quânticos, ensemble com peso só do passado, analogia de contexto, faixa prevista do ranking e portfólio de grupos de técnicas (set cover);
+   - fica gravada **antes** do sorteio em `automatico/previsoes.jsonl`, com hash encadeado, e nunca é trocada;
+   - **placar** automático contra o acaso e **placar retroativo** separado.
+6. **Busca adaptativa** (`busca_adaptativa.py`): quando uma leva de cobertura termina e ainda sobram concursos, gera a próxima a partir dos valores que fecharam alvos (com vizinhos e além das bordas) e coloca na lista. Se nada pesado estiver rodando, inicia o próximo cálculo pendente do projeto mega.
+
+Outras mudanças:
+- **Botões**: baixar descobertas, previsões/placar e estado.
+- **Importação**: o arquivo de mapa de cobertura (relatório) agora é recusado com aviso claro.
+
+## MRC 0.1.18 — todos os geradores da Machine_Learning_3 e leva de COBERTURA (17/12/2026)
+
+- **Mais geradores da ML3 recalculados pelo MRC**, walk-forward e com o código original copiado sem mudança na matemática:
+  - `formulas_ml3.py` (20 geradores): Quase Planetas 1–5, Ondulações pico/vale, Dezenas Oscilantes principal/periferia, Linguagem Geométrica físico/analogia/combinado, Partícula Direcional V1/V2, Escoltas 1–4 e Polos 1–2.
+  - `formulas_ml3_lab.py`: Pêndulo Triplo nos três braços, Laboratório de Dinâmica e Laboratório Extras.
+  - Conferência com a planilha antiga: Partícula V1/V2 iguais em todos os concursos conferidos; Pêndulo 1956/1956; Lab Dinâmica 1456/1456; Lab Extras 1956/1956.
+  - Os dois módulos são incrementais (só calculam concursos novos), já vêm calculados até o 3097 e têm trava contra gravação simultânea.
+- **Séries gravadas na planilha antiga** (`CHUTES_MEGA_SENA.xlsx`) importadas como dado fixo até 2955: escoltas, massas, caos, meta 3 IAs, vetores, DATASET1/2.
+- **Fora do porte**:
+  - âncora astronômica, polos 3–5 e escolta 5: dependem de planilhas que não existem para todos os concursos;
+  - massas e caos: o gerador usa dados externos e entram só como série histórica.
+- **Grupos que fecham os 6**: agora usam 101 séries de chutes.
+- **Nova leva de COBERTURA** (`cobertura_mega.py`, tipo `catalogo_cobertura`):
+  - receita = perfil de ausência (conta das levas 2/3) + ajuste astral opcional (conta da leva 4) + **faixa do ranking** (o grupo pode começar na 1ª, 11ª, 21ª… colocada) + grupo;
+  - eixos livres no JSON;
+  - roda em vários processos;
+  - guarda só a cobertura por concurso, as receitas que fecharam concursos-alvo e o resumo por parâmetro, com controle de sorteio deslocado;
+  - para sozinha quando todos os alvos fecharem.
+- **Interface**: botão "Baixar resumo da cobertura" e a fase do cálculo na fila.
 
 ## MRC 0.1.17 — Machine_Learning_3 dentro do MRC (17/12/2026)
 

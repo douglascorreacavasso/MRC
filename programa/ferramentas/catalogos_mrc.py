@@ -62,6 +62,12 @@ def init_job(e,project,doc,total,kind,extra=None):
     return job
 
 def submit_manifest(e,project,doc):
+    if doc.get('tipo')=='catalogo_cobertura':
+        try:
+            from . import cobertura_mega as cobertura
+        except ImportError:
+            import cobertura_mega as cobertura
+        return cobertura.submit(e,project_name(project),doc)
     if doc.get('tipo')=='catalogo_periodos_astrais':
         try:
             from . import periodos_mega as periodos
