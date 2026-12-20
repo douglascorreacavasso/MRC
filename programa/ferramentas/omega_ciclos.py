@@ -1,4 +1,4 @@
-"""OMEGA — ciclos, prova sequencial e cobertura honesta (MRC 0.1.21, v3).
+"""OMEGA — ciclos, prova sequencial e cobertura honesta (MRC 0.1.21, v5).
 
 Soma ao cruzamento automático o que faltava da especificação (Partes C/D), lendo só o que
 já existe em disco (nada recalcula efemérides):
@@ -30,6 +30,10 @@ já existe em disco (nada recalcula efemérides):
 v2: a cobertura usa contagem em Python puro (a versão vetorizada falhava em silêncio na
 contenção). v3: todo cálculo vetorial novo (autocorrelação da C24) carrega autoverificação
 contra o cálculo puro de amostras — divergência vira erro visível, nunca resultado errado.
+v5: prior bayesiano apertado (força 150 na janela longa, 20 na curta, atraso mais morno) —
+corrige a inflação de ruído que a calibração C32 pegou (2/10 faixas); o astro8 entra como
+4º especialista do C31 (frequência da dezena nos concursos anteriores da MESMA classe
+astro8, walk-forward; sem dados do astro8 fica uniforme e o combinado não muda).
 
 Saídas: <MEGA_DATA>/automatico/omega_ciclos_resumo.json e omega_fichas.jsonl. Incremental e
 barato; roda no ciclo automático a cada 10 minutos como etapa própria ("omega_ciclos") e pode
@@ -47,7 +51,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSAO = 4
+VERSAO = 5
 JANELA = 300
 KS = (12, 16, 20, 25, 30)
 ALFA, BETA = 0.05, 0.20
@@ -459,14 +463,16 @@ def fichas_por_concurso(hist: dict, concs: list, rows: dict, datas: dict, janela
 
 # ------------------------------------------------------------------ C30/C31/C32 bloco 2
 def especialistas_bayesianos(hist: dict, concs: list, janela_longa=300, janela_curta=30,
-                             n_perm=N_PERM, semente=SEMENTE + 5):
+                             rows_astro=None, n_perm=N_PERM, semente=SEMENTE + 5):
     """C30: probabilidade por dezena partindo de 1/60 (Bayes; o encolhimento nunca deixa a
-    dezena afirmar mais do que os dados sustentam). C31: tres especialistas (frequencia longa,
-    frequencia curta, atraso) combinados por pesos do desempenho CONGELADO ate t-1 — causal,
-    sem espiar o resultado que preve. C32: curva de calibracao do combinado (previsto x realizado).
+    dezena afirmar mais do que os dados sustentam). C31: quatro especialistas (frequencia longa,
+    frequencia curta, atraso, astro8 por classe) combinados por pesos do desempenho CONGELADO
+    ate t-1 — causal, sem espiar o resultado que preve. O astro8 so participa quando a classe
+    do ceu tem historico proprio suficiente; sem dados fica uniforme e o combinado nao muda. C32: curva de calibracao do combinado (previsto x realizado).
 
-    Tudo walk-forward: no concurso t usa apenas concursos < t. Prior Beta(a, 9a) tem media 0,1
-    e faz a soma das 60 probabilidades fechar em 6,0 exatamente (checado em runtime)."""
+    Tudo walk-forward: no concurso t usa apenas concursos < t. Prior apertado (v5): janela longa
+    com força 150 (Beta(15,135)), curta com força 20 (Beta(2,18)), atraso com amplificação 0,1 e
+    astro8 com força 30 — media 0,1 e soma das 60 probabilidades fecha em 6,0 (checado em runtime)."""
     T = len(concs)
     if T <= janela_longa + 60:
         return {"erro": "histórico curto"}
@@ -483,70 +489,136 @@ def especialistas_bayesianos(hist: dict, concs: list, janela_longa=300, janela_c
             last[d] = i
 
     def q_long(tt):
-        return (cont[tt] - cont[tt - janela_longa] + 5.0) / (janela_longa + 50.0)
+        return (cont[tt] - cont[tt - janela_longa] + 15.0) / (janela_longa + 150.0)
 
     def q_short(tt):
-        return (cont[tt] - cont[tt - janela_curta] + 0.5) / (janela_curta + 5.0)
+        return (cont[tt] - cont[tt - janela_curta] + 2.0) / (janela_curta + 20.0)
 
     def q_delay(delays):
-        base = np.clip(0.1 * (1.0 + 0.2 * (delays - 10.0) / 10.0), 0.02, 0.30)
+        base = np.clip(0.1 * (1.0 + 0.1 * (delays - 10.0) / 10.0), 0.04, 0.20)
         return base * (6.0 / base.sum())
 
-    Q = {n: np.empty((steps, 60), dtype=np.float32) for n in ("longa", "curta", "atraso", "comb")}
-    brier = {n: np.empty(steps) for n in ("longa", "curta", "atraso", "comb", "uniforme")}
-    pesos_hist = np.empty((steps, 3))
+    # --- 4o especialista (v5): astro8 por classe -------------------------------
+    UNIFORME = np.full(60, 0.1, dtype=np.float32)
+    classe_de = {}
+    for k, r in (rows_astro or {}).items():
+        c = (r.get("pos_astro8_classe") or "").strip()
+        if c:
+            classe_de[k] = c
+    acc, n_acc = {}, {}
+    for i in range(t0):
+        c = classe_de.get(concs[i])
+        if c:
+            if c in acc:
+                acc[c] += Y[i]
+                n_acc[c] += 1
+            else:
+                acc[c] = Y[i].astype(np.float64).copy()
+                n_acc[c] = 1
+
+    def q_astro(tt):
+        """Frequencia da dezena nos concursos ANTERIORES da mesma classe astro8 (encolhida p/ 0,1).
+        Sem classe ou historico curto (< 30) -> uniforme (ativa=False, peso 0)."""
+        c = classe_de.get(concs[tt])
+        if c is None or n_acc.get(c, 0) < 30:
+            return UNIFORME.copy(), False
+        return ((acc[c] + 3.0) / (n_acc[c] + 30.0)).astype(np.float32), True
+
+    Q = {n: np.empty((steps, 60), dtype=np.float32) for n in ("longa", "curta", "atraso", "astro8", "comb")}
+    brier = {n: np.empty(steps) for n in ("longa", "curta", "atraso", "astro8", "comb", "uniforme")}
+    pesos_hist = np.empty((steps, 4))
+    astro_info = np.zeros(steps, dtype=bool)      # o astro8 participou do combinado naquele passo
+    na = 0                                        # passos em que o astro8 foi informativo
+    ba = np.empty(steps)                          # brier do astro8 SOMENTE nos passos ativos
     conferidos = 0
     for t in range(t0, T):
         i = t - t0
         dl = (t - 1) - last
         qL, qS, qD = q_long(t), q_short(t), q_delay(dl)
+        qA, ativa = q_astro(t)
+        astro_info[i] = ativa
         if i == 0:
-            w = np.array([1 / 3, 1 / 3, 1 / 3])
+            w = np.full(4, 0.25) if ativa else np.array([1 / 3, 1 / 3, 1 / 3, 0.0])
+        elif not ativa:
+            w = np.array([1 / 3, 1 / 3, 1 / 3, 0.0])
         else:
-            medias = np.array([brier["longa"][:i].mean(), brier["curta"][:i].mean(),
-                               brier["atraso"][:i].mean()])
+            mL, mS, mD = brier["longa"][:i].mean(), brier["curta"][:i].mean(), brier["atraso"][:i].mean()
+            mA = ba[:na].mean() if na else float((mL + mS + mD) / 3.0)
+            medias = np.array([mL, mS, mD, mA])
             e = np.exp(-30.0 * (medias - medias.min()))
             w = e / e.sum()
-        qc = w[0] * qL + w[1] * qS + w[2] * qD
+        qc = w[0] * qL + w[1] * qS + w[2] * qD + (w[3] * qA if ativa else 0.0)
         if conferidos < 3 and i in (0, steps // 2, steps - 1):
             if abs(qc.sum() - 6.0) > 1e-6:
                 raise ValueError(f"autoverificação C30: soma das probabilidades = {qc.sum()}")
             bruto = sum(1 for tt in range(t - janela_longa, t) for d in hist[concs[tt]] if d == 7)
-            if abs(qL[6] - (bruto + 5.0) / (janela_longa + 50.0)) > 1e-9:
+            if abs(qL[6] - (bruto + 15.0) / (janela_longa + 150.0)) > 1e-9:
                 raise ValueError(f"autoverificação C30: posterior da dezena 7 diverge do cálculo puro")
+            if ativa and abs(float(qA.sum()) - 6.0) > 1e-6:
+                raise ValueError(f"autoverificação C30: soma do especialista astro8 = {qA.sum()}")
             conferidos += 1
         y = Y[t].astype(np.float32)
         for nome, q in (("longa", qL), ("curta", qS), ("atraso", qD), ("comb", qc)):
             Q[nome][i] = q
             brier[nome][i] = float(((q - y) ** 2).mean())
+        Q["astro8"][i] = qA
+        brier["astro8"][i] = float(((qA - y) ** 2).mean())
+        if ativa:
+            ba[na] = brier["astro8"][i]
+            na += 1
         brier["uniforme"][i] = 0.09
         pesos_hist[i] = w
         for d in np.flatnonzero(Y[t]):
             last[d] = t
+        c_t = classe_de.get(concs[t])
+        if c_t:
+            if c_t in acc:
+                acc[c_t] += Y[t]
+                n_acc[c_t] += 1
+            else:
+                acc[c_t] = Y[t].astype(np.float64).copy()
+                n_acc[c_t] = 1
 
     yy = Y[t0:T].astype(np.float32)
 
-    def logloss(q_rows):
+    def logloss(q_rows, mascara=None):
+        y_ref = yy if mascara is None else yy[mascara]
         qq = np.clip(q_rows, 1e-6, None)
-        return round(float(-(yy * np.log(qq) + (1 - yy) * np.log(1 - qq)).mean()), 5)
+        return round(float(-(y_ref * np.log(qq) + (1 - y_ref) * np.log(1 - qq)).mean()), 5)
 
-    def z_shift(q_rows, semente_):
-        real = float(((q_rows - yy) ** 2).mean())
+    def z_shift(q_rows, semente_, mascara=None):
+        y_ref = yy if mascara is None else yy[mascara]
+        real = float(((q_rows - y_ref) ** 2).mean())
         rng = np.random.default_rng(semente_)
         nulos = []
         for _ in range(n_perm):
             s = int(rng.integers(1, steps))
-            nulos.append(float(((q_rows - np.roll(yy, s, axis=0)) ** 2).mean()))
+            yl = yy if mascara is None else np.roll(yy, s, axis=0)[mascara]
+            nulos.append(float(((q_rows - yl) ** 2).mean()))
         nulos = np.array(nulos)
         z = (real - float(nulos.mean())) / (float(nulos.std()) or 1e-9)
         return round(real, 5), round(float(z), 2)
 
-    nomes = {"longa": "frequencia_300", "curta": "frequencia_30", "atraso": "atraso", "comb": "combinado"}
+    nomes = {"longa": "frequencia_300", "curta": "frequencia_30", "atraso": "atraso",
+             "astro8": "astro8_classe", "comb": "combinado"}
     especialistas = {}
-    for j, chave in enumerate(("longa", "curta", "atraso")):
-        br, z = z_shift(Q[chave], semente + j)
-        especialistas[nomes[chave]] = {"brier": br, "logloss": logloss(Q[chave]), "z_vs_nulo_deslocado": z,
-                                       "peso_medio": round(float(pesos_hist[:, j].mean()), 4),
+    for j, chave in enumerate(("longa", "curta", "atraso", "astro8")):
+        if chave == "astro8" and not astro_info.any():
+            especialistas[nomes[chave]] = {
+                "nota": "sem dados do astro8 — especialista fica uniforme com peso 0; "
+                        "ativa sozinho quando astro8_por_concurso.csv existir",
+                "peso_medio": 0.0, "peso_final": 0.0}
+            continue
+        if chave == "astro8":
+            br, z = z_shift(Q[chave][astro_info], semente + j, astro_info)
+            ll = logloss(Q[chave][astro_info], astro_info)
+            pm = float(pesos_hist[astro_info, 3].mean())
+        else:
+            br, z = z_shift(Q[chave], semente + j)
+            ll = logloss(Q[chave])
+            pm = float(pesos_hist[:, j].mean())
+        especialistas[nomes[chave]] = {"brier": br, "logloss": ll, "z_vs_nulo_deslocado": z,
+                                       "peso_medio": round(pm, 4),
                                        "peso_final": round(float(w[j]), 4)}
     br_c, z_c = z_shift(Q["comb"], semente + 9)
     combinado = {"brier": br_c, "brier_uniforme": 0.09, "logloss": logloss(Q["comb"]),
@@ -570,7 +642,13 @@ def especialistas_bayesianos(hist: dict, concs: list, janela_longa=300, janela_c
                              "só aí faz sentido usar as probabilidades para decidir (ex.: D10)."}
     # apontamento para o próximo concurso (só passado)
     dl_prox = (T - 1) - last
-    qF = w[0] * q_long(T) + w[1] * q_short(T) + w[2] * q_delay(dl_prox)
+    classe_prox = classe_de.get(max(concs) + 1)          # ceu do proximo concurso, quando publicado
+    if classe_prox and n_acc.get(classe_prox, 0) >= 30:
+        qA_prox = ((acc[classe_prox] + 3.0) / (n_acc[classe_prox] + 30.0)).astype(np.float32)
+        qF = w[0] * q_long(T) + w[1] * q_short(T) + w[2] * q_delay(dl_prox) + w[3] * qA_prox
+    else:
+        wb = w[:3] / w[:3].sum()
+        qF = wb[0] * q_long(T) + wb[1] * q_short(T) + wb[2] * q_delay(dl_prox)
     ordem_f = np.argsort(-qF)
     top12 = [[int(d) + 1, round(float(qF[d]), 4)] for d in ordem_f[:12]]
     esperados = {str(k): round(float(np.sort(qF)[::-1][:k].sum()), 3) for k in (6, 12, 20)}
@@ -654,7 +732,7 @@ def calcular(md, log=print):
         saida["fichas_por_concurso"] = {"erro": str(exc)}
         log(f"omega: fichas falharam: {exc}")
     try:
-        saida["bayes_especialistas"] = especialistas_bayesianos(hist, concs)
+        saida["bayes_especialistas"] = especialistas_bayesianos(hist, concs, rows_astro=rows)
     except Exception as exc:
         saida["bayes_especialistas"] = {"erro": str(exc)}
         log(f"omega: bayes/especialistas falhou: {exc}")

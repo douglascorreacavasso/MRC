@@ -117,13 +117,19 @@ def calcular(e, log=print):
              "nao_repetir_medidas_mrc": JA_NA_MRC}
     modulos = []
     pastas = {}
+    _vistos = set()
     if root.is_dir():
-        for py in sorted(root.glob("*.py")):
+        for py in sorted(p for p in root.rglob("*.py")
+                         if not any(x in p.parts for x in (".venv", "_backups", "__pycache__"))
+                         and p.stat().st_size >= 100):
             nome = py.stem
+            if nome in _vistos:
+                continue
+            _vistos.add(nome)
             resumo = _docstring_resumo(py)
             estado, equivalente = COBERTURA.get(nome, ("novo_experiencia", ""))
             escopo = "" if estado.startswith(("portado", "coberto")) else _escopo(nome, resumo)
-            modulos.append({"modulo": nome, "arquivo": py.name, "kb": round(py.stat().st_size / 1024, 1),
+            modulos.append({"modulo": nome, "arquivo": str(py.relative_to(root).as_posix()), "kb": round(py.stat().st_size / 1024, 1),
                             "estado": estado, "equivalente_mrc": equivalente,
                             "escopo": escopo, "resumo": resumo})
         for pasta_leg in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith(("_", ".", "__"))):
