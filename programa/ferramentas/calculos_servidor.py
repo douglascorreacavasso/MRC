@@ -166,6 +166,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(engine.audit_duplicates(project))
             elif u.path == "/api/batch-status":
                 self.reply(engine.batch_status(q["project"][0]))
+            elif u.path == "/api/engine-status":
+                self.reply(engine.engine_status())
             elif u.path == "/api/projects":
                 self.reply(projetos.list_projects(engine))
             elif u.path == "/api/sources":
@@ -417,6 +419,90 @@ class Handler(SimpleHTTPRequestHandler):
             print("MRC erro 400 em", self.path.split("?")[0], "->", repr(e), flush=True)   # 0.1.20: motivo no log
             self.reply({"erro":str(e)},400)
 
+def _relancar_trabalhador(project):
+    folder = engine.batch_folder(project)
+    options = {"cwd": str(engine.ROOT), "stdin": subprocess.DEVNULL, "close_fds": True}
+    if os.name == "nt":
+        options["creationflags"] = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        options["start_new_session"] = True
+    cmd = [sys.executable, "--batch", project] if getattr(sys, "frozen", False) else [sys.executable, "-u", str(Path(engine.__file__)), "--batch", project]
+    with (folder / "batch.log").open("ab") as log:
+        subprocess.Popen(cmd, stdout=log, stderr=log, **options)
+
+
+_ULTIMA_RETOMADA = {}
+
+def _vigia_retomada_uma_vez():
+    """0.1.21: calculo que morreu (executando sem atualizar, motor livre) volta sozinho.
+
+    O teste de vida e a trava: motor livre + job 'executando' sem atualizar = o processo
+    morreu sem checkpoint de pausa. O lote em 'aguardando' cujo trabalhador sumiu tambem e
+    relancado — ele reavalia a fila e espera ou comeca sozinho. No maximo uma retomada por
+    job a cada 10 min para nunca gerar tempestade de processos.
+    """
+    lockdir = engine.HOME / ".executor"
+    lockdir.mkdir(parents=True, exist_ok=True)
+    with engine.worker_lock(lockdir) as livre:
+        if not livre:
+            return          # o motor esta ocupado de verdade; nada esta preso
+    agora = time.time()
+    for s in engine.jobs():
+        if s["state"] not in ("executando", "iniciando"):
+            continue
+        if str(s.get("pause")) == "1":
+            continue
+        if agora - float(s["updated"]) < 90:
+            continue
+        with engine.worker_lock(engine.job_path(s["id"])) as propria:
+            if not propria:
+                continue    # trabalhador vivo, so entre checkpoints
+        if agora - _ULTIMA_RETOMADA.get(s["id"], 0) < 600:
+            continue
+        _ULTIMA_RETOMADA[s["id"]] = agora
+        try:
+            launch(s["id"])
+            print("Retomado sozinho:", (s.get("filename") or s["id"][:12]), flush=True)
+        except (ValueError, OSError) as exc:
+            print("Retomada automatica falhou para", s["id"][:12], "->", repr(exc), flush=True)
+    lotes = engine.HOME / ".lotes"
+    if not lotes.is_dir():
+        return
+    for pasta in lotes.iterdir():
+        alvo = pasta / "batch.json"
+        if not alvo.is_file():
+            continue
+        try:
+            dados = json.loads(alvo.read_text(encoding="utf8"))
+        except (OSError, ValueError):
+            continue
+        if dados.get("state") not in ("iniciando", "aguardando"):
+            continue
+        if agora - float(dados.get("updated", 0)) < 20:
+            continue
+        project = dados.get("project")
+        if not project:
+            continue
+        with engine.worker_lock(pasta) as propria:
+            if not propria:
+                continue
+        if agora - _ULTIMA_RETOMADA.get("lote:" + project, 0) < 600:
+            continue
+        _ULTIMA_RETOMADA["lote:" + project] = agora
+        try:
+            _relancar_trabalhador(project)
+            print("Trabalhador do lote relancado:", project, flush=True)
+        except OSError as exc:
+            print("Relancamento do lote falhou:", project, "->", repr(exc), flush=True)
+
+def _vigia_retomada():
+    while True:
+        time.sleep(60)
+        try:
+            _vigia_retomada_uma_vez()
+        except Exception as exc:
+            print("Vigia de retomada:", repr(exc), flush=True)
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1",PORT),Handler)
     # Bind before maintenance; another application cannot archive the current list.
@@ -424,6 +510,19 @@ def main():
         print("Lista atual limpa na abertura (itens):",engine.archive_settled_queues(),flush=True)
     except (ValueError,OSError,sqlite3.Error) as exc:
         print("Lista preservada; manutenção não concluída:",exc,flush=True)
+    # 0.1.20: presença do programa (os cálculos param sozinhos quando ele fecha) e retomada do que parou por isso
+    try:
+        engine.marcar_aberto()
+        print("Retomados após fechamento:", engine.retomar_fechados(), flush=True)
+        def _batimento():
+            while True:
+                with contextlib.suppress(OSError):
+                    engine.marcar_aberto()
+                time.sleep(engine.BATIMENTO_S)
+        threading.Thread(target=_batimento, name="mrc-batimento", daemon=True).start()
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        print("Batimento do programa não iniciado:", exc, flush=True)
+    threading.Thread(target=_vigia_retomada, name="mrc-vigia-retomada", daemon=True).start()
     try:
         fila_cruzamento.resume(engine)
     except (ValueError,OSError) as exc:

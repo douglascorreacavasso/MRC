@@ -696,3 +696,126 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ 0.1.20: só calcula com o programa aberto
+BATIMENTO_S = 10            # o servidor do aplicativo marca presença a cada 10 s
+TOLERANCIA_S = 90           # sem batimento por 90 s = programa fechado
+
+
+def _batimento():
+    return HOME / ".programa_aberto"
+
+
+def marcar_aberto():
+    HOME.mkdir(parents=True, exist_ok=True)
+    _batimento().write_text(str(time.time()), encoding="utf8")
+
+
+def programa_aberto(tolerancia=TOLERANCIA_S):
+    try:
+        return time.time() - _batimento().stat().st_mtime < tolerancia
+    except OSError:
+        return False
+
+
+def exige_programa_aberto():
+    """Só vale para cálculos abertos pelo aplicativo desktop (variável MRC_INSTANCE); testes e linha de comando livres."""
+    return bool(os.environ.get("MRC_INSTANCE"))
+
+
+def pausar_por_fechamento(job=None, project=None):
+    """Pede pausa com checkpoint, marcando o motivo para retomar sozinho quando o programa abrir de novo."""
+    if job:
+        with contextlib.closing(connect(job_path(job) / "job.sqlite")) as db, db:
+            put(db, pause="1", pausa_motivo="programa_fechado", updated=time.time())
+    if project:
+        pasta = batch_folder(project)
+        (pasta / "pause.request").touch()
+        (pasta / "pausado_por_fechamento").touch()
+
+
+def vigiar_programa(job=None, project=None):
+    """Linha de vigia dentro do trabalhador: se o aplicativo fechar, pausa no próximo checkpoint."""
+    import threading
+    if not exige_programa_aberto():
+        return None
+
+    def laco():
+        while True:
+            time.sleep(BATIMENTO_S)
+            if not programa_aberto():
+                try:
+                    pausar_por_fechamento(job, project)
+                except Exception as exc:          # nunca derruba o cálculo por causa da vigia
+                    print("vigia: pausa não registrada:", exc, flush=True)
+                return
+    t = threading.Thread(target=laco, name="mrc-vigia-programa", daemon=True)
+    t.start()
+    return t
+
+
+def retomar_fechados():
+    """Na abertura: tira a pausa automática de quem parou porque o programa fechou (o ciclo automático retoma)."""
+    n = 0
+    for s in jobs():
+        if str(s.get("pause")) == "1" and s.get("pausa_motivo") == "programa_fechado":
+            with contextlib.closing(connect(job_path(s["id"]) / "job.sqlite")) as db, db:
+                put(db, pause="0", pausa_motivo="", updated=time.time())
+            n += 1
+
+# ------------------------------------------------------------------ 0.1.21: painel "Motor agora" (quem usa o motor, ritmo e previsao)
+MOTOR_PARADO_S = 120        # sem atualizar por 2 min com o motor livre = o executando morreu
+_ritmo: dict = {}           # id do job -> (tempo, finished, ritmo suavizado); memoria do servidor
+
+def engine_status():
+    """Estado do motor para a tela: ocupado ou livre, quem calcula, ritmo e previsao de termino.
+
+    A trava global (HOME/.executor) e a fonte da verdade: ocupada significa que um calculo
+    pesado esta em andamento — mesmo que o arquivo nao esteja na lista atual, que comeca
+    vazia a cada abertura do programa (0.1.13) e era o motivo da tela parecer travada.
+    O job em execucao e o mais recentemente atualizado com state=executando; o ritmo sai da
+    progressao de `finished` entre chamadas (a tela consulta a cada 2,5 s) e a previsao e
+    (total - finished) / ritmo.
+    """
+    HOME.mkdir(parents=True, exist_ok=True)
+    global_folder = HOME / ".executor"
+    global_folder.mkdir(exist_ok=True)
+    with worker_lock(global_folder) as livre:
+        ocupado = not livre
+    agora = time.time()
+    todos = jobs()
+    vivos = [s for s in todos if s["state"] in ("executando", "iniciando")
+             and agora - float(s["updated"]) < MOTOR_PARADO_S * 6]
+    atual = max(vivos, key=lambda s: float(s["updated"]), default=None)
+    info = {"ocupado": ocupado, "gerado_em": time.strftime("%H:%M:%S"),
+            "trabalhando": None, "travados": []}
+    if atual:
+        finished, total = int(atual["finished"]), int(atual["total"])
+        anterior = _ritmo.get(atual["id"])
+        ritmo = anterior[2] if anterior else None
+        if anterior and finished > anterior[1]:
+            instante = (finished - anterior[1]) / max(agora - anterior[0], 1e-9)
+            ritmo = instante if not anterior[2] else 0.5 * anterior[2] + 0.5 * instante
+            _ritmo[atual["id"]] = (agora, finished, ritmo)
+        elif not anterior:
+            _ritmo[atual["id"]] = (agora, finished, None)
+        faltam = (total - finished) / ritmo if ritmo and ritmo > 0 and total > finished else None
+        info["trabalhando"] = {
+            "id": atual["id"], "filename": atual.get("filename") or atual["id"][:12],
+            "kind": atual.get("kind"), "state": atual["state"], "fase": atual.get("fase", ""),
+            "finished": finished, "total": total,
+            "percentual": round(100 * finished / max(total, 1), 2),
+            "por_segundo": round(ritmo, 2) if ritmo else None,
+            "faltam_segundos": int(faltam) if faltam is not None else None,
+            "backend": atual.get("backend", ""), "pid": atual.get("pid"),
+            "processos": atual.get("processos"), "workers": atual.get("workers"),
+            "atualizado": time.strftime("%H:%M:%S", time.localtime(float(atual["updated"]))),
+        }
+    if not ocupado:
+        info["travados"] = [
+            {"id": s["id"], "filename": s.get("filename") or s["id"][:12],
+             "minutos": int((agora - float(s["updated"])) // 60)}
+            for s in todos if s["state"] in ("executando", "iniciando")
+            and agora - float(s["updated"]) > MOTOR_PARADO_S]
+    return info

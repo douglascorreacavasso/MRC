@@ -70,6 +70,8 @@
     advanced.append(E("p","Ordem crescente por quantidade; TXT sem fórmula permanece na biblioteca. Resultados concluídos não são recalculados."));
     // 0.1.15: sem botões fixos de catálogo; só o que for importado aparece na lista.
     const list=E("div");panel.append(list);
+    // 0.1.21: painel "Motor agora" — diz sempre o que o motor esta calculando, com ritmo e previsao
+    const motorBar=E("div");motorBar.className="mrc-motor";motorBar.setAttribute("role","status");motorBar.style.cssText="display:none;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:2px 0 10px;font-size:13px";
     const library=E("button","Consultar biblioteca de hipóteses");library.className="bt";advanced.append(library);
     const preview=E("div");advanced.append(preview);
     const query=E("input");query.type="search";query.placeholder="Pesquisar técnicas e hipóteses";query.maxLength=200;advanced.insertBefore(query,library);
@@ -106,7 +108,7 @@
     }catch(e){notice.textContent=e.message;}}
     // 0.1.13: Procurar → lista importada → Executar todos / Baixar resultados de todos.
     const runActions=E("div");runActions.className="controles";runActions.append(batchBtn,pauseAll,downloadAll,clear);
-    panel.replaceChildren(heading,intro,actions,label,file,notice,list,runActions,batchInfo,batchProgress,currentInfo,summary,advanced,history);
+    panel.replaceChildren(heading,intro,actions,label,file,notice,motorBar,list,runActions,batchInfo,batchProgress,currentInfo,summary,advanced,history);
     host.append(panel);
     let busy=false,refreshing=false,batchActive=false,visibleRows=[],downloading=false;const learned=new Set();let learnedInit=false;
     async function download(j,ordem){const base=String(j.filename||"").replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9_-]+/g,"_").slice(0,60);const filename="MRC-"+(ordem?String(ordem).padStart(2,"0")+"-":"")+"resultado-"+((j.kind==="perfis"||j.kind==="cobertura")?"leva"+j.leva+"-"+j.total:(base?base+"-":"")+j.id.slice(0,12))+".jsonl.gz";if(j.kind==="ideias"){const blob=new Blob([JSON.stringify({arquivo:j.filename,hipoteses:j.total,estado:j.state,observacao:"Registro de importação; não é cálculo concluído."},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=E("a");a.href=url;a.download="registro-"+j.id.slice(0,12)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return;}const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket)+"&gzip=1";a.download=filename;document.body.append(a);a.click();a.remove();}
@@ -151,6 +153,30 @@
     historyBtn.onclick=async()=>{historyBtn.disabled=true;try{const rows=await api("jobs?project="+encodeURIComponent(input.value.trim()));historyList.replaceChildren();const finished=rows.filter(x=>x.state==="concluido");for(const j of finished){const row=E("div");row.append(E("span",(j.filename||j.id.slice(0,12))+" · "+num(j.finished)+" concluídos"));const b=E("button","Baixar resultado");b.className="bt";b.onclick=async()=>{try{await download(j);}catch(e){notice.textContent=e.message;}};row.append(b);historyList.append(row);}if(!finished.length)historyList.append(E("p","Nenhum resultado concluído."));}catch(e){historyList.textContent=e.message;}finally{historyBtn.disabled=false;}};
     downloadAll.onclick=async()=>{if(downloading)return;downloading=true;downloadAll.disabled=true;try{let ordem=0;for(const j of visibleRows.filter(x=>x.state==="concluido")){await download(j,++ordem);await new Promise(r=>setTimeout(r,350));}notice.textContent=ordem+" resultado(s) solicitado(s): um arquivo JSONL.GZ por execução, numerado na ordem da lista. Confira os arquivos salvos. TXT pendente não é resultado.";}catch(e){notice.textContent=e.message;}finally{downloading=false;refresh();}};
     clear.onclick=async()=>{if(!confirm("Todos os resultados disponíveis foram salvos? Apenas a lista atual será limpa; TXT não formalizado permanece na biblioteca e os resultados são preservados."))return;try{await api("queue-clear",{project:input.value.trim(),confirmado:true});notice.textContent="Lista atual limpa. Resultados preservados.";await refresh();}catch(e){notice.textContent=e.message;}};
+    function fmtDur(seg){if(seg==null)return"—";seg=Math.round(seg);const h=Math.floor(seg/3600),m=Math.round((seg%3600)/60);return h?h+" h "+m+" min":m?m+" min":seg+" s";}
+    function renderMotor(m,rows,batch){
+      if(!m){motorBar.style.display="none";return;}   // motor sem a rota nova (versao antiga): barra fica oculta
+      motorBar.style.display="flex";motorBar.replaceChildren();
+      const t=m.trabalhando;
+      if(t&&m.ocupado){
+        motorBar.append(E("strong","🟢 Motor ocupado"));
+        const naLista=rows.some(j=>j.id===t.id);
+        motorBar.append(E("span",(t.filename||t.id.slice(0,12))+(naLista?"":" · fora da lista atual (importado em abertura anterior)")));
+        if(t.fase)motorBar.append(E("span",t.fase));
+        motorBar.append(E("span",num(t.finished)+" / "+num(t.total)+" ("+t.percentual+"%)"));
+        if(t.por_segundo)motorBar.append(E("span",num(t.por_segundo)+" receitas/s"));
+        if(t.faltam_segundos!=null)motorBar.append(E("span","falta ~"+fmtDur(t.faltam_segundos)));
+        if(t.processos)motorBar.append(E("span",t.processos+" processo(s) de calculo"));
+        else if(t.workers)motorBar.append(E("span",t.workers+" thread(s)"));
+        motorBar.append(E("span","atualizado as "+(t.atualizado||"—")));
+      }else if(m.ocupado){
+        motorBar.append(E("strong","🟢 Motor ocupado"),E("span","um calculo pesado esta em andamento (identificando…)"));
+      }else{
+        motorBar.append(E("strong","🔵 Motor livre"),E("span","nada calculando agora"));
+      }
+      for(const p of (m.travados||[]))motorBar.append(E("span","⚠ "+(p.filename||p.id.slice(0,12))+" sem atualizar ha "+p.minutos+" min · volta sozinho"));
+      if(batch&&batch.state==="aguardando"&&t)batchInfo.textContent="Lote: aguardando · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos executaveis concluidos · esperando terminar: "+(t.filename||"")+(batch.pause_requested?" · pausa solicitada":"");
+    }
     let again=false,crossState={fila:[],prontos:{}};
     async function refresh(){
       if(!panel.isConnected)return;
@@ -163,6 +189,7 @@
         rows.sort((a,b)=>Number(ended(a))-Number(ended(b))||a.total-b.total||a.id.localeCompare(b.id));
         let batch=rows.length?await api("batch-status?project="+encodeURIComponent(projectId)):null;
         try{crossState=await api("cross-all-status?project="+encodeURIComponent(projectId));}catch(_){crossState={fila:[],prontos:{}};}
+        let motor=null;try{motor=await api("engine-status");}catch(_){motor=null;}
         if(batch&&!batch.jobs.some(id=>rows.some(j=>j.id===id)))batch=null;
         if(projectId!==input.value.trim()||!panel.isConnected)return;
         // 0.1.14: cada cálculo concluído alimenta o aprendizado/grafo do projeto automaticamente.
@@ -179,6 +206,7 @@
         batchProgress.hidden=!batch;batchProgress.max=Math.max(1,total);batchProgress.value=done;
         const active=batch?byId.get(batch.current):null;
         currentInfo.textContent=batch?num(done)+" / "+num(total)+" instruções · "+(total?(100*done/total).toLocaleString("pt-BR",{maximumFractionDigits:2}):"0")+"%"+(active?" · Atual: "+(active.filename||active.id.slice(0,12)):""):"";
+        renderMotor(motor,rows,batch);
         list.replaceChildren();
         for(const j of rows){
           const card=E("div");card.className="mrc-fila-row";card.dataset.job=j.id;

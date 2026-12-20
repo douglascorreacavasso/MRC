@@ -1,0 +1,105 @@
+{
+ "gerado_em": "2026-12-20 14:01:03",
+ "versao": 2,
+ "concursos": 3097,
+ "rayleigh_classes_fases": {
+  "erro": "astro8_por_concurso.csv ausente nesta pasta de dados (o astro8 cria no próximo ciclo)"
+ },
+ "fft_natal_distancia": {
+  "serie": "distancia_ao_natal",
+  "erro": "série curta (0 valores; precisa do astro8 por concurso)"
+ },
+ "fft_acumulado_relativo": {
+  "serie": "acumulado_relativo",
+  "erro": "série curta (0 valores; precisa do astro8 por concurso)"
+ },
+ "series_temporais": {
+  "soma": {
+   "autocorrelacao_lag1": -0.0224,
+   "z_vs_nulo_circular": 0.16,
+   "n": 3097
+  },
+  "pares": {
+   "autocorrelacao_lag1": -0.0123,
+   "z_vs_nulo_circular": -0.03,
+   "n": 3097
+  },
+  "amplitude": {
+   "autocorrelacao_lag1": 0.0248,
+   "z_vs_nulo_circular": -0.55,
+   "n": 3097
+  },
+  "leitura": "|z| > 2 = o concurso anterior diz algo sobre o próximo nessa medida (nulo: deslocamento circular)."
+ },
+ "sprt_palpites": {
+  "erro": "astro8_chutes.csv ausente (o astro8 cria no próximo ciclo)"
+ },
+ "cobertura_honesta": {
+  "janela": 300,
+  "testes": 2797,
+  "por_k": {
+   "12": {
+    "cobertura_medida": 0.0,
+    "esperado_acaso": 0.0,
+    "razao": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.0014
+    ],
+    "nulo_fixo_medido": 0.0,
+    "alvos": 0,
+    "acaso_contagem": 0.1
+   },
+   "16": {
+    "cobertura_medida": 0.0,
+    "esperado_acaso": 0.0002,
+    "razao": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.0014
+    ],
+    "nulo_fixo_medido": 0.0004,
+    "alvos": 0,
+    "acaso_contagem": 0.4
+   },
+   "20": {
+    "cobertura_medida": 0.0,
+    "esperado_acaso": 0.0008,
+    "razao": 0.0,
+    "ic95_wilson": [
+     0.0,
+     0.0014
+    ],
+    "nulo_fixo_medido": 0.0011,
+    "alvos": 0,
+    "acaso_contagem": 2.2
+   },
+   "25": {
+    "cobertura_medida": 0.0011,
+    "esperado_acaso": 0.0035,
+    "razao": 0.303,
+    "ic95_wilson": [
+     0.0004,
+     0.0031
+    ],
+    "nulo_fixo_medido": 0.0025,
+    "alvos": 3,
+    "acaso_contagem": 9.9
+   },
+   "30": {
+    "cobertura_medida": 0.0129,
+    "esperado_acaso": 0.0119,
+    "razao": 1.085,
+    "ic95_wilson": [
+     0.0093,
+     0.0178
+    ],
+    "nulo_fixo_medido": 0.0104,
+    "alvos": 36,
+    "acaso_contagem": 33.2
+   }
+  },
+  "menor_k_acima_do_acaso_com_confianca": null,
+  "leitura": "Cobertura = fração dos concursos em que o grupo das k mais frequentes da janela anterior contém os 6. Honestidade: IC binomial 95%; o nulo fixo é o D5."
+ }
+}

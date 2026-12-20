@@ -278,6 +278,7 @@ def process(e, job):
                     for k in json.loads(cs):
                         contagem_alvo[k] = contagem_alvo.get(k, 0) + 1
                 nproc = processos_seguros(int(doc.get("processos", 99)))
+                nproc = max(1, min(nproc, P - inicio_pi))   # 0.1.21: nao abre processo sobrando quando resta pouco
                 with db:
                     e.put(db, fase=f"calculando com {nproc} processo(s)", processos=nproc)
                 ctx = mp.get_context("spawn")

@@ -1,0 +1,605 @@
+{
+ "gerado_em": "2026-12-20 14:59:33",
+ "versao": 1,
+ "pasta_legado": "D:\\PROGRAMAS\\MY_AI\\MEGA SENA\\Machine_Learning_MEGA\\Machine_Learning_3\\Machine_Learning_3\\Machine_Learning_2",
+ "pasta_existe": true,
+ "nao_repetir_medidas_mrc": [
+  "astro8: mapas 08h, espelhos (6 famílias), harmônicos, aspectos, retrogradação, declinação, casas, eclipses, progressão, ponto de reflexão, Markov das classes, céus falsos, natal falso",
+  "omega: Rayleigh C23, FFT C21, SPRT D4, cobertura honesta D3/D5, séries temporais D12, linha por dezena C24, grupo-20 por classe C25, fichas C34, bayes/especialistas/calibração C30/C31/C32",
+  "motor JSON: binomial/hipergeométrica exata, simulações com semente determinística, frequência, auditoria temporal, padrão condicional, cruzamentos de fontes, protocolo de permutação",
+  "levas 2/3/4/6/7: catálogos de perfis e cobertura com controle aleatório deslocado",
+  "ciclo automático: técnicas legado → base única → cruzamentos → descobertas → previsão congelada → placar → busca adaptativa"
+ ],
+ "modulos": [
+  {
+   "modulo": "analise_periodo",
+   "arquivo": "analise_periodo.py",
+   "kb": 17.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "analise_periodo.py — QUAL PERIODO E O PROXIMO E QUE TECNICAS USAR ================================================================ Complemento do consolidar_chutes.py. Responde a pergunta: \"Eu ponho a DATA do proximo concurso e o sistema me diz: - de qual PERIODO ele e (mes, estacao, dia da semana, trimestre) - quais TECNICAS tiveram mais acerto NAQUELE periodo, pelo historico\" Como funciona (walk-forward honesto, se"
+  },
+  {
+   "modulo": "arch_dados",
+   "arquivo": "arch_dados.py",
+   "kb": 8.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - CARREGADOR DE DADOS ENRIQUECIDO (compartilhado) ================================================================= Ate agora os modulos ARCH usavam SO 2 colunas (concurso + os 6 numeros) da aba MegasenaEpreCal. O Doug tem razao: a aba `Analise_Por_Concurso` tem 53 colunas que ninguem considerou (premio por ganhador, periodo/data, atraso, frequencia, quadrantes, astro/lua). Este modulo expoe esses dad"
+  },
+  {
+   "modulo": "arch_hypothesis",
+   "arquivo": "arch_hypothesis.py",
+   "kb": 30.4,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — Sistema Operacional de Pesquisa Científica ============================================================= MÓDULO 1 de N — NÚCLEO (orquestrador + especialistas + refutação + memória) Não é um programa para prever a Mega-Sena. É uma plataforma que GERA, COMBINA, REFUTA e ARQUIVA hipóteses automaticamente. A Mega-Sena é apenas o primeiro ambiente onde ela roda — a arquitetura é genérica. COMPONENTES DES"
+  },
+  {
+   "modulo": "arch_modulo10",
+   "arquivo": "arch_modulo10.py",
+   "kb": 13.4,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 10: POSIÇÕES TRAVADAS + MELHORIAS REAIS ================================================================= Implementa a ideia do usuário (6 linhas travando 6 posições) + as propostas do GPT que são REAIS e testáveis (não as impossíveis). DA IDEIA DO USUÁRIO: POSIÇÕES TRAVADAS [--posicoes] Cada sorteio ordenado tem 6 posições (menor->maior). Em vez de procurar hipóteses que acertam \"qualquer 2-"
+  },
+  {
+   "modulo": "arch_modulo11",
+   "arquivo": "arch_modulo11.py",
+   "kb": 13.9,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 11: INFORMAÇÃO INCREMENTAL E RESÍDUOS =============================================================== Implementa as melhores ideias do GPT — as que atacam o problema certo: não gerar MAIS hipóteses, mas hipóteses que adicionam INFORMAÇÃO NOVA. O princípio central (GPT + hipótese da montanha, mesma conclusão): 573 features usando a mesma informação = reorganizar, não descobrir. O ganho, se exi"
+  },
+  {
+   "modulo": "arch_modulo12",
+   "arquivo": "arch_modulo12.py",
+   "kb": 11.7,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 12: DESCOBERTA DE LEIS + META-REFUTADOR ================================================================= Fecha o que faltou das ideias do GPT: buscar LEIS INVARIANTES (não correlações simples) e o META-REFUTADOR funcional (cada achado compete contra 50 rivais). Tudo com verificação de permutação embutida — porque a lição das execuções foi: sem verificação, tudo vira falso positivo. FUNÇÕES: "
+  },
+  {
+   "modulo": "arch_modulo13",
+   "arquivo": "arch_modulo13.py",
+   "kb": 14.0,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 13: DESCOBERTA PROFUNDA + ESCALA DE EVIDÊNCIA ======================================================================= Responde à crítica metodológica (correta) do GPT: parar de tratar \"é falso\" e \"ainda não provado\" como a mesma coisa. E aplica as ideias pesadas dele que são reais. A ESCALA DE EVIDÊNCIA (o ajuste metodológico): Todo teste agora classifica o resultado em 5 níveis, não só passa"
+  },
+  {
+   "modulo": "arch_modulo14",
+   "arquivo": "arch_modulo14.py",
+   "kb": 12.5,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 14: VALIDAÇÕES OUSADAS E GANANCIOSAS ============================================================== Ataca os 2 objetivos com estratégias mais agressivas de cruzamento e validação, todas com controle anti-ilusão embutido. OBJETIVO 1 (grupos que formam os 6) — estratégias novas: 1. POOL HÍBRIDO [--hibrido] Combina quentes + atrasadas + vizinhança num pool dinâmico. Testa vários pesos, mede cobe"
+  },
+  {
+   "modulo": "arch_modulo15",
+   "arquivo": "arch_modulo15.py",
+   "kb": 15.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 15: FEATURES AVANÇADAS, LATENTES E MAPA ================================================================= Ataca o território NOVO: as 84+ features avançadas (X_Gravidade, X_EspiralDourada, TDA) que o ARCH nunca cruzou. Mais autoencoder (latentes não-lineares) e mapa UMAP do espaço. FUNÇÕES: 1. CRUZAR FEATURES AVANÇADAS [--cruzar] Carrega as features X_ do dados_AI_pro e testa: elas preveem o "
+  },
+  {
+   "modulo": "arch_modulo16",
+   "arquivo": "arch_modulo16.py",
+   "kb": 14.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 16: RASTREADOR DE ACERTOS (nova mentalidade) ====================================================================== MUDANÇA DE FILOSOFIA: os módulos anteriores perguntam \"isso é falso?\" e descartam o que não passa. Este faz o OPOSTO — registra e estuda os ACERTOS. Onde o sistema acerta? Quando? Por quê? Que método acerta mais? A ideia: mesmo que nada \"passe\" no teste estatístico rígido, os mé"
+  },
+  {
+   "modulo": "arch_modulo17",
+   "arquivo": "arch_modulo17.py",
+   "kb": 11.1,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 17: MÉTODOS AGRESSIVOS E ADAPTATIVOS ============================================================== Métodos de busca mais inteligentes e agressivos que ainda não foram tentados — que se adaptam, votam, e aprendem qual estratégia usar. Registram acertos (filosofia do M16), não só refutam. MÉTODOS NOVOS: 1. META-CAMPEÃO ADAPTATIVO [--meta] A cada concurso, usa o método que MAIS acertou nos últi"
+  },
+  {
+   "modulo": "arch_modulo18",
+   "arquivo": "arch_modulo18.py",
+   "kb": 14.4,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 18: CAMPEÕES E COMBINAÇÃO COMPLEMENTAR ================================================================ O que o usuário pediu: - extrair os métodos que acertam 3-4 dezenas para o FUTURO - deixá-los BEM VISÍVEIS num ranking final - comparação global de todos para refinar - a combinação: 2-3 métodos que juntos cobrem os 6 num grupo pequeno (12-18 dezenas) — um pega metade, outro a outra metade "
+  },
+  {
+   "modulo": "arch_modulo19",
+   "arquivo": "arch_modulo19.py",
+   "kb": 11.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MODULO 19: GEOMETRIA ELIPTICA + TRAVA DE SANIDADE ==================================================================== Duas coisas: A) A ideia matematica das imagens (elipse: centro vs foco). Trata cada sorteio como pontos e mede propriedades geometricas — distancia ao centro, aos focos, angulos, trajetorias. B) Uma TRAVA DE SANIDADE que detecta resultados bons demais para serem reais (como o 8.3% d"
+  },
+  {
+   "modulo": "arch_modulo2",
+   "arquivo": "arch_modulo2.py",
+   "kb": 31.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 2: EVOLUÇÃO E COBERTURA TOTAL ======================================================== Transforma o gerador do Módulo 1 em ECOSSISTEMA EVOLUTIVO. O QUE ESTE MÓDULO ADICIONA: 1. DNA ESTRUTURADO cada hipótese tem genes rastreáveis 2. MOTOR DE MUTAÇÃO sobreviventes geram filhos com variação 3. MOTOR DE COMBINAÇÃO cruza duas sobreviventes 4. DETECTOR DE BURACOS \"o que ainda NÃO foi testado?\" 5. M"
+  },
+  {
+   "modulo": "arch_modulo20",
+   "arquivo": "arch_modulo20.py",
+   "kb": 14.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 20: RASTREADOR DE TRAJETORIA ===================================================== A ideia do Doug (imagens do \"sorting\" que converge): tratar cada sorteio como uma NUVEM de 6 pontos num mapa e seguir o MOVIMENTO dessa nuvem no tempo. Em vez de prever quais dezenas saem (o projeto ja provou que nao da), a gente pergunta: a nuvem se MOVE de um jeito previsivel? E, se move, da pra empurrar o pa"
+  },
+  {
+   "modulo": "arch_modulo21",
+   "arquivo": "arch_modulo21.py",
+   "kb": 13.8,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 21: PROVA LIMPA DOS 2 OBJETIVOS ======================================================== O que os modulos antigos NAO entregaram: uma resposta CONFIAVEL para os seus 2 objetivos. Os numeros de 8% de cobertura que apareciam (M18 complementar, M17 agressivos) sao ARTEFATO DE CONTAMINACAO - a trava de sanidade (M19) provou: >=4 acertos a 8% e 194x o maximo teorico (0.043%). Alguma coluna continh"
+  },
+  {
+   "modulo": "arch_modulo22",
+   "arquivo": "arch_modulo22.py",
+   "kb": 13.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 22: EMPILHADOR POR REGIME (sair do acaso) ================================================================== A tese do Doug (fato ja testado no projeto, MAPA parte 2.6/2.5): - Tecnica dominante REPETE dentro de um periodo: 40% vs 1.6% (z=+9.72) - Tecnicas de clusters DIFERENTES cobrem +42% - O acaso fica tendencioso a padroes fixos em periodos especificos. Os modulos anteriores ou mediam z ab"
+  },
+  {
+   "modulo": "arch_modulo23",
+   "arquivo": "arch_modulo23.py",
+   "kb": 12.7,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 23: CACA AO VIES REAL + CACADOR DE CONTAMINACAO ======================================================================= O que a ultima execucao revelou (dados reais, 3032/3034 concursos): 1. O CAMINHO CERTO: pools montados por estrutura recente (trajetoria do M20, frequencia) cobrem o sorteio ACIMA do teorico, de forma CONSISTENTE em todo tamanho de pool. Ex (M20 --prever): pool 15, >=3 acert"
+  },
+  {
+   "modulo": "arch_modulo24",
+   "arquivo": "arch_modulo24.py",
+   "kb": 11.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 24: FORMULAS NOVAS DE RASTREIO ======================================================= Foco: melhorar o MELHOR caminho ate agora (cobertura de pool), inventando formas de rastreio que o projeto NUNCA testou - e passando cada uma no crivo rigoroso (walk-forward vs hipergeometrico exato + Bonferroni), o mesmo que derrubou os leads anteriores. Se alguma sobreviver, e ouro. Se nao, pelo menos ten"
+  },
+  {
+   "modulo": "arch_modulo25_rastreio",
+   "arquivo": "arch_modulo25_rastreio.py",
+   "kb": 19.5,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "rastreio de fórmulas: padroes_auto + descobertas com prova",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 25: RASTREIO FORWARD REAL (a prova de vazamento) ========================================================================= Por que este modulo existe -------------------------- O modulo 18 escolhia o \"campeao\" NA MESMA janela em que depois o media - isso e pescar o metodo mais sortudo, nao o mais preditivo (o modulo 9 ja mostrou: 0 sinais sobrevivem a permutacao). Aqui o teste e outro e hones"
+  },
+  {
+   "modulo": "arch_modulo26_tecnicas",
+   "arquivo": "arch_modulo26_tecnicas.py",
+   "kb": 17.4,
+   "estado": "portado_mrc",
+   "equivalente_mrc": "tecnicas_legado + tecnicas_fechamento",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 26: 63 TECNICAS EXTERNAS + OTIMIZADOR DE PAYOUT ======================================================================= O que faz (o que o Doug pediu: plugar as 63 tecnicas, otimizar o melhor, e aplicar o payout - sem inventar metodo novo): --ranking Pluga TODAS as tecnicas de Resultado/CHUTES_POR_TECNICA.xlsx (TEC_/GER_/VET_ = as \"63\") e ranqueia HONESTO contra o banco real: media, %>=3/4/5,"
+  },
+  {
+   "modulo": "arch_modulo27_leak_detector",
+   "arquivo": "arch_modulo27_leak_detector.py",
+   "kb": 6.6,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "regra R2 + separação antes/depois do sorteio + controles E1–E7",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 27: DETECTOR DE LEAK (gabarito escondido) ================================================================== Por que existe -------------- A aba `dados_AI_pro` de `saida_tratada.xlsx` tem N1..N6 = o PROPRIO sorteio (100% em 2931/2931). Por isso ela \"acertava 6/6\" no ranking de periodo (z=7.68) - era gabarito lendo a si mesmo, nao padrao. Este modulo varre os arquivos e sinaliza QUALQUER aba/c"
+  },
+  {
+   "modulo": "arch_modulo28_engenharia_reversa",
+   "arquivo": "arch_modulo28_engenharia_reversa.py",
+   "kb": 9.4,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "astro8 pos_astro8_* (B5/B6) — reverso por distância com céus falsos",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 28: VALIDACAO + ENGENHARIA REVERSA DAS VITORIAS ======================================================================= O que o Doug pediu: 1) VALIDAR os acertos POR GRUPO (uniao dos chutes fecha os 6?) e POR 6 (o melhor chute unico de cada concurso), em todo o historico. 2) ENGENHARIA REVERSA: pegar os concursos em que o gerador VENCEU (uniao fechou os 6, ex.: 2927, 3005) e compara-los com o"
+  },
+  {
+   "modulo": "arch_modulo29_grupo_formacao",
+   "arquivo": "arch_modulo29_grupo_formacao.py",
+   "kb": 7.9,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 29: PADRAO DE FORMACAO DO GRUPO ~36 QUE CONTEM OS 6 =========================================================================== Hipotese exata do Doug: Juntar varias tecnicas (cada uma acerta ~1-2), tirar repetidos -> sobra um grupo de ~36 dezenas, e DENTRO dele estao os 6 do sorteio. Ele quer o PADRAO DE FORMACAO desse grupo (qual combinacao de tecnicas, talvez por periodo). Teste honesto (s"
+  },
+  {
+   "modulo": "arch_modulo3",
+   "arquivo": "arch_modulo3.py",
+   "kb": 18.1,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 3: DEBATE, EXPANSÃO E BLINDAGEM ========================================================= O relatório do usuário revelou que o lab (a) saturava cedo num espaço pequeno e (b) deixava passar sobreviventes que eram bug numérico (z_teste = -5e9). Este módulo corrige os dois e expande o laboratório em várias direções. O QUE ESTE MÓDULO ADICIONA: 1. BLINDAGEM NUMÉRICA - agregadores protegidos contr"
+  },
+  {
+   "modulo": "arch_modulo30_payout_par",
+   "arquivo": "arch_modulo30_payout_par.py",
+   "kb": 10.8,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 30: PAR PAYOUT (perfil de acumulo) + GRUPO DE COBERTURA ============================================================================== Baseado na descoberta do Doug (confirmada nos dados): sorteios que ACUMULAM tem perfil \"impopular\" — mais dezenas altas (>31), mais consecutivo, soma mais alta, menos dezenas baixas (1-12). z de +2.9 a +6.2. Jogar esse perfil = jogar o que quase ninguem joga ="
+  },
+  {
+   "modulo": "arch_modulo31_periodo_adaptativo",
+   "arquivo": "arch_modulo31_periodo_adaptativo.py",
+   "kb": 5.0,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "seis_periodos + periodos_mega + busca_adaptativa",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 31: FORMULA ADAPTATIVA POR PERIODO (a ideia do Doug) ============================================================================ Ideia do Doug (construida ao pe da letra, sem argumentar): \"Usar o passado conhecido para achar os valores que faltam, entender que conta reproduz eles, e ajustar POR PERIODO. Assim, no periodo futuro ele ja tem suas proprias contas definidas e ajustaveis que dao o"
+  },
+  {
+   "modulo": "arch_modulo32_gerador_periodo",
+   "arquivo": "arch_modulo32_gerador_periodo.py",
+   "kb": 5.8,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "busca_adaptativa gera a próxima leva sozinha",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 32: GERADOR CONDICIONADO AO PERIODO FUTURO (ideia do Doug) ================================================================================= Ponto valido do Doug: o PERIODO do proximo concurso E conhecido de antemao pela DATA dele (mes/estacao/dia-da-semana) e pelo ESTADO DE ACUMULO atual. Tudo isso e leak-safe (conhecido antes do sorteio). Entao da pra gerar o 6 e o grupo de 36 usando SO os "
+  },
+  {
+   "modulo": "arch_modulo33_latente",
+   "arquivo": "arch_modulo33_latente.py",
+   "kb": 6.1,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 33: VARIAVEL LATENTE / CONTA INVISIVEL (metodo da outra IA) ================================================================================== Implementa o enquadramento sofisticado sugerido: em vez de contaminar as 60 contas conhecidas b_i(t), trata a divergencia para o alvo como VARIAVEL LATENTE L(t): T(t) = base(t) + L(t) - ANALISE FATORIAL / REGRESSAO ESTRUTURAL para estimar a funcao de L"
+  },
+  {
+   "modulo": "arch_modulo34_correlacao",
+   "arquivo": "arch_modulo34_correlacao.py",
+   "kb": 6.2,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "cruzamento_total + padroes_auto (correlações entre métricas, FDR 5%)",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 34: CORRELACAO DO RESIDUO x VARIAVEIS CONHECIDAS ======================================================================== Pedido do Doug: agora que a 'conta invisivel' fecha 100% no passado, correlacionar o residuo (quais dezenas aparecem) com TODAS as variaveis FIXAS conhecidas ANTES do proximo sorteio (data, mes, estacao, dia, acumulo, jackpot, lua), por periodo, caçando qualquer correlacao"
+  },
+  {
+   "modulo": "arch_modulo35_condicional",
+   "arquivo": "arch_modulo35_condicional.py",
+   "kb": 7.0,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "motor_condicional / operação padrao_condicional do motor JSON",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 35: ANALISE CONDICIONAL (mudanca de COMPORTAMENTO) ========================================================================= Metodologia certa (proposta na conversa): parar de procurar 'variavel magica que preve o numero' e procurar RELACOES CONDICIONAIS: \"Quando a CONDICAO C estava presente ANTES do sorteio, o COMPORTAMENTO do sorteio seguinte mudou estatisticamente?\" Testa CONDICOES conheci"
+  },
+  {
+   "modulo": "arch_modulo36_walkforward",
+   "arquivo": "arch_modulo36_walkforward.py",
+   "kb": 6.1,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "walk-forward é padrão no MRC: placar congelado, omega (D3/D4) e astro8_chutes",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 36: WALK-FORWARD OUT-OF-SAMPLE COM VARIAVEIS EXOGENAS ============================================================================ O teste DEFINITIVO pedido: regressao com variaveis exogenas X(t) validada por JANELA DESLIZANTE (expanding window), estritamente out-of-sample, focando no GRUPO de ~30 dezenas que contem os 6 (nao nos 6 isolados). X(t) exogenas (CONHECIDAS antes do sorteio): dia, "
+  },
+  {
+   "modulo": "arch_modulo37_dossie",
+   "arquivo": "arch_modulo37_dossie.py",
+   "kb": 7.4,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "omega C34 — ficha por concurso (omega_fichas.jsonl)",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 37: DOSSIE DE VARIAVEIS + VARIAVEL INVISIVEL (salvo) =========================================================================== O Doug pediu (com razao) para VER e SALVAR: 1. As variaveis de CADA concurso (data, dia, mes, estacao, acumulo, jackpot, premio, ganhadores) — a lista concreta, nao so o veredito. 2. A VARIAVEL INVISIVEL L(t): as dezenas que ESCAPAM do pool base-36 (o residuo que, s"
+  },
+  {
+   "modulo": "arch_modulo38_rastreio_formulas",
+   "arquivo": "arch_modulo38_rastreio_formulas.py",
+   "kb": 6.3,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "rastreio de fórmulas: padroes_auto + descobertas com prova",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 38: RASTREIO DE FORMULAS (Meta-Regra de Transicao) ========================================================================= Implementa o metodo proposto (outra IA): Clustering de Regressao Simbolica com Classificacao de Estado + Teste Cego de Reaplicacao. O proprio metodo traz o teste honesto: pela interpolacao (Lagrange) SEMPRE existe uma formula que gera 100% do passado; a questao e se ela"
+  },
+  {
+   "modulo": "arch_modulo39_pipeline_triplo",
+   "arquivo": "arch_modulo39_pipeline_triplo.py",
+   "kb": 12.5,
+   "estado": "coberto_mrc",
+   "equivalente_mrc": "orquestrador: ciclo calcular→padrões→hipóteses→previsão",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 39: PIPELINE TRIPLO (invisivel | formula-13cam | cruzado) ================================================================================ Roda o pipeline \"Clustering de Regressao Simbolica + Classificacao de Estado + Teste Cego de Reaplicacao\" em TRES modos, salvando TUDO documentado: MODO 1 - VARIAVEIS INVISIVEIS: assinatura da janela = residuo L(t) (dezenas que escapam do pool-36) agregado"
+  },
+  {
+   "modulo": "arch_modulo4",
+   "arquivo": "arch_modulo4.py",
+   "kb": 20.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 4: ACERTO REAL, COMBINAÇÃO E RASTREADORES =================================================================== Muda o CRITÉRIO DE SUCESSO do laboratório. Até agora o ARCH premiava z-score num teste estatístico abstrato. Mas o que importa é ACERTO REAL. O QUE ESTE MÓDULO ADICIONA (as 4 coisas pedidas): 1. HIPÓTESES-CHUTE + MÉTRICA DE ACERTO REAL Uma hipótese aqui GERA 6 dezenas (não só um numer"
+  },
+  {
+   "modulo": "arch_modulo40_regressao_simbolica",
+   "arquivo": "arch_modulo40_regressao_simbolica.py",
+   "kb": 8.3,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "busca de regras existe (padroes_auto); regressão simbólica formal não",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 40: REGRESSAO SIMBOLICA REAL (formulas com parametros) ============================================================================== O que o Doug realmente pediu: NAO tratar as 'variaveis invisiveis' como os proprios numeros, e sim ACHAR FORMULAS FECHADAS (ex.: w = 1/d^alpha) cujos PARAMETROS CONTINUOS (alpha, constantes — numeros quebrados) sejam as invisiveis, e que APLICADOS NA FORMULA ge"
+  },
+  {
+   "modulo": "arch_modulo41_quantico",
+   "arquivo": "arch_modulo41_quantico.py",
+   "kb": 8.8,
+   "estado": "portado_mrc",
+   "equivalente_mrc": "legado_mega.arch_modulo41_quantico + dinamica_mega (caminhada quântica)",
+   "escopo": "",
+   "resumo": "ARCH-HYPOTHESIS - MODULO 41: MODELO QUANTICO (caminhada quantica / interferencia) ================================================================================ O Doug perguntou: e se for quantico? Construimos um modelo genuinamente quantico- inspirado (CAMINHADA QUANTICA discreta com interferencia de amplitudes complexas — comportamento nao-classico) e testamos honesto, out-of-sample, no historico. Como funciona: "
+  },
+  {
+   "modulo": "arch_modulo5",
+   "arquivo": "arch_modulo5.py",
+   "kb": 17.5,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 5: VERIFICAÇÃO CRUZADA + RASTREIO DE VAZAMENTOS ======================================================================== Este módulo NÃO gera hipóteses novas. Ele AUDITA as que já existem, procurando os dois erros mais perigosos de todo o projeto: 1. VAZAMENTO DE FUTURO (data leakage) Uma hipótese \"boa\" pode estar usando, sem querer, informação que só existiria DEPOIS do sorteio. Isso infla o"
+  },
+  {
+   "modulo": "arch_modulo6",
+   "arquivo": "arch_modulo6.py",
+   "kb": 16.5,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 6: COMBINAÇÃO REAL + CRUZAMENTO + SEQUENCIADOR ======================================================================= O Módulo 4 mostrou que grupos com pool de 6-10 dezenas NUNCA fecham os 6 (nem no histórico nem no acaso). Este módulo corrige isso e vai além: 1. COMBINAÇÃO COM POOL AJUSTÁVEL Junta hipóteses até formar um pool de tamanho alvo (15, 20, 25, 30). Aí a cobertura dos 6 vira mensu"
+  },
+  {
+   "modulo": "arch_modulo7",
+   "arquivo": "arch_modulo7.py",
+   "kb": 11.1,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 7: COBERTURA REAL E ESTRATÉGIA DE APOSTA ================================================================== Ataca os dois objetivos do usuário com números REAIS (passado e futuro), sem prometer o que a matemática não permite. 1. MENOR POOL POR COBERTURA [--pool 0.5] Você escolhe a cobertura (ex: os 6 em 50% dos sorteios) e ele diz o menor pool que atinge isso, validado no futuro vs aleatório."
+  },
+  {
+   "modulo": "arch_modulo8",
+   "arquivo": "arch_modulo8.py",
+   "kb": 19.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 8: MEGA-MOTOR DE POOL DINÂMICO ======================================================== Objetivo declarado do usuário: o pool FIXO de 30 cobre os 6 em ~1,2% (limite matemático de um sorteio uniforme). Este módulo NÃO usa pool fixo — ele testa se um pool DINÂMICO de 30, que muda a cada concurso guiado por variáveis cruzadas, consegue superar esse teto. AVISO DE HONESTIDADE (lido antes de tudo)"
+  },
+  {
+   "modulo": "arch_modulo9",
+   "arquivo": "arch_modulo9.py",
+   "kb": 14.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "ARCH-HYPOTHESIS — MÓDULO 9: CORRELAÇÕES, PROVA REAL E CHUTES FUTUROS ===================================================================== Adiciona o que faltava para fechar o ciclo: busca de correlações (reais e \"imaginárias\"/cruzadas), prova real por acerto, e geração de chutes para o PRÓXIMO concurso a partir do que sobreviveu. FUNÇÕES: 1. CORRELACOES [--correlacoes] Cruza variáveis ocultas com o RESULTADO e mede "
+  },
+  {
+   "modulo": "consolidar_chutes",
+   "arquivo": "consolidar_chutes.py",
+   "kb": 35.3,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA PAINEL DE CHUTES - MEGA SENA (v3) ======================================= NOVO NA v3: * DEDUPLICACAO REAL - a mesma tecnica aparecia 3x (aba propria + aba resumo + arquivo final). Agora vira 1 linha, com a coluna 'fontes' dizendo em quantos lugares ela foi achada. * ABA \"PAINEL\" - dashboard vivo. Voce cola as 6 dezenas em UMA celula e TODAS as abas reagem: pinta acertos, conta, calcula z-score, mostra a curva de"
+  },
+  {
+   "modulo": "mega_lab",
+   "arquivo": "mega_lab.py",
+   "kb": 24.4,
+   "estado": "portado_mrc",
+   "equivalente_mrc": "legado_mega.f_lab_dinamica / f_lab_extras",
+   "escopo": "",
+   "resumo": "MEGA LAB — Laboratório Científico Automático ============================================= Muda o foco do projeto: em vez de \"qual número vai sair?\", pergunta \"existe QUALQUER desvio real do modelo aleatório, e que variáveis o explicam?\" NÃO assume que o processo é aleatório. Trata a aleatoriedade como HIPÓTESE NULA a ser testada, não como verdade estabelecida. PROTOCOLO OBRIGATÓRIO para toda hipótese: 1. Implementad"
+  },
+  {
+   "modulo": "mega_otimizador_pool",
+   "arquivo": "mega_otimizador_pool.py",
+   "kb": 18.6,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "fila_cruzamento + buscas do orquestrador; otimização de pool formal não",
+   "escopo": "",
+   "resumo": "MEGA OTIMIZADOR DE POOL ======================== Ferramenta permanente. Roda sempre que a base atualizar. NÃO tenta prever a Mega-Sena. Assume a aleatoriedade como hipótese de trabalho e resolve o problema que RESTA: dado que você vai jogar um pool de K dezenas, qual é o melhor conjunto de K possível segundo o histórico? O QUE FAZ: 1. SENSIBILIDADE — cada dezena do pool é indispensável, neutra ou fraca? 2. MATRIZ SUB"
+  },
+  {
+   "modulo": "mega_representacoes",
+   "arquivo": "mega_representacoes.py",
+   "kb": 22.1,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "representações parciais em legado_mega (vetores10, universal)",
+   "escopo": "",
+   "resumo": "MEGA REPRESENTACOES — Laboratório das 15 Representações Alternativas ===================================================================== Roda as representações que NENHUMA das 44 técnicas do projeto usa. Cada uma é medida na série real E em controles aleatórios — sem isso, qualquer número parece significativo. AS 15 REPRESENTAÇÕES (com o z medido na sessão anterior): GAPS entropia dos intervalos z=+1.51 ← melhor MO"
+  },
+  {
+   "modulo": "mega_tecnicas_foco_montante",
+   "arquivo": "mega_tecnicas_foco_montante.py",
+   "kb": 19.0,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "financeiro entra no astro8; payout/montante formal é novo",
+   "escopo": "",
+   "resumo": "MEGA - TECNICAS FOCADAS NO MONTANTE (v1) ========================================= A ideia (do Doug): As tecnicas normais escolhem 6 numeros dentro dos 60 do volante. Este modulo pega SO as tecnicas com potencial historico e monta um \"MONTANTE\" = um universo REDUZIDO de numeros (a lista menor). Depois roda uma versao FOCADA de cada tecnica que so pode escolher dentro desse pool, e mede, no historico real, se focar no"
+  },
+  {
+   "modulo": "mega_v1",
+   "arquivo": "mega_v1.py",
+   "kb": 31.6,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA — FÁBRICA AUTOMÁTICA POOL-41 (v1) ========================================= O que faz: Roda as 16 técnicas originais do projeto DENTRO do pool de 41 números. Qualquer número fora do pool = erro detectado na hora → ajuste automático. A cada concurso real processado, o sistema aprende: 1. Quais técnicas produzem menos erros de pool (ranqueamento automático) 2. Quais números do pool são mais acertados por cada técn"
+  },
+  {
+   "modulo": "mega_v2",
+   "arquivo": "mega_v2.py",
+   "kb": 35.5,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA — FÁBRICA POOL-41 v2 (período + funil direcional) ========================================================= Diferenças da v1: - Cada técnica tem SEU período de melhor desempenho identificado no histórico - A penalidade/bônus é calculada DENTRO do contexto desse período, não geral - O funil é ESPECÍFICO por tipo de técnica (não substituição bruta): RANKING → pula números fora do pool, avança no ranking DIRECIONAL"
+  },
+  {
+   "modulo": "mega_v3",
+   "arquivo": "mega_v3.py",
+   "kb": 40.9,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA — FÁBRICA POOL-41 v3 (Motor de Descoberta de Padrões + IA) ================================================================= Arquitetura seguindo a visão do projeto: 60 → Funil1 → 41 → Funil2 → 32 → MOTOR DE DESCOBERTA → 28~24 números O Motor não reordena técnicas existentes. Ele ESTUDA as interações entre as 16 técnicas e CRIA técnicas novas: TEC_CONCORDANCIA : números onde N+ técnicas concordam (consenso forte"
+  },
+  {
+   "modulo": "mega_v4",
+   "arquivo": "mega_v4.py",
+   "kb": 31.9,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA — COMPRESSOR ESTRUTURAL v4 ================================= Problema diferente do funil: Funil (v1→v3): 60 → 41 → 32 eliminação por técnicas Compressor (v4): 32 → 15~18 eliminação por REDUNDÂNCIA ESTRUTURAL 10 algoritmos implementados (ideias do GPT): 1. Cluster dos 32 (grupos que andam juntos → escolhe representante) 2. Matriz de Redundância P(a|b) — descarta redundantes, não fracos 3. PCA dos 32 → componentes"
+  },
+  {
+   "modulo": "mega_v5",
+   "arquivo": "mega_v5.py",
+   "kb": 18.3,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA — MOTOR NEGATIVO v5 (KEEP/REMOVE + compressão por período) ================================================================== Inversão de filosofia (sugerida pelo GPT): Motores anteriores perguntavam \"quem é forte?\" → nunca comprimiam. v5 pergunta \"quem pode SAIR?\" → comprime de verdade. Cada técnica agora vota DUPLO por período: KEEP = 3 dezenas obrigatórias (as mais fortes daquela técnica) REMOVE = 3 dezenas p"
+  },
+  {
+   "modulo": "mega_v6",
+   "arquivo": "mega_v6.py",
+   "kb": 19.3,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "MEGA V6 — PROFESSOR ESPECIALIZADO (9 passos) ============================================= Arquitetura de duas AIs com bases ISOLADAS (sem contaminação de pesos): AI-1 (DATASET4): lê TUDO (datasets 1/2/3 + 52 técnicas + features da base) treina por período, aprende pesos, cria técnicas refinadas com potencial identificado de >=2 acertos/concurso. AI-2 (DATASET5): lê SÓ as técnicas + refinadas, treina FOCADA dentro do"
+  },
+  {
+   "modulo": "mega_v8",
+   "arquivo": "mega_v8.py",
+   "kb": 12.7,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "geradores antigos consolidados nas levas 2/3 do MRC",
+   "escopo": "",
+   "resumo": "MEGA V8 — FILTROS 100%-SAFE + ESTRATÉGIA DE PERÍODO ===================================================== Objetivo (instrução do Doug): 100% de cobertura histórica primeiro, depois estratégia de pool por padrões de período. DUAS CAMADAS: CAMADA 1 (100%-SAFE): filtros cujas faixas contêm TODOS os 3032 sorteios reais. Nenhum concurso histórico é perdido — cobertura 100% garantida. Reduz o espaço de combinações eliminan"
+  },
+  {
+   "modulo": "mega_v9",
+   "arquivo": "mega_v9.py",
+   "kb": 9.6,
+   "estado": "coberto_parcial",
+   "equivalente_mrc": "geradores antigos consolidados nas levas 2/3 do MRC",
+   "escopo": "",
+   "resumo": "MEGA V9 — FUSÃO DE PERÍODOS (combina os já rastreados + os meus) ================================================================== Instrução do Doug: já existem períodos rastreados no projeto (calendário: mês/estação/quinzena + change-point/clusters). Eu criei blocos fixos (25/50/100). Combinar os dois, medir a força de cada, e ficar com a LISTA DE PERÍODOS MAIS FORTE. Depois aplicar as técnicas usando esses período"
+  },
+  {
+   "modulo": "normalizar_todos",
+   "arquivo": "normalizar_todos.py",
+   "kb": 1.1,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "normalizar_todos.py — roda a normalização em TODOS os Excel de saída. Uso: python normalizar_todos.py Garante: último concurso primeiro + aba consolidada TODOS_CHUTES_PROX."
+  },
+  {
+   "modulo": "regenerar_gerador_ate_ultimo",
+   "arquivo": "regenerar_gerador_ate_ultimo.py",
+   "kb": 4.3,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "REGENERAR O GERADOR ATE O ULTIMO CONCURSO ========================================= O gerador \"Combinado/Debate\" (aba MegaFormula_Combinado) congelou em ~2927 porque as 490 features processadas (dados_final.pkl / aba dados_AI_pro) param ali. Este driver re-roda a MESMA cadeia que o app usa (Calculos -> Processar Dados) para recalcular as features nos concursos novos (ate 3042) e reconstruir o dados_final.pkl. Continu"
+  },
+  {
+   "modulo": "rodar_tudo",
+   "arquivo": "rodar_tudo.py",
+   "kb": 7.9,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "generalizavel",
+   "resumo": "EXECUTAR LABORATÓRIO TOTAL — roda toda a pipeline e ARQUIVA cada relatório numa pasta com timestamp (para você ver que tudo rodou)."
+  },
+  {
+   "modulo": "unificar_todos_dados",
+   "arquivo": "unificar_todos_dados.py",
+   "kb": 7.8,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "UNIFICADOR DE DADOS DO PROJETO — versao COMPLETA (preserva tudo) ================================================================= A versao anterior so pegava concurso+dezenas+calendario e JOGAVA FORA as colunas ricas (dados_AI_pro com 122 features, Analise_Por_Concurso com 53, vetores de movimento, etc). Por isso o COMPLETO ficava com 163KB em vez de centenas de MB. ESTA versao PRESERVA TUDO: - mantem a aba principa"
+  },
+  {
+   "modulo": "verificar_deps",
+   "arquivo": "verificar_deps.py",
+   "kb": 4.2,
+   "estado": "novo_experiencia",
+   "equivalente_mrc": "",
+   "escopo": "mega_especifico",
+   "resumo": "verificar_deps.py — instalador inteligente de dependencias do Mega-Sena ML. Por que existe: O requirements.txt fixa versoes testadas no Python 3.12 (ex: numpy==1.26.4, pandas==2.3.3, tensorflow==2.21.0). Em Python 3.13/3.14 essas versoes antigas NAO tem wheel e o \"pip install -r requirements.txt\" tenta REBAIXAR o numpy/pandas ja instalados e funcionando — o que quebra o ambiente. O que este script faz (seguro): 1. Te"
+  }
+ ],
+ "pastas_de_dados": {
+  "arch_memoria": 1,
+  "dados_lua": 1,
+  "Dados_mega_formulas": 43,
+  "dados_processados": 2,
+  "dados_sena": 6,
+  "dados_treino_ia": 0,
+  "docs": 29,
+  "EXECUCAO_20260806_121157": 45,
+  "EXECUCAO_20260815_235841": 9,
+  "EXECUCAO_20260816_112941": 58,
+  "hipoteses_meta_ensemble": 0,
+  "jogos_sugeridos_ia": 0,
+  "logs": 5,
+  "megav8": 2,
+  "megav9": 2,
+  "memoria_estrategica": 1,
+  "modelos": 2,
+  "modelos_comparativos": 0,
+  "modelos_sequenciais": 0,
+  "modelos_treinados": 0,
+  "pre_processados": 83,
+  "relatorios_analise": 130,
+  "relatorios_causalidade": 1,
+  "relatorios_finais": 3,
+  "relatorios_gerados": 4,
+  "Resultado": 555,
+  "resultados_bloco08": 1,
+  "src": 254
+ },
+ "resumo_estados": {
+  "novo_experiencia": 41,
+  "coberto_mrc": 9,
+  "portado_mrc": 3,
+  "coberto_parcial": 8
+ },
+ "erro_biblioteca": null,
+ "hipoteses_registradas": {
+  "novas": 41,
+  "ja_existiam": 0
+ }
+}

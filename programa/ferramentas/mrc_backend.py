@@ -27,8 +27,12 @@ def main():
         path=engine.job_path(args.worker)/"desktop-worker.log" if args.worker else engine.batch_folder(args.batch)/"desktop-batch.log" if args.batch else engine.HOME/"desktop-server.log"
         with path.open("a",encoding="utf8") as f,contextlib.redirect_stdout(f),contextlib.redirect_stderr(f):
             try:
-                if args.worker: engine.process(args.worker)
-                elif args.batch: engine.process_batch(args.batch)
+                if args.worker:
+                    engine.vigiar_programa(job=args.worker)      # 0.1.20: só calcula com o programa aberto
+                    engine.process(args.worker)
+                elif args.batch:
+                    engine.vigiar_programa(project=args.batch)
+                    engine.process_batch(args.batch)
                 else:
                     sys.argv.append("--sem-navegador")
                     server.main()

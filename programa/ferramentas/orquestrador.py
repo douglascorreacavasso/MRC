@@ -118,6 +118,8 @@ def ciclo(e, forcar=False, log=print):
         etapa("formulas_ml3", lambda: _imp("formulas_ml3").calcular(md, log=q))
         etapa("dinamica_quantico_massa_posicoes", lambda: _imp("dinamica_mega").calcular(md, log=q))
         etapa("astro8_mapas_08h", lambda: _imp("astro_mapas").calcular(md, log=q, limite_s=1200))   # 0.1.20
+        etapa("omega_ciclos", lambda: _imp("omega_ciclos").calcular(md, log=q))   # 0.1.21: Rayleigh, FFT, SPRT, cobertura honesta
+        etapa("experiencia_legado", lambda: _imp("experiencia_legado").calcular(e, log=q))   # 0.1.21: legado ML2 vira experiencia, sem repetir
         etapa("base_unica", lambda: _imp("base_concursos").construir(e, log=q))
         etapa("cruzamentos_e_descobertas", lambda: {k: v for k, v in _imp("padroes_auto").rodar(e, log=q).items()
                                                      if not isinstance(v, (list, dict))})
