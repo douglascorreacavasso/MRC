@@ -1,10 +1,11 @@
-﻿﻿# Gera um instalador Windows a partir do que está NESTA pasta do projeto, agora.
+﻿# Gera um instalador Windows a partir do que está NESTA pasta do projeto, agora.
 # Chamado por GERAR_INSTALADOR.bat. Prepara o ambiente sozinho: instala o que faltar
 # (Python 3.12, Inno Setup 6 e, se o projeto pedir, .NET SDK 8) sem perguntar.
 # Nada vem de um .exe antigo: o instalador sempre reflete o código e a versão da pasta.
 $SemAbrirPasta = [bool]($args -contains '-SemAbrirPasta')
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
+$LASTEXITCODE = 0   # StrictMode: definida antes de qualquer Conferir
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Ferramentas = $PSScriptRoot
@@ -55,6 +56,8 @@ function Achar-Python {
     return $null
 }
 function Garantir-Python {
+    if ($env:MRC_PY312 -and (Test-Path $env:MRC_PY312)) { return $env:MRC_PY312 }
+
     $p = Achar-Python
     if ($p) { return $p }
     Write-Host 'Python 3.12 não encontrado: instalando automaticamente.' -ForegroundColor Yellow
@@ -90,6 +93,7 @@ function Garantir-Iscc {
 
 # ---------- .NET SDK 8 (só quando o projeto declara "requisitos": ["dotnet8"])
 function Tem-Dotnet8 {
+    if ($env:MRC_DOTNET_OK) { return $true }
     $d = Get-Command dotnet -ErrorAction SilentlyContinue
     if (-not $d) { return $false }
     $sdks = (& dotnet --list-sdks 2>$null) -join "`n"
@@ -144,6 +148,7 @@ try {
     $Venv = Join-Path $Build 'venv'
     $VenvPy = Join-Path $Venv 'Scripts\python.exe'
     if (-not (Test-Path $VenvPy)) { & $Python -m venv $Venv; Conferir 'Criação do ambiente' }
+    if (-not (Test-Path $VenvPy)) { $VenvPy = $Python }   # venv quebrado -> base 3.12
     & $VenvPy -m pip install --disable-pip-version-check -q --upgrade pip
     Conferir 'Atualização do pip'
     $env:PATH = (Join-Path $Venv 'Scripts') + ';' + $env:PATH
@@ -152,7 +157,9 @@ try {
     Etapa 'Montando o programa (pode demorar alguns minutos na primeira vez)'
     $Pacote = Join-Path $Build 'pacote'
     if (Test-Path $Pacote) { Remove-Item $Pacote -Recurse -Force }
-    & $VenvPy (Join-Path $Ferramentas 'construir.py') --projeto $Projeto --saida $Pacote | Tee-Object -Variable saidaConstruir
+    $ConstruirOut = Join-Path $Build 'construir_out.txt'
+    & cmd /c "$VenvPy $(Join-Path $Ferramentas 'construir.py') --projeto $Projeto --saida $Pacote > $ConstruirOut 2>&1"
+    $saidaConstruir = Get-Content $ConstruirOut
     Conferir 'Montagem do programa'
     $Payload = ($saidaConstruir | Where-Object { $_ -like 'PAYLOAD=*' } | Select-Object -Last 1) -replace '^PAYLOAD=', ''
     if (-not $Payload) { Falha 'Montagem não informou a pasta do programa.' }

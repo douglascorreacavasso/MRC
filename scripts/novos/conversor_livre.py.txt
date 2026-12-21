@@ -1,0 +1,189 @@
+# MRC-PATCH-0121-CONVERSOR-LIVRE: qualquer catálogo de eixos → leva de cobertura. O arquivo traz a estratégia; o MRC
+# calcula o que tem conta definida e registra em "ajustes" cada coisa que precisou interpretar ou não pôde usar.
+PESO_PADRAO = list(range(1, 11))
+PADRAO_PERFIL = {"ausencia": [11], "janela_curta": [56], "janela_longa": [280], "regularizacao": [5], "peso": [1]}
+ALIAS_EIXO = {"ausencia": "ausencia", "atraso_minimo": "ausencia", "ausencia_minima": "ausencia",
+              "janela_curta": "janela_curta", "curta": "janela_curta", "janela_longa": "janela_longa",
+              "longa": "janela_longa", "regularizacao": "regularizacao", "shrink": "regularizacao",
+              "peso": "peso", "forca": "peso", "astro": "astro", "astros": "astro", "periodo": "periodo",
+              "periodos": "periodo", "microperiodo": "microperiodo", "microperiodos": "microperiodo",
+              "intensidade": "intensidade", "grupo": "grupo", "grupos": "grupo", "faixa_ranking": "faixa",
+              "faixa": "faixa", "faixas": "faixa", "inicio_ranking": "faixa"}
+SECOES_EIXOS = ("perfis", "eixos", "astral", "eixos_astrais", "eixos_astrais_complementares")
+META_CONHECIDA = {"versao", "tipo", "leva", "inicio", "total", "recursos", "metodo", "objetivo", "observacao",
+                  "descricao", "nome", "alvo", "parar_quando_cobrir", "max_receitas_por_concurso", "processos",
+                  "exclusao_levas_anteriores", "perfis_base", "receitas_prioritarias", "amostra_perfis"} | set(SECOES_EIXOS)
+
+
+def _como_int(x):
+    if type(x) is int:
+        return x
+    if type(x) is float and math.isfinite(x) and x.is_integer():
+        return int(x)
+    if isinstance(x, str) and x.strip().lstrip("-").isdigit():
+        return int(x.strip())
+    return None
+
+
+def _br(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def converter_livre(e, doc):
+    import hashlib
+    try:
+        from . import formulas_livres as fl
+    except ImportError:
+        import formulas_livres as fl
+    if not isinstance(doc, dict):
+        raise ValueError("catálogo deve ser um objeto JSON")
+    origem_sha = hashlib.sha256(e.canonical(doc).encode()).hexdigest()
+    substituir = None
+    for s in e.jobs("mega"):            # reimportar o mesmo arquivo = mesmo trabalho (retoma do checkpoint)
+        if s.get("kind") == KIND:
+            with contextlib.suppress(Exception):
+                m = json.loads(s.get("manifesto") or "{}")
+                if (m.get("origem") or {}).get("sha256") == origem_sha:
+                    if "documento" in m["origem"]:
+                        return m
+                    if int(s.get("finished") or 0) == 0 and s.get("state") != "concluido":
+                        substituir = s["id"]   # conversão antiga ainda não iniciada: atualiza no mesmo trabalho
+    ajustes, ignorados = [], []
+    brutos = {}                          # eixo normalizado -> lista de valores (união das seções, ordem preservada)
+    for sec in SECOES_EIXOS:
+        d = doc.get(sec)
+        if not isinstance(d, dict):
+            continue
+        for k, v in d.items():
+            nome = ALIAS_EIXO.get(str(k).casefold())
+            if nome is None:
+                ignorados.append(f"{sec}.{k}")
+                continue
+            vs = v if isinstance(v, list) else [v]
+            brutos.setdefault(nome, [])
+            brutos[nome] += [x for x in vs if x not in brutos[nome]]
+    for k in ("grupo", "faixa_ranking", "faixa"):
+        if k in doc and not isinstance(doc[k], dict):
+            vs = doc[k] if isinstance(doc[k], list) else [doc[k]]
+            nome = ALIAS_EIXO[k]
+            brutos.setdefault(nome, [])
+            brutos[nome] += [x for x in vs if x not in brutos[nome]]
+    if not any(k in brutos for k in PERFIS + ASTRAIS):
+        raise ValueError("o arquivo não traz nenhum eixo calculável (ausencia, janela_curta, janela_longa, "
+                         "regularizacao, peso, astro, periodo, microperiodo, intensidade) nem lista de "
+                         "\"calculos\"/\"formulas\" com \"expressao\"")
+
+    def numeros(nome, lo, hi):
+        vals, fora = [], []
+        for x in brutos.get(nome, []):
+            n = _como_int(x)
+            (vals if n is not None and lo <= n <= hi else fora).append(n if n is not None else x)
+        vals = list(dict.fromkeys(vals))
+        if fora:
+            ajustes.append(f"{nome}: {len(fora)} valor(es) sem conta possível (fora de {lo}–{hi} ou não inteiros) "
+                           f"não usados: {fora[:8]}{'…' if len(fora) > 8 else ''}")
+        return vals
+
+    perfis = {}
+    for k in PERFIS:
+        v = numeros(k, *LIMITES[k])
+        if not v:
+            v = PADRAO_PERFIL[k]
+            ajustes.append(f"{k}: não veio no arquivo; usado o padrão {v}")
+        perfis[k] = v
+    if any(p > 60 for p in perfis["peso"]):
+        ajustes.append("peso acima de 60 calculado como peso fixo amplificado (p/11), a mesma conta do peso 1–10; "
+                       "11–60 seguem as 5 famílias × 10 forças")
+    astral = None
+    if any(k in brutos for k in ASTRAIS):
+        astros, sem = [], []
+        for a in brutos.get("astro", []):
+            n = fl.astro_nome(a)
+            if n in ASTROS + ASTROS_EXTRA:
+                if n not in astros:
+                    astros.append(n)
+            else:
+                sem.append(str(a))
+        if sem:
+            ajustes.append("astro(s) sem efeméride no motor, não usados: " + ", ".join(sem))
+        extra = [a for a in astros if a in ASTROS_EXTRA]
+        if extra:
+            ajustes.append("astros calculados por efeméride às 08:00 de Brasília: " + ", ".join(extra))
+        astral = {"astro": astros or ["sol", "lua"]}
+        if not astros:
+            ajustes.append("nenhum astro utilizável; usados sol e lua")
+        padrao_astral = {"periodo": [240], "microperiodo": [12], "intensidade": [5]}
+        for k in ("periodo", "microperiodo", "intensidade"):
+            v = numeros(k, *LIMITES[k])
+            if not v:
+                v = padrao_astral[k]
+                ajustes.append(f"{k}: não veio no arquivo; usado o padrão {v}")
+            astral[k] = v
+    grupos = numeros("grupo", *LIMITES["grupo"]) or [6, 12, 16, 20]
+    if not brutos.get("grupo"):
+        ajustes.append("grupo: não veio no arquivo; usados 6, 12, 16 e 20")
+    faixas = [f for f in numeros("faixa", 0, 54) if f + max(grupos) <= 60] or [0]
+    if ignorados:
+        ajustes.append("eixo(s) sem regra de cálculo no motor (guardados no manifesto, não usados): " + ", ".join(ignorados))
+    outros = sorted(set(doc) - META_CONHECIDA - {"grupo", "faixa", "faixa_ranking"})
+    if outros:
+        ajustes.append("campos extras guardados como descrição: " + ", ".join(outros))
+
+    P = math.prod(len(v) for v in perfis.values())
+    A = math.prod(len(v) for v in astral.values()) if astral else 0
+    por_perfil = (1 + A) * len(faixas) * len(grupos)
+    completo = P * por_perfil
+    declarado = _como_int(doc.get("total"))
+    amostra = None
+    teto = declarado if declarado and declarado > 0 else MAX_TOTAL
+    if completo > teto:
+        amostra = max(1, teto // por_perfil)
+        if amostra >= P:
+            amostra = None
+    total = (amostra or P) * por_perfil
+    if amostra:
+        ajustes.append(f"espaço completo = {_br(completo)} receitas ({_br(P)} perfis × {_br(por_perfil)}); orçamento "
+                       f"{_br(teto)} → amostra espalhada de {_br(amostra)} perfis (passo coprimo, sem repetir) = "
+                       f"{_br(total)} receitas")
+    elif declarado and declarado != total:
+        ajustes.append(f"total declarado {_br(declarado)} ≠ produto dos eixos {_br(total)}; vale o produto")
+    inicio = _como_int(doc.get("inicio"))
+    if not inicio or inicio < 1:
+        inicio = 1_000_000_001 + int(origem_sha[:8], 16) % 1_000_000 * 1000
+        ajustes.append(f"inicio ausente; IDs a partir de {inicio}")
+    leva = _como_int(doc.get("leva"))
+    todas = [_como_int(s.get("leva")) or 0 for s in e.jobs("mega")]
+    if not leva or leva <= 5:
+        nova = max([5] + todas) + 1
+        ajustes.append(f"leva declarada {doc.get('leva')} {'ausente' if not leva else 'é número de catálogo oficial'}; "
+                       f"registrada como leva {nova}")
+        leva = nova
+    alvo = [x for x in (doc.get("alvo") or []) if type(x) is int]
+    if not alvo:
+        cob = sorted((s for s in e.jobs("mega") if s.get("kind") == KIND), key=lambda s: _como_int(s.get("leva")) or 0)
+        for s in reversed(cob):
+            with contextlib.suppress(Exception):
+                alvo = json.loads(s.get("manifesto") or "{}").get("alvo") or []
+            if alvo:
+                ajustes.append(f"alvo: {len(alvo)} concursos ainda abertos da leva de cobertura {s.get('leva')}")
+                break
+    novo = {"versao": 2, "tipo": TIPO, "leva": leva, "inicio": inicio, "total": total, "recursos": "cpu",
+            "perfis": perfis, "grupo": grupos, "faixa_ranking": faixas, "alvo": alvo,
+            "parar_quando_cobrir": bool(doc.get("parar_quando_cobrir", False)),
+            "max_receitas_por_concurso": _como_int(doc.get("max_receitas_por_concurso")) or 50,
+            "origem": {"sha256": origem_sha, "documento": doc}, "ajustes": ajustes}
+    if astral:
+        novo["astral"] = astral
+    if amostra:
+        novo["amostra_perfis"] = amostra
+    if _como_int(doc.get("processos")):
+        novo["processos"] = _como_int(doc["processos"])
+    validar(novo)
+    if substituir:
+        novo["_substituir"] = substituir
+    return novo
+
+
+converter_de_perfis = converter_livre      # nome antigo
+
+

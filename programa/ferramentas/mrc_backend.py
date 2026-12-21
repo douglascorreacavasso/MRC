@@ -51,5 +51,18 @@ if __name__=="__main__":
     if sys.stdout is None: sys.stdout=open(os.devnull,"w",encoding="utf8")
     if sys.stderr is None: sys.stderr=open(os.devnull,"w",encoding="utf8")
     import multiprocessing
-    multiprocessing.freeze_support()   # 0.1.18: a leva de cobertura usa processos (PyInstaller exige isto primeiro)
+    # MRC-PATCH-0121-FILHO-ORFAO
+    # Filho do Pool cujo pai já fechou (programa fechado / pausa) não consegue copiar o cano do pai
+    # (PermissionError WinError 5 em reduction.duplicate). Antes virava a janela "Unhandled exception";
+    # agora o filho órfão só sai, em silêncio.
+    _filho_mp = "--multiprocessing-fork" in sys.argv or (len(sys.argv) >= 2 and sys.argv[-2] == "-c"
+                                                        and sys.argv[-1].startswith("from multiprocessing"))
+    try:
+        multiprocessing.freeze_support()   # 0.1.18: a leva de cobertura usa processos (PyInstaller exige isto primeiro)
+    except (OSError, EOFError, ValueError):
+        if _filho_mp:
+            os._exit(0)
+        raise
+    if _filho_mp:
+        os._exit(0)   # filho de multiprocessing nunca segue para main() (não abre servidor/trava)
     main()

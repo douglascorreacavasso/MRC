@@ -1,3 +1,4 @@
+import json
 import unittest
 import tempfile
 from pathlib import Path
@@ -18,7 +19,11 @@ class Periodos(unittest.TestCase):
                 self.assertEqual(e.status(j)["total"],10000000)
                 self.assertEqual(e.status(j)["finished"],0)
                 self.assertEqual(e.submit("mega",p.MANIFEST),j)
-                with self.assertRaises(ValueError):e.submit("mega",{**p.MANIFEST,"total":1})
+                # 0.1.21: variação do catálogo oficial não é recusada — vira estratégia nova (leva de cobertura) com ajustes
+                v=e.submit("mega",{**p.MANIFEST,"total":1})
+                self.assertNotEqual(v,j)
+                self.assertEqual(e.status(v)["kind"],"cobertura")
+                self.assertTrue(json.loads(e.status(v)["manifesto"])["ajustes"])
             finally:e.HOME=old
     def test_no_future(self):
         rng=np.random.default_rng(1);draws=rng.random((80,60))<.1;states=np.arange(80)%3

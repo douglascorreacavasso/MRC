@@ -38,7 +38,7 @@ MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024**3
 RESERVE_BYTES = 256 * 1024**2
-OPS = {"binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades", "protocolo_permutacao"}
+OPS = {"formula", "binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades", "protocolo_permutacao"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -59,10 +59,13 @@ def validate_task(t):
         raise ValueError("cada cálculo deve ser um objeto")
     op = t.get("operacao")
     if op not in OPS:
-        raise ValueError(f"operação não suportada: {op}")
+        raise ValueError(f"operação não suportada: {op}. Para cálculo novo use \"expressao\" (fórmula livre); "
+                         f"operações prontas: {', '.join(sorted(OPS))}")   # MRC-PATCH-0121-FORMULA-MSG
     keys = {"operacao", "nome"}
     if "nome" in t and (not isinstance(t["nome"], str) or len(t["nome"]) > 160):
         raise ValueError("nome inválido")
+    if op == "formula":                         # MRC-PATCH-0121-FORMULA-VALIDAR
+        return _formulas().validar(t)
     if op == "protocolo_permutacao":
         return protocolos.validate(t)
     if op == "cruzar_entidades":
@@ -104,22 +107,62 @@ def validate_task(t):
         raise ValueError(f"campos desconhecidos: {set(t)-keys}")
     return t
 
+def _formulas():
+    try:
+        from . import formulas_livres as fl
+    except ImportError:
+        import formulas_livres as fl
+    return fl
+
 def expand(doc):
-    if not isinstance(doc, dict) or type(doc.get("versao")) is not int or doc["versao"] != 1:
-        raise ValueError("versao deve ser 1")
-    if set(doc) - {"versao", "calculos", "recursos"}:
-        raise ValueError("campos desconhecidos no documento")
+    # MRC-PATCH-0121-EXPAND-LIVRE: aceita "calculos" ou "formulas", qualquer versão e campos descritivos extras;
+    # item com "expressao"/"formula" vira operação "formula"; "grupo"/"faixa" do topo valem para as fórmulas.
+    if not isinstance(doc, dict):
+        raise ValueError("o arquivo deve ser um objeto JSON")
     if doc.get("recursos", "auto") not in MODES:
         raise ValueError("recursos: auto, cpu, gpu ou hibrido")
-    items = doc.get("calculos")
+    items = doc.get("calculos", doc.get("formulas"))
+    if isinstance(items, dict):
+        items = [{"nome": k, "expressao": v} if isinstance(v, str) else {"nome": k, **v} for k, v in items.items()]
     if not isinstance(items, list) or not items or len(items) > MAX_TASKS:
-        raise ValueError("calculos: lista de 1 a 1000000 objetos")
+        raise ValueError("o arquivo precisa de \"calculos\" ou \"formulas\": lista de 1 a 1000000 itens")
+    padrao = {k: doc[k] for k in ("grupo", "faixa", "ordem") if k in doc}
     i = 0
     expanded_bytes = 0
     for item in items:
+        if isinstance(item, str):
+            item = {"expressao": item}
+        if isinstance(item, dict) and "operacao" not in item and ("expressao" in item or "formula" in item):
+            item = {"operacao": "formula", **{k: v for k, v in item.items() if k != "formula"},
+                    "expressao": item.get("expressao", item.get("formula"))}
+        if isinstance(item, dict) and item.get("operacao") == "formula":
+            item = {**padrao, **item}
+            grade_f = item.pop("grade", {}) or {}
+            fixos = {k: v for k, v in grade_f.items() if k in ("grupo", "faixa")}
+            livres = {k: v for k, v in grade_f.items() if k not in fixos}
+            if not isinstance(livres, dict) or any(not isinstance(v, list) or not v or len(v) > 10000 for v in livres.values()):
+                raise ValueError("grade da fórmula: cada parâmetro com lista de 1 a 10000 valores")
+            item.update({k: (v if isinstance(v, list) else [v]) for k, v in fixos.items()})
+            base_par = dict(item.get("parametros") or {})
+            nomes = sorted(livres)
+            size = math.prod(len(livres[k]) for k in nomes) if nomes else 1
+            if i + size > MAX_TASKS:
+                raise ValueError("mais de um milhão de cálculos expandidos")
+            for valores in (itertools.product(*(livres[k] for k in nomes)) if nomes else [()]):
+                spec = {**item, "parametros": {**base_par, **dict(zip(nomes, valores))}}
+                if not spec["parametros"]:
+                    spec.pop("parametros")
+                spec = validate_task(spec)
+                i += 1
+                encoded = canonical(spec)
+                expanded_bytes += len(encoded.encode("utf-8"))
+                if expanded_bytes > MAX_EXPANDED_BYTES:
+                    raise ValueError("grade excede 2 GiB de instruções expandidas; divida em filas menores")
+                yield i, encoded
+            continue
         if not isinstance(item, dict):
             raise ValueError("cálculo inválido")
-        t = dict(item)
+        t = dict(item)                           # MRC-PATCH-0121-EXPAND-LIVRE-B
         grid = t.pop("grade", {})
         if not isinstance(grid, dict) or len(grid) > 8:
             raise ValueError("grade inválida")
@@ -162,7 +205,11 @@ def signature(spec):
 def submit(project, doc):
     if isinstance(doc,dict) and "faltam_301_a_3096_alvo_das_levas_6_e_7" in doc:
         raise ValueError("Este arquivo é o MAPA de cobertura (relatório), não um cálculo. Importe só os arquivos MRC_LEVA_6 e MRC_LEVA_7.")
-    if isinstance(doc,dict) and doc.get("versao")==2:
+    # MRC-PATCH-0121-CATALOGO-V1: catálogos (tipo "catalogo_*") vão para o adaptador mesmo com versao 1
+    # MRC-PATCH-0121-ROTA-SUBMIT: catálogo de eixos (qualquer tipo/versão) → adaptador; lista de cálculos/fórmulas → fila
+    eixos_soltos=isinstance(doc,dict) and any(isinstance(doc.get(k),dict) for k in ("eixos","perfis","astral","eixos_astrais","eixos_astrais_complementares"))
+    lista=isinstance(doc,dict) and ("calculos" in doc or "formulas" in doc)
+    if isinstance(doc,dict) and not lista and (doc.get("versao")==2 or str(doc.get("tipo","")).startswith("catalogo_") or eixos_soltos):
         try:
             from . import catalogos_mrc as catalogos
         except ImportError:
@@ -283,6 +330,8 @@ def worker_lock(folder):
 
 def exact(t):
     op = t["operacao"]
+    if op == "formula":                         # MRC-PATCH-0121-FORMULA-EXATO
+        return _formulas().avaliar(sys.modules[__name__], t)
     if op == "protocolo_permutacao":
         return protocolos.run(sys.modules[__name__],t)
     if op == "cruzar_entidades":
@@ -411,7 +460,7 @@ def queue_init(project):
         db.execute("BEGIN IMMEDIATE")
         if db.execute("SELECT 1 FROM initialized WHERE project=?",(project,)).fetchone(): return
         old=batch_folder(project)/"batch.json"
-        active=set(json.loads(old.read_text(encoding="utf8")).get("jobs",[])) if old.is_file() else set()
+        active=set(ler_json_robusto(old).get("jobs",[])) if old.is_file() else set()   # MRC-PATCH-0121-LEITURA-C
         for j in jobs(project):
             if j["state"]!="concluido" or j["id"] in active:
                 db.execute("INSERT OR IGNORE INTO entries VALUES (?,?,?)",(project,j["id"],time.time()))
@@ -475,17 +524,48 @@ def batch_folder(project):
     folder.mkdir(parents=True,exist_ok=True)
     return folder
 
+# MRC-PATCH-0121-LOTE-ROBUSTO: no Windows, renomear por cima de um arquivo que outro processo está lendo dá
+# PermissionError (WinError 5). Antes isso derrubava o trabalhador do lote. Agora: temporário único por processo,
+# várias tentativas com espera, e por último gravação direta (os leitores toleram leitura parcial e tentam de novo).
+def _gravar_json_robusto(target,texto,tentativas=40):
+    temp=target.with_name(f"{target.stem}.{os.getpid()}.{time.time_ns()}.tmp")
+    temp.write_text(texto,encoding="utf8")
+    atraso=0.02
+    for _ in range(tentativas):
+        try:
+            os.replace(temp,target);return True
+        except PermissionError:
+            time.sleep(atraso);atraso=min(atraso*1.5,0.3)
+    for _ in range(tentativas):
+        try:
+            target.write_text(texto,encoding="utf8");break
+        except PermissionError:
+            time.sleep(0.1)
+    else:
+        print("aviso: estado do lote não gravado agora (arquivo ocupado); próxima gravação atualiza",flush=True)
+    with contextlib.suppress(OSError):
+        temp.unlink()
+    return False
+
+def ler_json_robusto(path,tentativas=30):
+    erro=None
+    for _ in range(tentativas):
+        try:
+            return json.loads(path.read_text(encoding="utf8"))
+        except (PermissionError,ValueError) as exc:
+            erro=exc;time.sleep(0.05)
+    raise erro
+
 def write_batch(project,data):
     target=batch_folder(project)/"batch.json"
-    temp=target.with_suffix(".tmp")
     data={**data,"updated":time.time()}
-    temp.write_text(canonical(data),encoding="utf8");temp.replace(target)
+    _gravar_json_robusto(target,canonical(data))
     return data
 
 def batch_status(project):
     folder=batch_folder(project); target=folder/"batch.json"
     if not target.is_file(): return None
-    data=json.loads(target.read_text(encoding="utf8"))
+    data=ler_json_robusto(target)   # MRC-PATCH-0121-LEITURA-A
     if data["state"] in ("iniciando","executando","aguardando") and time.time()-data["updated"]>15:
         with worker_lock(folder) as owned:
             if owned: data={**data,"state":"interrompido","error":"Lote sem trabalhador ativo; clique Calcular para retomar."}
@@ -527,7 +607,7 @@ def process_batch(project):
         if not owner:return
         target=folder/"batch.json"
         if not target.is_file():return
-        data=json.loads(target.read_text(encoding="utf8"))
+        data=ler_json_robusto(target)   # MRC-PATCH-0121-LEITURA-B
         if data["state"] not in ("iniciando","aguardando"):return
         global_folder=HOME/".executor";global_folder.mkdir(parents=True,exist_ok=True)
         while True:
@@ -747,9 +827,22 @@ def vigiar_programa(job=None, project=None):
             if not programa_aberto():
                 try:
                     pausar_por_fechamento(job, project)
+                    print("vigia: programa fechado — checkpoint de pausa gravado; encerrando o trabalhador", flush=True)
                 except Exception as exc:          # nunca derruba o cálculo por causa da vigia
                     print("vigia: pausa não registrada:", exc, flush=True)
-                return
+                # MRC-PATCH-0121-FILHO-ORFAO
+                try:                              # encerra os filhos do Pool antes de sair (nenhum fica órfão)
+                    import multiprocessing as _mp
+                    for _p in _mp.active_children():
+                        try:
+                            _p.terminate()
+                        except Exception:
+                            pass
+                    for _p in _mp.active_children():
+                        _p.join(2)
+                except Exception:
+                    pass
+                os._exit(0)   # 0.1.21: fechar o programa fecha TODAS as execuções dele (nada fica aberto)
     t = threading.Thread(target=laco, name="mrc-vigia-programa", daemon=True)
     t.start()
     return t
@@ -763,6 +856,14 @@ def retomar_fechados():
             with contextlib.closing(connect(job_path(s["id"]) / "job.sqlite")) as db, db:
                 put(db, pause="0", pausa_motivo="", updated=time.time())
             n += 1
+    # MRC-PATCH-0121-RETOMAR-LOTES: lotes pausados pelo fechamento voltam a andar (a função tinha perdido isto e o return)
+    lotes = HOME / ".lotes"
+    if lotes.is_dir():
+        for marca in lotes.glob("*/pausado_por_fechamento"):
+            (marca.parent / "pause.request").unlink(missing_ok=True)
+            marca.unlink(missing_ok=True)
+            n += 1
+    return n
 
 # ------------------------------------------------------------------ 0.1.21: painel "Motor agora" (quem usa o motor, ritmo e previsao)
 MOTOR_PARADO_S = 120        # sem atualizar por 2 min com o motor livre = o executando morreu

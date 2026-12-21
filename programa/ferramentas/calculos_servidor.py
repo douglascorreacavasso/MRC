@@ -36,6 +36,18 @@ START_LOCK = threading.Lock()
 TICKETS = {}
 TICKET_LOCK = threading.Lock()
 
+# 0.1.21: presenca da JANELA. O servidor nao se auto-declara aberto para sempre: quem prova
+# que o programa esta aberto sao as requisicoes /api/ da interface (incl. /api/ping a cada 8 s).
+# Sem janela por UI_TOLERANCIA_S o servidor encerra a si mesmo; os trabalhadores, ao ver o
+# batimento parado, gravam a pausa com checkpoint e encerram sozinhos (fechar = fecha tudo).
+UI_TOLERANCIA_S = int(os.environ.get("MRC_UI_TOLERANCIA_S", "150"))
+_ULTIMA_PRESENCA = [time.time()]
+_PRESENCA_LOCK = threading.Lock()
+
+def _presenca():
+    with _PRESENCA_LOCK:
+        _ULTIMA_PRESENCA[0] = time.time()
+
 def tour_seen():
     return (engine.HOME/"preferencias"/"tutorial-iniciado.v1").is_file()
 
@@ -143,6 +155,11 @@ class Handler(SimpleHTTPRequestHandler):
         q = parse_qs(u.query)
         if not u.path.startswith("/api/"):
             return super().do_GET()
+        if u.path == "/api/ping":      # 0.1.21: presenca da janela, sem token
+            _presenca()
+            self.reply({"ok": True})
+            return
+        _presenca()                    # qualquer uso da interface prova que o programa esta aberto
         try:
             if u.path == "/api/session":
                 self.reply({"token":TOKEN,"instance":os.environ.get("MRC_INSTANCE","")}); return
@@ -282,6 +299,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.reply({"erro":str(e)},400)
 
     def do_POST(self):
+        _presenca()   # 0.1.21: uso da interface = programa aberto
         if not self.safe_host() or self.headers.get("Origin") != ORIGIN or self.headers.get("X-MRC-Token") != TOKEN:
             self.reply({"erro":"Origem ou sessão inválida"},403); return
         try:
@@ -441,6 +459,8 @@ def _vigia_retomada_uma_vez():
     relancado — ele reavalia a fila e espera ou comeca sozinho. No maximo uma retomada por
     job a cada 10 min para nunca gerar tempestade de processos.
     """
+    if not engine.programa_aberto():
+        return          # 0.1.21: programa fechado — nada relanca sozinho ("fechei uma e abriu outra")
     lockdir = engine.HOME / ".executor"
     lockdir.mkdir(parents=True, exist_ok=True)
     with engine.worker_lock(lockdir) as livre:
@@ -499,6 +519,9 @@ def _vigia_retomada():
     while True:
         time.sleep(60)
         try:
+            # MRC-PATCH-0121-RETOMA-PAUSA: pausa gravada por vigia atrasada (corrida na reabertura) também volta
+            if engine.programa_aberto():
+                engine.retomar_fechados()
             _vigia_retomada_uma_vez()
         except Exception as exc:
             print("Vigia de retomada:", repr(exc), flush=True)
@@ -515,10 +538,19 @@ def main():
         engine.marcar_aberto()
         print("Retomados após fechamento:", engine.retomar_fechados(), flush=True)
         def _batimento():
+            # 0.1.21: vigia de presenca — a janela precisa falar (/api/*, /api/ping) para o
+            # servidor continuar. Fechou o programa: servidor encerra, trabalhadores pausam
+            # com checkpoint e encerram sozinhos ao ver o batimento parado.
+            # MRC-PATCH-0121-BATIMENTO: a janela viva renova o sinal de programa aberto que os
+            # trabalhadores vigiam. Sem isto o sinal parava 90 s depois de abrir, a vigia achava que o
+            # programa fechou, pausava e derrubava o Pool (era a janela WinError 5 e a leva que nunca andava).
             while True:
+                if time.time() - _ULTIMA_PRESENCA[0] > UI_TOLERANCIA_S:
+                    print("Nenhuma janela do programa ha %d s — encerrando servidor; execucoes pausam e fecham sozinhas." % UI_TOLERANCIA_S, flush=True)
+                    os._exit(0)
                 with contextlib.suppress(OSError):
                     engine.marcar_aberto()
-                time.sleep(engine.BATIMENTO_S)
+                time.sleep(min(10, engine.BATIMENTO_S))
         threading.Thread(target=_batimento, name="mrc-batimento", daemon=True).start()
     except (ValueError, OSError, sqlite3.Error) as exc:
         print("Batimento do programa não iniciado:", exc, flush=True)

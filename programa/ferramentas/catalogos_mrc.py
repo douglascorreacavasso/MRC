@@ -62,18 +62,37 @@ def init_job(e,project,doc,total,kind,extra=None):
     return job
 
 def submit_manifest(e,project,doc):
-    if doc.get('tipo')=='catalogo_cobertura':
+    # MRC-PATCH-0121-ROTA-LIVRE: a importação recebe estratégias NOVAS. Formatos com validador próprio (cobertura,
+    # períodos astrais, levas 2/3 oficiais) passam por ele; se não baterem, ou se o tipo for novo, o adaptador
+    # livre transforma os eixos em leva de cobertura e registra cada ajuste no manifesto. Só recusa o que não dá
+    # para calcular de jeito nenhum (sem eixo reconhecível).
+    try:
+        from . import cobertura_mega as cobertura
+    except ImportError:
+        import cobertura_mega as cobertura
+    tipo=doc.get('tipo')
+    oficial=doc.get('leva') in (2,3) and tipo=='catalogo_perfis' and doc==manifest(doc['leva'])
+    if not oficial:
+        erro_estrito=None
         try:
-            from . import cobertura_mega as cobertura
-        except ImportError:
-            import cobertura_mega as cobertura
-        return cobertura.submit(e,project_name(project),doc)
-    if doc.get('tipo')=='catalogo_periodos_astrais':
+            if tipo=='catalogo_cobertura':
+                return cobertura.submit(e,project_name(project),doc)
+            if tipo=='catalogo_periodos_astrais':
+                try:
+                    from . import periodos_mega as periodos
+                except ImportError:
+                    import periodos_mega as periodos
+                return periodos.submit(e,project,doc)
+        except ValueError as exc:
+            erro_estrito=exc
+        project=project_name(project)
+        if project.casefold()!="mega":
+            raise ValueError("este catálogo usa a fonte histórica Mega; selecione o projeto mega")
         try:
-            from . import periodos_mega as periodos
-        except ImportError:
-            import periodos_mega as periodos
-        return periodos.submit(e,project,doc)
+            convertido=cobertura.converter_livre(e,doc)
+        except ValueError as exc:
+            raise ValueError(f"{exc}" + (f" (validador do tipo: {erro_estrito})" if erro_estrito else "")) from None
+        return cobertura.submit(e,"mega",convertido)
     lea=doc.get("leva")
     if doc != manifest(lea):
         raise ValueError("manifesto incompatível com o catálogo oficial; confira eixos e IDs")
