@@ -99,3 +99,24 @@ def listar(e, limite=500, estado=None):
             out.append(d)
         resumo = dict(db.execute("SELECT estado, COUNT(*) FROM descobertas GROUP BY estado").fetchall())
     return {"resumo": resumo, "descobertas": out}
+
+
+def saida_padrao(e, limite=500):
+    """PLANO-MELHORIAS-2026-12-21: descobertas no contrato comum MRC/MRCF 'padroes-v1' (só reorganiza o que já está gravado).
+    MRC = generalista (volume grande, 3.000+ concursos); MRCF = especialista em amostras pequenas."""
+    base = listar(e, limite)
+    achados = []
+    for d in base["descobertas"]:
+        m = d.get("descoberta") or {}
+        achados.append(dict(grupo=d["estado"], familia=d["tipo"], titulo=d["descricao"], regra=d["regra"],
+                            n=m.get("n") if isinstance(m, dict) else None,
+                            p=m.get("p") if isinstance(m, dict) else None,
+                            q=m.get("q") if isinstance(m, dict) else None,
+                            estado=d["estado"], metricas=dict(descoberta=d.get("descoberta"), reserva=d.get("reserva"), futuro=d.get("futuro")),
+                            criado_no_concurso=d.get("criado_no_concurso")))
+    return dict(contrato="padroes-v1", produtor="MRC", especialidade="volume grande / generalista",
+                tipo_entrada="mega", origem=str(Path(e.MEGA_DATA) / "automatico" / "descobertas.sqlite"),
+                data=time.strftime("%Y-%m-%dT%H:%M:%S"), tamanho_amostra=None, testes=None, ajuste="FDR 5% na descoberta; reserva 30% e futuro",
+                confianca=dict(metodo="estado do ciclo de vida: confirmada_futuro > confirmada_reserva > candidata > caiu",
+                               resumo=base["resumo"]),
+                padroes_achados=achados)

@@ -238,7 +238,10 @@ class Handler(SimpleHTTPRequestHandler):
                 if u.path == "/api/automatico":
                     self.reply({**orquestrador.status(engine), "padroes": ler("padroes_ultimo.json")})
                 elif u.path == "/api/descobertas":
-                    self.reply(descobertas.listar(engine, int(q.get("limite", ["500"])[0])))
+                    if q.get("formato", [""])[0] == "padroes-v1":   # PLANO-MELHORIAS-2026-12-21 (opcional; padrão inalterado)
+                        self.reply(descobertas.saida_padrao(engine, int(q.get("limite", ["500"])[0])))
+                    else:
+                        self.reply(descobertas.listar(engine, int(q.get("limite", ["500"])[0])))
                 else:
                     prev = None
                     arq = pasta / "previsoes.jsonl"

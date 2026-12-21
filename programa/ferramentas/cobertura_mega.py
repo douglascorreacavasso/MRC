@@ -143,14 +143,30 @@ def _decodifica(i, eixos):
 
 
 def submit(e, project, doc):
+    existente = doc.pop("_existente", None)      # MRC-PATCH-0121-EXISTENTE-B
+    if existente:
+        return existente
     substituir = doc.pop("_substituir", None)    # MRC-PATCH-0121-SUBSTITUI: conversão antiga não iniciada é atualizada
     validar(doc)
-    if substituir:
-        with contextlib.closing(e.connect(e.job_path(substituir) / "job.sqlite")) as db, db:
-            if int(e.meta(db).get("finished") or 0) == 0:
-                e.put(db, manifesto=json.dumps(doc), total=doc["total"], leva=doc.get("leva", 6),
+    if substituir:                               # MRC-PATCH-0121-SUBSTITUI-RESET-B
+        pasta = e.job_path(substituir)
+        for _ in range(120):                     # MRC-PATCH-0121-SUBSTITUI-PAUSA: pede pausa e espera o checkpoint
+            with e.worker_lock(pasta) as livre:
+                if livre:
+                    break
+            with contextlib.suppress(sqlite3.Error), contextlib.closing(e.connect(pasta / "job.sqlite")) as db, db:
+                e.put(db, pause=1, pausa_motivo="substituicao")
+            time.sleep(1)
+        with e.worker_lock(pasta) as livre:
+            if not livre:
+                raise ValueError("a versão anterior deste arquivo não pausou em 2 minutos; pause-a e importe de novo")
+            with contextlib.closing(e.connect(pasta / "job.sqlite")) as db, db:
+                for tabela in ("cobertura", "fechos_alvo", "resumo_param"):
+                    db.execute(f"DROP TABLE IF EXISTS {tabela}")
+                e.put(db, manifesto=json.dumps(doc), total=doc["total"], leva=doc.get("leva", 6), finished=0,
+                      pause=0, pausa_motivo="", fase="refeito com a interpretação nova do arquivo", error="",
                       state="pronto", updated=time.time())
-                return substituir
+        return substituir
     if project != "mega":
         raise ValueError("a leva de cobertura usa a base Mega; selecione o projeto mega")
     try:
@@ -206,10 +222,10 @@ def converter_livre(e, doc):
             with contextlib.suppress(Exception):
                 m = json.loads(s.get("manifesto") or "{}")
                 if (m.get("origem") or {}).get("sha256") == origem_sha:
-                    if "documento" in m["origem"]:
-                        return m
-                    if int(s.get("finished") or 0) == 0 and s.get("state") != "concluido":
-                        substituir = s["id"]   # conversão antiga ainda não iniciada: atualiza no mesmo trabalho
+                    if "documento" in m["origem"]:   # MRC-PATCH-0121-EXISTENTE: devolve o trabalho que já tem
+                        return {**m, "_existente": s["id"]}
+                    if s.get("state") != "concluido":   # MRC-PATCH-0121-SUBSTITUI-RESET: conversão antiga → refaz no mesmo trabalho
+                        substituir = s["id"]
     ajustes, ignorados = [], []
     brutos = {}                          # eixo normalizado -> lista de valores (união das seções, ordem preservada)
     for sec in SECOES_EIXOS:
@@ -550,9 +566,10 @@ def process(e, job):
                                            [(ex, str(v), grupos[gi], *st) for (ex, v, gi), st in stats.items()])
                             cobertos = sum(1 for k in alvo if contagem_alvo.get(k))
                             e.put(db, finished=(pi + 1) * por_perfil, updated=time.time(),
-                                  fase=f"perfil {pi + 1}/{P} · alvos cobertos {cobertos}/{len(alvo)}")
+                                  fase=f"perfil {pi + 1}/{P} · alvos cobertos {cobertos}/{len(alvo)}")   # MRC-PATCH-0121-COMMIT-BRECHA
                         if time.monotonic() - ultimo_commit >= 2 or pi + 1 == P:   # MRC-PATCH-0121-COMMIT-BLOCO-C
                             db.commit()
+                            time.sleep(0.2)    # MRC-PATCH-0121-COMMIT-BRECHA: deixa servidor/vigia gravarem a pausa
                             ultimo_commit = time.monotonic()
                         livre = ram_livre_gb()          # 0.1.20: salvaguarda de memória (checkpoint já gravado)
                         if livre is not None and livre < RAM_MINIMA_GB:

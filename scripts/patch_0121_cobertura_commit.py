@@ -31,10 +31,13 @@ EDICOES = {"cobertura_mega.py": [(
                 db.rollback()                     # MRC-PATCH-0121-COMMIT-BLOCO-D: descarta só o bloco incompleto
                 with db:
                     e.put(db, state="erro"''')
-]}
+,
+('                                  fase=f"perfil {pi + 1}/{P} · alvos cobertos {cobertos}/{len(alvo)}")\n                        if time.monotonic() - ultimo_commit >= 2 or pi + 1 == P:   # MRC-PATCH-0121-COMMIT-BLOCO-C\n                            db.commit()\n                            ultimo_commit = time.monotonic()\n',
+'                                  fase=f"perfil {pi + 1}/{P} · alvos cobertos {cobertos}/{len(alvo)}")   # MRC-PATCH-0121-COMMIT-BRECHA\n                        if time.monotonic() - ultimo_commit >= 2 or pi + 1 == P:   # MRC-PATCH-0121-COMMIT-BLOCO-C\n                            db.commit()\n                            time.sleep(0.2)    # MRC-PATCH-0121-COMMIT-BRECHA: deixa servidor/vigia gravarem a pausa\n                            ultimo_commit = time.monotonic()\n')]}
 
 def marca(novo):
-    return next(l.strip() for l in novo.splitlines() if "# MRC-PATCH-0121" in l).split(":")[0]
+    linhas = [l.strip() for l in novo.splitlines() if "MRC-PATCH-0121" in l]
+    return linhas[0] if linhas else novo.strip().splitlines()[0]
 
 
 def ler(p):

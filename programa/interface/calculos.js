@@ -37,8 +37,8 @@
     const autoTit=E("strong","Cruzamento automático");const autoInfo=E("small");const autoPrev=E("div");autoPrev.className="mrc-auto-prev";
     const autoBtns=E("div");
     const rodar=E("button","Rodar agora");rodar.className="bt";rodar.onclick=async()=>{try{await api("automatico-rodar",{});autoInfo.textContent=" · agendado";}catch(e){autoInfo.textContent=" · "+e.message;}};
-    const baixar=(nome,rota)=>{const b=E("button",nome);b.className="bt";b.onclick=async()=>{try{const v=await api(rota);const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=E("a");a.href=url;a.download="MRC-"+rota+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){autoInfo.textContent=" · "+e.message;}};return b;};
-    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar estado","automatico"));
+    const baixar=(nome,rota)=>{const b=E("button",nome);b.className="bt";b.onclick=async()=>{try{const v=await api(rota);const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=E("a");a.href=url;a.download="MRC-"+rota.replace(/[^\w-]+/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){autoInfo.textContent=" · "+e.message;}};return b;};
+    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar descobertas (padrão MRC/MRCF)","descobertas?formato=padroes-v1"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar estado","automatico"));
     auto.append(autoTit,autoInfo,autoPrev,autoBtns);
     async function atualizarAuto(){
       try{

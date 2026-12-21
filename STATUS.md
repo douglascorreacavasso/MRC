@@ -21,7 +21,7 @@ Complementaridade só funciona se o Nerael souber quando confiar no generalista 
 <!-- EXECUCAO-2026-12-21 -->
 ## Execução 21/12/2026
 
-- NÃO ALTERADO: o repo tem 28 alterações locais não commitadas. Commite primeiro; depois aplicar o mesmo contrato `padroes-v1` (modelo em MRCF `sutil/app_api.py::saida_padrao`).
+- FEITO 21/12 (noite): descobertas no contrato `padroes-v1` — `descobertas.saida_padrao()`, `/api/descobertas?formato=padroes-v1` (sem o parâmetro, a resposta é igual à de antes) e botão "Baixar descobertas (padrão MRC/MRCF)" na tela Cálculos. Testado isolado. Os seus arquivos pendentes (cobertura_mega, patch_0121_*) não entram no commit.
 
 ---
 Plano mestre: `DOCUMENTA-O-BASE/PLANO-MELHORIAS-2026-12.md`

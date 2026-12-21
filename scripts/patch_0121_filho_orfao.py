@@ -111,7 +111,8 @@ EDICOES = {
 
 
 def marca(novo):
-    return next(l.strip() for l in novo.splitlines() if "# MRC-PATCH-0121" in l).split(":")[0]
+    linhas = [l.strip() for l in novo.splitlines() if "MRC-PATCH-0121" in l]
+    return linhas[0] if linhas else novo.strip().splitlines()[0]
 
 
 def ler(p):
