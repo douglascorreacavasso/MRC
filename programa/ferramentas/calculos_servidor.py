@@ -350,6 +350,25 @@ class Handler(SimpleHTTPRequestHandler):
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
             if self.path == "/api/tutorial":
                 self.reply(mark_tour_seen())
+            elif self.path == "/api/triagem-replicacao":
+                try:
+                    from . import triagem_replicacao as triagem
+                except ImportError:
+                    import triagem_replicacao as triagem
+                project=obj["project"]; projetos.require(engine,project)
+                if project=="mega": raise ValueError("Triagem experimental apenas para projetos tabulares independentes")
+                self.reply(triagem.rank(engine,project,obj["X"],obj["y"],corte=obj["corte"],policy=obj.get("policy","native")))
+            elif self.path == "/api/triagem-confirmar":
+                try:
+                    from . import triagem_replicacao as triagem
+                except ImportError:
+                    import triagem_replicacao as triagem
+                project=obj["project"]; projetos.require(engine,project)
+                if project=="mega": raise ValueError("Triagem experimental apenas para projetos tabulares independentes")
+                results=triagem.rank(engine,project,obj["X"],obj["y"],corte=obj["corte"])
+                rule=next((r for r in results["rules"] if r["evidence_id"]==obj["evidence_id"]),None)
+                if rule is None:raise ValueError("Hipótese não corresponde aos dois blocos informados")
+                self.reply({"added":triagem.confirm(engine,project,rule["evidence_id"],rule["features"],obj["positive"],obj["proof_id"],in_review=obj.get("independent_review")),"promoted":False})
             elif self.path == "/api/create-project":
                 self.reply({"id":projetos.create(engine,obj)})
             elif self.path == "/api/cross-entities":

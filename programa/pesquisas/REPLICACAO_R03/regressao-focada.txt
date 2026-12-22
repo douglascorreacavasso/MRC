@@ -1,0 +1,11 @@
+127.0.0.1 - - [22/Dec/2026 12:25:29] "POST /api/triagem-replicacao HTTP/1.1" 403 -
+127.0.0.1 - - [22/Dec/2026 12:25:29] "POST /api/triagem-replicacao HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 12:25:29] "POST /api/triagem-confirmar HTTP/1.1" 200 -
+127.0.0.1 - - [22/Dec/2026 12:25:29] "POST /api/triagem-confirmar HTTP/1.1" 200 -
+MRC erro 400 em /api/triagem-replicacao -> ValueError('Triagem experimental apenas para projetos tabulares independentes')
+127.0.0.1 - - [22/Dec/2026 12:25:29] "POST /api/triagem-replicacao HTTP/1.1" 400 -
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 1.373s
+
+OK

@@ -1,0 +1,70 @@
+{
+  "train_generators": [
+    "step_mix",
+    "count_slope",
+    "trend_batches"
+  ],
+  "test_generators": [
+    "sigmoid_mix",
+    "additive_plateau",
+    "threshold_batches"
+  ],
+  "null_control_generators": [
+    "no_signal"
+  ],
+  "training": {
+    "modelos": [
+      {
+        "objetivo": "triagem:tabela-binaria:replicacao-v1",
+        "treino": 1383,
+        "avaliacao_receitas": 0,
+        "mse_modelo": null,
+        "mse_referencia": null,
+        "promovido": false
+      }
+    ],
+    "relacoes": [
+      {
+        "method": "regra_binaria_replicacao",
+        "metric": "triagem:tabela-binaria:replicacao-v1",
+        "n": 1383,
+        "positive": 540,
+        "negative": 843
+      }
+    ],
+    "limites": "Rede pequena incremental por objetivo, amostra de receitas Mega 1/100; holdout de receitas não equivale a sorteios futuros. Sem promoção automática, sem alterar os motores. Grafo global interno não exposto."
+  },
+  "scores": {
+    "native": {
+      "true_top4": 92,
+      "precision_at4": 0.25555555555555554,
+      "null_q05_any": 0,
+      "by_generator": {
+        "sigmoid_mix": 0.21666666666666667,
+        "additive_plateau": 0.36666666666666664,
+        "threshold_batches": 0.18333333333333332
+      }
+    },
+    "replication": {
+      "true_top4": 116,
+      "precision_at4": 0.32222222222222224,
+      "null_q05_any": 0,
+      "by_generator": {
+        "sigmoid_mix": 0.30833333333333335,
+        "additive_plateau": 0.4083333333333333,
+        "threshold_batches": 0.25
+      }
+    },
+    "shadow": {
+      "true_top4": 57,
+      "precision_at4": 0.15833333333333333,
+      "null_q05_any": 0,
+      "by_generator": {
+        "sigmoid_mix": 0.16666666666666666,
+        "additive_plateau": 0.15833333333333333,
+        "threshold_batches": 0.15
+      }
+    }
+  },
+  "note": "Candidate prioritization; synthetic planted rule identity provides labels, not causal proof."
+}
