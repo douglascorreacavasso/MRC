@@ -1,0 +1,145 @@
+{
+  "source_sha256": "5a5fa57626fbec5f77510f19970e590c20425c9ffa3a9bb36638b63e26c7b8f9",
+  "status": "shadow-abstain",
+  "action": null,
+  "selected": "short-memory",
+  "seed": 5013,
+  "null_retrained": 19,
+  "native_bh_sha256": "523d6145dbc00cb94c5466cf68c60fd37093d3a7e0e4d182e6e1cc89e88ee8f4",
+  "graph": {
+    "edges": [
+      [
+        "hypothesis:short-memory",
+        "uses",
+        "feature:past-only-lags-residuals"
+      ],
+      [
+        "hypothesis:short-memory",
+        "audited-by",
+        "result:short-memory"
+      ],
+      [
+        "result:short-memory",
+        "compared-to",
+        "control:uniform-without-replacement"
+      ],
+      [
+        "hypothesis:trailing-residual",
+        "uses",
+        "feature:past-only-lags-residuals"
+      ],
+      [
+        "hypothesis:trailing-residual",
+        "audited-by",
+        "result:trailing-residual"
+      ],
+      [
+        "result:trailing-residual",
+        "compared-to",
+        "control:uniform-without-replacement"
+      ],
+      [
+        "hypothesis:combined",
+        "uses",
+        "feature:past-only-lags-residuals"
+      ],
+      [
+        "hypothesis:combined",
+        "audited-by",
+        "result:combined"
+      ],
+      [
+        "result:combined",
+        "compared-to",
+        "control:uniform-without-replacement"
+      ],
+      [
+        "study",
+        "chronological-selection",
+        "hypothesis:short-memory"
+      ]
+    ],
+    "results": {
+      "short-memory": {
+        "validation_delta": -0.0004638063226423128,
+        "test": {
+          "n": 767,
+          "nll": 17.728254428195974,
+          "nll_delta": -0.0005555202703355633,
+          "brier": 0.08999831216214349,
+          "calibration": [
+            {
+              "n": 46020,
+              "pred": 0.09999999999999998,
+              "obs": 0.1
+            }
+          ]
+        },
+        "raw_mc_p": 0.2,
+        "bh_exploratory_q": 0.30000000000000004,
+        "minT_adjusted_p": 0.2
+      },
+      "trailing-residual": {
+        "validation_delta": 8.402886370480663e-05,
+        "test": {
+          "n": 767,
+          "nll": 17.72876517645888,
+          "nll_delta": -4.477200743124854e-05,
+          "brier": 0.08999986337227775,
+          "calibration": [
+            {
+              "n": 46020,
+              "pred": 0.1,
+              "obs": 0.1
+            }
+          ]
+        },
+        "raw_mc_p": 0.45,
+        "bh_exploratory_q": 0.45,
+        "minT_adjusted_p": 0.65
+      },
+      "combined": {
+        "validation_delta": -0.00026367688933722394,
+        "test": {
+          "n": 767,
+          "nll": 17.72816751366253,
+          "nll_delta": -0.000642434803779679,
+          "brier": 0.08999805917963141,
+          "calibration": [
+            {
+              "n": 46020,
+              "pred": 0.1,
+              "obs": 0.1
+            }
+          ]
+        },
+        "raw_mc_p": 0.1,
+        "bh_exploratory_q": 0.30000000000000004,
+        "minT_adjusted_p": 0.2
+      }
+    }
+  },
+  "synthetic_control": {
+    "n": 767,
+    "nll": 14.797615533189475,
+    "nll_delta": -2.9311944152768348,
+    "brier": 0.07616214962137281,
+    "calibration": [
+      {
+        "n": 41418,
+        "pred": 0.06772976905936046,
+        "obs": 0.06007050074846685
+      },
+      {
+        "n": 4602,
+        "pred": 0.39043207846575595,
+        "obs": 0.45936549326379833
+      }
+    ]
+  },
+  "synthetic_checkpoint": {
+    "before": "7502fcb844c8bb355807619fbad5cbc27922854ee9f2b22131c67f93f07216db",
+    "after": "6c9014197f599f0d3ae5b5e9c76774990706d9e369783f45a50b0dbfe81319b7",
+    "rollback": true
+  }
+}
