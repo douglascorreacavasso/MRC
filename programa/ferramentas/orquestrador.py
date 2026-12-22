@@ -12,6 +12,7 @@ Cada etapa é independente: erro numa não impede as outras. Estado em <MEGA_DAT
 Prioridade de thread abaixo do normal no Windows para não disputar com os cálculos.
 """
 import contextlib
+import gc
 import hashlib
 import json
 import os
@@ -97,7 +98,10 @@ def ciclo(e, forcar=False, log=print):
         est["ultimo_ciclo_inicio"] = time.strftime("%Y-%m-%d %H:%M:%S")
         md = e.MEGA_DATA
 
+        repetir = {}                            # 0.1.22: faltou memória → tenta de novo uma vez no fim do ciclo
+
         def etapa(nome, fn):
+            gc.collect()                        # 0.1.22: devolve a memória da etapa anterior
             t = time.time()
             info = est["etapas"].setdefault(nome, {})
             info["inicio"] = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -105,14 +109,18 @@ def ciclo(e, forcar=False, log=print):
             _gravar_estado(e, est)
             try:
                 r = fn()
+                info.pop("detalhe", None)      # 0.1.22: erro antigo já resolvido não fica no estado
                 info.update(fase="ok", erro=None, resultado=r if isinstance(r, (dict, str, int, float, type(None))) else str(r))
             except Exception as exc:
                 info.update(fase="erro", erro=f"{exc}", detalhe=traceback.format_exc()[-1500:])
                 log(f"automático: {nome} falhou: {exc}")
+                if isinstance(exc, MemoryError) and nome not in repetir:
+                    repetir[nome] = fn
             info["segundos"] = round(time.time() - t, 1)
             _gravar_estado(e, est)
 
         q = lambda m: None  # noqa: E731
+        etapa("resultados_da_caixa", lambda: _imp("atualizar_resultados").atualizar(md, log=q))   # 0.1.22
         etapa("tecnicas_legado", lambda: _imp("tecnicas_legado").calcular(md, log=q))
         etapa("formulas_ml3_lab", lambda: _imp("formulas_ml3_lab").calcular(md, log=q))
         etapa("formulas_ml3", lambda: _imp("formulas_ml3").calcular(md, log=q))
@@ -120,6 +128,7 @@ def ciclo(e, forcar=False, log=print):
         etapa("astro8_mapas_08h", lambda: _imp("astro_mapas").calcular(md, log=q, limite_s=1200))   # 0.1.20
         etapa("omega_ciclos", lambda: _imp("omega_ciclos").calcular(md, log=q))   # 0.1.21: Rayleigh, FFT, SPRT, cobertura honesta
         etapa("experiencia_legado", lambda: _imp("experiencia_legado").calcular(e, log=q))   # 0.1.21: legado ML2 vira experiencia, sem repetir
+        etapa("massas_quantico", lambda: _imp("massas_quantico").hipoteses(e, log=q))   # 0.1.22: massas × quântico × acúmulo × períodos
         etapa("base_unica", lambda: _imp("base_concursos").construir(e, log=q))
         etapa("cruzamentos_e_descobertas", lambda: {k: v for k, v in _imp("padroes_auto").rodar(e, log=q).items()
                                                      if not isinstance(v, (list, dict))})
@@ -136,13 +145,21 @@ def ciclo(e, forcar=False, log=print):
                 if s.get("kind") == "cobertura" and s["state"] == "concluido" and s["id"] not in feitas:
                     with contextlib.suppress(Exception):
                         doc = json.loads(s["manifesto"])
-                        if doc.get("alvo"):
+                        if _imp("massas_quantico").eh(doc):          # 0.1.22
+                            r = _imp("massas_quantico").proxima(e, s["id"], log=q)
+                            geradas += [r[1]] if r else []
+                        elif doc.get("alvo") and _imp("massas_quantico").abertos(e):   # sem alvo aberto não há o que buscar
                             job, nome = _imp("busca_adaptativa").proxima(e, s["id"], log=q)
                             geradas.append(nome)
                     feitas.add(s["id"])
             est["buscas_feitas"] = sorted(feitas)
-            return {"geradas": geradas, "iniciado": _iniciar_pendente(e)}
+            leva = None
+            with contextlib.suppress(Exception):       # 0.1.22: leva de massas × quântico para os concursos abertos
+                leva = _imp("massas_quantico").garantir_leva(e, log=q)
+            return {"geradas": geradas, "massas_quantico": leva, "iniciado": _iniciar_pendente(e)}
         etapa("busca_adaptativa", busca)
+        for nome, fn in list(repetir.items()):
+            etapa(nome, fn)
         est["assinatura"] = _assinatura(e)
         est["ultimo_ciclo_fim"] = time.strftime("%Y-%m-%d %H:%M:%S")
         _gravar_estado(e, est)
@@ -157,7 +174,7 @@ def _iniciar_pendente(e):
     if any(s["state"] in ("executando", "iniciando") for s in jobs):
         return None
     pend = sorted((s for s in jobs if s.get("kind") not in ("ideias",) and s["state"] in ("pronto", "pausado")
-                   and str(s.get("pause", "0")) != "1"), key=lambda s: (s["total"], s["id"]))
+                   and str(s.get("pause", "0")) != "1"), key=lambda s: ("catalogo_massas_quantico" not in (s.get("manifesto") or ""), s["total"], s["id"]))   # 0.1.22
     if not pend:
         return None
     try:

@@ -20,7 +20,7 @@ POS_CTX = {"acumulou", "baixas_1_30", "consecutivas", "finais_distintos", "pares
 IGNORAR = {"arrecadado", "premio_5", "premio_4", "valor_acumulado", "estimativa_proximo", "ganhadores_5", "ganhadores_4",
            "lua_fase_angulo"}
 SERIES = ("tecnicas_chutes.csv", "formulas_ml3_chutes.csv", "formulas_ml3_lab_chutes.csv", "quantico_chutes.csv",
-          "chutes_planilha_ml3.csv", "geradores_ger.csv", "astro8_chutes.csv")
+          "chutes_planilha_ml3.csv", "geradores_ger.csv", "astro8_chutes.csv", "massas_quantico_chutes.csv")
 
 
 def _ctx_extra(ctx, ids):
@@ -50,6 +50,10 @@ def _ler(p):
     if not p.is_file():
         return {}
     return {int(r["concurso"]): r for r in csv.DictReader(p.read_text(encoding="utf-8").splitlines(), delimiter=";")}
+
+
+def _levas_mq(e):
+    return ["cobertura_" + s["id"][:8] for s in e.jobs("mega") if "catalogo_massas_quantico" in (s.get("manifesto") or "")]
 
 
 def construir(e, log=print):
@@ -87,7 +91,8 @@ def construir(e, log=print):
             if draws[i, n]:
                 linhas[k][f"pos_dezena_{n + 1:02d}"] = 1
     # dinâmica e mapas das 08:00 (0.1.20, astro_mapas) — já vêm com pre_/pos_
-    for k, r in list(_ler(leg / "dinamica_por_concurso.csv").items()) + list(_ler(leg / "astro8_por_concurso.csv").items()):
+    for k, r in list(_ler(leg / "dinamica_por_concurso.csv").items()) + list(_ler(leg / "astro8_por_concurso.csv").items()) + list(
+            _ler(leg / "massas_quantico_por_concurso.csv").items()):      # 0.1.22: massas, acúmulo e períodos
         if k in linhas:
             for col, v in r.items():
                 if col != "concurso" and v not in ("", None):
@@ -128,14 +133,18 @@ def construir(e, log=print):
                 linhas[k]["pos_tecnicas_k_min"] = v[0]
     except Exception as exc:
         log(f"base: grupos de técnicas indisponíveis ({exc})")
+    mq_ids = _levas_mq(e)                # 0.1.22: guarda também como era antes da leva de massas × quântico
+    antes = set().union(*[ks for nome, ks in fontes.items() if not any(j in nome for j in mq_ids)]) if fontes else set()
+    for k, l in linhas.items():
+        l["pos_fechado_sem_mq"] = int(k in antes)
     for nome, ks in fontes.items():
         for k in ks:
             if k in linhas:
                 linhas[k]["pos_fechado_" + nome] = 1
     for k, l in linhas.items():
-        l["pos_fechado_levas"] = int(any(c.startswith("pos_fechado_") and not c.endswith("tecnicas_ml3") and c != "pos_fechado_levas"
+        l["pos_fechado_levas"] = int(any(c.startswith("pos_fechado_") and not c.endswith("tecnicas_ml3") and c not in ("pos_fechado_levas", "pos_fechado_sem_mq")
                                          for c in l))
-        l["pos_fechado_qualquer"] = int(any(c.startswith("pos_fechado_") and c not in ("pos_fechado_levas", "pos_fechado_qualquer")
+        l["pos_fechado_qualquer"] = int(any(c.startswith("pos_fechado_") and c not in ("pos_fechado_levas", "pos_fechado_qualquer", "pos_fechado_sem_mq")
                                             for c in l))
     cols = sorted({c for l in linhas.values() for c in l if c != "concurso"})
     pasta = mega / "automatico"

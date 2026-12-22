@@ -3,6 +3,21 @@
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 
+## MRC 0.1.23 — data oficial do próximo concurso e placar no prazo (22/12/2026)
+
+- A previsão do próximo concurso usa a **data publicada pela Caixa** (ex.: 3100, Mega da Virada, 01/01/2027), não a estimada. Se a data mudar antes do sorteio, grava nova versão, encadeada à anterior.
+- O **placar** só conta previsão gravada antes do dia do sorteio; as atrasadas ficam listadas em `fora_do_prazo`. Ensemble e analogia deixaram de ser contados em dobro.
+
+## MRC 0.1.22 — massas × quântico × acúmulo × períodos (22/12/2026)
+
+- **Módulo novo** `massas_quantico.py`. Junta a massa de pessoas (dinheiro apostado, dezenas que o povo joga), o prêmio acumulado, o micro (3), mini (12), período (60) e longo (240) das apostas, os astros e a massa das dezenas em uma **caminhada quântica dirigida**: a massa é a semente, o acúmulo gira a moeda, o movimento das massas dá o sentido e o astro cria a fase.
+- **15 hipóteses** testadas a cada concurso novo, com controle, correção por múltiplos testes e reserva de 30%: `automatico/massas_quantico.json`, painel "Massas × quântico" e botão para baixar.
+- **8 séries novas** (`MQ_*`) no placar, no ensemble e na previsão congelada (6, 12, 16 e 20 dezenas), e colunas `pre_mq_*` na base única.
+- **Leva nova** (tipo `catalogo_massas_quantico`, importável por JSON): busca os concursos ainda abertos, compara todos os rankings com o controle, conta rankings distintos, escolhe os 20 melhores no passado e confere na reserva. Entra na lista sozinha uma vez; as levas de cobertura antigas ficam em espera (pausa com checkpoint; **Calcular** retoma).
+- **Resultados da Caixa** (`atualizar_resultados.py`): busca os concursos que faltam, para a previsão congelada ser conferida. Nunca troca dezena já gravada.
+- **Correções**: Rayleigh compara com a distribuição real do céu (Vênus–Sol dava falso achado); SPRT conta eventos só até a decisão; cruzar uma leva sem fechamentos diz "Nada a cruzar"; leva de cobertura reaproveita e conta rankings repetidos; o ciclo automático devolve memória entre etapas e repete uma vez o que faltou memória; a busca adaptativa não gera leva cega quando não há concurso aberto.
+- Cobertura retroativa cresce com a quantidade de rankings: fechar um concurso antigo não prova chance maior no próximo.
+
 ## MRC 0.1.20 — mapas das 08:00, memória e motor sem janelas (18/12/2026)
 
 - **Módulo astronômico das 08:00** (`programa/ferramentas/astro_mapas.py`): mapa natal (concurso 1), mapa do dia e do alvo, cruzamentos, espelhos, vizinhos, ponto de melhor reflexão, progressão, eclipses, acumulado e variável "quântica"; engenharia reversa com classes (igual, oposto, espelho, vizinho, próprio, natal, nenhum) contra céus falsos e datas embaralhadas. Roda sozinho no ciclo automático, entra na base única, nos cruzamentos com FDR e na previsão congelada. Especificação e status: `documentos/ESPEC_ASTRO_08H.md`.

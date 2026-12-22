@@ -109,6 +109,10 @@ def preparar(rows):
         alvos[f"faixa_otima_{lo}_{hi}"] = np.array([x is not None and lo <= x <= hi for x in fx])
     alvos["quantico_T30_pool36"] = np.array([v == "1" for v in col("pos_quant_T30_fecha_36")])
     alvos["acumulou"] = np.array([v in ("1", "1.0") for v in col("pos_acumulou")])
+    # 0.1.22: o povo como alvo (o que astros, calendário e períodos fazem com as massas) e os abertos de antes da leva nova
+    alvos["massa_alta"] = np.array([v == "1" for v in col("pos_mq_massa_alta")])
+    alvos["povo_alto"] = np.array([v == "1" for v in col("pos_mq_povo_alto")])
+    alvos["nao_fechado_sem_mq"] = np.array([v == "0" for v in col("pos_fechado_sem_mq")])
     for d in range(1, 61):
         alvos[f"dezena_{d:02d}"] = np.array([v == "1" for v in col(f"pos_dezena_{d:02d}")])
     alvos = {k: v for k, v in alvos.items() if 10 <= v[:corte].sum() <= corte - 10}
@@ -421,7 +425,10 @@ def avaliar_regra(P, rows, regra, depois_de):
              "fechado_ate_3_tecnicas": lambda r: (_num(r.get("pos_tecnicas_k_min")) or 9) <= 3,
              "cabe_em_20_algum_perfil": lambda r: (_num(r.get("pos_cabe_em_20_perfis")) or 0) > 0,
              "quantico_T30_pool36": lambda r: r.get("pos_quant_T30_fecha_36") == "1",
-             "acumulou": lambda r: r.get("pos_acumulou") in ("1", "1.0")}
+             "acumulou": lambda r: r.get("pos_acumulou") in ("1", "1.0"),
+             "massa_alta": lambda r: r.get("pos_mq_massa_alta") == "1",
+             "povo_alto": lambda r: r.get("pos_mq_povo_alto") == "1",
+             "nao_fechado_sem_mq": lambda r: r.get("pos_fechado_sem_mq") == "0"}
         if alvo in m:
             return m[alvo](r)
         if alvo.startswith("faixa_otima_"):

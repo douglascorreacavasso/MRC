@@ -446,6 +446,14 @@ def calcular(md, log=print, limite_s=None):
     prox_k = max(max(hist), concs[-1]) + 1
     estimada = prox_k not in datas
     dia_p = datas.get(prox_k)
+    if dia_p is None:                       # 0.1.23: a Caixa já publicou a data (ex.: Mega da Virada)
+        try:
+            from .atualizar_resultados import proximo_oficial
+        except ImportError:
+            from atualizar_resultados import proximo_oficial
+        k_of, d_of = proximo_oficial(md)
+        if k_of == prox_k:
+            dia_p, estimada = date.fromisoformat(d_of), False
     if dia_p is None:                       # avança de sorteio em sorteio a partir da última data conhecida
         ult = max(k for k in datas if k < prox_k)
         dia_p = datas[ult]

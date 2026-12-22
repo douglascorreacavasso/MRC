@@ -113,6 +113,18 @@ def _wilson(hits: int, n: int) -> list:
 def rayleigh(rows: dict, fases=("fase_lua_sol", "fase_ven_sol", "fase_jup_sat"), minimo=30):
     if not rows:
         return {"erro": "astro8_por_concurso.csv ausente nesta pasta de dados (o astro8 cria no próximo ciclo)"}
+    # 0.1.22: a fase de um planeta não é uniforme no céu (Vênus nunca fica longe do Sol). O nulo certo é a
+    # distribuição daquela fase em TODOS os concursos: sorteia subconjuntos do mesmo tamanho e compara.
+    rng = np.random.default_rng(SEMENTE)
+    ceu = {}
+    for f in fases:
+        v = []
+        for r in rows.values():
+            try:
+                v.append(float(r.get(f"pre_astro8_{f}", "")))
+            except (TypeError, ValueError):
+                continue
+        ceu[f] = np.exp(2j * np.pi * np.asarray(v))
     classes = {}
     for k, r in rows.items():
         c = r.get("pos_astro8_classe", "")
@@ -135,9 +147,14 @@ def rayleigh(rows: dict, fases=("fase_lua_sol", "fase_ven_sol", "fase_jup_sat"),
             vet = np.exp(2j * np.pi * ph)
             R = float(np.abs(vet.mean()))
             n = len(phis)
-            p = math.exp(-n * R * R)
+            p_uniforme = math.exp(-n * R * R)
+            C = ceu[fase]
+            d = float(np.abs(vet.mean() - C.mean()))
+            nulo = np.array([np.abs(C[rng.integers(0, len(C), n)].mean() - C.mean()) for _ in range(2000)])
+            p = float((1 + (nulo >= d).sum()) / 2001)
             testes += 1
-            brutos.append({"classe": classe, "fase": fase, "n": n, "R": round(R, 4), "p": round(p, 6)})
+            brutos.append({"classe": classe, "fase": fase, "n": n, "R": round(R, 4), "p": round(p, 6),
+                           "R_do_ceu": round(float(np.abs(C.mean())), 4), "p_contra_circulo_uniforme": round(p_uniforme, 6)})
     for b in brutos:
         b["p_bonferroni"] = min(1.0, b["p"] * max(testes, 1))
     achados = [b for b in brutos if b["p_bonferroni"] < 0.05]
@@ -145,7 +162,7 @@ def rayleigh(rows: dict, fases=("fase_lua_sol", "fase_ven_sol", "fase_jup_sat"),
         return {"erro": "nenhuma classe com fase utilizável (minimo %d concursos)" % minimo, "classes_vistas": len(classes)}
     return {"testes_feitos": testes, "achados": achados,
             "todos": sorted(brutos, key=lambda b: b["p"])[:12],
-            "leitura": "p_bonferroni < 0,05 = classe concentrada naquela fase acima do acaso circular."}
+            "leitura": "p_bonferroni < 0,05 = classe concentrada naquela fase além do que o próprio céu já concentra."}
 
 
 # ------------------------------------------------------------------ C21 FFT com surrogados
@@ -240,7 +257,8 @@ def sprt(chutes: list, alvos=(3, 4)):
                     decisao = "abandona (p0)"
                     break
             decisoes[f"alvo_{alvo}"] = {"decisao": decisao, "palpites": n,
-                                        "eventos": sum(1 for _, a in pares if a >= alvo),
+                                        "eventos": sum(1 for _, a in pares[:n] if a >= alvo),
+                                        "eventos_no_historico_todo": sum(1 for _, a in pares if a >= alvo),
                                         "esperado_acaso": round(p0 * n, 2)}
         out[tecnica] = decisoes
     return {"series": out,

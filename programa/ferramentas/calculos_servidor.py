@@ -250,6 +250,9 @@ class Handler(SimpleHTTPRequestHandler):
                         prev = json.loads(linhas[-1]) if linhas else None
                     self.reply({"ultima_previsao": prev, "placar": ler("placar.json"), "placar_retroativo": ler("placar_retroativo.json"),
                                 "portfolio": ler("portfolio.json")})
+            elif u.path == "/api/massas-quantico":     # 0.1.22
+                p = engine.MEGA_DATA / "automatico/massas_quantico.json"
+                self.reply(json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"hipoteses": {}})
             elif u.path == "/api/coverage-summary":
                 job=q["id"][0]
                 if engine.status(job).get("kind")!="cobertura":raise ValueError("Fila incompatível")

@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 ARQS = ("tecnicas_chutes.csv", "formulas_ml3_chutes.csv", "formulas_ml3_lab_chutes.csv", "quantico_chutes.csv",
-        "astro8_chutes.csv")
+        "astro8_chutes.csv", "massas_quantico_chutes.csv")
 GRUPOS = (6, 12, 16, 20)
 
 
@@ -68,6 +68,10 @@ def _proximos(e):
     pa = leg / "astro8_proximo.json"                       # 0.1.20: mapas das 08:00
     if pa.is_file():
         for k, v in json.loads(pa.read_text(encoding="utf-8"))["chutes"].items():
+            out[k] = sorted(int(x) for x in v)
+    pm = leg / "massas_quantico_proximo.json"              # 0.1.22: massas × quântico × acúmulo
+    if pm.is_file():
+        for k, v in json.loads(pm.read_text(encoding="utf-8"))["chutes"].items():
             out[k] = sorted(int(x) for x in v)
     pq = leg / "quantico_proximo.json"
     quant = json.loads(pq.read_text(encoding="utf-8")) if pq.is_file() else None
@@ -194,6 +198,35 @@ def portfolio(e, max_grupos=30):
     return out
 
 
+def _datas_sorteio(e):
+    """Data de cada sorteio já feito, e a do próximo publicada pela Caixa (0.1.23)."""
+    try:
+        from .atualizar_resultados import proximo_oficial
+    except ImportError:
+        from atualizar_resultados import proximo_oficial
+    p = Path(e.MEGA_DATA) / "entradas/real/legado/financeiro_completo.csv"
+    d = {int(r["concurso"]): r["data"][:10] for r in csv.DictReader(p.read_text(encoding="utf-8-sig").splitlines(), delimiter=";")
+         if r.get("data")} if p.is_file() else {}
+    k, v = proximo_oficial(e.MEGA_DATA)
+    if k:
+        d.setdefault(k, v)
+    return d
+
+
+def _validas(regs, datas):
+    """A previsão que vale para cada concurso: a última gravada ANTES do dia do sorteio. Sem data conhecida, a primeira."""
+    ok, fora = {}, []
+    for r in regs:
+        c, dia = r["concurso"], datas.get(r["concurso"])
+        if dia is None:
+            ok.setdefault(c, r)
+        elif r["gerado_em"][:10] < dia:
+            ok[c] = r
+        else:
+            fora.append(r)
+    return ok, [{"concurso": r["concurso"], "gerado_em": r["gerado_em"], "sorteio": datas[r["concurso"]]} for r in fora]
+
+
 def _ultima_linha(arq):
     if not arq.is_file():
         return None
@@ -210,10 +243,16 @@ def gerar(e, log=print):
     hist, concs = _hist(e)
     prox = concs[-1] + 1
     arq = _pasta(e) / "previsoes.jsonl"
-    ja = set()
+    data_alvo = _datas_sorteio(e).get(prox)
+    ja = {}
     if arq.is_file():
-        ja = {json.loads(l)["concurso"] for l in arq.read_text(encoding="utf-8").splitlines() if l.strip()}
-    if prox in ja:
+        for l in arq.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                r = json.loads(l)
+                ja[r["concurso"]] = r
+    # 0.1.23: a Caixa publicou uma data diferente da que a previsão usou (os astros mudam) → nova versão, só antes do sorteio
+    revisar = prox in ja and data_alvo and ja[prox].get("data_alvo") != data_alvo and time.strftime("%Y-%m-%d") < data_alvo
+    if prox in ja and not revisar:
         log(f"previsão do {prox} já está congelada")
         return None
     series = _series(e)
@@ -227,6 +266,12 @@ def gerar(e, log=print):
             for k, v in pools.items():
                 if k != "6":
                     fam[f"quantico:{t}:{k}"] = v
+    pm = Path(e.MEGA_DATA) / "entradas/real/legado/massas_quantico_proximo.json"
+    if pm.is_file():
+        for t, pools in json.loads(pm.read_text(encoding="utf-8"))["pools"].items():
+            for k, v in pools.items():
+                if k != "6":
+                    fam[f"massas:{t}:{k}"] = v
     for g, v in _ensemble(series, concs, len(concs), {k: frozenset(v) for k, v in proximos.items()}).items():
         fam[f"ensemble:{g}"] = v
     rows = bc.carregar(e)
@@ -257,7 +302,8 @@ def gerar(e, log=print):
             if u and len(u) <= 20 and all(t in proximos for t in g["tecnicas"]):
                 fam[f"portfolio:{i}"] = sorted(u)
     anterior = _ultima_linha(arq)
-    reg = {"concurso": prox, "gerado_em": time.strftime("%Y-%m-%d %H:%M:%S"), "ultimo_conhecido": concs[-1],
+    reg = {"concurso": prox, "gerado_em": time.strftime("%Y-%m-%d %H:%M:%S"), "ultimo_conhecido": concs[-1], "data_alvo": data_alvo,
+           "substitui": ja[prox]["hash"] if prox in ja else None,
            "familias": fam, "hash_anterior": anterior["hash"] if anterior else None}
     reg["hash"] = hashlib.sha256(json.dumps(reg, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     with arq.open("a", encoding="utf-8") as fh:
@@ -276,7 +322,8 @@ def pontuar(e, log=print):
     regs = [json.loads(l) for l in arq.read_text(encoding="utf-8").splitlines() if l.strip()] if arq.is_file() else []
     vistos, placar = set(), {}
     conferidos = 0
-    for r in regs:
+    validas, fora = _validas(regs, _datas_sorteio(e))
+    for r in validas.values():
         c = r["concurso"]
         if c in vistos or c not in hist:
             continue
@@ -286,7 +333,7 @@ def pontuar(e, log=print):
         for nome, ds in r["familias"].items():
             g = len(ds)
             fam = nome.split(":")[0] + (":" + nome.split(":")[-1] if nome.split(":")[0] != "serie" else "")
-            for chave in (nome, fam):
+            for chave in {nome, fam}:             # 0.1.23: ensemble e analogia eram contados em dobro
                 p = placar.setdefault(chave, {"n": 0, "acertos": 0, "fechou": 0, "grupo": g})
                 p["n"] += 1
                 p["acertos"] += len(set(ds) & real)
@@ -299,7 +346,8 @@ def pontuar(e, log=print):
         p["fechamentos_esperados_acaso"] = round(p["n"] * _chance(g), 4)
     out = {"concursos_conferidos": conferidos, "previsoes_registradas": len(regs), "placar": placar,
            "atualizado_em": time.strftime("%Y-%m-%d %H:%M:%S"),
-           "regra": "só conta a PRIMEIRA previsão de cada concurso, gravada antes do sorteio"}
+           "fora_do_prazo": fora,
+           "regra": "conta uma previsão por concurso: a última gravada antes do dia do sorteio; gravada depois não conta"}
     (_pasta(e) / "placar.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"placar: {conferidos} concursos conferidos")
     return out

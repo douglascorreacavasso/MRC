@@ -22,6 +22,7 @@ Usa vários processos (até núcleos-1, máx. 12). Retoma do último perfil conc
 """
 import base64
 import contextlib
+import hashlib
 import json
 import math
 import os
@@ -112,7 +113,17 @@ def perfil_real(doc, P, k):
     return (k * _passo(P)) % P if doc.get("amostra_perfis") else k
 
 
+def _mq(doc):          # 0.1.22: leva de massas × quântico usa o mesmo tipo de trabalho, com motor próprio
+    try:
+        from . import massas_quantico as mq
+    except ImportError:
+        import massas_quantico as mq
+    return mq if mq.eh(doc) else None
+
+
 def receita(doc, rid):
+    if _mq(doc):
+        return _mq(doc).receita(doc, rid)
     perfis, astral, grupos, P, A = validar(doc)
     k = rid - doc["inicio"]
     if not 0 <= k < doc["total"]:
@@ -425,10 +436,20 @@ def _perfil(args):
     stats = {}              # (eixo, valor, gi) -> [n, fech, fech_ctrl, fech_alvo]
     zero = np.zeros((n, 1), np.int16)
 
+    feitos = {}             # 0.1.22: mesma ordenação já conferida neste perfil → reaproveita e conta como repetida
+
     def avaliar(s, ai, combo):
         ordem = np.argsort(-s, axis=1, kind="stable")
-        h = np.hstack((zero, np.cumsum(np.take_along_axis(g["teste"], ordem, axis=1), axis=1, dtype=np.int16)))
-        hc = np.hstack((zero, np.cumsum(np.take_along_axis(g["controle"], ordem, axis=1), axis=1, dtype=np.int16)))
+        chave = hashlib.blake2b(ordem.astype(np.int8).tobytes(), digest_size=12).digest()
+        repetida = chave in feitos
+        if not repetida:
+            feitos[chave] = (
+                np.hstack((zero, np.cumsum(np.take_along_axis(g["teste"], ordem, axis=1), axis=1, dtype=np.int16))),
+                np.hstack((zero, np.cumsum(np.take_along_axis(g["controle"], ordem, axis=1), axis=1, dtype=np.int16))))
+            if len(feitos) > 40:                      # memória limitada; repetições vêm quase sempre em sequência
+                feitos.pop(next(iter(feitos)))
+        h, hc = feitos[chave]
+        combo = combo + [("_ranking", "repetido" if repetida else "distinto")]
         for fi, off in enumerate(faixas):
             for gi, gr in enumerate(grupos):
                 f = (h[:, off + gr] - h[:, off]) == 6
@@ -498,6 +519,9 @@ def processos_seguros(pedido=99):
 
 def process(e, job):
     import multiprocessing as mp
+    doc_mq = json.loads(e.status(job).get("manifesto") or "{}")
+    if _mq(doc_mq):
+        return _mq(doc_mq).process(e, job, doc_mq)
     folder = e.job_path(job)
     with e.worker_lock(folder) as own:
         if not own:
@@ -605,6 +629,9 @@ def _doc(e, job):
 def results(e, job):
     """Receitas que fecharam algum concurso-alvo, com os concursos (o resto fica só agregado)."""
     doc = _doc(e, job)
+    if _mq(doc):
+        yield from _mq(doc).resultados(e, job, doc)
+        return
     path = e.job_path(job) / "job.sqlite"
     with contextlib.closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=30)) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='fechos_alvo'").fetchone():
@@ -631,7 +658,10 @@ def summary(e, job):
         cobertos = {k for (k,) in db.execute("SELECT DISTINCT concurso FROM cobertura WHERE receitas>0")}
         param = [dict(zip(("eixo", "valor", "grupo", "n", "fech", "fech_controle", "fech_alvo"), r))
                  for r in db.execute("SELECT * FROM resumo_param ORDER BY eixo, grupo, valor")]
-    return {"concluidas": s["finished"], "total": s["total"], "estado": s["state"], "fase": s.get("fase"),
+    extra = {}
+    if (path.parent / "massas_quantico.json").is_file():     # 0.1.22
+        extra["massas_quantico"] = json.loads((path.parent / "massas_quantico.json").read_text(encoding="utf-8"))
+    return {**extra, "concluidas": s["finished"], "total": s["total"], "estado": s["state"], "fase": s.get("fase"),
             "alvos": len(alvo), "alvos_cobertos": len(alvo & cobertos), "alvos_faltando": sorted(alvo - cobertos),
             "por_grupo": por_grupo, "parametros": param,
             "controle": f"mesma ordenação contra o sorteio {DESLOCAMENTO_CONTROLE} concursos adiante (circular)"}

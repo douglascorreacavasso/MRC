@@ -198,6 +198,13 @@ def proxima_data(b):
         from . import astro_mapas as am
     except ImportError:
         import astro_mapas as am
+    try:
+        from .atualizar_resultados import proximo_oficial
+    except ImportError:
+        from atualizar_resultados import proximo_oficial
+    k, d = proximo_oficial(os.environ.get("MRC_MEGA_DATA", ""))        # 0.1.23: data publicada pela Caixa
+    if k == b["ids"][-1] + 1:
+        return date.fromisoformat(d)
     ultima = next((d for d in reversed(b["datas"]) if d is not None), None)
     return am._proxima_data(ultima) if ultima else None
 

@@ -71,6 +71,12 @@ def submit_manifest(e,project,doc):
     except ImportError:
         import cobertura_mega as cobertura
     tipo=doc.get('tipo')
+    if tipo=='catalogo_massas_quantico':          # 0.1.22
+        try:
+            from . import massas_quantico as mq
+        except ImportError:
+            import massas_quantico as mq
+        return mq.submit(e,project_name(project),doc)
     oficial=doc.get('leva') in (2,3) and tipo=='catalogo_perfis' and doc==manifest(doc['leva'])
     if not oficial:
         erro_estrito=None

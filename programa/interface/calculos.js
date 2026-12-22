@@ -38,7 +38,7 @@
     const autoBtns=E("div");
     const rodar=E("button","Rodar agora");rodar.className="bt";rodar.onclick=async()=>{try{await api("automatico-rodar",{});autoInfo.textContent=" · agendado";}catch(e){autoInfo.textContent=" · "+e.message;}};
     const baixar=(nome,rota)=>{const b=E("button",nome);b.className="bt";b.onclick=async()=>{try{const v=await api(rota);const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=E("a");a.href=url;a.download="MRC-"+rota.replace(/[^\w-]+/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){autoInfo.textContent=" · "+e.message;}};return b;};
-    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar descobertas (padrão MRC/MRCF)","descobertas?formato=padroes-v1"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar estado","automatico"));
+    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar descobertas (padrão MRC/MRCF)","descobertas?formato=padroes-v1"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar massas × quântico","massas-quantico"),baixar("Baixar estado","automatico"));
     auto.append(autoTit,autoInfo,autoPrev,autoBtns);
     async function atualizarAuto(){
       try{
@@ -51,6 +51,10 @@
           for(const k of mostrar)if(f[k])autoPrev.append(E("div","  "+k+" → "+f[k].map(x=>String(x).padStart(2,"0")).join(" ")));}
         if(pv.placar&&pv.placar.concursos_conferidos){const p=pv.placar.placar;const fams=["ensemble:6","ensemble:20","analogia:6","analogia:20"].filter(k=>p[k]);
           autoPrev.append(E("div","Placar congelado ("+pv.placar.concursos_conferidos+" concursos): "+fams.map(k=>k+" "+p[k].acerto_medio+" acertos (acaso "+p[k].acerto_esperado_acaso+"), fechou "+p[k].fechou).join(" · ")));}
+        // 0.1.22: massas × quântico × acúmulo
+        const mq=await api("massas-quantico");const hs=Object.values(mq.hipoteses||{});
+        if(hs.length){const d=E("details");d.append(E("summary","Massas × quântico × acúmulo × períodos: "+hs.length+" hipóteses testadas"));
+          for(const h of hs){const r=h.veredito?h.veredito:h.testes!==undefined?h.passaram_fdr+" de "+num(h.testes)+" cruzamentos passaram, "+h.confirmados_na_reserva+" confirmados na reserva":h.ganho_pct!==undefined?"prêmio da quadra "+h.ganho_pct+"% maior":"maior z "+h.maior_z;d.append(E("div","  "+h.hipotese+" → "+r));}autoPrev.append(d);}
       }catch(e){autoInfo.textContent=" · "+e.message;}
     }
     atualizarAuto();setInterval(atualizarAuto,60000);

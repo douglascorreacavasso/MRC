@@ -367,7 +367,7 @@ def run(e, project, job, progress=None):
         if progress and n % 200_000 == 0:
             progress(f"lendo resultados: {n:,}".replace(",", "."))
     if not n:
-        raise ValueError("Resultado sem métricas numéricas para cruzar")
+        raise ValueError("Nada a cruzar: este cálculo não guardou nenhum resultado (a leva não fechou nenhum concurso-alvo)")
 
     # A. efeitos de parâmetros
     effects = []
