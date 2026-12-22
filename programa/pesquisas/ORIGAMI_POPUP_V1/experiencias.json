@@ -1,0 +1,3116 @@
+{
+ "rev": "c6d26d7df8c22c0488c831f4afeea99caf8f5c5a",
+ "angles": [
+  15,
+  45,
+  90,
+  135,
+  165
+ ],
+ "rows": [
+  {
+   "id": "heroi",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "globo",
+   "parts": 3,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "castelo",
+   "parts": 3,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "dragao",
+   "parts": 2,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "coracao",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "arvore",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "balao",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "estrela",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "casa",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "castelo_grande",
+   "parts": 7,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "cubo_dois_v",
+   "parts": 2,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "torre_eiffel_diagonal",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "eiffel_fatias",
+   "parts": 1,
+   "child": 0,
+   "fat": true,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "esfera_fatias",
+   "parts": 1,
+   "child": 0,
+   "fat": true,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "pera_fatias",
+   "parts": 1,
+   "child": 0,
+   "fat": true,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "x_dois_v",
+   "parts": 2,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 2,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "x_torre",
+   "parts": 2,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 2,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "alavanca",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "giro_disco",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": true,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "giro_caixa",
+   "parts": 1,
+   "child": 0,
+   "fat": false,
+   "asym": true,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_rosa_vermelha",
+   "parts": 10,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_rosa_branca",
+   "parts": 10,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_lirio_rosa",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_lirio_laranja",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_margarida",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_gerbera",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_cravo",
+   "parts": 8,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_tulipa",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_narciso",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_orquidea",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_orquidea_roxa",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "flor_fresia",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": false,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "castelo_mecanismo",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "castelo_foto",
+   "parts": 8,
+   "child": 5,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "sistema_solar",
+   "parts": 6,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "galaxia",
+   "parts": 5,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "gigante",
+   "parts": 5,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "heroina",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "louva_deus",
+   "parts": 5,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "oceano",
+   "parts": 5,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_arvore",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_presepio",
+   "parts": 5,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_treno",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_boneco",
+   "parts": 5,
+   "child": 2,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_lareira",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_sinos",
+   "parts": 3,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_guirlanda",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_vila",
+   "parts": 5,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_anjo",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "natal_renas",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_fogos",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_brinde",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_relogio",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_2027",
+   "parts": 5,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_praia",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_champanhe",
+   "parts": 5,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_baloes",
+   "parts": 5,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_chapeus",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_estrela_cadente",
+   "parts": 4,
+   "child": 0,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "ano_calendario",
+   "parts": 4,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "dragao_tabuleiro",
+   "parts": 6,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "heroi_cidade",
+   "parts": 6,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "cidade_grande",
+   "parts": 8,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "floresta_grande",
+   "parts": 9,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "floresta_explode",
+   "parts": 15,
+   "child": 6,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  },
+  {
+   "id": "navio_pirata",
+   "parts": 7,
+   "child": 1,
+   "fat": false,
+   "asym": false,
+   "complex": true,
+   "loose": 0,
+   "cross": 0,
+   "below": 0
+  }
+ ],
+ "fixtures": [
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": false,
+   "ratio": 0.3076923076923077,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao",
+   "part": 2,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": false,
+   "ratio": 0.8487210526315788,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_grande",
+   "part": 7,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": false,
+   "ratio": 0.9354838709677418,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_dois_v",
+   "part": 2,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": false,
+   "ratio": 0.8877551020408162,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "x_torre",
+   "part": 2,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": false,
+   "ratio": 0.20739716557207052,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 2,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.3625906476619155,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.47543645911477833,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": false,
+   "ratio": 0.1269214804950144,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.8000000000000002,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.8000000000000002,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 5,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": false,
+   "ratio": 0.374726761736234,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "castelo_foto",
+   "part": 7,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.7972151898734177,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "gigante",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.866067415730337,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroina",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.9333333333333333,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_arvore",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.9230769230769231,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_presepio",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": false,
+   "ratio": 0.4642857142857143,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_treno",
+   "part": 2,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.8571428571428571,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.6071428571428571,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_boneco",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.625,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_vila",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.8045454545454546,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_anjo",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.58125,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "natal_renas",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.4925373134328358,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.1999999999999997,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_relogio",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.1999999999999997,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.9307692307692308,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_champanhe",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.25,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "ano_calendario",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.7280427654320987,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "dragao_tabuleiro",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": false,
+   "ratio": 0.6666666666666666,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": 0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "heroi_cidade",
+   "part": 3,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.6041666666666666,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8000000000000002,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "cidade_grande",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": false,
+   "ratio": 0.4,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_grande",
+   "part": 5,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.4666666666666667,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": false,
+   "ratio": 0.7333333333333333,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 5,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": false,
+   "ratio": 0.10294117647058826,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": false,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 6,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": false,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": false,
+   "ratio": 0.03778575477045154,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": -0.7999999999999999,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": 0.7999999999999999,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 9,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": false,
+   "ratio": 0.04347826086956522,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 10,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": false,
+   "ratio": 0.045454545454545456,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": -1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": -0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": -0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": 0,
+   "large": true,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": 0.5,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": 0.8,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "floresta_explode",
+   "part": 13,
+   "offset": true,
+   "ratio": 1.2,
+   "large": true,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": false,
+   "ratio": 0.8379428571428571,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": -1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.8,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": -0.5,
+   "large": false,
+   "steep": true,
+   "loose": true
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": 0,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.5,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": 0.8,
+   "large": false,
+   "steep": true,
+   "loose": false
+  },
+  {
+   "model": "navio_pirata",
+   "part": 4,
+   "offset": true,
+   "ratio": 1.2,
+   "large": false,
+   "steep": true,
+   "loose": true
+  }
+ ]
+}

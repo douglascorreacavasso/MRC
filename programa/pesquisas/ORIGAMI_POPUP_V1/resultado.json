@@ -1,0 +1,79 @@
+{
+  "origami": "c6d26d7df8c22c0488c831f4afeea99caf8f5c5a",
+  "mrc": "545dfece5656a4c8e6776edcdd41b2317a5b6879",
+  "amostra_catalogo": {
+    "modelos": 66,
+    "modelos_com_articulacao_filha": 23,
+    "cola_insuficiente": [
+      "x_dois_v",
+      "x_torre"
+    ],
+    "angulos": [
+      15,
+      45,
+      90,
+      135,
+      165
+    ],
+    "modelos_com_cruzamento_amostrado": 0
+  },
+  "casos": 264,
+  "modelos_treino": [
+    "ano_calendario",
+    "ano_champanhe",
+    "ano_relogio",
+    "cidade_grande",
+    "dragao",
+    "dragao_tabuleiro",
+    "floresta_explode",
+    "floresta_grande",
+    "heroina",
+    "natal_anjo",
+    "natal_presepio",
+    "natal_treno",
+    "natal_vila",
+    "navio_pirata",
+    "x_dois_v",
+    "x_torre"
+  ],
+  "modelos_reserva": [
+    "castelo_foto",
+    "castelo_grande",
+    "gigante",
+    "heroi_cidade",
+    "natal_arvore",
+    "natal_boneco",
+    "natal_renas"
+  ],
+  "regra": "ratio<-.15",
+  "prever_defeito_se_regra_verdadeira": true,
+  "treino": {
+    "n": 168,
+    "acertos": 130,
+    "balanceada": 0.8118811881188119,
+    "tp": 63,
+    "tn": 67,
+    "fp": 0,
+    "fn": 38
+  },
+  "reserva": {
+    "n": 96,
+    "acertos": 72,
+    "balanceada": 0.8,
+    "tp": 36,
+    "tn": 36,
+    "fp": 0,
+    "fn": 24
+  },
+  "reserva_baseline": {
+    "n": 96,
+    "acertos": 60,
+    "balanceada": 0.5,
+    "tp": 60,
+    "tn": 0,
+    "fp": 36,
+    "fn": 0
+  },
+  "reserva_sem_alteracoes": null,
+  "limite": "Rotulagem pelo validador original de cola, não por montagem física; variantes de um modelo não são independentes. Ausência de cruzamentos em cinco ângulos não prova ausência contínua. Regra de triagem, sem promoção automática."
+}
