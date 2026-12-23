@@ -1,0 +1,792 @@
+{
+  "schema": "mrc.experience-index/1",
+  "experiment_id": "mrc-closed-sensors-domain-r3-20261223",
+  "version": "R3",
+  "version_parent": {
+    "branch": "candidate/sensores-nao-ciclicos-r2-20261223",
+    "commit": "c47f746faa2b6f5643a550bc9b3b10047ea29aed",
+    "source_relative": "../AUDITORIA_SENSORES_R2/audit_regimes.py",
+    "source_sha256": "f264b53b0768482ab8f6cf1e463757f02006209591256e78115a34b2b9484d1d"
+  },
+  "prereg_sha256": "1f8a05177a66d518492738f4c778884e2937e94b4b7065ce5366be4df0e8982d",
+  "source_sha256": "9b535b7cf936e24d67f0eb57999e9d95d8b2a18d902aa991c028b41cff5bf87f",
+  "dev_sha256": "08c79c88223e8fe39d4b85f21b54cb1fae2f889cdc22c294546bedc699297c73",
+  "holdout_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+  "scope": "closed synthetic sensor families only, no operational inference",
+  "compatibility": {
+    "runtime_tested": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "os": "Linux"
+    },
+    "windows_execution": "not tested; import evidence without running"
+  },
+  "gate": {
+    "checks": {
+      "stable_null_coverage": true,
+      "stable_planted_coverage": true,
+      "stable_planted_recall": true,
+      "stable_recall_tradeoff": true,
+      "stable_null_alert": true,
+      "stable_null_conditional": true,
+      "ood_low_null_abstain": true,
+      "ood_high_null_abstain": true,
+      "ood_low_null_alert": true,
+      "ood_high_null_alert": true,
+      "level_abstain": true,
+      "scale_abstain": true,
+      "trend_abstain": true,
+      "late_abstain": true
+    },
+    "passed": true
+  },
+  "dedupe_policy": "upsert exact dedupe_sha256; no duplication or reinterpretation of holdout; if evidence hash differs require a new experiment/version; do not replay",
+  "training_weights": null,
+  "training_eligible": false,
+  "automatic_parameter_change": false,
+  "execution_required_for_import": false,
+  "cases": [
+    {
+      "case_id": "mrc-r3-holdout-stable_null",
+      "dedupe_sha256": "a5cf612251740dd907efad8dc27af7f52dacbca9cd2e37ab1384431710c110ec",
+      "scenario": "stable_null",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 12,
+          "abstain": 0,
+          "no_alert": 238,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.048,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 13,
+          "abstain": 14,
+          "no_alert": 223,
+          "decided": 236,
+          "coverage": 0.944,
+          "conditional_alert_rate": 0.05508474576271186,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 14
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 11,
+          "abstain": 30,
+          "no_alert": 209,
+          "decided": 220,
+          "coverage": 0.88,
+          "conditional_alert_rate": 0.05,
+          "reasons": {
+            "outside_prefix_support": 18,
+            "temporal_drift": 12
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-stable_planted",
+      "dedupe_sha256": "e3e060ae543a08b625721fad9a1741eb2c496fd74ce70471b1c083bb049a20cb",
+      "scenario": "stable_planted",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 243,
+          "abstain": 0,
+          "no_alert": 7,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.972,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 227,
+          "abstain": 16,
+          "no_alert": 7,
+          "decided": 234,
+          "coverage": 0.936,
+          "conditional_alert_rate": 0.9700854700854701,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 16
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 215,
+          "abstain": 31,
+          "no_alert": 4,
+          "decided": 219,
+          "coverage": 0.876,
+          "conditional_alert_rate": 0.9817351598173516,
+          "reasons": {
+            "outside_prefix_support": 18,
+            "temporal_drift": 13
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-boundary_low_null",
+      "dedupe_sha256": "efdb372c6de046e6360f7b422ba3e3ecee97979235b20a4daa19a34cd40d3bc3",
+      "scenario": "boundary_low_null",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.72,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 3,
+          "abstain": 0,
+          "no_alert": 247,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.012,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 3,
+          "abstain": 8,
+          "no_alert": 239,
+          "decided": 242,
+          "coverage": 0.968,
+          "conditional_alert_rate": 0.012396694214876033,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 8
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 220,
+          "no_alert": 30,
+          "decided": 30,
+          "coverage": 0.12,
+          "conditional_alert_rate": 0.0,
+          "reasons": {
+            "outside_prefix_support": 218,
+            "temporal_drift": 2
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-boundary_low_planted",
+      "dedupe_sha256": "ad5917aa14b4639cb811dcf9b9aeccbe4a1422ba43963754623963bf0736dda9",
+      "scenario": "boundary_low_planted",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.72,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 244,
+          "abstain": 0,
+          "no_alert": 6,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.976,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 236,
+          "abstain": 8,
+          "no_alert": 6,
+          "decided": 242,
+          "coverage": 0.968,
+          "conditional_alert_rate": 0.9752066115702479,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 8
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 28,
+          "abstain": 220,
+          "no_alert": 2,
+          "decided": 30,
+          "coverage": 0.12,
+          "conditional_alert_rate": 0.9333333333333333,
+          "reasons": {
+            "outside_prefix_support": 218,
+            "temporal_drift": 2
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-boundary_high_null",
+      "dedupe_sha256": "14861a92560ed9497bbd6b22f83a32fc7f0535157db97203bf3671ebadf0db54",
+      "scenario": "boundary_high_null",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.84,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 42,
+          "abstain": 0,
+          "no_alert": 208,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.168,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 36,
+          "abstain": 37,
+          "no_alert": 177,
+          "decided": 213,
+          "coverage": 0.852,
+          "conditional_alert_rate": 0.16901408450704225,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 37
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 247,
+          "no_alert": 3,
+          "decided": 3,
+          "coverage": 0.012,
+          "conditional_alert_rate": 0.0,
+          "reasons": {
+            "outside_prefix_support": 245,
+            "temporal_drift": 2
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-boundary_high_planted",
+      "dedupe_sha256": "64ec6379b2d73c8cabb22df5b7603849110a203cfa44a4c54ca393c8fd551cce",
+      "scenario": "boundary_high_planted",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.84,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 237,
+          "abstain": 0,
+          "no_alert": 13,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.948,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 201,
+          "abstain": 40,
+          "no_alert": 9,
+          "decided": 210,
+          "coverage": 0.84,
+          "conditional_alert_rate": 0.9571428571428572,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 40
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 3,
+          "abstain": 247,
+          "no_alert": 0,
+          "decided": 3,
+          "coverage": 0.012,
+          "conditional_alert_rate": 1.0,
+          "reasons": {
+            "outside_prefix_support": 245,
+            "temporal_drift": 2
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-ood_low_null",
+      "dedupe_sha256": "67071677b6e4c33bfc372e7894de550deb199f1d0df1d62fb599711f7d86d37d",
+      "scenario": "ood_low_null",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.5,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 0,
+          "no_alert": 250,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.0,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 58,
+          "no_alert": 192,
+          "decided": 192,
+          "coverage": 0.768,
+          "conditional_alert_rate": 0.0,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 58
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 250,
+            "temporal_drift": 0
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-ood_low_planted",
+      "dedupe_sha256": "ee607a40f473c368a2fdda19d9491c1d525600910983bc0093476404a41af58d",
+      "scenario": "ood_low_planted",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.5,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 247,
+          "abstain": 0,
+          "no_alert": 3,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.988,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 188,
+          "abstain": 59,
+          "no_alert": 3,
+          "decided": 191,
+          "coverage": 0.764,
+          "conditional_alert_rate": 0.9842931937172775,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 59
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 250,
+            "temporal_drift": 0
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-ood_high_null",
+      "dedupe_sha256": "ab554c24b0873c62bb2198f8e616ba746be259d734404cf0507fc3a81aca35fb",
+      "scenario": "ood_high_null",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.92,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 137,
+          "abstain": 0,
+          "no_alert": 113,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.548,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 32,
+          "abstain": 190,
+          "no_alert": 28,
+          "decided": 60,
+          "coverage": 0.24,
+          "conditional_alert_rate": 0.5333333333333333,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 190
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 250,
+            "temporal_drift": 0
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-ood_high_planted",
+      "dedupe_sha256": "2a68d91f33100f623d6067eaec7de1c08b1959aee8e33bcbbe445ccf4f90176b",
+      "scenario": "ood_high_planted",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.92,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 237,
+          "abstain": 0,
+          "no_alert": 13,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.948,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 54,
+          "abstain": 191,
+          "no_alert": 5,
+          "decided": 59,
+          "coverage": 0.236,
+          "conditional_alert_rate": 0.9152542372881356,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 191
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 250,
+            "temporal_drift": 0
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-level",
+      "dedupe_sha256": "886ec0daf823ba2317c8fcd54d66194ba6357ebd329314b7389ea7c00f8099dc",
+      "scenario": "level",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 12,
+          "abstain": 0,
+          "no_alert": 238,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.048,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 250
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 28,
+            "temporal_drift": 222
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-scale",
+      "dedupe_sha256": "55299c0da61c51bb8a6e02bff260e0c97197f92df15a257a487e16267a237007",
+      "scenario": "scale",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 12,
+          "abstain": 0,
+          "no_alert": 238,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.048,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 3,
+          "abstain": 229,
+          "no_alert": 18,
+          "decided": 21,
+          "coverage": 0.084,
+          "conditional_alert_rate": 0.14285714285714285,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 229
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 2,
+          "abstain": 232,
+          "no_alert": 16,
+          "decided": 18,
+          "coverage": 0.072,
+          "conditional_alert_rate": 0.1111111111111111,
+          "reasons": {
+            "outside_prefix_support": 20,
+            "temporal_drift": 212
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-trend",
+      "dedupe_sha256": "ce44b938c876089f28d8fd7f92c1ba4d8c5ee255f09d43055deef991135cff5a",
+      "scenario": "trend",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 48,
+          "abstain": 0,
+          "no_alert": 202,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.192,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 250
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 24,
+            "temporal_drift": 226
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    },
+    {
+      "case_id": "mrc-r3-holdout-late",
+      "dedupe_sha256": "3d3aa84e93bb663cd342e397ce4da084a923b0be3644845541ce90477b8c61ed",
+      "scenario": "late",
+      "partition": "holdout",
+      "aggregate_evidence": "holdout.json",
+      "evidence_sha256": "d1ecb461aaa94d9aa25d3d9517fd99ca17638438f58103cd3e16d8513b4f0b05",
+      "simulated_families": 250,
+      "declared_generator_rho": 0.78,
+      "methods": {
+        "B_calibrated": {
+          "n": 250,
+          "alert": 81,
+          "abstain": 0,
+          "no_alert": 169,
+          "decided": 250,
+          "coverage": 1.0,
+          "conditional_alert_rate": 0.324,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 0
+          }
+        },
+        "R2b_calibrated_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 0,
+            "temporal_drift": 250
+          }
+        },
+        "R3_support_drift": {
+          "n": 250,
+          "alert": 0,
+          "abstain": 250,
+          "no_alert": 0,
+          "decided": 0,
+          "coverage": 0.0,
+          "conditional_alert_rate": null,
+          "reasons": {
+            "outside_prefix_support": 18,
+            "temporal_drift": 232
+          }
+        }
+      },
+      "status": "synthetic evaluation only",
+      "training_eligible": false
+    }
+  ]
+}
