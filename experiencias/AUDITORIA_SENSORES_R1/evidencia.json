@@ -1,0 +1,118 @@
+{
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.3",
+    "numpy": "2.5.5"
+  },
+  "source_canonical_lf_sha256": "c7ba986e62ed12896e0c85ef669263f1e19154d79ab538fc290947ba2663de76",
+  "source_local_raw_sha256": "2f3b23753cbba9c8b639d6a7fa6326e37a03d1b0b241462c9ca056f05be60c8d",
+  "unit_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "mrc_existing": {
+    "source_commit": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+    "source_blob": "9ef7142e1e88592c09b3ff0c132acf59416652ca",
+    "estado": "bloqueado_pressuposto",
+    "p_permutacao": null,
+    "p_ajustado": null,
+    "familia": 12,
+    "independencia_declarada": false
+  },
+  "runs": [
+    {
+      "schema": "mrc.synthetic-sensor-rotation-audit/1",
+      "mode": "development",
+      "n": 128,
+      "family_size": 12,
+      "width": 9,
+      "alpha": 0.05,
+      "iid_permutations": 511,
+      "predeclared_gates": {
+        "null_upper_observed": 0.15,
+        "planted_lower_observed": 0.4
+      },
+      "results": {
+        "null": {
+          "families": 12,
+          "shift_hits": 0,
+          "iid_negative_control_hits": 12,
+          "shift_rate": 0,
+          "iid_negative_control_rate": 1,
+          "shift_wilson95": [
+            2.7755575615628914e-17,
+            0.24249400665524085
+          ],
+          "iid_negative_control_wilson95": [
+            0.7575059933447592,
+            1
+          ]
+        },
+        "planted": {
+          "families": 12,
+          "shift_hits": 10,
+          "iid_negative_control_hits": 12,
+          "shift_rate": 0.8333333333333334,
+          "iid_negative_control_rate": 1,
+          "shift_wilson95": [
+            0.5519691377470266,
+            0.9530348578161463
+          ],
+          "iid_negative_control_wilson95": [
+            0.7575059933447592,
+            1
+          ]
+        }
+      },
+      "gate": true,
+      "limitations": "Exact exchangeability only under synthetic circular stationary null. No real time series inference, external inputs, forecast, or causal conclusions. IID negative control deliberately invalid; proper MRC independence gate abstains."
+    },
+    {
+      "schema": "mrc.synthetic-sensor-rotation-audit/1",
+      "mode": "holdout",
+      "n": 128,
+      "family_size": 12,
+      "width": 9,
+      "alpha": 0.05,
+      "iid_permutations": 511,
+      "predeclared_gates": {
+        "null_upper_observed": 0.15,
+        "planted_lower_observed": 0.4
+      },
+      "results": {
+        "null": {
+          "families": 80,
+          "shift_hits": 5,
+          "iid_negative_control_hits": 78,
+          "shift_rate": 0.0625,
+          "iid_negative_control_rate": 0.975,
+          "shift_wilson95": [
+            0.026989375670841982,
+            0.13810148767274424
+          ],
+          "iid_negative_control_wilson95": [
+            0.9133556701442198,
+            0.9931171067970292
+          ]
+        },
+        "planted": {
+          "families": 80,
+          "shift_hits": 79,
+          "iid_negative_control_hits": 80,
+          "shift_rate": 0.9875,
+          "iid_negative_control_rate": 1,
+          "shift_wilson95": [
+            0.9325372992233133,
+            0.9977900244795476
+          ],
+          "iid_negative_control_wilson95": [
+            0.9541818704644728,
+            0.9999999999999999
+          ]
+        }
+      },
+      "gate": true,
+      "limitations": "Exact exchangeability only under synthetic circular stationary null. No real time series inference, external inputs, forecast, or causal conclusions. IID negative control deliberately invalid; proper MRC independence gate abstains."
+    }
+  ]
+}
