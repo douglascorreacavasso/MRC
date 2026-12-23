@@ -1,0 +1,1660 @@
+{
+  "evidence": {
+    "schema": "mrc.mini-executors-receipt/1",
+    "llm_calls": 0,
+    "runtime_llm_tokens": 0,
+    "prior_import_case_ids": [
+      "a73857a5fdfc5193c740e8fe1fab50d44645545d6f0934f367228372be7f152a",
+      "d12f73d82f175d3658209ea74006487954c3ac57948c26578eb46a03ace47faa",
+      "f1a68af89307bd03a2b2f1aa26485f5b9971d3ea9f0ce828a87bee173c366c1e",
+      "6dd913d7e4c53a4c36e58b7ce09dbafc1e82079196acd4e6983571381c8e7632",
+      "3ff6ff9990af04dc2d01076c8ec02a6997bb66f586d3cb8a43c0c91e88d9fd9f",
+      "3f4d04410f827a123da3404f5ddfbe420492b0a729a4ce7697368b8dfdd8cb1c",
+      "173b8e1a7841ebcedcedda9daa88a3eeddae8295ff4b4f62d7ddc111419a8c88",
+      "1b36669f1b0f682142f87ad87f8fc726e6dad3b1c6abccca64d91b5a8bac8f29",
+      "0894d47032004bff6c1128a820f38a0c49eed673c3c97b067b56c342396d571b",
+      "4152ad729463a0634d7c9689eda6d834ac7ddb7c44be455621443fb4331ef800",
+      "36d30c508a724ff78f418564779086301b5acc945bb3d6d1a878d2f2bc25a6ba",
+      "90abc598359965735ad15b17a8c54f308967f02f643f52254f1e7beb1b81f544",
+      "b488e3b01510106a2ac5994a73b121f28bdcae66a28b15632b85d901eeaafeea",
+      "6b0c7bdc2d190c68ca50e86182a4612c72137c9ade3d6a23f936d6068330779d",
+      "0cd85f30fdde8e21556e43050e52069279e49da1956442db24b80a2f59cf5019",
+      "311167ae7f8eb38b7dffe6551db108988ae5c2d12a5daf84812cd1191c4ebc1e",
+      "651ea20a924f42c0c84406dbe6ae6d495ffd3487117f7b671da63c946bd3995b",
+      "5ad21b9f1ed1437d926fdaece2822aba60acd88a2361d57543d5f672fa2c69a8",
+      "74207314a6e5da5735ffdd2514c5f4d386f9d31c19ce9d70eb851709dd26b9e1",
+      "22b1c26a4677d0bb1cb419bdfb7a34cf4175918d0817984f587b70df0bebb68a",
+      "9014fd661757efabb40fb8e110ea185b9cb8a69e2b976a927a5629b6a88bf859"
+    ],
+    "prior_r4_receipt_sha": "75548784d50a4fee367965341a216f047f990dc7cf9d36cb97ea7ea4f2bcad21",
+    "manifests": {
+      "A": {
+        "schema": "mrc.synthetic-mini/1",
+        "job": "A",
+        "seeds": [
+          82000,
+          82031
+        ],
+        "generator": "R4-static-heterogeneous-missingness-v1",
+        "source_sha256": "428b122eff706b82350ef9b0f392314325267db63c475d904bc4a8dd50bde1f9",
+        "prior_receipt_file_sha256": "1925191d0ded5874db202c16de9067c2ca444cf29084601929d5ce78458165a4",
+        "training_eligible": false,
+        "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d"
+      },
+      "B": {
+        "schema": "mrc.synthetic-mini/1",
+        "job": "B",
+        "seeds": [
+          83000,
+          83031
+        ],
+        "generator": "R4-static-heterogeneous-missingness-v1",
+        "source_sha256": "428b122eff706b82350ef9b0f392314325267db63c475d904bc4a8dd50bde1f9",
+        "prior_receipt_file_sha256": "1925191d0ded5874db202c16de9067c2ca444cf29084601929d5ce78458165a4",
+        "training_eligible": false,
+        "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f"
+      }
+    },
+    "artifacts_sha256": {
+      "A": "a5a58c6f4b21b9e7cd0698f1f9dd94fc59f56cb342a38bf4ef7428bfbecc7263",
+      "B": "ff0fb6513a04df41254de55f0c489d642a5dc8e1ec9562f6b8dd7622564239e4"
+    },
+    "cases": {
+      "A": [
+        {
+          "seed": 82000,
+          "case_id": "f10cacc23da4f4b4f593a609339a765efcf6e417877db450a1df5e0a94513f5c",
+          "sha256": "1133f3c2dc2c5e75e95a1f0764eadbc57b790378cd699cdb2734792c907775a5",
+          "observation": {
+            "case_id": "f10cacc23da4f4b4f593a609339a765efcf6e417877db450a1df5e0a94513f5c",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.6905955602171039,
+              true
+            ],
+            "planted": [
+              2.079137563022074,
+              true
+            ],
+            "seed": 82000
+          }
+        },
+        {
+          "seed": 82001,
+          "case_id": "e43360971705a5913dfa0794d8a2e325b869def7a7477a1640e57e058e5e10d2",
+          "sha256": "bf1ae76be3f6d287266dbc8dd981c19d8152f3125cd5ce39529e1a7816e60776",
+          "observation": {
+            "case_id": "e43360971705a5913dfa0794d8a2e325b869def7a7477a1640e57e058e5e10d2",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.2427106106580375,
+              false
+            ],
+            "planted": [
+              1.8848980529010577,
+              false
+            ],
+            "seed": 82001
+          }
+        },
+        {
+          "seed": 82002,
+          "case_id": "a24d8021a29e28d12a0aa345eaf529a85850de1950d09789d0251b0153aec123",
+          "sha256": "2ec697756883ba08579c4619ea91f5bacf365f1cef97ad8fafb8b1506f615f4c",
+          "observation": {
+            "case_id": "a24d8021a29e28d12a0aa345eaf529a85850de1950d09789d0251b0153aec123",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.1229373259095612,
+              true
+            ],
+            "planted": [
+              2.7782831663344045,
+              true
+            ],
+            "seed": 82002
+          }
+        },
+        {
+          "seed": 82003,
+          "case_id": "04a21d008a1b7272aa2d70ac8775ebc5248a06054489ab81f54f50e1f809e907",
+          "sha256": "7bec64eb691336cb1d8e1ea2b1406411da14675c83f31975ec24a08b58520f9d",
+          "observation": {
+            "case_id": "04a21d008a1b7272aa2d70ac8775ebc5248a06054489ab81f54f50e1f809e907",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.3054979399019944,
+              false
+            ],
+            "planted": [
+              2.387887012581021,
+              false
+            ],
+            "seed": 82003
+          }
+        },
+        {
+          "seed": 82004,
+          "case_id": "fd69449a157cd1887a711fe6353639e711d5355c1f8024d49bf9747c1b090a59",
+          "sha256": "13186ec818d20fd0ca2f2e1cfbd6901c608144f2c26eea2d9dacd96f5a97fecc",
+          "observation": {
+            "case_id": "fd69449a157cd1887a711fe6353639e711d5355c1f8024d49bf9747c1b090a59",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.46917720587631406,
+              true
+            ],
+            "planted": [
+              1.90872737389283,
+              true
+            ],
+            "seed": 82004
+          }
+        },
+        {
+          "seed": 82005,
+          "case_id": "b6db393266c009e493ddbf5801859d32f6457b543ec750674a4ffbaa85d889d1",
+          "sha256": "8dbe0a8781047b32379ad041d3bb52bd2e8b150735b0edf87d757d3e32fff161",
+          "observation": {
+            "case_id": "b6db393266c009e493ddbf5801859d32f6457b543ec750674a4ffbaa85d889d1",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.2066997254220246,
+              true
+            ],
+            "planted": [
+              2.6162128564553817,
+              true
+            ],
+            "seed": 82005
+          }
+        },
+        {
+          "seed": 82006,
+          "case_id": "aec9c51a02fb1c371800efdfa523e855ca8a2e620d7fbdf8b8ea7eff56ff4da0",
+          "sha256": "a72393277a522b5d0ef705fbd14e1bb51aca5721dea03ea332d550c0490cf857",
+          "observation": {
+            "case_id": "aec9c51a02fb1c371800efdfa523e855ca8a2e620d7fbdf8b8ea7eff56ff4da0",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.5903960205643998,
+              true
+            ],
+            "planted": [
+              2.273964530652079,
+              true
+            ],
+            "seed": 82006
+          }
+        },
+        {
+          "seed": 82007,
+          "case_id": "ae13fbb40454a57ba8c21877fba794469b712bb480cc9fda6743f540ee9060a2",
+          "sha256": "75d82df04c5c1977a4bebdd586e54e22fd42558ad28aa53b3fe132be8ac4834a",
+          "observation": {
+            "case_id": "ae13fbb40454a57ba8c21877fba794469b712bb480cc9fda6743f540ee9060a2",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.9819782935713024,
+              false
+            ],
+            "planted": [
+              2.32945967270718,
+              false
+            ],
+            "seed": 82007
+          }
+        },
+        {
+          "seed": 82008,
+          "case_id": "a944fd5a6211b8dadda2da101935ad83828cb98c28c6f1ddb07b9d5cf833d765",
+          "sha256": "29eaf4d9b84ec7b096ebb96918bdf411452a3211ad44d6a5b0ec65a95216efd0",
+          "observation": {
+            "case_id": "a944fd5a6211b8dadda2da101935ad83828cb98c28c6f1ddb07b9d5cf833d765",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.3691275367500476,
+              true
+            ],
+            "planted": [
+              2.0082748665414214,
+              true
+            ],
+            "seed": 82008
+          }
+        },
+        {
+          "seed": 82009,
+          "case_id": "4335fcaa03806873c093e1c5d0787c48ab272b38225a191740dea2f4d8b736bf",
+          "sha256": "84cd0edc8aaa665d219f0d3fabe5e389be7099484ade49c651d143cfbf98e812",
+          "observation": {
+            "case_id": "4335fcaa03806873c093e1c5d0787c48ab272b38225a191740dea2f4d8b736bf",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.6372965033505972,
+              false
+            ],
+            "planted": [
+              2.3439867282172173,
+              false
+            ],
+            "seed": 82009
+          }
+        },
+        {
+          "seed": 82010,
+          "case_id": "da1355c2bde38c43d71010847355c19ac12584e31b5b0d3d49b85bc5d14059f7",
+          "sha256": "e287602631eac99cbd28f416117a871fe27657d560a2546b008549387abd6607",
+          "observation": {
+            "case_id": "da1355c2bde38c43d71010847355c19ac12584e31b5b0d3d49b85bc5d14059f7",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.8199223663613481,
+              true
+            ],
+            "planted": [
+              2.08731584497982,
+              true
+            ],
+            "seed": 82010
+          }
+        },
+        {
+          "seed": 82011,
+          "case_id": "3ed9c07137404163cf077989e0033c512be66a21757f2bd646c1332d57669e9d",
+          "sha256": "e518db7cec54ee11df5796433171a8e8944f1f575a09f29e667460f607d393d9",
+          "observation": {
+            "case_id": "3ed9c07137404163cf077989e0033c512be66a21757f2bd646c1332d57669e9d",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.3410231641077415,
+              true
+            ],
+            "planted": [
+              1.828060047132139,
+              true
+            ],
+            "seed": 82011
+          }
+        },
+        {
+          "seed": 82012,
+          "case_id": "306ef72e0690a0c43d4eee13fa804c2ad5ad1167ab344ce58f3080c403344b86",
+          "sha256": "09557e824aefd557c79c49f900d67bcec5d42785136192a68aa816bfc86cc843",
+          "observation": {
+            "case_id": "306ef72e0690a0c43d4eee13fa804c2ad5ad1167ab344ce58f3080c403344b86",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.4410869638853511,
+              false
+            ],
+            "planted": [
+              2.1367213989270515,
+              false
+            ],
+            "seed": 82012
+          }
+        },
+        {
+          "seed": 82013,
+          "case_id": "9a0caa2e51557dc4c897e8e636c2c01fc27924f44720b02b3e0f0e59695583e9",
+          "sha256": "e58b6dd7766c0bc01ae06ddcc7aed8a0bde96ebee6716558a021f83b58ab9e0d",
+          "observation": {
+            "case_id": "9a0caa2e51557dc4c897e8e636c2c01fc27924f44720b02b3e0f0e59695583e9",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.23289196232958737,
+              false
+            ],
+            "planted": [
+              2.3155246700230006,
+              false
+            ],
+            "seed": 82013
+          }
+        },
+        {
+          "seed": 82014,
+          "case_id": "cd6ad2731d007a05ae0bf525fd4e7eb21f5e262cdda0252f8931ea71826a7d3d",
+          "sha256": "1e0ca745f6a484d8c402b4bd3fd24eb0f2df9fd4205c676c716f668ebaf13426",
+          "observation": {
+            "case_id": "cd6ad2731d007a05ae0bf525fd4e7eb21f5e262cdda0252f8931ea71826a7d3d",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.4524049866869546,
+              false
+            ],
+            "planted": [
+              2.1138351335959946,
+              false
+            ],
+            "seed": 82014
+          }
+        },
+        {
+          "seed": 82015,
+          "case_id": "af1330ff193051214c3899a799af8ef9fa3607fafc87b324ec99e97b67ced74c",
+          "sha256": "f1a543dfdf5576cb73a2deabbb78b93af4ae936093c61c46472546c1faeee297",
+          "observation": {
+            "case_id": "af1330ff193051214c3899a799af8ef9fa3607fafc87b324ec99e97b67ced74c",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.7190766655182815,
+              false
+            ],
+            "planted": [
+              2.361043485664513,
+              false
+            ],
+            "seed": 82015
+          }
+        },
+        {
+          "seed": 82016,
+          "case_id": "9c70158014f6131b00ce341733ff780ee3b7a8439855a43791734bbf7fa4e53b",
+          "sha256": "841790c1ea384a67804c4035b9a2fa060300b7d7a2d8b82f15c873d9c2c6fbf1",
+          "observation": {
+            "case_id": "9c70158014f6131b00ce341733ff780ee3b7a8439855a43791734bbf7fa4e53b",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.3176700833784395,
+              true
+            ],
+            "planted": [
+              2.059241754434679,
+              true
+            ],
+            "seed": 82016
+          }
+        },
+        {
+          "seed": 82017,
+          "case_id": "833bd9b45b154e0c427783ea3cabfdce6862b34f496ba9ff6a0306a0110e5ec3",
+          "sha256": "376fd6a7cd6fd9b8de821747c7352070cc45b506d608b47526e9fcc0b1294bff",
+          "observation": {
+            "case_id": "833bd9b45b154e0c427783ea3cabfdce6862b34f496ba9ff6a0306a0110e5ec3",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.4458812274247136,
+              true
+            ],
+            "planted": [
+              2.2094526728614827,
+              true
+            ],
+            "seed": 82017
+          }
+        },
+        {
+          "seed": 82018,
+          "case_id": "9d85ca6e7c5afd9befe8d91b0c99416d455bf6fc0e4f64334c8ffe3712035bb5",
+          "sha256": "fba08a4003f8ac345f6bbf1ce5004fc5c53fae33ac59917e2f65a23b38772b84",
+          "observation": {
+            "case_id": "9d85ca6e7c5afd9befe8d91b0c99416d455bf6fc0e4f64334c8ffe3712035bb5",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.5832499396526921,
+              false
+            ],
+            "planted": [
+              1.9315395880416433,
+              false
+            ],
+            "seed": 82018
+          }
+        },
+        {
+          "seed": 82019,
+          "case_id": "a22d696ca48ca7f08b6b526ad15a0c36fc9fc85b5ad5de4d650a51e294f2d289",
+          "sha256": "a7b21df547798e71eddfd3873fbda9f3abd8f4d917713f54127c00bcad50f75f",
+          "observation": {
+            "case_id": "a22d696ca48ca7f08b6b526ad15a0c36fc9fc85b5ad5de4d650a51e294f2d289",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.21000249592421869,
+              true
+            ],
+            "planted": [
+              2.021298200762036,
+              true
+            ],
+            "seed": 82019
+          }
+        },
+        {
+          "seed": 82020,
+          "case_id": "076f84cdd1197e18d59ac781068b8e9b13748ef08bdb450f950c2e3a9812a5b3",
+          "sha256": "37e9453ff6e1e2a86306167946a0e7bda735f344bdc18f3870cbe87115f0bfe2",
+          "observation": {
+            "case_id": "076f84cdd1197e18d59ac781068b8e9b13748ef08bdb450f950c2e3a9812a5b3",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.2504081056965455,
+              false
+            ],
+            "planted": [
+              2.0700459364286434,
+              false
+            ],
+            "seed": 82020
+          }
+        },
+        {
+          "seed": 82021,
+          "case_id": "9f5a34ff4d5f942d71b8aeb3c38a0ae20ccf33d13c18b9338e8a3b5f0d5be41f",
+          "sha256": "ba758d843a6da96a71399086f338feec51ce26bbd7e754843fee79af28f6d88d",
+          "observation": {
+            "case_id": "9f5a34ff4d5f942d71b8aeb3c38a0ae20ccf33d13c18b9338e8a3b5f0d5be41f",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.132483272337235,
+              true
+            ],
+            "planted": [
+              2.045198713343021,
+              true
+            ],
+            "seed": 82021
+          }
+        },
+        {
+          "seed": 82022,
+          "case_id": "fd71b22e146beea73487f18baf90a0ff2a2d7833608c78bb9196a3597d474686",
+          "sha256": "3a35a666cb0441b7ee40926f8288efc16a5ba8e55245110ad4dce57127886834",
+          "observation": {
+            "case_id": "fd71b22e146beea73487f18baf90a0ff2a2d7833608c78bb9196a3597d474686",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.46969229366767834,
+              true
+            ],
+            "planted": [
+              1.9112871760421208,
+              true
+            ],
+            "seed": 82022
+          }
+        },
+        {
+          "seed": 82023,
+          "case_id": "dd89fb0fff5c38f2702e4f7e313b8b4cdee72243bc20e2d8e5b3721139d03f6d",
+          "sha256": "2147c8ce64fe50daaed64ed9661b7b5b1698bd03f2aa8c45153905cc8131b633",
+          "observation": {
+            "case_id": "dd89fb0fff5c38f2702e4f7e313b8b4cdee72243bc20e2d8e5b3721139d03f6d",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.807928550622206,
+              true
+            ],
+            "planted": [
+              2.126449641204333,
+              true
+            ],
+            "seed": 82023
+          }
+        },
+        {
+          "seed": 82024,
+          "case_id": "ee05b7d02b433b34d5902bc6d0e7b83e4b3cb17bea65a1e8b9f9dc27594c656f",
+          "sha256": "70145addd4fd3f554bc786f1fbf2542784cd57754ece58eedcc9770c58f5cf4e",
+          "observation": {
+            "case_id": "ee05b7d02b433b34d5902bc6d0e7b83e4b3cb17bea65a1e8b9f9dc27594c656f",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.3203674619651963,
+              true
+            ],
+            "planted": [
+              1.7285578957163785,
+              true
+            ],
+            "seed": 82024
+          }
+        },
+        {
+          "seed": 82025,
+          "case_id": "c92530778d686d1e90a022a4a2db387cd2f12d6629aec97ec9a294948cab8756",
+          "sha256": "a9a5665d1e5727161c08a61e0619c1092752a969270647d9e60ab54f72d53e26",
+          "observation": {
+            "case_id": "c92530778d686d1e90a022a4a2db387cd2f12d6629aec97ec9a294948cab8756",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.7746860147019005,
+              false
+            ],
+            "planted": [
+              1.9316837302021614,
+              false
+            ],
+            "seed": 82025
+          }
+        },
+        {
+          "seed": 82026,
+          "case_id": "00a978bb892ae63074db2f142d8bd135063e9e519ecd18f74cd00017b52285cc",
+          "sha256": "a93cecfac067b9c2a65970695f542e7ed9a0d54408ea340579607997ff27c57f",
+          "observation": {
+            "case_id": "00a978bb892ae63074db2f142d8bd135063e9e519ecd18f74cd00017b52285cc",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.6763773275007436,
+              false
+            ],
+            "planted": [
+              1.7323928902058086,
+              false
+            ],
+            "seed": 82026
+          }
+        },
+        {
+          "seed": 82027,
+          "case_id": "d652aaf20516dc4924a680210c055b93d283f2ee9ff2fac2d74d28e5c1b39e48",
+          "sha256": "7955607b31ad3468d82013c48748bacd5232bfc73a3ebde82b2414c153e38038",
+          "observation": {
+            "case_id": "d652aaf20516dc4924a680210c055b93d283f2ee9ff2fac2d74d28e5c1b39e48",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.1176449652269222,
+              false
+            ],
+            "planted": [
+              1.8949567614628193,
+              false
+            ],
+            "seed": 82027
+          }
+        },
+        {
+          "seed": 82028,
+          "case_id": "65e1efca676d9e6cd0777c52fb016a0816c2ac26a3c577ec7e1e4e25c5ea739c",
+          "sha256": "0f36cbda31cd809401c719641f63c19cf171926dc2ce92ddb7914a6b52bfa601",
+          "observation": {
+            "case_id": "65e1efca676d9e6cd0777c52fb016a0816c2ac26a3c577ec7e1e4e25c5ea739c",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.9048945682285665,
+              true
+            ],
+            "planted": [
+              1.9053164157523126,
+              true
+            ],
+            "seed": 82028
+          }
+        },
+        {
+          "seed": 82029,
+          "case_id": "23078a1d6b2eaeff7ef2af30ff05f63e36f724bf314c4132d7d53dfd5e1c0f7d",
+          "sha256": "ccff48dc70875898f3a1e804a388ba020a42df3f87d508fadc73b16fd7ccf216",
+          "observation": {
+            "case_id": "23078a1d6b2eaeff7ef2af30ff05f63e36f724bf314c4132d7d53dfd5e1c0f7d",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.4606856780206277,
+              true
+            ],
+            "planted": [
+              1.4488653898569772,
+              true
+            ],
+            "seed": 82029
+          }
+        },
+        {
+          "seed": 82030,
+          "case_id": "d0fe73bf54627e49f95e0e0e9234dd150879cae92d28fb56da5a0f4e1cff01af",
+          "sha256": "ef2bc3582092c17404577991b778904c4b971f9ecc05799398fd29b6a4411edc",
+          "observation": {
+            "case_id": "d0fe73bf54627e49f95e0e0e9234dd150879cae92d28fb56da5a0f4e1cff01af",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              1.2541888199438613,
+              true
+            ],
+            "planted": [
+              2.181915007327661,
+              true
+            ],
+            "seed": 82030
+          }
+        },
+        {
+          "seed": 82031,
+          "case_id": "4e2e3a3e99ef5afd9c2677498b65b40478f6367fc93f92165ff4c1d89bc3c4a2",
+          "sha256": "e00c24d9e18048d1ec49fd497fe5bb4f4a77b89ba13e0603ea3d1b2e5614fe53",
+          "observation": {
+            "case_id": "4e2e3a3e99ef5afd9c2677498b65b40478f6367fc93f92165ff4c1d89bc3c4a2",
+            "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d",
+            "null": [
+              0.4955163404060487,
+              false
+            ],
+            "planted": [
+              1.8298055734956393,
+              false
+            ],
+            "seed": 82031
+          }
+        }
+      ],
+      "B": [
+        {
+          "seed": 83000,
+          "case_id": "48179dcd49052d5be7f44bcadc7ad5cf71bd88883008b5efbf6a077a136b15d9",
+          "sha256": "337500ccf4e26135e49d1cdf9d66bb38f58ced8dc651bf83ac4f407813982655",
+          "observation": {
+            "case_id": "48179dcd49052d5be7f44bcadc7ad5cf71bd88883008b5efbf6a077a136b15d9",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.8400311689861986,
+              true
+            ],
+            "planted": [
+              1.9274954079709352,
+              true
+            ],
+            "seed": 83000
+          }
+        },
+        {
+          "seed": 83001,
+          "case_id": "8ab9afc28262973b171301fc45e8dd489fe24f3c880f2d3ee7c3f46acd92c6d6",
+          "sha256": "7d54b8cdb520d0b1c5270ba418fb57e16fc125091826f76b17bb7b402f96d72d",
+          "observation": {
+            "case_id": "8ab9afc28262973b171301fc45e8dd489fe24f3c880f2d3ee7c3f46acd92c6d6",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.2349818925634132,
+              true
+            ],
+            "planted": [
+              1.9990961598595098,
+              true
+            ],
+            "seed": 83001
+          }
+        },
+        {
+          "seed": 83002,
+          "case_id": "8e3c835ee954e7baf46a915dc5b1b8448585cbd9d347d0997cd56cf720dd1a69",
+          "sha256": "993a3f1e8d52c39d945b70dbb79efe336cd2f3517a4141f45327724e3edb864a",
+          "observation": {
+            "case_id": "8e3c835ee954e7baf46a915dc5b1b8448585cbd9d347d0997cd56cf720dd1a69",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.9447373050715293,
+              true
+            ],
+            "planted": [
+              1.8036278226827795,
+              true
+            ],
+            "seed": 83002
+          }
+        },
+        {
+          "seed": 83003,
+          "case_id": "56dd34457b2df91e380f2548b7122dc5ddf95921b13c043267c6b09797a92a97",
+          "sha256": "9a7d3f7f45a7b089e811797d19c478d954f6d005855b6b8cbcfc666b4c444ab0",
+          "observation": {
+            "case_id": "56dd34457b2df91e380f2548b7122dc5ddf95921b13c043267c6b09797a92a97",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              1.0852346782901756,
+              false
+            ],
+            "planted": [
+              2.030825429164015,
+              false
+            ],
+            "seed": 83003
+          }
+        },
+        {
+          "seed": 83004,
+          "case_id": "ea494c0be6fc25eec60569c7ee0e9678119f443d2cf4cb8d24b4e1a228c60c1b",
+          "sha256": "e1c64d0e32d84e4f1430f0e791f5c7b7ce73760ac6e6f64c90a64af7d84da543",
+          "observation": {
+            "case_id": "ea494c0be6fc25eec60569c7ee0e9678119f443d2cf4cb8d24b4e1a228c60c1b",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.40114097826149175,
+              false
+            ],
+            "planted": [
+              2.541059417124745,
+              false
+            ],
+            "seed": 83004
+          }
+        },
+        {
+          "seed": 83005,
+          "case_id": "535574e700222b537f0872c52e7e42fc61fd0b8314c4e61d63d9dac8a9685065",
+          "sha256": "41563ed4bf17315781326b2ddf3e01e317e50eef945a41f18662ec149928c53c",
+          "observation": {
+            "case_id": "535574e700222b537f0872c52e7e42fc61fd0b8314c4e61d63d9dac8a9685065",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.33457126781354957,
+              false
+            ],
+            "planted": [
+              2.2012779925592847,
+              false
+            ],
+            "seed": 83005
+          }
+        },
+        {
+          "seed": 83006,
+          "case_id": "d816cbe226468e6e00f7cb7633603085f255cf51ef553d55832edf6ab94a6cb8",
+          "sha256": "e4e7016c2f2b15164cb0e7b4ff397aa670204abc4689a4662b98af2d11fa3631",
+          "observation": {
+            "case_id": "d816cbe226468e6e00f7cb7633603085f255cf51ef553d55832edf6ab94a6cb8",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.6871221062181949,
+              true
+            ],
+            "planted": [
+              2.540660227629746,
+              true
+            ],
+            "seed": 83006
+          }
+        },
+        {
+          "seed": 83007,
+          "case_id": "7e72570d787c78022598be1b41c6f9cb6566a30bb529ac6907dc7a7f4a441ac4",
+          "sha256": "553ad1aee6c6eb623d04a9b605216f7ceb4a73082d95f5df8f416c383a1f4f86",
+          "observation": {
+            "case_id": "7e72570d787c78022598be1b41c6f9cb6566a30bb529ac6907dc7a7f4a441ac4",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.3906121264467571,
+              false
+            ],
+            "planted": [
+              2.219910138344289,
+              false
+            ],
+            "seed": 83007
+          }
+        },
+        {
+          "seed": 83008,
+          "case_id": "af6e77162e0c21fc550a68875eb15ce602174174d32292814840d3b888cc0229",
+          "sha256": "2012d4836b813590fb224e8cf95e47d4f8326a5bec95f17fdf339dd07a245614",
+          "observation": {
+            "case_id": "af6e77162e0c21fc550a68875eb15ce602174174d32292814840d3b888cc0229",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.2775672133232641,
+              false
+            ],
+            "planted": [
+              2.463890684889396,
+              false
+            ],
+            "seed": 83008
+          }
+        },
+        {
+          "seed": 83009,
+          "case_id": "d9d68b59f3d42fd70a96b864fbda393aa3b16b49cbd47b487bcb5b00cd119fd1",
+          "sha256": "58609974b56e42ea8a9a5cff489f00a6f47095aebe1a801f40acca4fcf79b65f",
+          "observation": {
+            "case_id": "d9d68b59f3d42fd70a96b864fbda393aa3b16b49cbd47b487bcb5b00cd119fd1",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              1.0051223475705011,
+              true
+            ],
+            "planted": [
+              1.6076740426908491,
+              true
+            ],
+            "seed": 83009
+          }
+        },
+        {
+          "seed": 83010,
+          "case_id": "f0b5642a62e1fdb3b497a0bab1deebb8df887145455281baac000cd0bab8770e",
+          "sha256": "630c0ecc2ae55243e94ddb43af0623e412a72c6d4b7c0afa3ef88056bac8add1",
+          "observation": {
+            "case_id": "f0b5642a62e1fdb3b497a0bab1deebb8df887145455281baac000cd0bab8770e",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              1.1446881127776178,
+              false
+            ],
+            "planted": [
+              1.9088604475394906,
+              false
+            ],
+            "seed": 83010
+          }
+        },
+        {
+          "seed": 83011,
+          "case_id": "7f9a7143ea6db22906b46046864b7a28d6c314f8a07d4a6e0e1dc85c69642720",
+          "sha256": "89a05743879b3368bc56fcd41dcd37a075cdd8b0d1afc954ec2cb7d0d6486771",
+          "observation": {
+            "case_id": "7f9a7143ea6db22906b46046864b7a28d6c314f8a07d4a6e0e1dc85c69642720",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.8008227145933282,
+              true
+            ],
+            "planted": [
+              1.6034567370746158,
+              true
+            ],
+            "seed": 83011
+          }
+        },
+        {
+          "seed": 83012,
+          "case_id": "8b065f1c377b5c40c711e970bc5271796c2419479f190c3c24eb50606ee86d55",
+          "sha256": "9d78f6f480d9ad914c2995dd96f9707db621a09b4bf38aaaeda8733c6ca8ec96",
+          "observation": {
+            "case_id": "8b065f1c377b5c40c711e970bc5271796c2419479f190c3c24eb50606ee86d55",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.4274642762505966,
+              true
+            ],
+            "planted": [
+              1.658221464226568,
+              true
+            ],
+            "seed": 83012
+          }
+        },
+        {
+          "seed": 83013,
+          "case_id": "14b25dd2c52d1d1bdc45f1e139bf28e1e4ddc73a446054b8af2be04e46d143e2",
+          "sha256": "9840fbd3b717878f27e328103577cbe5ccfc38917baecb3ce9bbf51fd51c057e",
+          "observation": {
+            "case_id": "14b25dd2c52d1d1bdc45f1e139bf28e1e4ddc73a446054b8af2be04e46d143e2",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.7368300717983824,
+              true
+            ],
+            "planted": [
+              1.7657341950041727,
+              true
+            ],
+            "seed": 83013
+          }
+        },
+        {
+          "seed": 83014,
+          "case_id": "8a9f3a3e1df624b20b563413ea2f1b54cc1926f254ee70f57f8a1f933d191f47",
+          "sha256": "3e9bbf2749046341dcb12000b4e8c82be475e620d2a7ea9900417e0576118a0b",
+          "observation": {
+            "case_id": "8a9f3a3e1df624b20b563413ea2f1b54cc1926f254ee70f57f8a1f933d191f47",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.7270743438771545,
+              true
+            ],
+            "planted": [
+              2.4610522709635614,
+              true
+            ],
+            "seed": 83014
+          }
+        },
+        {
+          "seed": 83015,
+          "case_id": "2b9c21bd4088c5e32d3244a61369e81a2f9712241cd72b3e08503e59d1eb3948",
+          "sha256": "065a33a727df45fb8494eae394d10bb1a6260c105dc5114b17e688d7d969714e",
+          "observation": {
+            "case_id": "2b9c21bd4088c5e32d3244a61369e81a2f9712241cd72b3e08503e59d1eb3948",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.48135509360892553,
+              true
+            ],
+            "planted": [
+              1.8414780321770443,
+              true
+            ],
+            "seed": 83015
+          }
+        },
+        {
+          "seed": 83016,
+          "case_id": "e44f5498fa3e4e216d2a9d4226df7b665864dc7e5d6d3fe738e71b63ed028dc2",
+          "sha256": "f18688396eae39e7c3c8341394a87381631f94a47592dffd5bd3efc0f28e8932",
+          "observation": {
+            "case_id": "e44f5498fa3e4e216d2a9d4226df7b665864dc7e5d6d3fe738e71b63ed028dc2",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.5422449616828453,
+              false
+            ],
+            "planted": [
+              2.195054242509708,
+              false
+            ],
+            "seed": 83016
+          }
+        },
+        {
+          "seed": 83017,
+          "case_id": "cc30273eaa91243becc2f80a29843b95b13a0a4202c7262a4e39000506299c5f",
+          "sha256": "5ad305e1fb23d3359897b37d014d0b75188d6b49283ce358feaf56c283169d1e",
+          "observation": {
+            "case_id": "cc30273eaa91243becc2f80a29843b95b13a0a4202c7262a4e39000506299c5f",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.5890077679408422,
+              true
+            ],
+            "planted": [
+              2.2556814405084156,
+              true
+            ],
+            "seed": 83017
+          }
+        },
+        {
+          "seed": 83018,
+          "case_id": "e016104e3cb2f6bf15897ac8a696537d581f1ef7c7b674b896e776b6b7769734",
+          "sha256": "dad52e31bd67b025394616dcfe656142b0610e8a1a69c843862092ece614f777",
+          "observation": {
+            "case_id": "e016104e3cb2f6bf15897ac8a696537d581f1ef7c7b674b896e776b6b7769734",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.493968384310044,
+              true
+            ],
+            "planted": [
+              2.0450250349688597,
+              true
+            ],
+            "seed": 83018
+          }
+        },
+        {
+          "seed": 83019,
+          "case_id": "7f9ea5556034d88667dad0f1b65a5714181f26109da34bcc0e7bae1f643fd813",
+          "sha256": "c9032502e9b711392c15b9dd050fc9d58b4315d78853d965e8652fae1f1736b0",
+          "observation": {
+            "case_id": "7f9ea5556034d88667dad0f1b65a5714181f26109da34bcc0e7bae1f643fd813",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.581389927529589,
+              true
+            ],
+            "planted": [
+              2.036981696426995,
+              true
+            ],
+            "seed": 83019
+          }
+        },
+        {
+          "seed": 83020,
+          "case_id": "e153844f74ec35d5bc62b081b0c0bf3b26b8e5a846c0711193c37b0883c2c596",
+          "sha256": "3403b2182d3811193f7ce198c350c5d177430aafbe117d438aeb3b8f2757458a",
+          "observation": {
+            "case_id": "e153844f74ec35d5bc62b081b0c0bf3b26b8e5a846c0711193c37b0883c2c596",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.8295472573832002,
+              true
+            ],
+            "planted": [
+              1.6437479813971152,
+              true
+            ],
+            "seed": 83020
+          }
+        },
+        {
+          "seed": 83021,
+          "case_id": "3ee8079a0fe9f1b656313ae71e64943c5d0fd4a915d7a3e7f657ea823478dd76",
+          "sha256": "3a9727a40db078749ef548af4288eba1c419410398574a8de253c323ee1515f9",
+          "observation": {
+            "case_id": "3ee8079a0fe9f1b656313ae71e64943c5d0fd4a915d7a3e7f657ea823478dd76",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.5129119370735503,
+              false
+            ],
+            "planted": [
+              2.193912864383862,
+              false
+            ],
+            "seed": 83021
+          }
+        },
+        {
+          "seed": 83022,
+          "case_id": "daa6b6561143a52e896473fe7ae20cfff829a268f89c48b1ad14aacd188a1a97",
+          "sha256": "ae7196e5c86e98cb8c6606435285f4d03d6172cf01b8e5a3aa0aab7ed833295b",
+          "observation": {
+            "case_id": "daa6b6561143a52e896473fe7ae20cfff829a268f89c48b1ad14aacd188a1a97",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.4323297837764294,
+              false
+            ],
+            "planted": [
+              2.0713700551782264,
+              false
+            ],
+            "seed": 83022
+          }
+        },
+        {
+          "seed": 83023,
+          "case_id": "79ef449ae3d833dcf3e0717b357a04a913bd6c4498b9f91660e9bd459d2dbb9e",
+          "sha256": "abecd3405d591d2c7c72949c3315b4a390d26e965314b568fa9e9caea0c58f17",
+          "observation": {
+            "case_id": "79ef449ae3d833dcf3e0717b357a04a913bd6c4498b9f91660e9bd459d2dbb9e",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.5443165846416272,
+              true
+            ],
+            "planted": [
+              1.7756795915953179,
+              true
+            ],
+            "seed": 83023
+          }
+        },
+        {
+          "seed": 83024,
+          "case_id": "2cf36ed22f676a10b5e00d158036ff8b90ae68d575a646a1438f2fe1cdac99a3",
+          "sha256": "9231f22344208f89035f75090402bb6bac6dfcec1770b45b6ee21ea8b866a9a6",
+          "observation": {
+            "case_id": "2cf36ed22f676a10b5e00d158036ff8b90ae68d575a646a1438f2fe1cdac99a3",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.7211821266405044,
+              true
+            ],
+            "planted": [
+              2.759253048240513,
+              true
+            ],
+            "seed": 83024
+          }
+        },
+        {
+          "seed": 83025,
+          "case_id": "8ee2c4a613cc906eeee60bc4181d41d9c65da10c8dfcdfef4ce5eabfff11a655",
+          "sha256": "8ca3a7154360710068cd5005dfe3c8a3721060cfa3d8c599469c1d78db22708a",
+          "observation": {
+            "case_id": "8ee2c4a613cc906eeee60bc4181d41d9c65da10c8dfcdfef4ce5eabfff11a655",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.6362094002347571,
+              true
+            ],
+            "planted": [
+              1.4527525523291713,
+              true
+            ],
+            "seed": 83025
+          }
+        },
+        {
+          "seed": 83026,
+          "case_id": "9ea38fbdbc4520c8c76fc60a88d36a1791d0f14f7cb4ded0b8bf32f0de495024",
+          "sha256": "4b15a386fb2049108d9c90c00eddc58a5a364f92e715548e33f10e2a2a315809",
+          "observation": {
+            "case_id": "9ea38fbdbc4520c8c76fc60a88d36a1791d0f14f7cb4ded0b8bf32f0de495024",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.6288874002235174,
+              true
+            ],
+            "planted": [
+              1.2817860870416333,
+              true
+            ],
+            "seed": 83026
+          }
+        },
+        {
+          "seed": 83027,
+          "case_id": "a0149614671e7512b92738f42ec5991b44925a4cb383a81f775835afa80f0a1f",
+          "sha256": "9d75e60bf89954f6b7d3ae9a96ee5957214dc531102c8abc33c800f78927acae",
+          "observation": {
+            "case_id": "a0149614671e7512b92738f42ec5991b44925a4cb383a81f775835afa80f0a1f",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.7924105572204799,
+              false
+            ],
+            "planted": [
+              2.106544727706115,
+              false
+            ],
+            "seed": 83027
+          }
+        },
+        {
+          "seed": 83028,
+          "case_id": "9b87c8c5945d5c3339edcdb234e7b0369e5eea8941356974c05808276d2ecef1",
+          "sha256": "a0c4568cfae789e20d418df2a12284bbd339df00a8c7ea4398c83a033b04988a",
+          "observation": {
+            "case_id": "9b87c8c5945d5c3339edcdb234e7b0369e5eea8941356974c05808276d2ecef1",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.7980879950524786,
+              true
+            ],
+            "planted": [
+              1.8317474865729821,
+              true
+            ],
+            "seed": 83028
+          }
+        },
+        {
+          "seed": 83029,
+          "case_id": "a3d95ea88c1be9e46b97fc359df178b1819b3d14ca7f497eef5721c55b1604ba",
+          "sha256": "14842811c50df5636310bbfb162926529dc375f75169517f212c8e85876981f8",
+          "observation": {
+            "case_id": "a3d95ea88c1be9e46b97fc359df178b1819b3d14ca7f497eef5721c55b1604ba",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              1.5363539111168756,
+              true
+            ],
+            "planted": [
+              2.1107980574270973,
+              true
+            ],
+            "seed": 83029
+          }
+        },
+        {
+          "seed": 83030,
+          "case_id": "453d13f8cf52e4bb4dfc1ce3401dd60f0d77b200b750adce5cd579cc134ce29e",
+          "sha256": "c3d75931fd5361894380c918cc04ebba5a5fddc81eab9996094db69c563bc5c1",
+          "observation": {
+            "case_id": "453d13f8cf52e4bb4dfc1ce3401dd60f0d77b200b750adce5cd579cc134ce29e",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              0.5946864393127361,
+              false
+            ],
+            "planted": [
+              1.7827205065388367,
+              false
+            ],
+            "seed": 83030
+          }
+        },
+        {
+          "seed": 83031,
+          "case_id": "e7b054a72b4fd6802da1521d79bc8e295c27aec88ebf07a95bc312fc1e1d6031",
+          "sha256": "707ef06586cf9773a699f887f7f80473c097e98019e5114ef92b178d15959d8b",
+          "observation": {
+            "case_id": "e7b054a72b4fd6802da1521d79bc8e295c27aec88ebf07a95bc312fc1e1d6031",
+            "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f",
+            "null": [
+              1.497254475600123,
+              false
+            ],
+            "planted": [
+              1.497254475600123,
+              false
+            ],
+            "seed": 83031
+          }
+        }
+      ]
+    },
+    "journals": {
+      "A": [
+        [
+          "worker_start",
+          null,
+          1798067757.5103593,
+          6
+        ],
+        [
+          "commit",
+          82000,
+          1798067757.530036,
+          6
+        ],
+        [
+          "commit",
+          82001,
+          1798067757.5356092,
+          6
+        ],
+        [
+          "commit",
+          82002,
+          1798067757.5400422,
+          6
+        ],
+        [
+          "worker_start",
+          null,
+          1798067757.6639497,
+          7
+        ],
+        [
+          "commit",
+          82003,
+          1798067757.6701999,
+          7
+        ],
+        [
+          "commit",
+          82004,
+          1798067757.675224,
+          7
+        ],
+        [
+          "commit",
+          82005,
+          1798067757.6805108,
+          7
+        ],
+        [
+          "commit",
+          82006,
+          1798067757.6857564,
+          7
+        ],
+        [
+          "commit",
+          82007,
+          1798067757.692081,
+          7
+        ],
+        [
+          "commit",
+          82008,
+          1798067757.6984391,
+          7
+        ],
+        [
+          "commit",
+          82009,
+          1798067757.7029598,
+          7
+        ],
+        [
+          "commit",
+          82010,
+          1798067757.7110636,
+          7
+        ],
+        [
+          "commit",
+          82011,
+          1798067757.7193549,
+          7
+        ],
+        [
+          "commit",
+          82012,
+          1798067757.7238078,
+          7
+        ],
+        [
+          "commit",
+          82013,
+          1798067757.7291505,
+          7
+        ],
+        [
+          "commit",
+          82014,
+          1798067757.7345865,
+          7
+        ],
+        [
+          "commit",
+          82015,
+          1798067757.7411838,
+          7
+        ],
+        [
+          "commit",
+          82016,
+          1798067757.7481432,
+          7
+        ],
+        [
+          "commit",
+          82017,
+          1798067757.7555075,
+          7
+        ],
+        [
+          "commit",
+          82018,
+          1798067757.7638001,
+          7
+        ],
+        [
+          "commit",
+          82019,
+          1798067757.7705977,
+          7
+        ],
+        [
+          "commit",
+          82020,
+          1798067757.7790213,
+          7
+        ],
+        [
+          "commit",
+          82021,
+          1798067757.7852454,
+          7
+        ],
+        [
+          "commit",
+          82022,
+          1798067757.7920766,
+          7
+        ],
+        [
+          "commit",
+          82023,
+          1798067757.8004253,
+          7
+        ],
+        [
+          "commit",
+          82024,
+          1798067757.809579,
+          7
+        ],
+        [
+          "commit",
+          82025,
+          1798067757.8150666,
+          7
+        ],
+        [
+          "commit",
+          82026,
+          1798067757.821262,
+          7
+        ],
+        [
+          "commit",
+          82027,
+          1798067757.8266304,
+          7
+        ],
+        [
+          "commit",
+          82028,
+          1798067757.8349223,
+          7
+        ],
+        [
+          "commit",
+          82029,
+          1798067757.841494,
+          7
+        ],
+        [
+          "commit",
+          82030,
+          1798067757.846742,
+          7
+        ],
+        [
+          "commit",
+          82031,
+          1798067757.8527951,
+          7
+        ],
+        [
+          "worker_end",
+          null,
+          1798067757.8568914,
+          7
+        ]
+      ],
+      "B": [
+        [
+          "worker_start",
+          null,
+          1798067757.6719725,
+          8
+        ],
+        [
+          "commit",
+          83000,
+          1798067757.680776,
+          8
+        ],
+        [
+          "commit",
+          83001,
+          1798067757.6906211,
+          8
+        ],
+        [
+          "commit",
+          83002,
+          1798067757.6961756,
+          8
+        ],
+        [
+          "commit",
+          83003,
+          1798067757.706577,
+          8
+        ],
+        [
+          "commit",
+          83004,
+          1798067757.714837,
+          8
+        ],
+        [
+          "commit",
+          83005,
+          1798067757.724716,
+          8
+        ],
+        [
+          "commit",
+          83006,
+          1798067757.7324846,
+          8
+        ],
+        [
+          "commit",
+          83007,
+          1798067757.7400455,
+          8
+        ],
+        [
+          "commit",
+          83008,
+          1798067757.7461352,
+          8
+        ],
+        [
+          "commit",
+          83009,
+          1798067757.7559795,
+          8
+        ],
+        [
+          "commit",
+          83010,
+          1798067757.760484,
+          8
+        ],
+        [
+          "commit",
+          83011,
+          1798067757.7676528,
+          8
+        ],
+        [
+          "commit",
+          83012,
+          1798067757.774462,
+          8
+        ],
+        [
+          "commit",
+          83013,
+          1798067757.782728,
+          8
+        ],
+        [
+          "commit",
+          83014,
+          1798067757.7884662,
+          8
+        ],
+        [
+          "commit",
+          83015,
+          1798067757.7956479,
+          8
+        ],
+        [
+          "commit",
+          83016,
+          1798067757.8031762,
+          8
+        ],
+        [
+          "commit",
+          83017,
+          1798067757.810417,
+          8
+        ],
+        [
+          "commit",
+          83018,
+          1798067757.8173473,
+          8
+        ],
+        [
+          "commit",
+          83019,
+          1798067757.8248165,
+          8
+        ],
+        [
+          "commit",
+          83020,
+          1798067757.8304713,
+          8
+        ],
+        [
+          "commit",
+          83021,
+          1798067757.8388834,
+          8
+        ],
+        [
+          "commit",
+          83022,
+          1798067757.8451223,
+          8
+        ],
+        [
+          "commit",
+          83023,
+          1798067757.8510823,
+          8
+        ],
+        [
+          "commit",
+          83024,
+          1798067757.8570025,
+          8
+        ],
+        [
+          "commit",
+          83025,
+          1798067757.869531,
+          8
+        ],
+        [
+          "commit",
+          83026,
+          1798067757.873302,
+          8
+        ],
+        [
+          "commit",
+          83027,
+          1798067757.8770568,
+          8
+        ],
+        [
+          "commit",
+          83028,
+          1798067757.8807454,
+          8
+        ],
+        [
+          "commit",
+          83029,
+          1798067757.8857424,
+          8
+        ],
+        [
+          "commit",
+          83030,
+          1798067757.889617,
+          8
+        ],
+        [
+          "commit",
+          83031,
+          1798067757.8934639,
+          8
+        ],
+        [
+          "worker_end",
+          null,
+          1798067757.8952534,
+          8
+        ]
+      ]
+    },
+    "overlap_seconds": 0.18491888046264648,
+    "parallel_wall_seconds": 0.32542643900001167,
+    "direct_fixture_seconds": 0.01282385600006819,
+    "direct_fixture_seeds": [
+      84000,
+      84003
+    ],
+    "checks": {
+      "prior_no_rerun": true,
+      "pause_no_cases": true,
+      "cancel_empty_fixture": true,
+      "crash_resume": true,
+      "no_duplicate_commit": true,
+      "hash_validation": true,
+      "real_overlap": true,
+      "tamper_refused": true
+    },
+    "scope": "infrastructure only; no statistical validation or installed compatibility"
+  },
+  "sha256": "ddec3db62c8928c27a26b586c25759971a06affdbea56dac5f034e9a8869c907"
+}

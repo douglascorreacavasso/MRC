@@ -1,0 +1,38 @@
+{
+  "manifests": {
+    "A": {
+      "schema": "mrc.synthetic-mini/1",
+      "job": "A",
+      "seeds": [
+        82000,
+        82031
+      ],
+      "generator": "R4-static-heterogeneous-missingness-v1",
+      "source_sha256": "428b122eff706b82350ef9b0f392314325267db63c475d904bc4a8dd50bde1f9",
+      "prior_receipt_file_sha256": "1925191d0ded5874db202c16de9067c2ca444cf29084601929d5ce78458165a4",
+      "training_eligible": false,
+      "job_id": "ebcb4da6104a8a8f195a07c11b13db796655077d84f83b2d8b62189f27d52a7d"
+    },
+    "B": {
+      "schema": "mrc.synthetic-mini/1",
+      "job": "B",
+      "seeds": [
+        83000,
+        83031
+      ],
+      "generator": "R4-static-heterogeneous-missingness-v1",
+      "source_sha256": "428b122eff706b82350ef9b0f392314325267db63c475d904bc4a8dd50bde1f9",
+      "prior_receipt_file_sha256": "1925191d0ded5874db202c16de9067c2ca444cf29084601929d5ce78458165a4",
+      "training_eligible": false,
+      "job_id": "dcbdc52c63b6e660f31c1b63c2a86744375f98d11017541711128bade35f182f"
+    }
+  },
+  "artifacts_sha256": {
+    "A": "a5a58c6f4b21b9e7cd0698f1f9dd94fc59f56cb342a38bf4ef7428bfbecc7263",
+    "B": "ff0fb6513a04df41254de55f0c489d642a5dc8e1ec9562f6b8dd7622564239e4"
+  },
+  "bytes": {
+    "A": 9284,
+    "B": 9284
+  }
+}
