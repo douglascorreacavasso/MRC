@@ -27,6 +27,7 @@ _thread = None
 _lock = threading.Lock()
 
 
+MOTOR = "0.1.26"             # muda quando entra cálculo novo: o ciclo roda ao abrir a versão nova
 MEMORIA_MINIMA_GB = 2.0      # 0.1.20: ciclo automático só roda com pelo menos isto de RAM livre
 
 def _pasta(e):
@@ -36,7 +37,7 @@ def _pasta(e):
 
 
 def _assinatura(e):
-    partes = []
+    partes = ["motor:" + MOTOR]
     for p in [Path(e.MEGA_DATA) / "entradas/real/sorteios.csv"] + sorted((Path(e.MEGA_DATA) / "entradas/real/legado").glob("*.csv")):
         with contextlib.suppress(OSError):
             st = p.stat()
@@ -90,10 +91,19 @@ def ciclo(e, forcar=False, log=print):
             _gravar_estado(e, est)
             return {"memoria_baixa": round(livre, 2)}
         est.pop("aviso", None)
+        # 0.1.24: consulta a Caixa ANTES de decidir se algo mudou (antes, sem outra mudança, o concurso novo nunca chegava)
+        caixa, erro_caixa = None, None
+        try:
+            caixa = _imp("atualizar_resultados").atualizar(e.MEGA_DATA, log=lambda m: None)
+        except Exception as exc:
+            erro_caixa = exc
         assin = _assinatura(e)
         if not forcar and est.get("assinatura") == assin:
             est["ultima_verificacao"] = time.strftime("%Y-%m-%d %H:%M:%S")
             _gravar_estado(e, est)
+            with contextlib.suppress(Exception):       # 0.1.26: ideias que esperavam internet ou outro cálculo
+                if _imp("ideias_110").pendentes(e):
+                    return {"sem_mudanca": True, "ideias": _imp("ideias_110").calcular(e, log=log)}
             return {"sem_mudanca": True}
         est["ultimo_ciclo_inicio"] = time.strftime("%Y-%m-%d %H:%M:%S")
         md = e.MEGA_DATA
@@ -120,7 +130,12 @@ def ciclo(e, forcar=False, log=print):
             _gravar_estado(e, est)
 
         q = lambda m: None  # noqa: E731
-        etapa("resultados_da_caixa", lambda: _imp("atualizar_resultados").atualizar(md, log=q))   # 0.1.22
+
+        def resultados():
+            if erro_caixa:
+                raise erro_caixa
+            return caixa
+        etapa("resultados_da_caixa", resultados)   # 0.1.22
         etapa("tecnicas_legado", lambda: _imp("tecnicas_legado").calcular(md, log=q))
         etapa("formulas_ml3_lab", lambda: _imp("formulas_ml3_lab").calcular(md, log=q))
         etapa("formulas_ml3", lambda: _imp("formulas_ml3").calcular(md, log=q))
@@ -129,12 +144,15 @@ def ciclo(e, forcar=False, log=print):
         etapa("omega_ciclos", lambda: _imp("omega_ciclos").calcular(md, log=q))   # 0.1.21: Rayleigh, FFT, SPRT, cobertura honesta
         etapa("experiencia_legado", lambda: _imp("experiencia_legado").calcular(e, log=q))   # 0.1.21: legado ML2 vira experiencia, sem repetir
         etapa("massas_quantico", lambda: _imp("massas_quantico").hipoteses(e, log=q))   # 0.1.22: massas × quântico × acúmulo × períodos
+        etapa("juncao_total", lambda: _imp("juncao_total").calcular(e, log=q))   # 0.1.24: todas as camadas no mesmo modelo
+        etapa("ideias_do_proximo", lambda: _imp("ideias_500mil").proximo(e, log=q))   # 0.1.25: receitas seguidas
         etapa("base_unica", lambda: _imp("base_concursos").construir(e, log=q))
         etapa("cruzamentos_e_descobertas", lambda: {k: v for k, v in _imp("padroes_auto").rodar(e, log=q).items()
                                                      if not isinstance(v, (list, dict))})
+        etapa("ideias_110", lambda: _imp("ideias_110").calcular(e, log=q))   # 0.1.26: em sequência, antes de gravar a previsão
         etapa("portfolio", lambda: {k: v for k, v in _imp("previsao_mega").portfolio(e).items() if k != "grupos"})
         etapa("previsao_congelada", lambda: (lambda r: {"concurso": r["concurso"], "palpites": len(r["familias"])} if r
-                                            else "já congelada")(_imp("previsao_mega").gerar(e, log=q)))
+                                            else "já congelada")(_imp("previsao_mega").gerar(e, log=q, motor=MOTOR)))
         etapa("placar", lambda: {"conferidos": _imp("previsao_mega").pontuar(e, log=q)["concursos_conferidos"]})
         etapa("placar_retroativo", lambda: (_imp("previsao_mega").retroativo(e, log=q), "ok")[1])
 
@@ -156,8 +174,12 @@ def ciclo(e, forcar=False, log=print):
             leva = None
             with contextlib.suppress(Exception):       # 0.1.22: leva de massas × quântico para os concursos abertos
                 leva = _imp("massas_quantico").garantir_leva(e, log=q)
+            with contextlib.suppress(Exception):       # 0.1.25: a leva prioritária acabou → as que esperavam por ela voltam
+                est["levas_retomadas"] = _imp("massas_quantico").liberar_antigas(e, log=q) or est.get("levas_retomadas")
             return {"geradas": geradas, "massas_quantico": leva, "iniciado": _iniciar_pendente(e)}
         etapa("busca_adaptativa", busca)
+        etapa("ideias_500mil", lambda: _imp("ideias_500mil").calcular(e, log=q))   # 0.1.25: por último, porque demora minutos
+        etapa("ideias_das_500mil", lambda: _imp("ideias_110").calcular(e, so={1, 12, 13, 14, 81}, log=q))   # 0.1.26: as que usam o resultado acima
         for nome, fn in list(repetir.items()):
             etapa(nome, fn)
         est["assinatura"] = _assinatura(e)
@@ -181,6 +203,8 @@ def _iniciar_pendente(e):
         srv = _imp("calculos_servidor")
         with srv.START_LOCK:
             srv.launch(pend[0]["id"])
+        with contextlib.suppress(Exception):         # 0.1.25: o cálculo automático aparece na lista da tela
+            e.queue_add("mega", pend[0]["id"])
         return pend[0]["id"][:12]
     except Exception as exc:
         return f"não iniciado: {exc}"

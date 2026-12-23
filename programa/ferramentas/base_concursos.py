@@ -20,7 +20,8 @@ POS_CTX = {"acumulou", "baixas_1_30", "consecutivas", "finais_distintos", "pares
 IGNORAR = {"arrecadado", "premio_5", "premio_4", "valor_acumulado", "estimativa_proximo", "ganhadores_5", "ganhadores_4",
            "lua_fase_angulo"}
 SERIES = ("tecnicas_chutes.csv", "formulas_ml3_chutes.csv", "formulas_ml3_lab_chutes.csv", "quantico_chutes.csv",
-          "chutes_planilha_ml3.csv", "geradores_ger.csv", "astro8_chutes.csv", "massas_quantico_chutes.csv")
+          "chutes_planilha_ml3.csv", "geradores_ger.csv", "astro8_chutes.csv", "massas_quantico_chutes.csv",
+          "juncao_total_chutes.csv")
 
 
 def _ctx_extra(ctx, ids):

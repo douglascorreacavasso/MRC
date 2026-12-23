@@ -508,9 +508,22 @@ def ram_livre_gb():
         return None
 
 
+def _imp_ideias():
+    try:
+        from . import ideias_110
+    except ImportError:
+        import ideias_110
+    return ideias_110
+
+
 def processos_seguros(pedido=99):
     """0.1.20: no máximo 12, deixa 2 núcleos livres e não passa da RAM livre (evita o MemoryError de 18/12)."""
-    n = max(1, min(12, (os.cpu_count() or 2) - 2, pedido))
+    folga = 2
+    try:                                                     # 0.1.26: PC parado há 15 minutos → um núcleo a mais
+        folga = 1 if _imp_ideias().ocioso_s() > 900 else 2
+    except Exception:
+        pass
+    n = max(1, min(12, (os.cpu_count() or 2) - folga, pedido))
     livre = ram_livre_gb()
     if livre is not None:
         n = max(1, min(n, int((livre - RESERVA_GB) // GB_POR_PROCESSO)))

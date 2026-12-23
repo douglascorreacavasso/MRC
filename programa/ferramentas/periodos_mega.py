@@ -40,7 +40,8 @@ def source_path(e,name,relative):
         if path.is_file():return path
     raise ValueError("Fonte astronômica ausente: "+name)
 
-def read_source(e,legacy):
+def read_source(e,legacy,datas=None):
+    """datas ({concurso: data}) continua a tabela astral depois do fim (0.1.26). Sem isso, as fontes congeladas das filas não mudam."""
     digest,draws,ages=legacy.preparar_draws()
     ids=[int(x["concurso"]) for x in csv.DictReader((e.MEGA_DATA/"entradas/real/sorteios.csv").read_text(encoding="utf-8-sig").splitlines(),delimiter=";")]
     astro=source_path(e,"astral_mega_detalhado.csv","pesquisas/RODADA_CONTINUA_03DEZ/astral_mega_detalhado.csv")
@@ -56,6 +57,14 @@ def read_source(e,legacy):
         k=int(row["concurso"])
         if k in date_by_id:raise ValueError("Data duplicada")
         date_by_id[k]=row["data"]
+    if datas:
+        try:
+            from . import astral_continuo
+        except ImportError:
+            import astral_continuo
+        novas=astral_continuo.completar(ids,lookup,datas)
+        lookup.update(novas)
+        for k in novas:date_by_id.setdefault(k,str(datas[k])[:10])
     common=0
     for k in ids:
         if k not in lookup:break

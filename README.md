@@ -3,6 +3,28 @@
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 
+## MRC 0.1.26 — as 110 ideias calculadas em sequência (23/12/2026)
+
+- `ideias_110.py` calcula as 110 ideias uma a uma, grava depois de cada uma e continua de onde parou se o programa fechar. Concurso novo refaz a lista. O que depende de internet (Sol, clima, Quina e Lotofácil) volta sozinho para a fila. Resultado em `automatico/ideias_110.json`.
+- Contas em `ideias_premio.py` (16 a 35), `ideias_campo.py` (36 a 55), `ideias_ceu.py` (56 a 74), `ideias_aprendizado.py` (1 a 15 e 75 a 86), `fechamentos.py` (87 a 92) e `ideias_prova.py` (84, 85 e 93 a 100).
+- Nas dezenas, o que passa na reserva é chamado de "candidata". Só as previsões gravadas antes do sorteio confirmam. Os concursos 3100 a 3299 ficam reservados para a prova final.
+- Painel novo: nota do jogo, jogos pouco jogados, pacote pelo orçamento, fechamento com garantia, ideia em texto, busca de padrões em outras tabelas, relatório da semana e fila que se ordena arrastando.
+- Tela de início: último resultado, próxima previsão e se o MRC está calculando ou por que parou.
+- Correções: o painel do cruzamento automático era criado mas não aparecia na tela; a base única parava no concurso 3096, fim da tabela astral embutida, e agora a tabela é calculada (`astral_continuo.py`).
+- Ficou de fora: levas na placa de vídeo (109), peso das bolas e vídeos dos sorteios (71 e 74, sem dado) e o código das técnicas do Machine_Learning_2 (86).
+
+## MRC 0.1.25 — as 500.000 ideias viram conta e a fila volta sozinha (22/12/2026)
+
+- `ideias_500mil.py`: cada frase de `MRC_500000_IDEIAS.txt` recebe um número. São 1.000 receitas (sinal × tratamento × aplicação) medidas com 10 controles, 10 testes e 5 métricas. A tela mostra o resumo e consulta qualquer ideia pelo número. As fórmulas escolhidas para cada peça estão em `FORMULAS`.
+- Cinco receitas e o consenso dos motores (20, 36 e 40 dezenas) entram na previsão gravada antes do sorteio.
+- Levas postas em espera pela leva 19 voltam à fila quando ela termina, menos as de mesmos eixos das LEVA_8 e LEVA_9. O cálculo automático aparece na lista da tela.
+
+## MRC 0.1.24 — junção total e resultados novos sozinhos (22/12/2026)
+
+- `juncao_total.py`: massa das dezenas, mapa do povo, astros, caminhadas quânticas, acúmulo, movimento das massas, micro/mini/período e Lua no **mesmo modelo** (442 variáveis), refeito só com o passado e comparado com resultados embaralhados. Vira a série `JUNCAO_TOTAL` no placar, no ensemble e na previsão congelada.
+- Correção: o ciclo só consultava a Caixa quando outra coisa mudava; agora consulta antes (no máximo a cada 3 horas).
+- Versão nova com cálculo novo dispara um ciclo ao abrir.
+
 ## MRC 0.1.23 — data oficial do próximo concurso e placar no prazo (22/12/2026)
 
 - A previsão do próximo concurso usa a **data publicada pela Caixa** (ex.: 3100, Mega da Virada, 01/01/2027), não a estimada. Se a data mudar antes do sorteio, grava nova versão, encadeada à anterior.

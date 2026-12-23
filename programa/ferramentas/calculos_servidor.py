@@ -253,6 +253,33 @@ class Handler(SimpleHTTPRequestHandler):
             elif u.path == "/api/massas-quantico":     # 0.1.22
                 p = engine.MEGA_DATA / "automatico/massas_quantico.json"
                 self.reply(json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"hipoteses": {}})
+            elif u.path == "/api/ideias-500mil":     # 0.1.25
+                try:
+                    from . import ideias_500mil as ideias
+                except ImportError:
+                    import ideias_500mil as ideias
+                p = engine.MEGA_DATA / "automatico/ideias_500mil.json"
+                if q.get("id"):
+                    self.reply(ideias.consultar(engine.MEGA_DATA, q["id"][0]))
+                else:
+                    self.reply(json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"resumo": None})
+            elif u.path in ("/api/ideias-110", "/api/ideias-110-completo", "/api/inicio-mega", "/api/relatorio-semanal"):     # 0.1.26
+                try:
+                    from . import ideias_110, orquestrador
+                except ImportError:
+                    import ideias_110, orquestrador
+                if u.path == "/api/ideias-110":
+                    n = q.get("n", [""])[0]
+                    self.reply(ideias_110.estado(engine)["ideias"].get(n, {}) if n else ideias_110.resumo(engine))
+                elif u.path == "/api/ideias-110-completo":
+                    self.reply(ideias_110.estado(engine))
+                elif u.path == "/api/inicio-mega":
+                    self.reply(ideias_110.inicio(engine, orquestrador.status(engine)))
+                else:
+                    self.reply({"texto": ideias_110.relatorio(engine, forcar=True)})
+            elif u.path == "/api/juncao-total":     # 0.1.24
+                p = engine.MEGA_DATA / "automatico/juncao_total.json"
+                self.reply(json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"dezenas": {}})
             elif u.path == "/api/coverage-summary":
                 job=q["id"][0]
                 if engine.status(job).get("kind")!="cobertura":raise ValueError("Fila incompatível")
@@ -429,6 +456,21 @@ class Handler(SimpleHTTPRequestHandler):
                 with START_LOCK:
                     launch(obj["id"])
                 self.reply({"ok":True})
+            elif self.path in ("/api/ideias-110-jogos", "/api/ideias-110-ordem", "/api/ideia-escrita", "/api/reconhecer", "/api/buscar-em-tabela"):     # 0.1.26
+                try:
+                    from . import ideias_110
+                except ImportError:
+                    import ideias_110
+                if self.path == "/api/ideias-110-jogos":
+                    self.reply(ideias_110.jogos(engine, obj))
+                elif self.path == "/api/ideias-110-ordem":
+                    self.reply(ideias_110.ordenar(engine, obj["ordem"]))
+                elif self.path == "/api/ideia-escrita":
+                    self.reply(ideias_110.ler_ideia(engine, obj["texto"]))
+                elif self.path == "/api/reconhecer":
+                    self.reply(ideias_110.reconhecer(obj["nome"], obj.get("inicio", "")))
+                else:
+                    self.reply(ideias_110.buscar_em_tabela(obj["texto"]))
             elif self.path == "/api/automatico-rodar":
                 try:
                     from . import orquestrador

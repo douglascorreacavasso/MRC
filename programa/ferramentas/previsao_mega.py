@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 ARQS = ("tecnicas_chutes.csv", "formulas_ml3_chutes.csv", "formulas_ml3_lab_chutes.csv", "quantico_chutes.csv",
-        "astro8_chutes.csv", "massas_quantico_chutes.csv")
+        "astro8_chutes.csv", "massas_quantico_chutes.csv", "juncao_total_chutes.csv")
 GRUPOS = (6, 12, 16, 20)
 
 
@@ -69,8 +69,9 @@ def _proximos(e):
     if pa.is_file():
         for k, v in json.loads(pa.read_text(encoding="utf-8"))["chutes"].items():
             out[k] = sorted(int(x) for x in v)
-    pm = leg / "massas_quantico_proximo.json"              # 0.1.22: massas × quântico × acúmulo
-    if pm.is_file():
+    for pm in (leg / "massas_quantico_proximo.json", leg / "juncao_total_proximo.json"):      # 0.1.22 e 0.1.24
+        if not pm.is_file():
+            continue
         for k, v in json.loads(pm.read_text(encoding="utf-8"))["chutes"].items():
             out[k] = sorted(int(x) for x in v)
     pq = leg / "quantico_proximo.json"
@@ -234,7 +235,7 @@ def _ultima_linha(arq):
     return json.loads(linhas[-1]) if linhas else None
 
 
-def gerar(e, log=print):
+def gerar(e, log=print, motor=None):
     try:
         from . import base_concursos as bc, dinamica_mega as dm
     except ImportError:
@@ -251,7 +252,9 @@ def gerar(e, log=print):
                 r = json.loads(l)
                 ja[r["concurso"]] = r
     # 0.1.23: a Caixa publicou uma data diferente da que a previsão usou (os astros mudam) → nova versão, só antes do sorteio
-    revisar = prox in ja and data_alvo and ja[prox].get("data_alvo") != data_alvo and time.strftime("%Y-%m-%d") < data_alvo
+    # 0.1.25: versão nova com cálculo novo também grava de novo, na mesma condição; a anterior continua no arquivo
+    mudou = prox in ja and (ja[prox].get("data_alvo") != data_alvo or (motor and ja[prox].get("motor") != motor))
+    revisar = mudou and data_alvo and time.strftime("%Y-%m-%d") < data_alvo
     if prox in ja and not revisar:
         log(f"previsão do {prox} já está congelada")
         return None
@@ -266,12 +269,24 @@ def gerar(e, log=print):
             for k, v in pools.items():
                 if k != "6":
                     fam[f"quantico:{t}:{k}"] = v
-    pm = Path(e.MEGA_DATA) / "entradas/real/legado/massas_quantico_proximo.json"
-    if pm.is_file():
+    for arq_p in ("massas_quantico_proximo.json", "juncao_total_proximo.json"):
+        pm = Path(e.MEGA_DATA) / "entradas/real/legado" / arq_p
+        if not pm.is_file():
+            continue
         for t, pools in json.loads(pm.read_text(encoding="utf-8"))["pools"].items():
             for k, v in pools.items():
                 if k != "6":
                     fam[f"massas:{t}:{k}"] = v
+    pi = Path(e.MEGA_DATA) / "entradas/real/legado/ideias_proximo.json"          # 0.1.25: receitas das 500 mil ideias
+    if pi.is_file():
+        d = json.loads(pi.read_text(encoding="utf-8"))
+        if d["concurso"] == prox:
+            fam.update({f"ideias:{k}": v for k, v in d["pools"].items()})
+    pn = Path(e.MEGA_DATA) / "entradas/real/legado/i110_proximo.json"           # 0.1.26: motores das 110 ideias
+    if pn.is_file():
+        d = json.loads(pn.read_text(encoding="utf-8"))
+        if d["concurso"] == prox:
+            fam.update({f"i110:{k}": v for k, v in d["pools"].items()})
     for g, v in _ensemble(series, concs, len(concs), {k: frozenset(v) for k, v in proximos.items()}).items():
         fam[f"ensemble:{g}"] = v
     rows = bc.carregar(e)
@@ -302,7 +317,7 @@ def gerar(e, log=print):
             if u and len(u) <= 20 and all(t in proximos for t in g["tecnicas"]):
                 fam[f"portfolio:{i}"] = sorted(u)
     anterior = _ultima_linha(arq)
-    reg = {"concurso": prox, "gerado_em": time.strftime("%Y-%m-%d %H:%M:%S"), "ultimo_conhecido": concs[-1], "data_alvo": data_alvo,
+    reg = {"concurso": prox, "gerado_em": time.strftime("%Y-%m-%d %H:%M:%S"), "ultimo_conhecido": concs[-1], "data_alvo": data_alvo, "motor": motor,
            "substitui": ja[prox]["hash"] if prox in ja else None,
            "familias": fam, "hash_anterior": anterior["hash"] if anterior else None}
     reg["hash"] = hashlib.sha256(json.dumps(reg, sort_keys=True, ensure_ascii=False).encode()).hexdigest()

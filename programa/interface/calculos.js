@@ -38,7 +38,7 @@
     const autoBtns=E("div");
     const rodar=E("button","Rodar agora");rodar.className="bt";rodar.onclick=async()=>{try{await api("automatico-rodar",{});autoInfo.textContent=" · agendado";}catch(e){autoInfo.textContent=" · "+e.message;}};
     const baixar=(nome,rota)=>{const b=E("button",nome);b.className="bt";b.onclick=async()=>{try{const v=await api(rota);const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:"application/json"}));const a=E("a");a.href=url;a.download="MRC-"+rota.replace(/[^\w-]+/g,"-")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch(e){autoInfo.textContent=" · "+e.message;}};return b;};
-    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar descobertas (padrão MRC/MRCF)","descobertas?formato=padroes-v1"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar massas × quântico","massas-quantico"),baixar("Baixar estado","automatico"));
+    autoBtns.append(rodar,baixar("Baixar descobertas","descobertas"),baixar("Baixar descobertas (padrão MRC/MRCF)","descobertas?formato=padroes-v1"),baixar("Baixar previsões e placar","previsao"),baixar("Baixar massas × quântico","massas-quantico"),baixar("Baixar junção total","juncao-total"),baixar("Baixar 500 mil ideias (resumo)","ideias-500mil"),baixar("Baixar estado","automatico"));
     auto.append(autoTit,autoInfo,autoPrev,autoBtns);
     async function atualizarAuto(){
       try{
@@ -55,9 +55,62 @@
         const mq=await api("massas-quantico");const hs=Object.values(mq.hipoteses||{});
         if(hs.length){const d=E("details");d.append(E("summary","Massas × quântico × acúmulo × períodos: "+hs.length+" hipóteses testadas"));
           for(const h of hs){const r=h.veredito?h.veredito:h.testes!==undefined?h.passaram_fdr+" de "+num(h.testes)+" cruzamentos passaram, "+h.confirmados_na_reserva+" confirmados na reserva":h.ganho_pct!==undefined?"prêmio da quadra "+h.ganho_pct+"% maior":"maior z "+h.maior_z;d.append(E("div","  "+h.hipotese+" → "+r));}autoPrev.append(d);}
+        // 0.1.24: todas as camadas no mesmo modelo
+        const jt=await api("juncao-total");const cs=Object.entries(jt.dezenas||{});
+        if(cs.length){const d=E("details");d.append(E("summary","Junção total: "+cs.length+" camadas, "+jt.confirmadas.length+" confirmadas"));
+          for(const [k,r] of cs)d.append(E("div","  "+k+" ("+r.variaveis+" variáveis) → "+r.tudo.acertos_em_20+" acertos em 20, controle "+r.tudo.controle+", p "+r.tudo.p+"; reserva "+r.reserva.acertos_em_20+", p "+r.reserva.p));
+          const v=Object.entries(jt.dinheiro_apostado_r2||{});if(v.length)d.append(E("div","  Dinheiro apostado explicado (R² na reserva): "+v.map(x=>x[0]+" "+x[1]).join(" · ")));autoPrev.append(d);}
+        // 0.1.25: as 500 mil ideias viraram conta
+        const id5=await api("ideias-500mil");
+        if(id5.resumo){const r=id5.resumo,ac=id5.acaso_em_historicos_embaralhados,d=E("details");d.append(E("summary","Suas 500.000 ideias: "+num(r.com_numero)+" calculadas, "+r.passaram+" receitas passaram, "+r.confirmadas+" confirmadas na reserva"));
+          d.append(E("div","  z médio "+r.z_medio+" (históricos embaralhados: "+ac.z_medio[0]+" ± "+ac.z_medio[1]+") · maior z "+r.maior_z+" (embaralhados: "+ac.maior_z[0]+" ± "+ac.maior_z[1]+")"));
+          for(const m of id5.melhores)d.append(E("div","  "+m.sinal+" · "+m.tratamento+" · "+m.aplicacao+" → "+m.acertos.toFixed(3)+" acertos em "+m.grupo+" (acaso "+m.acaso+"), reserva z "+m.z_reserva.toFixed(2)));
+          const n=E("input");n.type="number";n.min=1;n.max=500000;n.placeholder="nº da ideia (1 a 500000)";n.setAttribute("aria-label","Número da ideia");const b=E("button","Ver ideia");b.className="bt";const o=E("div");o.setAttribute("role","status");
+          b.onclick=async()=>{try{const x=await api("ideias-500mil?id="+encodeURIComponent(n.value));o.textContent=x.sinal+" · "+x.tratamento+" · "+x.aplicacao+" · contra "+x.controle+" · "+x.teste+" · "+x.metrica+" → "+(x.resultado===null?x.nota:x.resultado);}catch(e){o.textContent=e.message;}};
+          d.append(n,b,o);autoPrev.append(d);}
       }catch(e){autoInfo.textContent=" · "+e.message;}
     }
     atualizarAuto();setInterval(atualizarAuto,60000);
+    // 0.1.26: as 110 ideias, calculadas em sequência
+    const i110=E("details");i110.id="pj-ideias-110";const i110Tit=E("summary","110 ideias");const i110Info=E("div");i110Info.setAttribute("role","status");
+    const i110Lista=E("div");const i110Uso=E("div");i110.append(i110Tit,i110Info,i110Uso,i110Lista);auto.append(i110);
+    const dd=x=>x.map(n=>String(n).padStart(2,"0")).join(" ");const reais=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+    const salvar=(texto,nome,tipo)=>{const url=URL.createObjectURL(new Blob([texto],{type:tipo}));const a=E("a");a.href=url;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+    function campo(rotulo,dica,botao,acao,longo){
+      const l=E("div");l.className="controles";const t=E("label",rotulo+" ");const i=E(longo?"textarea":"input");i.placeholder=dica;if(longo){i.rows=2;i.style.width="100%";}t.append(i);
+      const b=E("button",botao);b.className="bt";const o=E("pre");o.style.whiteSpace="pre-wrap";o.setAttribute("role","status");
+      b.onclick=async()=>{b.disabled=true;o.textContent="Calculando…";try{o.textContent=await acao(i.value);}catch(e){o.textContent=e.message;}finally{b.disabled=false;}};
+      l.append(t,b);i110Uso.append(l,o);
+    }
+    const nums=v=>(v.match(/\d+/g)||[]).map(Number);
+    const pacote=r=>r.jogos.length+" jogos, "+reais(r.custo)+"\n"+r.jogos.map(dd).join("\n")+"\n"+r.aviso;
+    campo("Nota do seu jogo","6 dezenas","Ver nota",async v=>{const r=await api("ideias-110-jogos",{tipo:"nota",dezenas:nums(v)});return "Popularidade "+num(r.popularidade_0_a_100)+" de 100. Divide o prêmio com "+num(r.divide_com)+" vez a gente de um jogo típico. A mais jogada é a "+r.mais_jogada+"; a menos jogada, a "+r.menos_jogada+". Isso não muda a chance de acertar.";});
+    campo("Jogos pouco jogados","quantos (1 a 100)","Gerar",async v=>pacote(await api("ideias-110-jogos",{tipo:"gerar",quantos:nums(v)[0]||10})));
+    campo("Pacote pelo orçamento","valor em reais","Montar",async v=>{const r=await api("ideias-110-jogos",{tipo:"orcamento",reais:Number(v.replace(/[^\d,]/g,"").replace(",","."))});return "Chance de quadra: até "+num(r.chance_maxima_de_quadra_pct)+"%\n"+pacote(r);});
+    campo("Fechamento (garante a quadra)","12, 16, 20 ou 36 dezenas","Fechar",async v=>pacote(await api("ideias-110-jogos",{tipo:"fechamento",dezenas:nums(v),garante:4})));
+    campo("Fechamento (garante a quina)","12, 16 ou 20 dezenas","Fechar",async v=>pacote(await api("ideias-110-jogos",{tipo:"fechamento",dezenas:nums(v),garante:5})));
+    campo("Escreva uma ideia","ex.: dezenas atrasadas saem mais quando a Lua está cheia","Dá para calcular?",async v=>{const r=await api("ideia-escrita",{texto:v});return r.situacao+". "+r.mensagem+(r.ideias_parecidas.length?"\nParecidas: "+r.ideias_parecidas.map(x=>x.n+" "+x.titulo+" ("+x.veredito+")").join("; "):"");},true);
+    {const l=E("div");l.className="controles";const f=E("input");f.type="file";f.accept=".csv,.txt";f.setAttribute("aria-label","Tabela para o buscador de padrões");const b=E("button","Procurar padrões na tabela");b.className="bt";const o=E("pre");o.style.whiteSpace="pre-wrap";o.setAttribute("role","status");
+      b.onclick=async()=>{if(!f.files[0]){o.textContent="Escolha uma tabela CSV com 100 linhas ou mais, uma por momento.";return;}b.disabled=true;o.textContent="Calculando…";try{const r=await api("buscar-em-tabela",{texto:await f.files[0].text()});o.textContent=r.leitura+"\n"+r.achados.slice(0,10).map(x=>(x.confirmou?"✓ ":"· ")+x.padrao+": "+num(x.correlacao)+", reserva "+num(x.correlacao_na_reserva)).join("\n");}catch(e){o.textContent=e.message;}finally{b.disabled=false;}};
+      l.append(E("span","Outra tabela (bolsa, vendas, sensores): "),f,b);i110Uso.append(l,o);}
+    {const l=E("div");l.className="controles";const b=E("button","Baixar relatório da semana");b.className="bt";b.onclick=async()=>{try{salvar((await api("relatorio-semanal")).texto,"MRC-relatorio-semanal.md","text/markdown");}catch(e){i110Info.textContent=e.message;}};
+      l.append(baixar("Baixar as 110 ideias","ideias-110-completo"),b);i110Uso.append(l);}
+    let i110Ultimo="",arrastada=null;
+    async function atualizar110(){
+      try{
+        const r=await api("ideias-110");i110Tit.textContent="110 ideias: "+r.calculadas+" calculadas"+(r.atual?" · agora: "+r.atual+" "+r.titulo_atual:"");
+        i110Info.textContent=Object.entries(r.vereditos).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+" "+k).join(" · ")+(r.faltam_segundos?" · falta cerca de "+Math.ceil(r.faltam_segundos/60)+" min":"");
+        const marca=JSON.stringify(r.ideias);if(marca===i110Ultimo||arrastada)return;i110Ultimo=marca;
+        const linhas=r.ideias.map(x=>{const d=E("details");d.dataset.n=x.n;const s=E("summary",x.n+" · "+x.titulo+" · "+x.veredito+(x.falta?" · ~"+Math.ceil(x.segundos_previstos)+" s":""));s.draggable=true;s.title="Arraste para mudar a ordem";
+          s.ondragstart=()=>{arrastada=d;};s.ondragend=()=>{arrastada=null;};
+          d.ondragover=e=>e.preventDefault();
+          d.ondrop=async e=>{e.preventDefault();if(!arrastada||arrastada===d)return;d.before(arrastada);arrastada=null;try{await api("ideias-110-ordem",{ordem:Array.from(i110Lista.children).map(k=>Number(k.dataset.n))});i110Info.textContent="Ordem guardada.";}catch(x){i110Info.textContent=x.message;}};
+          const n=E("pre");n.style.whiteSpace="pre-wrap";d.append(s,E("p",x.resumo||"Ainda não calculada."),n);
+          d.ontoggle=async()=>{if(d.open&&!n.textContent){try{n.textContent=JSON.stringify((await api("ideias-110?n="+x.n)).numeros||{},null,1).slice(0,6000);}catch(e){n.textContent=e.message;}}};return d;});
+        i110Lista.replaceChildren(...linhas);
+      }catch(e){i110Info.textContent=e.message;}
+    }
+    atualizar110();const relogio110=setInterval(()=>{if(!panel.isConnected){clearInterval(relogio110);return;}atualizar110();},15000);
     const audit=E("button","Auditar duplicidades");audit.className="bt";audit.id="pj-auditar-duplicidades";advanced.append(audit);
     const auditOut=E("div");auditOut.setAttribute("role","status");advanced.append(auditOut);
     audit.onclick=async()=>{audit.disabled=true;auditOut.textContent="Comparando assinaturas das instruções em disco. Nenhuma fila será alterada.";try{
@@ -112,7 +165,7 @@
     }catch(e){notice.textContent=e.message;}}
     // 0.1.13: Procurar → lista importada → Executar todos / Baixar resultados de todos.
     const runActions=E("div");runActions.className="controles";runActions.append(batchBtn,pauseAll,downloadAll,clear);
-    panel.replaceChildren(heading,intro,actions,label,file,notice,motorBar,list,runActions,batchInfo,batchProgress,currentInfo,summary,advanced,history);
+    panel.replaceChildren(heading,intro,actions,label,file,notice,motorBar,list,runActions,batchInfo,batchProgress,currentInfo,summary,auto,advanced,history);   // 0.1.26: o painel automático ficava de fora
     host.append(panel);
     let busy=false,refreshing=false,batchActive=false,visibleRows=[],downloading=false;const learned=new Set();let learnedInit=false;
     async function download(j,ordem){const base=String(j.filename||"").replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9_-]+/g,"_").slice(0,60);const filename="MRC-"+(ordem?String(ordem).padStart(2,"0")+"-":"")+"resultado-"+((j.kind==="perfis"||j.kind==="cobertura")?"leva"+j.leva+"-"+j.total:(base?base+"-":"")+j.id.slice(0,12))+".jsonl.gz";if(j.kind==="ideias"){const blob=new Blob([JSON.stringify({arquivo:j.filename,hipoteses:j.total,estado:j.state,observacao:"Registro de importação; não é cálculo concluído."},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=E("a");a.href=url;a.download="registro-"+j.id.slice(0,12)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return;}const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket)+"&gzip=1";a.download=filename;document.body.append(a);a.click();a.remove();}
@@ -202,8 +255,8 @@
         batchActive=["iniciando","executando","aguardando"].includes(batch?.state);batchBtn.disabled=busy||batchActive||!rows.some(j=>j.kind!=="ideias"&&j.state!=="concluido");
         batchInfo.textContent=batch?("Lote: "+batch.state+" · "+num(batch.done)+" / "+num(batch.jobs.length)+" arquivos executáveis concluídos"+(batch.pause_requested?" · pausa solicitada":"")+(batch.error?" · "+batch.error:"")):"";
         pauseAll.disabled=!batchActive||!!batch?.pause_requested;
-        const executable=rows.filter(j=>j.kind!=="ideias");const pending=executable.reduce((n,j)=>n+Math.max(0,j.total-j.finished),0);const complete=executable.reduce((n,j)=>n+j.finished,0);const ideas=rows.filter(j=>j.kind==="ideias").reduce((n,j)=>n+j.total,0);
-        summary.textContent=num(rows.length)+" arquivos na lista · "+num(executable.filter(ended).length)+" concluídos · "+num(executable.filter(j=>!ended(j)).length)+" executáveis pendentes · "+num(rows.filter(j=>j.kind==="ideias").length)+" aguardando formalização. "+num(pending)+" cálculos pendentes · "+num(complete)+" cálculos concluídos · "+num(ideas)+" hipóteses TXT não executadas.";
+        const executable=rows.filter(j=>j.kind!=="ideias");const pending=executable.reduce((n,j)=>n+Math.max(0,j.total-j.finished),0);const complete=executable.reduce((n,j)=>n+j.finished,0);const ideas=rows.filter(j=>j.kind==="ideias"&&j.state!=="concluido").reduce((n,j)=>n+j.total,0);
+        summary.textContent=num(rows.length)+" arquivos na lista · "+num(executable.filter(ended).length)+" concluídos · "+num(executable.filter(j=>!ended(j)).length)+" executáveis pendentes · "+num(rows.filter(j=>j.kind==="ideias"&&j.state!=="concluido").length)+" aguardando formalização. "+num(pending)+" cálculos pendentes · "+num(complete)+" cálculos concluídos · "+num(ideas)+" hipóteses TXT não executadas.";
         const byId=new Map(rows.map(j=>[j.id,j]));
         const total=batch?batch.totals.reduce((sum,n)=>sum+n,0):0;
         const done=batch?batch.jobs.reduce((sum,id,i)=>sum+Math.min(batch.totals[i],Number(byId.get(id)?.finished||0)),0):0;
@@ -215,7 +268,7 @@
         for(const j of rows){
           const card=E("div");card.className="mrc-fila-row";card.dataset.job=j.id;
           const done=j.state==="concluido",ideas=j.kind==="ideias";const info=E("div");info.className="mrc-fila-nome";const nome=E("strong",(done?"✓ ":ideas?"◇ ":"")+(j.filename||j.id.slice(0,12)));nome.title=j.filename||j.id;info.append(nome,E("small"," · "+num(j.total)+(ideas?" hipóteses":" cálculos")+(j.kind==="cobertura"&&j.fase?" · "+j.fase:"")));card.append(info);
-          const statusBox=E("div");statusBox.className="mrc-fila-estado";const progress=E("progress");progress.max=Math.max(1,j.total);progress.value=j.finished;progress.style.width="100%";progress.hidden=ideas;statusBox.append(E("small",ideas?"Aguardando formalização · não executado":done?"100% · concluído":(100*j.finished/Math.max(1,j.total)).toLocaleString("pt-BR",{maximumFractionDigits:2})+"% · "+num(j.finished)+" / "+num(j.total)+" · "+j.state),progress);if(j.error)statusBox.append(E("p",j.error));card.append(statusBox);
+          const statusBox=E("div");statusBox.className="mrc-fila-estado";const progress=E("progress");progress.max=Math.max(1,j.total);progress.value=j.finished;progress.style.width="100%";progress.hidden=ideas;statusBox.append(E("small",ideas&&done?"100% · calculado (resumo no painel automático)":ideas?"Aguardando formalização · não executado":done?"100% · concluído":(100*j.finished/Math.max(1,j.total)).toLocaleString("pt-BR",{maximumFractionDigits:2})+"% · "+num(j.finished)+" / "+num(j.total)+" · "+j.state),progress);if(j.error)statusBox.append(E("p",j.error));card.append(statusBox);
           const controls=E("div");controls.className="mrc-fila-actions";const out=E("button",ideas?"Baixar registro":"Baixar resultado");out.className="bt";out.disabled=!done&&!ideas;out.onclick=async()=>{try{await download(j);notice.textContent="Download solicitado. Confira o arquivo salvo.";}catch(e){notice.textContent=e.message;}};controls.append(out);const more=E("details");more.append(E("summary","Detalhes"));
           if(done&&!ideas){const pos=crossState.fila.find(x=>x.id===j.id),ready=crossState.prontos[j.id];
             const cross=E("button","Cruzar");cross.className="bt prim";cross.dataset.cruzar="1";
@@ -240,7 +293,7 @@
       const selected=Array.from(file.files||[]);
       if(!selected.length){notice.textContent="Selecione um ou mais arquivos JSON ou TXT.";return;}
       busy=true;importBtn.disabled=true;batchBtn.disabled=true;panel.hidden=false;
-      const ok=[],errors=[];
+      const ok=[],errors=[],avisos=[];
       const projectId=input.value.trim();
       try{
         for(const f of selected){
@@ -248,6 +301,7 @@
             const isTxt=/\.txt$/i.test(f.name);
             if(!isTxt&&!/\.json$/i.test(f.name))throw Error("Formato não suportado");
             if(f.size>(isTxt?3*1024**3:32*1024**2))throw Error("Arquivo acima do limite");
+            {const r=await api("reconhecer",{nome:f.name,inicio:await f.slice(0,100000).text()}).catch(()=>null);if(r&&r.acao!=="importar")avisos.push(f.name+": "+r.mensagem);}   // 0.1.26
             notice.textContent="Importando "+f.name+"...";
             let result;
             if(isTxt){
@@ -262,7 +316,7 @@
             ok.push(f.name);
           }catch(e){errors.push(f.name+": "+e.message);}
         }
-        notice.textContent=ok.length+" arquivo(s) importado(s) ou já registrados. "+(errors.length?"Falhas: "+errors.join(" | "):"Clique Calcular todos ou Calcular na linha desejada.");
+        notice.textContent=ok.length+" arquivo(s) importado(s) ou já registrados. "+(errors.length?"Falhas: "+errors.join(" | "):"Clique Calcular todos ou Calcular na linha desejada.")+(avisos.length?" Atenção: "+avisos.join(" | "):"");
       }finally{busy=false;importBtn.disabled=false;await refresh();}
     }
     importBtn.onclick=()=>{file.value="";file.click();};
@@ -281,4 +335,15 @@
     refresh();
     const timer=setInterval(()=>{if(!panel.isConnected){clearInterval(timer);return;}refresh();},2500);
   };
+  // 0.1.26: último resultado, próxima previsão e situação na tela de início
+  const casa=document.getElementById("ini-continuar");
+  if(casa){
+    const caixa=E("div");caixa.id="ini-mega-agora";caixa.setAttribute("role","status");casa.insertBefore(caixa,casa.querySelector("h3"));
+    const dz=x=>x.map(n=>String(n).padStart(2,"0")).join(" ");
+    let vista=0;const mostrar=async()=>{if(casa.closest("[hidden]")||Date.now()-vista<30000)return;vista=Date.now();try{const r=await api("inicio-mega");const p=r.proxima;caixa.replaceChildren(E("h3","Mega agora"),
+      E("p","Concurso "+r.ultimo.concurso+": "+dz(r.ultimo.dezenas)),
+      E("p",p&&p.dezenas?"Previsão gravada para o "+p.concurso+(p.data?" ("+p.data.split("-").reverse().join("/")+")":"")+": "+dz(p.dezenas):"A previsão do próximo concurso ainda não foi gravada."),
+      E("p",(r.situacao.calculando||r.situacao.tudo_certo?"":"⚠ ")+r.situacao.texto));}catch(e){caixa.replaceChildren();}};
+    mostrar();setInterval(mostrar,1500);
+  }
 })();

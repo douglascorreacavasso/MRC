@@ -142,5 +142,102 @@ class HipotesesTest(unittest.TestCase):
         self.assertTrue(all(c.startswith(("concurso", "pre_mq_", "pos_mq_")) for c in cab.split(";")))
 
 
+class JuncaoTest(unittest.TestCase):
+    def test_so_usa_o_passado_e_grava_serie(self):
+        from ferramentas import juncao_total as jt
+        d = pasta_temporaria(self)
+        C = mq.contexto(d, ate=1500)
+        _, r1 = jt.dezenas(C, controles=5)
+        C2 = mq.contexto(d, ate=1500)
+        C2["D"] = C2["D"].copy()
+        C2["D"][1400:] = C2["D"][1400:][::-1]                 # muda só o futuro
+        _, r2 = jt.dezenas(C2, controles=5)
+        self.assertTrue((r1[:1401] == r2[:1401]).all())
+        f = types.SimpleNamespace(MEGA_DATA=d)
+        self.assertEqual(jt.calcular(f, log=lambda m: None, controles=5)["camadas"], 10)
+        self.assertTrue(jt.calcular(f, log=lambda m: None, controles=5)["sem_mudanca"])
+        px = json.loads((d / "entradas/real/legado/juncao_total_proximo.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(px["pools"][jt.SERIE]["20"]), 20)
+
+    def test_acha_sinal_plantado(self):
+        from ferramentas import juncao_total as jt
+        C = mq.contexto(pasta_temporaria(self), ate=2000)
+        rng, V = np.random.default_rng(1), mq.potencial(C, "lua").astype(float)
+        for i in range(300, 2000):                            # dezenas perto da Lua saem mais
+            p = np.exp(0.9 * V[i])
+            C["D"][i] = 0
+            C["D"][i, rng.choice(60, 6, replace=False, p=p / p.sum())] = 1
+        r, _ = jt.dezenas(C, controles=400)
+        self.assertTrue(r["astros"]["confirmou"])
+
+
+class CicloTest(unittest.TestCase):
+    def test_consulta_a_caixa_mesmo_sem_mudanca(self):
+        from unittest import mock
+        from ferramentas import orquestrador as oq
+        d = pasta_temporaria(self)
+        f = types.SimpleNamespace(MEGA_DATA=d, jobs=lambda p=None: [])
+        oq._gravar_estado(f, {"etapas": {}, "assinatura": oq._assinatura(f)})
+        with mock.patch.object(ar, "atualizar", return_value={}) as m, mock.patch.object(cm, "ram_livre_gb", return_value=8), \
+                mock.patch("ferramentas.ideias_110.pendentes", return_value=[]):
+            self.assertTrue(oq.ciclo(f, log=lambda m: None)["sem_mudanca"])
+        m.assert_called_once()
+
+
+class IdeiasTest(unittest.TestCase):
+    def test_id_so_passado_e_consulta(self):
+        from ferramentas import ideias_500mil as im
+        self.assertEqual(im.frase_do_id(5001)["teste"], im.TESTES[1])
+        self.assertEqual(im.frase_do_id(500000)["controle"], im.CONTROLES[9])
+        self.assertRaises(ValueError, im.frase_do_id, 500001)
+        d = pasta_temporaria(self)
+        C = mq.contexto(d, ate=1400)
+        F = {**C, "D": C["D"].copy(), "popular": C["popular"].copy()}
+        F["D"][1300:] = F["D"][1300:][::-1]                    # muda só o futuro
+        F["S"] = np.vstack([np.zeros((1, 60), np.int32), np.cumsum(F["D"], axis=0, dtype=np.int32)])
+        for i in range(1300, 1401):
+            F["idade"] = C["idade"].copy() if i == 1300 else F["idade"]
+            if i > 1300:
+                F["idade"][i] = np.where(F["D"][i - 1] == 1, 0, F["idade"][i - 1] + 1)
+        F["povo"] = mq.mapa_do_povo(F["D"], F["popular"])
+        A, B = im.preparar(C), im.preparar(F)
+        for s in range(10):
+            for t in range(10):
+                x, y = (im.tratar(np.asarray(k["sinais"][s], float), t, k) for k in (A, B))
+                for a in range(10):
+                    g, h = im.aplicar(x, a, A), im.aplicar(y, a, B)
+                    self.assertTrue((g[400:1301] == h[400:1301]).all(), (s, t, a))
+                    self.assertTrue((g.sum(1) == im.TAM[a]).all(), (s, t, a))
+
+    def test_proximo(self):
+        from ferramentas import ideias_500mil as im
+        d = pasta_temporaria(self)
+        self.assertEqual(im.proximo(types.SimpleNamespace(MEGA_DATA=d))["grupos"], 8)
+        for k, v in json.loads((d / "entradas/real/legado/ideias_proximo.json").read_text())["pools"].items():
+            self.assertEqual(len(v), int(k.split(":")[1]))
+
+
+class FilaTest(unittest.TestCase):
+    def test_leva_em_espera_volta_quando_a_prioritaria_termina(self):
+        import contextlib
+        import sqlite3
+        d = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, d, True)
+        estado = {"mq": ("concluido", 5, {"tipo": mq.TIPO, "grupo": [6]}), "l15": ("pausado", 9, {"grupo": [6]}),
+                  "l14": ("pronto", 0, {"grupo": [12]}), "l17": ("pronto", 0, {"grupo": [6]})}
+        for k in estado:
+            (d / k).mkdir()
+            with contextlib.closing(sqlite3.connect(d / k / "job.sqlite")) as db, db:
+                db.execute("CREATE TABLE meta(k TEXT PRIMARY KEY, v)")
+
+        def jobs(p=None):
+            return [{"id": k, "kind": "cobertura", "state": s, "finished": f, "leva": k[1:] if k != "mq" else 19, "manifesto": json.dumps(m),
+                     "pausa_motivo": "" if k == "mq" else "prioridade_massas_quantico"} for k, (s, f, m) in estado.items()]
+        f = types.SimpleNamespace(jobs=jobs, connect=sqlite3.connect, job_path=lambda i: d / i, put=e.put)
+        self.assertEqual(mq.liberar_antigas(f, log=lambda m: None), [14, 15])
+        estado["mq"] = ("executando", 1, estado["mq"][2])
+        self.assertEqual(mq.liberar_antigas(f, log=lambda m: None), [])
+
+
 if __name__ == "__main__":
     unittest.main()

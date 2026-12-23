@@ -102,6 +102,26 @@ def _atrasar(x):
     return np.r_[np.nan, x]
 
 
+def mapa_do_povo(D, popular):
+    """Regressão recursiva (ridge) da popularidade nas dezenas sorteadas; a linha i só usa concursos anteriores."""
+    n = len(D)
+    A, b = np.eye(60) * 40.0, np.zeros(60)
+    povo = np.zeros((n + 1, 60))
+    vistos = 0
+    w = np.zeros(60)
+    for i in range(n):
+        povo[i] = w
+        if np.isfinite(popular[i]):
+            x = D[i] - 0.1
+            A += np.outer(x, x)
+            b += x * popular[i]
+            vistos += 1
+            if vistos >= 100 and vistos % 10 == 0:
+                w = np.linalg.solve(A, b)
+    povo[n] = w
+    return povo
+
+
 def contexto(mega_data, ate=None):
     """Tudo por concurso; as matrizes têm n+1 linhas: a última é o PRÓXIMO concurso. Só passado em cada linha."""
     md = Path(mega_data)
@@ -136,21 +156,7 @@ def contexto(mega_data, ate=None):
         j = j[np.isfinite(j)]
         if np.isfinite(acum[i]) and len(j) >= 20:
             pressao[i] = ((j < acum[i]).sum() + 0.5 * (j == acum[i]).sum()) / len(j)
-    # mapa do povo: regressão recursiva (ridge) da popularidade nas dezenas sorteadas
-    A, b = np.eye(60) * 40.0, np.zeros(60)
-    povo = np.zeros((n + 1, 60))
-    vistos = 0
-    w = np.zeros(60)
-    for i in range(n):
-        povo[i] = w
-        if np.isfinite(popular[i]):
-            x = D[i] - 0.1
-            A += np.outer(x, x)
-            b += x * popular[i]
-            vistos += 1
-            if vistos >= 100 and vistos % 10 == 0:
-                w = np.linalg.solve(A, b)
-    povo[n] = w
+    povo = mapa_do_povo(D, popular)
     esc = {k: _media_ate(volume, v) for k, v in ESCALAS.items()}
     datas = _datas(md, ids)
     idade = np.zeros((n + 1, 60), np.int32)
@@ -871,6 +877,25 @@ def segurar_antigas(e, log=print):
                 e.put(db, pause="1", pausa_motivo="prioridade_massas_quantico")
             n.append(int(float(s.get("leva") or 0)))
     log(f"massas × quântico: levas antigas em espera: {sorted(n)}")
+    return sorted(n)
+
+
+def liberar_antigas(e, log=print):
+    """0.1.25: terminada a leva de massas × quântico, devolve à fila as que foram postas em espera por causa dela.
+    Ficam de fora as de grupo 6 ainda não iniciadas (mesmos eixos das LEVA_8 e LEVA_9, que o Douglas mandou não refazer)."""
+    jobs = [(s, json.loads(s.get("manifesto") or "{}")) for s in e.jobs("mega") if s.get("kind") == "cobertura"]
+    if not any(eh(d) for _, d in jobs) or any(eh(d) and s["state"] != "concluido" for s, d in jobs):
+        return []
+    n = []
+    for s, d in jobs:
+        if s.get("pausa_motivo") != "prioridade_massas_quantico" or s["state"] == "concluido":
+            continue
+        if d.get("grupo") == [6] and int(s["finished"]) == 0:
+            continue
+        with contextlib.closing(e.connect(e.job_path(s["id"]) / "job.sqlite")) as db, db:
+            e.put(db, pause="0", pausa_motivo="")
+        n.append(int(float(s.get("leva") or 0)))
+    log(f"massas × quântico: levas de volta à fila: {sorted(n)}")
     return sorted(n)
 
 

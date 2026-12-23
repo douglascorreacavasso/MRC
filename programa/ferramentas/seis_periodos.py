@@ -118,7 +118,8 @@ def _horarios(e, ctx):
 def contexto(e):
     """Contexto de cada concurso avaliável: astros (setor de 30°), regime de atraso, lua, mês, financeiro."""
     legacy = _legacy()
-    ids, draws, ages, atrasadas, regimes, sectors, events, meta = periodos.read_source(e, legacy)
+    ids, draws, ages, atrasadas, regimes, sectors, events, meta = periodos.read_source(
+        e, legacy, {k: r["data"] for k, r in _ler_legado(e, "datas_concursos.csv").items() if r.get("data")})      # 0.1.26
     ctx = {}
     for i, ev in enumerate(events):
         if not ev["avaliavel"]:
