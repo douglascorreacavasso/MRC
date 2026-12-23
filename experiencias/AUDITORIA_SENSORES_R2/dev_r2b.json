@@ -1,0 +1,522 @@
+{
+  "schema": "mrc.synthetic-sensor-regime-audit/2",
+  "mode": "dev",
+  "prereg_sha256": "aa900115a2c68b7b96a0165c395f487323fc40b1dc356dcb6885dce3ae8f5533",
+  "source_sha256": "f264b53b0768482ab8f6cf1e463757f02006209591256e78115a34b2b9484d1d",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "seed_partitions": {
+    "development": [
+      1000,
+      1011
+    ],
+    "guard_cal": [
+      20000,
+      20399
+    ],
+    "score_cal": [
+      24000,
+      24599
+    ],
+    "holdout": [
+      50000,
+      50199
+    ]
+  },
+  "configuration": {
+    "channels": 8,
+    "reference": 160,
+    "monitor": 80,
+    "evaluation": 128,
+    "rho": 0.78,
+    "alpha": 0.05,
+    "guard_alpha": 0.05
+  },
+  "guard_thresholds_median_logscale_lag1": [
+    1.695827195863476,
+    0.9493593586874186,
+    0.4542125008915415
+  ],
+  "score_calibration_total": 600,
+  "after_guard": 575,
+  "calibration_seconds": 6.5769431259999465,
+  "elapsed_seconds": 7.071958615999961,
+  "results": {
+    "null": {
+      "A_iid_negative_control": {
+        "alert": 7,
+        "abstain": 0,
+        "no_alert": 5,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.5833333333333334,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.5833333333333334,
+        "alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ]
+      },
+      "B_calibrated": {
+        "alert": 1,
+        "abstain": 0,
+        "no_alert": 11,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.08333333333333333,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.08333333333333333,
+        "alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 1,
+        "abstain": 0,
+        "no_alert": 11,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.08333333333333333,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.08333333333333333,
+        "alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ]
+      }
+    },
+    "planted": {
+      "A_iid_negative_control": {
+        "alert": 12,
+        "abstain": 0,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 1.0,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 1.0,
+        "alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "B_calibrated": {
+        "alert": 11,
+        "abstain": 0,
+        "no_alert": 1,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.9166666666666666,
+        "alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 11,
+        "abstain": 0,
+        "no_alert": 1,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.9166666666666666,
+        "alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ]
+      }
+    },
+    "level": {
+      "A_iid_negative_control": {
+        "alert": 7,
+        "abstain": 0,
+        "no_alert": 5,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.5833333333333334,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.5833333333333334,
+        "alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ]
+      },
+      "B_calibrated": {
+        "alert": 1,
+        "abstain": 0,
+        "no_alert": 11,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.08333333333333333,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.08333333333333333,
+        "alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 0,
+        "abstain": 12,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 0,
+        "alert_rate": 0.0,
+        "abstain_rate": 1.0,
+        "conditional_alert_rate": null,
+        "alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "abstain_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "conditional_alert_wilson95": null
+      }
+    },
+    "scale": {
+      "A_iid_negative_control": {
+        "alert": 7,
+        "abstain": 0,
+        "no_alert": 5,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.5833333333333334,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.5833333333333334,
+        "alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.31951131254954973,
+          0.8067396863412435
+        ]
+      },
+      "B_calibrated": {
+        "alert": 1,
+        "abstain": 0,
+        "no_alert": 11,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.08333333333333333,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.08333333333333333,
+        "alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 0,
+        "abstain": 10,
+        "no_alert": 2,
+        "n": 12,
+        "decided": 2,
+        "alert_rate": 0.0,
+        "abstain_rate": 0.8333333333333334,
+        "conditional_alert_rate": 0.0,
+        "alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "abstain_wilson95": [
+          0.5519691377470266,
+          0.9530348578161463
+        ],
+        "conditional_alert_wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      }
+    },
+    "trend": {
+      "A_iid_negative_control": {
+        "alert": 11,
+        "abstain": 0,
+        "no_alert": 1,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.9166666666666666,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.9166666666666666,
+        "alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.646120088858883,
+          0.9851349055950829
+        ]
+      },
+      "B_calibrated": {
+        "alert": 0,
+        "abstain": 0,
+        "no_alert": 12,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.0,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.0,
+        "alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 0,
+        "abstain": 12,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 0,
+        "alert_rate": 0.0,
+        "abstain_rate": 1.0,
+        "conditional_alert_rate": null,
+        "alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "abstain_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "conditional_alert_wilson95": null
+      }
+    },
+    "late": {
+      "A_iid_negative_control": {
+        "alert": 12,
+        "abstain": 0,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 1.0,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 1.0,
+        "alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "B_calibrated": {
+        "alert": 3,
+        "abstain": 0,
+        "no_alert": 9,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.25,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.25,
+        "alert_wilson95": [
+          0.08894166839405471,
+          0.5323053349335657
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.08894166839405471,
+          0.5323053349335657
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 0,
+        "abstain": 12,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 0,
+        "alert_rate": 0.0,
+        "abstain_rate": 1.0,
+        "conditional_alert_rate": null,
+        "alert_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "abstain_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "conditional_alert_wilson95": null
+      }
+    },
+    "ood_rho": {
+      "A_iid_negative_control": {
+        "alert": 12,
+        "abstain": 0,
+        "no_alert": 0,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 1.0,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 1.0,
+        "alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "B_calibrated": {
+        "alert": 6,
+        "abstain": 0,
+        "no_alert": 6,
+        "n": 12,
+        "decided": 12,
+        "alert_rate": 0.5,
+        "abstain_rate": 0.0,
+        "conditional_alert_rate": 0.5,
+        "alert_wilson95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ],
+        "abstain_wilson95": [
+          2.7755575615628914e-17,
+          0.24249400665524085
+        ],
+        "conditional_alert_wilson95": [
+          0.2537815976337061,
+          0.7462184023662939
+        ]
+      },
+      "C_calibrated_guard": {
+        "alert": 1,
+        "abstain": 9,
+        "no_alert": 2,
+        "n": 12,
+        "decided": 3,
+        "alert_rate": 0.08333333333333333,
+        "abstain_rate": 0.75,
+        "conditional_alert_rate": 0.3333333333333333,
+        "alert_wilson95": [
+          0.014865094404917095,
+          0.35387991114111694
+        ],
+        "abstain_wilson95": [
+          0.46769466506643426,
+          0.9110583316059453
+        ],
+        "conditional_alert_wilson95": [
+          0.06149194472039621,
+          0.7923403991979522
+        ]
+      }
+    }
+  },
+  "experimental_gate_criteria": {
+    "null_alert_max": 0.1,
+    "null_conditional_alert_max": 0.1,
+    "planted_alert_min": 0.5,
+    "stable_abstain_max": 0.15,
+    "each_rupture_abstain_min": 0.7
+  },
+  "gate": null,
+  "limitations": "Synthetic families only. Empirical rank calibration depends on exchangeability after guard; OOD rho is exploratory. No forecasts, real inputs, decisions or causal inference."
+}
