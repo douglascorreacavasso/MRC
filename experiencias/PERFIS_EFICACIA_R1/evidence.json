@@ -1,0 +1,275 @@
+{
+  "gates": {
+    "coverage_ge_30pct": true,
+    "each_family_regret_no_more_than_10pct_worse": false,
+    "novel_autoroutes_le_10pct": true,
+    "novel_rejection_ge_90pct": true,
+    "relative_regret_improvement_ge_5pct": false
+  },
+  "holdout": {
+    "coverage": 0.559375,
+    "deterministic": {
+      "mean_loss": 0.43101332631418626,
+      "mean_regret": 0.05274468071588656,
+      "oracle_match": 0.578125
+    },
+    "graph": {
+      "mean_loss": 0.47050229394968,
+      "mean_regret": 0.09223364835138034,
+      "oracle_match": 0.4875
+    },
+    "mixed_gated_fallback": {
+      "mean_loss": 0.4514548339508764,
+      "mean_regret": 0.07318618835257665,
+      "oracle_match": 0.51875
+    },
+    "mixed_ungated": {
+      "mean_loss": 0.4680900564897826,
+      "mean_regret": 0.08982141089148284,
+      "oracle_match": 0.459375
+    },
+    "n": 320,
+    "neural": {
+      "mean_loss": 0.47874305335067235,
+      "mean_regret": 0.10047440775237275,
+      "oracle_match": 0.421875
+    },
+    "novel_rejected": 0.025
+  },
+  "holdout_families": {
+    "bump": {
+      "coverage": 0.5,
+      "deterministic": {
+        "mean_loss": 0.5195990815277204,
+        "mean_regret": 0.09333030662810984,
+        "oracle_match": 0.4625
+      },
+      "graph": {
+        "mean_loss": 0.6091367971210054,
+        "mean_regret": 0.18286802222139492,
+        "oracle_match": 0.2375
+      },
+      "mixed_gated_fallback": {
+        "mean_loss": 0.5936984228224332,
+        "mean_regret": 0.16742964792282278,
+        "oracle_match": 0.25
+      },
+      "mixed_ungated": {
+        "mean_loss": 0.6222941778080395,
+        "mean_regret": 0.19602540290842901,
+        "oracle_match": 0.1875
+      },
+      "n": 80,
+      "neural": {
+        "mean_loss": 0.620197662494198,
+        "mean_regret": 0.19392888759458762,
+        "oracle_match": 0.2
+      },
+      "novel_rejected": 0.0375
+    },
+    "damped_sin": {
+      "coverage": 0.575,
+      "deterministic": {
+        "mean_loss": 0.4922713369376287,
+        "mean_regret": 0.05830833297107374,
+        "oracle_match": 0.5875
+      },
+      "graph": {
+        "mean_loss": 0.4741295251767884,
+        "mean_regret": 0.040166521210233466,
+        "oracle_match": 0.7375
+      },
+      "mixed_gated_fallback": {
+        "mean_loss": 0.47131094597691164,
+        "mean_regret": 0.03734794201035661,
+        "oracle_match": 0.7125
+      },
+      "mixed_ungated": {
+        "mean_loss": 0.4620410373521143,
+        "mean_regret": 0.02807803338555941,
+        "oracle_match": 0.8
+      },
+      "n": 80,
+      "neural": {
+        "mean_loss": 0.49154784998314344,
+        "mean_regret": 0.057584846016588476,
+        "oracle_match": 0.725
+      },
+      "novel_rejected": 0
+    },
+    "sawtooth": {
+      "coverage": 0.525,
+      "deterministic": {
+        "mean_loss": 0.48703957591772173,
+        "mean_regret": 0.03374990325144843,
+        "oracle_match": 0.6375
+      },
+      "graph": {
+        "mean_loss": 0.5476924489655017,
+        "mean_regret": 0.09440277629922841,
+        "oracle_match": 0.475
+      },
+      "mixed_gated_fallback": {
+        "mean_loss": 0.505531421407188,
+        "mean_regret": 0.052241748740914605,
+        "oracle_match": 0.525
+      },
+      "mixed_ungated": {
+        "mean_loss": 0.5300231826804446,
+        "mean_regret": 0.07673351001417125,
+        "oracle_match": 0.3875
+      },
+      "n": 80,
+      "neural": {
+        "mean_loss": 0.5440948937771359,
+        "mean_regret": 0.09080522111086264,
+        "oracle_match": 0.3125
+      },
+      "novel_rejected": 0.0125
+    },
+    "tanh": {
+      "coverage": 0.6375,
+      "deterministic": {
+        "mean_loss": 0.2251433108736741,
+        "mean_regret": 0.02559018001291421,
+        "oracle_match": 0.625
+      },
+      "graph": {
+        "mean_loss": 0.2510504045354244,
+        "mean_regret": 0.051497273674664515,
+        "oracle_match": 0.5
+      },
+      "mixed_gated_fallback": {
+        "mean_loss": 0.2352785455969725,
+        "mean_regret": 0.03572541473621256,
+        "oracle_match": 0.5875
+      },
+      "mixed_ungated": {
+        "mean_loss": 0.25800182811853156,
+        "mean_regret": 0.058448697257771666,
+        "oracle_match": 0.4625
+      },
+      "n": 80,
+      "neural": {
+        "mean_loss": 0.25913180714821216,
+        "mean_regret": 0.05957867628745228,
+        "oracle_match": 0.45
+      },
+      "novel_rejected": 0.05
+    }
+  },
+  "limits": [
+    "No family identity as feature",
+    "Calibration distinct from holdout",
+    "Truth synthetic only, not real measurements",
+    "Work proxy not measured milliseconds",
+    "Graph nearest-neighbor edges, not neural graph learning",
+    "Deterministic fallback on novelty/disagreement; no authority to approve hypotheses",
+    "No activation or claimed generalization outside these four holdout families."
+  ],
+  "methods": [
+    "median5",
+    "mean5",
+    "linear",
+    "quadratic",
+    "mean11"
+  ],
+  "novelty": {
+    "coverage": 0,
+    "deterministic": {
+      "mean_loss": 1.961530685218365,
+      "mean_regret": 0.03781706113553759,
+      "oracle_match": 0.66875
+    },
+    "graph": {
+      "mean_loss": 2.6464484610527346,
+      "mean_regret": 0.7227348369699069,
+      "oracle_match": 0.15625
+    },
+    "mixed_gated_fallback": {
+      "mean_loss": 1.961530685218365,
+      "mean_regret": 0.03781706113553759,
+      "oracle_match": 0.66875
+    },
+    "mixed_ungated": {
+      "mean_loss": 2.6960099785626186,
+      "mean_regret": 0.7722963544797907,
+      "oracle_match": 0.14375
+    },
+    "n": 160,
+    "neural": {
+      "mean_loss": 2.722281176308843,
+      "mean_regret": 0.7985675522260148,
+      "oracle_match": 0.13125
+    },
+    "novel_rejected": 1
+  },
+  "numpy": "2.5.5",
+  "python": "3.14.6",
+  "relative_regret_gain": -0.3875558133871338,
+  "schema": "mrc.synthetic-profile-routing/1",
+  "scope": "synthetic civil device telemetry reconstruction only; no external input",
+  "seed": 202612230,
+  "split": {
+    "calibration": [
+      "cubic",
+      "sigmoid",
+      "double_sin"
+    ],
+    "counts": [
+      640,
+      150,
+      320,
+      160
+    ],
+    "holdout": [
+      "tanh",
+      "sawtooth",
+      "damped_sin",
+      "bump"
+    ],
+    "novel": [
+      "novel_fast",
+      "novel_coarse"
+    ],
+    "train": [
+      "linear",
+      "quadratic",
+      "sin_low",
+      "sin_medium",
+      "step",
+      "ramp_step",
+      "pulse",
+      "exp"
+    ]
+  },
+  "status": "contraprova_no_promotion",
+  "threshold_from_calibration": 0.49716759815513906,
+  "work_proxy": [
+    5,
+    3,
+    2,
+    4,
+    7
+  ],
+  "provenance": {
+    "mrc_commit": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+    "mrc_protocol_blob": "9ef7142e1e88592c09b3ff0c132acf59416652ca",
+    "mrcf_local_commit": "15b4aaa6718edb1f169c29a4b220760e7415331e",
+    "mrcf_block_blob": "4b1891b68dcbc65fad9da5dbfbc872bf4086c468",
+    "mrcf_graph_blob": "fde1c7feb7a63fa1021587988f0f74fd6602bbf3",
+    "actual_source_checks": {
+      "mrc_dependency_declared_false": {
+        "state": "bloqueado_pressuposto",
+        "p": null
+      },
+      "mrcf_demo_seed": 6301,
+      "mrcf_demo_blocks": 6,
+      "mrcf_cpu_latency_positive": "replicado",
+      "mrcf_cpu_latency_null": "nao-replicado",
+      "mrcf_cpu_latency_drift": "abster"
+    },
+    "local_file_sha256": "1c384cff77fae3fb0a1760e298eaa7d4cbcb6385f2555cb538d99aba218ba1d6",
+    "repeat_json_equal": true
+  }
+}
