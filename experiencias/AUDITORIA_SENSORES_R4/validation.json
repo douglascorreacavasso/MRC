@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "import_21": true,
+    "second_zero": true,
+    "no_rerun": true,
+    "identical_cases": true,
+    "dedupe_job": true,
+    "recovery_queued": true,
+    "executed_once": true,
+    "receipt_readback": true,
+    "receipt_hash": true
+  },
+  "interrupted_process_exit": -9,
+  "scope": "real separate CLI processes, crash before calculation, SQLite rollback; no replay of old or completed new experiment",
+  "initial_import_failure": "Sparse checkout omitted R3; two import attempts failed before transaction. Restored published R3 file and successful import occurred after the new job had completed. No calculation rerun."
+}
