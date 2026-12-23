@@ -38,7 +38,7 @@ MAX_SAMPLES = 1000000000
 MAX_BYTES = 32 * 1024 * 1024
 MAX_EXPANDED_BYTES = 2 * 1024**3
 RESERVE_BYTES = 256 * 1024**2
-OPS = {"formula", "binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades", "protocolo_permutacao"}
+OPS = {"formula", "binomial", "hipergeometrica", "simular_binomial", "simular_hipergeometrica", "frequencia", "auditoria_temporal", "padrao_condicional", "analise_fonte", "cruzar_fontes", "cruzar_audiovisual", "cruzar_entidades", "protocolo_permutacao", "curvatura_series"}
 MODES = {"auto", "cpu", "gpu", "hibrido"}
 
 def canonical(x):
@@ -66,6 +66,8 @@ def validate_task(t):
         raise ValueError("nome inválido")
     if op == "formula":                         # MRC-PATCH-0121-FORMULA-VALIDAR
         return _formulas().validar(t)
+    if op == "curvatura_series":
+        return _curvatura().validar(t)
     if op == "protocolo_permutacao":
         return protocolos.validate(t)
     if op == "cruzar_entidades":
@@ -106,6 +108,14 @@ def validate_task(t):
     if set(t) - keys:
         raise ValueError(f"campos desconhecidos: {set(t)-keys}")
     return t
+
+def _curvatura():
+    try:
+        from . import curvatura_series as motor
+    except ImportError:
+        import curvatura_series as motor
+    return motor
+
 
 def _formulas():
     try:
@@ -332,6 +342,8 @@ def exact(t):
     op = t["operacao"]
     if op == "formula":                         # MRC-PATCH-0121-FORMULA-EXATO
         return _formulas().avaliar(sys.modules[__name__], t)
+    if op == "curvatura_series":
+        return _curvatura().avaliar(t)
     if op == "protocolo_permutacao":
         return protocolos.run(sys.modules[__name__],t)
     if op == "cruzar_entidades":
