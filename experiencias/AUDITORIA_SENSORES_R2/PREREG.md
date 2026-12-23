@@ -45,3 +45,14 @@ plantada; abstenção >=70% em cada um dos quatro regimes de ruptura. A
 comparação com A e B reporta sempre todos os resultados, mesmo falhas.
 Não reajustar o protocolo com a reserva. OOD será reportado separadamente.
 Sem módulo neural/grafo: benefício não demonstrado, evitar complexidade.
+
+## Revisão R2b antes da reserva (mudança única)
+
+O primeiro desenvolvimento R2a (12 seeds, recibo dev_r2a.json) detectou
+rupturas de nível/tendência/tardias em 12/12 mas escala em apenas 3/12;
+misturar mediana, log-escala e lag1 num máximo único penalizou escalas de
+unidade diferente. A reserva 50000–50199 não foi executada. R2b substitui o
+máximo misto por três máximos marginais separados (sobre sensores e janelas),
+cada um calibrado com quantil conformal de alpha=0.05/3, união Bonferroni.
+A guarda exige passar os três. A/B, seeds, gerador, limiares de aprovação e
+métricas da reserva continuam idênticos. Não haverá ajuste após a reserva.

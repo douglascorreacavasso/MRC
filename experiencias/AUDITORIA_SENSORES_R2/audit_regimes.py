@@ -79,16 +79,21 @@ def _summary(block):
     return med, scale, lag
 
 
-def drift_score(family):
+def drift_features(family):
+    """Family-wide maxima per marginal feature; avoid mixing different units."""
     _validate(family)
     med, scale, lag = _summary(family[:, :REFERENCE])
-    maxima = [float(np.max(np.abs(lag-RHO)*4))]
+    maxima = np.array([0., 0., float(np.max(np.abs(lag-RHO)))])
     for a, b in ((REFERENCE, START), (START, START+EVAL//2), (START+EVAL//2, T)):
         med2, scale2, lag2 = _summary(family[:, a:b])
-        maxima.extend((float(np.max(np.abs(med2-med)/scale)),
-                       float(np.max(np.abs(np.log(scale2/scale)))),
-                       float(np.max(np.abs(lag2-lag)*4))))
-    return max(maxima)
+        maxima = np.maximum(maxima, [float(np.max(np.abs(med2-med)/scale)),
+                                     float(np.max(np.abs(np.log(scale2/scale)))),
+                                     float(np.max(np.abs(lag2-lag)))])
+    return maxima
+
+
+def _guard_accept(family, threshold):
+    return bool(np.all(drift_features(family) <= threshold))
 
 
 def association_score(family):
@@ -122,13 +127,16 @@ def _pvalue(scores, observed):
 
 
 def calibrate():
-    guard_threshold = _quantile(np.array([drift_score(generate(s, "null")) for s in GUARD_CAL]), GUARD_ALPHA)
+    features = np.array([drift_features(generate(s, "null")) for s in GUARD_CAL])
+    # Bonferroni over 3 distinct marginal features; each already uses max
+    # across all sensors/windows. Empirical quantiles avoid unit mismatch.
+    guard_threshold = np.array([_quantile(features[:, j], GUARD_ALPHA/3) for j in range(3)])
     unguarded, guarded = [], []
     for seed in SCORE_CAL:
         f = generate(seed, "null")
         score = association_score(f)
         unguarded.append(score)
-        if drift_score(f) <= guard_threshold:
+        if _guard_accept(f, guard_threshold):
             guarded.append(score)
     if len(guarded) < 100:
         raise RuntimeError("insufficient calibration after guard")
@@ -139,10 +147,10 @@ def audit_generated(seed, regime, calibration):
     threshold, all_scores, pass_scores = calibration
     f = generate(seed, regime)
     stat = association_score(f)
-    guard = drift_score(f)
+    guard_pass = _guard_accept(f, threshold)
     return ("alert" if _iid_alarm(stat) else "no_alert",
             "alert" if _pvalue(all_scores, stat) <= ALPHA else "no_alert",
-            "abstain" if guard > threshold else
+            "abstain" if not guard_pass else
             ("alert" if _pvalue(pass_scores, stat) <= ALPHA else "no_alert"))
 
 
@@ -225,16 +233,16 @@ class Invariants(unittest.TestCase):
             with self.assertRaises(ValueError):
                 association_score(f)
             with self.assertRaises(ValueError):
-                drift_score(f)
+                drift_features(f)
 
     def test_guard_abstains_synthetic(self):
         f = generate(DEV[2], "level")
-        self.assertGreater(drift_score(f), 1)
-        status = audit_generated(DEV[2], "level", (.1, np.arange(100), np.arange(100)))[-1]
+        self.assertGreater(drift_features(f)[0], 1)
+        status = audit_generated(DEV[2], "level", (np.full(3, .1), np.arange(100), np.arange(100)))[-1]
         self.assertEqual(status, "abstain")
 
     def test_no_alert_abstention_distinct(self):
-        result = evaluate(DEV[:2], (1000., np.ones(101), np.ones(101)))
+        result = evaluate(DEV[:2], (np.full(3, 1000.), np.ones(101), np.ones(101)))
         for scenario in result.values():
             for row in scenario.values():
                 self.assertEqual(row["alert"]+row["abstain"]+row["no_alert"], row["n"])
@@ -260,7 +268,7 @@ def main():
               "python": platform.python_version(), "numpy": np.__version__,
               "seed_partitions": {"development": [DEV[0], DEV[-1]], "guard_cal": [GUARD_CAL[0], GUARD_CAL[-1]], "score_cal": [SCORE_CAL[0], SCORE_CAL[-1]], "holdout": [HOLDOUT[0], HOLDOUT[-1]]},
               "configuration": {"channels": M, "reference": REFERENCE, "monitor": MONITOR, "evaluation": EVAL, "rho": RHO, "alpha": ALPHA, "guard_alpha": GUARD_ALPHA},
-              "guard_threshold": cal[0], "score_calibration_total": len(cal[1]), "after_guard": len(cal[2]),
+              "guard_thresholds_median_logscale_lag1": cal[0].tolist(), "score_calibration_total": len(cal[1]), "after_guard": len(cal[2]),
               "calibration_seconds": cal_time, "elapsed_seconds": time.perf_counter()-start,
               "results": result, "experimental_gate_criteria": GATES,
               "gate": gate(result) if args.holdout else None,
