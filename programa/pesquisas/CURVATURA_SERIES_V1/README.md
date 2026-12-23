@@ -1,0 +1,18 @@
+# CURVATURA SERIES V1 — pesquisa MRC (23/12/2026)
+Escopo: séries técnicas sintéticas, sem dados, apostas, resultados ou histórico de produção. Rota declarativa `curvatura_series` em `ferramentas/calculos_json.py` (submit/validate/exact/process), sem alteração da main e sem promoção automática. A integração usa o mesmo contrato estrutural de séries MRCF (macro vs. micro): `series-experience/v1`; id/grupo/unidades/precisão/partição e amostras x,y (null = ausente). `fixture.json` é apenas fixture sintético. A operação aceita uma série e consultas futuras de h=1,3,6,12; não recebe família nem observações futuras.
+
+## Método
+8 famílias (linear, quadrática, cúbica, seno, logística, exponencial, mudança de regime e caminhada aleatória), 2 precisões, 3 escalas, 2 réplicas por família/precisão/partição; 192 séries, 64 grupos independentes, 96/96 treino e holdout separados por grupo e semente. Em cada série 60 pontos observados e 12 futuros, x irregular; ruído, quantização, ausências e outliers simulados. A escala varia dentro do grupo, não é nova observação independente. Seleção interna em 75/25 cronológico; calibração residual só dos 32 grupos treino, separada por precisão (16 grupos/precisão), máximo absoluto dentro do grupo, representante fixo para probabilidade de extremos. Intervalo empírico conformal de 90% depende da permutabilidade dos grupos, não assegurada em mudança de regime. Brier usa evento futuro fora dos quantis q05/q95 observados. Geometria usa polinômio cúbico local robusto (janela 9/21) e compara gradiente em malha irregular; curvatura física somente em unidades comensuráveis, demais casos dimensão normalizada. Curvatura paramétrica usa determinante de derivadas dividido pela velocidade ao cubo, marca ponto estacionário como indeterminado. Métricas por escala, família, horizonte e precisão em evidence.json. Regimes/aleatórios não têm oráculo analítico de curvatura.
+
+## Execução e resultado
+Windows, Python/NumPy já existentes; 195 tarefas nativas em 3 filas SQLite isoladas, 15 testes unitários verdes; comparação direta da rota, idempotência de submissão, regressão de frequência, recusa de consulta distante e série esparsa. Não inclua banco SQLite no Git. Rode `python -B programa/pesquisas/CURVATURA_SERIES_V1/test_curvatura.py` e `python -B programa/pesquisas/CURVATURA_SERIES_V1/benchmark.py --profile <perfil-exclusivo-e-vazio> --out <relatorio>`. Use TEMP/TMP e profile em volume de testes; não aponte para perfil MRC real.
+
+| Medida | Baseline | Candidato |
+|---|---:|---:|
+| Curvatura, alta precisão (MAE ajustado pela escala) |1,465776|0,314942|
+| Curvatura, baixa precisão |46,324434|1,126001|
+| Previsão MAE normalizado (persistência/linear) |0,370631 / 0,301283|0,378166|
+| Cobertura 90% (persistência/linear) |96,875% / 95,3125%|97,65625%|
+| Brier extremos (persistência/linear) |0,063149 / 0,061959|0,103212|
+
+**Gate previsão reprovado**: a previsão perde para ambos os baselines; cobertura alta vem de faixa mais larga (3,471299 unidades normalizadas). Ganho geométrico independente, não autoriza promoção. 246 previsões piores que a melhor base, preservadas como contraprovas. Quadrática/cúbica/exponencial melhoraram; seno, logística, regime e aleatório falharam. O detector descritivo de anomalias de nível não detectou nenhum dos 96 outliers plantados de baixa precisão; não confundir contagem de inclinações atípicas com detecção validada. Mudança de regime continua incerta. Próximo teste: seleção rolling-origin entre persistência, linear e famílias, novo holdout de grupos/semente sem retreinar ou ajustar após consulta, abstinência quando estabilidade falhar. Probabilidades não são certeza nem previsão de domínio real.
