@@ -287,6 +287,11 @@ def gerar(e, log=print, motor=None):
         d = json.loads(pn.read_text(encoding="utf-8"))
         if d["concurso"] == prox:
             fam.update({f"i110:{k}": v for k, v in d["pools"].items()})
+    pr = Path(e.MEGA_DATA) / "entradas/real/legado/rastreio_proximo.json"       # 0.1.27: comitê do rastreador automático
+    if pr.is_file():
+        d = json.loads(pr.read_text(encoding="utf-8"))
+        if d["concurso"] == prox:
+            fam.update({f"rastreio:{k}": v for k, v in d["pools"].items()})
     for g, v in _ensemble(series, concs, len(concs), {k: frozenset(v) for k, v in proximos.items()}).items():
         fam[f"ensemble:{g}"] = v
     rows = bc.carregar(e)

@@ -656,6 +656,21 @@ def results(e, job):
                                  "status_cientifico": "retrospectivo; leva de cobertura"}}
 
 
+def linha_resumo(e, job):
+    """0.1.27: última linha do download. As fórmulas só são listadas quando fecham um concurso-alvo; sem esta linha,
+    a leva que não fechou nenhum alvo saía como arquivo vazio."""
+    r = summary(e, job)
+    grupos = r.get("por_grupo") or {}
+    if grupos:
+        partes = [f"grupo de {g}: {_br(v['fechamentos'])} fechamentos, contra {_br(v['fechamentos_controle'])} no controle"
+                  for g, v in sorted(grupos.items())]
+    else:
+        partes = ["nenhuma fórmula fechou os 6 números em nenhum concurso, nem no controle"]
+    texto = (f"{_br(r['concluidas'])} de {_br(r['total'])} fórmulas calculadas. {'; '.join(partes)}. "
+             f"Concursos-alvo com os 6 fechados: {r.get('alvos_cobertos', 0)} de {r.get('alvos', len(_doc(e, job).get('alvo') or []))}.")
+    return {"tipo": "resumo", "leitura": texto, **r}
+
+
 def summary(e, job):
     doc = _doc(e, job)
     s = e.status(job)

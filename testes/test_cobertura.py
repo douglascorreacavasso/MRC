@@ -1,9 +1,12 @@
+import contextlib
 import json
 import os
 import shutil
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from ferramentas import calculos_json as e
 from ferramentas import cobertura_mega as cm
@@ -67,6 +70,36 @@ class ManifestoTest(unittest.TestCase):
         fech = np.take_along_axis(g["teste"], ordem, axis=1).sum(axis=1) == 6
         astral_total = cont[0]
         self.assertTrue(np.all(astral_total >= fech))   # o puro está contido na soma do perfil
+
+
+class DownloadTest(unittest.TestCase):
+    """0.1.27: a leva que não fecha nenhum alvo não pode ser baixada como arquivo vazio."""
+
+    def _job(self, linhas, alvos=()):
+        d = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, d)
+        with contextlib.closing(sqlite3.connect(d / "job.sqlite")) as db, db:
+            db.execute("CREATE TABLE cobertura(concurso INTEGER, grupo INTEGER, receitas INTEGER, controle INTEGER)")
+            db.execute("CREATE TABLE fechos_alvo(id INTEGER PRIMARY KEY, grupo INTEGER, concursos TEXT)")
+            db.execute("CREATE TABLE resumo_param(eixo TEXT, valor TEXT, grupo INTEGER, n INTEGER, fech INTEGER, fech_controle INTEGER, fech_alvo INTEGER)")
+            db.executemany("INSERT INTO cobertura VALUES (?,?,?,?)", linhas)
+        doc = doc_pequeno()
+        return SimpleNamespace(job_path=lambda _: d, status=lambda _: {
+            "manifesto": json.dumps(doc), "finished": doc["total"], "total": doc["total"], "state": "concluido"})
+
+    def test_sem_nenhum_fechamento(self):
+        eng = self._job([])
+        self.assertEqual(list(cm.results(eng, "x")), [])
+        r = cm.linha_resumo(eng, "x")
+        self.assertEqual(r["tipo"], "resumo")
+        self.assertIn("nenhuma fórmula fechou", r["leitura"])
+        self.assertIn("0 de 3", r["leitura"])
+
+    def test_com_fechamentos(self):
+        r = cm.linha_resumo(self._job([(500, 20, 1200, 900), (501, 20, 0, 300)]), "x")
+        self.assertIn("grupo de 20: 1.200 fechamentos, contra 1.200 no controle", r["leitura"])
+        self.assertIn("1 de 3", r["leitura"])
+        json.dumps(r)
 
 
 class FormulasMl3Test(unittest.TestCase):

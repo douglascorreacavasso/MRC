@@ -277,6 +277,12 @@ class Handler(SimpleHTTPRequestHandler):
                     self.reply(ideias_110.inicio(engine, orquestrador.status(engine)))
                 else:
                     self.reply({"texto": ideias_110.relatorio(engine, forcar=True)})
+            elif u.path in ("/api/rastreador", "/api/rastreador-completo"):     # 0.1.27
+                try:
+                    from . import rastreador
+                except ImportError:
+                    import rastreador
+                self.reply(rastreador.resumo(engine) if u.path == "/api/rastreador" else rastreador.estado(engine))
             elif u.path == "/api/juncao-total":     # 0.1.24
                 p = engine.MEGA_DATA / "automatico/juncao_total.json"
                 self.reply(json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"dezenas": {}})
@@ -315,6 +321,7 @@ class Handler(SimpleHTTPRequestHandler):
                         except ImportError:
                             import cobertura_mega as cobertura
                         yield from cobertura.results(engine,job)
+                        yield cobertura.linha_resumo(engine,job)   # 0.1.27: nunca baixa arquivo vazio
                     else:
                         with contextlib.closing(engine.connect(folder/"job.sqlite")) as db:
                             for row in db.execute("SELECT id,spec,result FROM tasks WHERE result IS NOT NULL ORDER BY id"):

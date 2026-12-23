@@ -3,6 +3,13 @@
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 
+## MRC 0.1.27 — rastreador automático de padrões e download da leva (23/12/2026)
+
+- `rastreador.py`: o programa cria as próprias hipóteses, testa milhões por rodada e refina as melhores. Tipos novos: eco transformado de sorteios antigos (somado, multiplicado, espelhado), pares e trios que puxam outra dezena, ciclos por posição, soma e diferença entre dois sorteios, sinais e dezenas que só valeriam em certas situações (céu, dinheiro, calendário, desenho do último sorteio) e fórmulas que evoluem.
+- Três trechos fixos: procura, validação e reserva. Os concursos a partir do 3100 nunca entram na procura. Cada rodada tem uma gêmea com sorteios inventados, para mostrar quanto o acaso faz sozinho. Todas as tentativas são contadas.
+- Roda uma vez no ciclo e continua com o PC parado há 5 minutos (até 60 rodadas por concurso). O comitê dos melhores (6, 12, 16 e 20 dezenas) entra na previsão gravada antes do sorteio como `rastreio:comite`. Painel "Rastreador automático" e botão para baixar. Resultado em `automatico/rastreador.json`.
+- O arquivo das levas de cobertura termina com uma linha `"tipo":"resumo"`: total calculado, fechamentos por grupo, controle e concursos-alvo. Antes, a leva que não fechava nenhum alvo (caso da 14 e da 15) era baixada como arquivo vazio.
+
 ## MRC 0.1.26 — as 110 ideias calculadas em sequência (23/12/2026)
 
 - `ideias_110.py` calcula as 110 ideias uma a uma, grava depois de cada uma e continua de onde parou se o programa fechar. Concurso novo refaz a lista. O que depende de internet (Sol, clima, Quina e Lotofácil) volta sozinho para a fila. Resultado em `automatico/ideias_110.json`.

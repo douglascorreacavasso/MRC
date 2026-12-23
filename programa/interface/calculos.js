@@ -111,6 +111,20 @@
       }catch(e){i110Info.textContent=e.message;}
     }
     atualizar110();const relogio110=setInterval(()=>{if(!panel.isConnected){clearInterval(relogio110);return;}atualizar110();},15000);
+    // 0.1.27: rastreador automático de padrões
+    const rast=E("details");rast.id="pj-rastreador";const rastTit=E("summary","Rastreador automático de padrões");const rastInfo=E("p","Ainda não rodou. Começa sozinho no próximo ciclo e continua quando o PC fica parado.");rastInfo.setAttribute("role","status");
+    const rastLista=E("div");rast.append(rastTit,rastInfo,rastLista,baixar("Baixar o rastreio","rastreador-completo"));auto.append(rast);
+    let rastUltimo="";
+    async function atualizarRastreio(){
+      try{const r=await api("rastreador");if(!r.rodadas||r.feito_em===rastUltimo)return;rastUltimo=r.feito_em;
+        rastTit.textContent="Rastreador automático: "+num(r.tentativas)+" padrões testados";rastInfo.textContent=r.resumo;
+        const z=v=>Number(v).toFixed(1).replace(".",",");
+        rastLista.replaceChildren(E("div","Próximo ("+r.comite.proximo.concurso+"), 20 dezenas do comitê: "+dd(r.comite.proximo.pools["comite:20"])),
+          E("div","Força (z): acima de 2 chama atenção, mas só vale se repetir na reserva e depois de criado."),
+          ...r.cofre.map(x=>E("div",(x.candidata?"✓ ":"· ")+x.texto+" · validação "+z(x.z.validacao)+" · reserva "+z(x.z.reserva)+(x.depois_de_criado.concursos?" · depois de criado "+z(x.depois_de_criado.z)+" em "+x.depois_de_criado.concursos:""))));
+      }catch(e){rastInfo.textContent=e.message;}
+    }
+    atualizarRastreio();const relogioRast=setInterval(()=>{if(!panel.isConnected){clearInterval(relogioRast);return;}atualizarRastreio();},60000);
     const audit=E("button","Auditar duplicidades");audit.className="bt";audit.id="pj-auditar-duplicidades";advanced.append(audit);
     const auditOut=E("div");auditOut.setAttribute("role","status");advanced.append(auditOut);
     audit.onclick=async()=>{audit.disabled=true;auditOut.textContent="Comparando assinaturas das instruções em disco. Nenhuma fila será alterada.";try{

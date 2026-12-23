@@ -27,7 +27,8 @@ _thread = None
 _lock = threading.Lock()
 
 
-MOTOR = "0.1.26"             # muda quando entra cálculo novo: o ciclo roda ao abrir a versão nova
+MOTOR = "0.1.27"             # muda quando entra cálculo novo: o ciclo roda ao abrir a versão nova
+OCIOSO_RASTREIO = 300        # segundos sem mexer no PC para o rastreador continuar sozinho
 MEMORIA_MINIMA_GB = 2.0      # 0.1.20: ciclo automático só roda com pelo menos isto de RAM livre
 
 def _pasta(e):
@@ -104,6 +105,9 @@ def ciclo(e, forcar=False, log=print):
             with contextlib.suppress(Exception):       # 0.1.26: ideias que esperavam internet ou outro cálculo
                 if _imp("ideias_110").pendentes(e):
                     return {"sem_mudanca": True, "ideias": _imp("ideias_110").calcular(e, log=log)}
+            with contextlib.suppress(Exception):       # 0.1.27: com o PC parado, o rastreador abre mais uma rodada de padrões novos
+                if _imp("ideias_110").ocioso_s() >= OCIOSO_RASTREIO and _imp("rastreador").pode_rodar(e, _imp("ideias_110")._ultimo_concurso(e)):
+                    return {"sem_mudanca": True, "rastreador": _imp("rastreador").rodada(e, log=log)}
             return {"sem_mudanca": True}
         est["ultimo_ciclo_inicio"] = time.strftime("%Y-%m-%d %H:%M:%S")
         md = e.MEGA_DATA
@@ -150,6 +154,7 @@ def ciclo(e, forcar=False, log=print):
         etapa("cruzamentos_e_descobertas", lambda: {k: v for k, v in _imp("padroes_auto").rodar(e, log=q).items()
                                                      if not isinstance(v, (list, dict))})
         etapa("ideias_110", lambda: _imp("ideias_110").calcular(e, log=q))   # 0.1.26: em sequência, antes de gravar a previsão
+        etapa("rastreador", lambda: _imp("rastreador").rodada(e, log=q))   # 0.1.27: hipóteses próprias, refinadas, com sorteios inventados ao lado
         etapa("portfolio", lambda: {k: v for k, v in _imp("previsao_mega").portfolio(e).items() if k != "grupos"})
         etapa("previsao_congelada", lambda: (lambda r: {"concurso": r["concurso"], "palpites": len(r["familias"])} if r
                                             else "já congelada")(_imp("previsao_mega").gerar(e, log=q, motor=MOTOR)))
