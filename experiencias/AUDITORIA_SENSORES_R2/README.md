@@ -92,3 +92,13 @@ O último comando reproduz a reserva congelada (para auditoria externa,
 não seleção/adaptação). `dev_r2a.json`, `dev_r2b.json`, `holdout_r2b.json` e
 `regressao_r1_cloud.json` são recibos agregados, sem arrays ou dados privados.
 A pré-inscrição, fonte e evidências têm SHA256 registrado no manifesto.
+
+**Política fail-closed:** o único ponto de entrada aceita exclusivamente os
+modos sintéticos `--test`, `--dev` e `--holdout`; não recebe arquivo, sensor,
+stream, API, modelo ou parâmetro externo. A tentativa de entrada externa
+`--test --data hypothetical.csv` devolveu código 2 (`unrecognized arguments`)
+sem executar teste ou ler arquivo. O cenário OOD é somente contraprova
+experimental, não libera uso operacional: saída fora do domínio calibrado
+não pode fundamentar decisão. Qualquer investigação futura sob nova família
+sintética exigirá novo pré-registro e reserva independente; não será ajustada
+com o holdout atual. A fonte e os resultados congelados permaneceram iguais.
