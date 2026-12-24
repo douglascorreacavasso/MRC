@@ -1,0 +1,2 @@
+# Arquivos originais do servidor R14–R16
+Pacotes sintéticos autorais, compreendendo todos os registros originais, inclusive falhas. Verifique SHA-256 e bytes pelo MANIFEST-PORTAVEL.json; os arquivos são os mesmos transferidos ao computador físico. Importar com technical_experience.py em base técnica separada; não execute os benchmarks internos de novo. Nenhum treino, dados Mega, dado privado, peso ou promoção operacional. Reserva e dev fechados. Não duplicar em MRCF.

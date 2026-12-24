@@ -1,0 +1,39 @@
+{
+  "schema": "mrc-mrcf.portable-synthetic-negative-r14-r16/v1",
+  "observation_count": 15200,
+  "source_lines": 11744,
+  "paired_designs": 3456,
+  "scope": "synthetic-authorial-technical-experiments-only",
+  "status": "all_rejected",
+  "reserve_opened": false,
+  "dev_opened": false,
+  "training": false,
+  "recomputed": false,
+  "operational_promotion": false,
+  "files": [
+    {
+      "name": "MRC_MRCF_R14_FIT_REPROVADO_RESERVA_INTACTA.zip",
+      "round": "R14",
+      "bytes": 913697,
+      "sha256": "ca09db3a32ceb59e92c57a9cb5298f92c7cae4777b203c00c79d5832f794394b",
+      "git_blob_sha1": "52c6da9c5cfc66485820b6183b6164c779176829",
+      "blob_matches": true
+    },
+    {
+      "name": "MRC_MRCF_R15_FIT_IDENTIFICABILIDADE_REPROVADA_SEM_RESERVA.zip",
+      "round": "R15",
+      "bytes": 1396150,
+      "sha256": "41d465dc47e79e0ebd6e318d90f4a4ee2e75ed27fdf3c007c0d24db5c3be6ea8",
+      "git_blob_sha1": "c84535708b456a6a83bb0bb5e1d2c649f5bf77e0",
+      "blob_matches": true
+    },
+    {
+      "name": "MRC_MRCF_R16_CROSSFIT_FIT_REPROVADO_SEM_RESERVA.zip",
+      "round": "R16",
+      "bytes": 584166,
+      "sha256": "a57edcb10d76659c939bb8398b749636f57801c97522f16b5c726fcd90c500c8",
+      "git_blob_sha1": "d64210aadd50111d9b5ee9f67ad5e2b90660600c",
+      "blob_matches": true
+    }
+  ]
+}
