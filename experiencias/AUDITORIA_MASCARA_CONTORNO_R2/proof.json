@@ -1,0 +1,369 @@
+{
+  "schema": "mrc.mask-contour.proof/1",
+  "decision": "rejected",
+  "checks": {
+    "id_no_loss": false,
+    "ood_at_least_24": false,
+    "no_wrong_increase": true,
+    "no_ambiguity_accepted": false,
+    "strict_gain": false,
+    "disjoint_new_seeds": true,
+    "original_bytes_preserved": true
+  },
+  "total": {
+    "A": {
+      "valid": 56,
+      "accepted": 47,
+      "correct": 40,
+      "wrong": 7,
+      "valid_abstain": 9,
+      "ambiguity": 12,
+      "ambiguity_accepted": 0,
+      "native_calls": 0
+    },
+    "B": {
+      "valid": 56,
+      "accepted": 54,
+      "correct": 46,
+      "wrong": 8,
+      "valid_abstain": 2,
+      "ambiguity": 12,
+      "ambiguity_accepted": 4,
+      "native_calls": 0
+    },
+    "C": {
+      "valid": 56,
+      "accepted": 50,
+      "correct": 42,
+      "wrong": 8,
+      "valid_abstain": 6,
+      "ambiguity": 12,
+      "ambiguity_accepted": 4,
+      "native_calls": 272
+    }
+  },
+  "ood": {
+    "A": {
+      "valid": 32,
+      "accepted": 24,
+      "correct": 17,
+      "wrong": 7,
+      "valid_abstain": 8,
+      "ambiguity": 0,
+      "ambiguity_accepted": 0,
+      "native_calls": 0
+    },
+    "B": {
+      "valid": 32,
+      "accepted": 30,
+      "correct": 22,
+      "wrong": 8,
+      "valid_abstain": 2,
+      "ambiguity": 0,
+      "ambiguity_accepted": 0,
+      "native_calls": 0
+    },
+    "C": {
+      "valid": 32,
+      "accepted": 28,
+      "correct": 20,
+      "wrong": 8,
+      "valid_abstain": 4,
+      "ambiguity": 0,
+      "ambiguity_accepted": 0,
+      "native_calls": 128
+    }
+  },
+  "groups": {
+    "id_clean": {
+      "A": {
+        "valid": 24,
+        "accepted": 23,
+        "correct": 23,
+        "wrong": 0,
+        "valid_abstain": 1,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 24,
+        "accepted": 24,
+        "correct": 24,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 24,
+        "accepted": 22,
+        "correct": 22,
+        "wrong": 0,
+        "valid_abstain": 2,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 96
+      }
+    },
+    "ood_scale": {
+      "A": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 32
+      }
+    },
+    "ood_blur": {
+      "A": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 32
+      }
+    },
+    "ood_texture": {
+      "A": {
+        "valid": 8,
+        "accepted": 3,
+        "correct": 1,
+        "wrong": 2,
+        "valid_abstain": 5,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 6,
+        "correct": 6,
+        "wrong": 0,
+        "valid_abstain": 2,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 4,
+        "correct": 4,
+        "wrong": 0,
+        "valid_abstain": 4,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 32
+      }
+    },
+    "ood_occlusion": {
+      "A": {
+        "valid": 8,
+        "accepted": 5,
+        "correct": 0,
+        "wrong": 5,
+        "valid_abstain": 3,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 0,
+        "wrong": 8,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 0,
+        "wrong": 8,
+        "valid_abstain": 0,
+        "ambiguity": 0,
+        "ambiguity_accepted": 0,
+        "native_calls": 32
+      }
+    },
+    "amb_blank": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 16
+      }
+    },
+    "amb_duplicate": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 16
+      }
+    },
+    "amb_twins": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 0,
+        "native_calls": 0
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 4,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguity": 4,
+        "ambiguity_accepted": 4,
+        "native_calls": 16
+      }
+    }
+  },
+  "net_utility": {
+    "A": 33,
+    "B": 34,
+    "C": 30
+  },
+  "native_numpy_version": "2.3.5",
+  "opencv_present": false,
+  "elapsed_seconds": 2.003265719999945,
+  "locks": {
+    "fixtures.py": "d2b14f2de3a6fdf005ab672fde3710b8a59ab2ed7c3dde49433b1c35e68caa46",
+    "contour.py": "dd33890dcd824ed2dabcf18828b44a771539a36e8232a03c010bc45f4c960ae8",
+    "prereg.json": "66129007fd55aa6da96a1c82c8ab76bd63dcaad3bb188be0950ee4e72fe91581",
+    "native/geometria_imagem.py": "f90de76e2a4e88a4699ea3400324907b18a657bf8914149a644f7817db0e17fe",
+    "native/consultar_grafo_mimetismo.py": "7524ceb63582a86f45e4424ebed852996d1d739770fa5b540698fe5b044f0425"
+  },
+  "policy": {
+    "border": 4,
+    "strong_gradient_quantile": 0.9,
+    "near_radii": [
+      1,
+      2,
+      3
+    ],
+    "minimum_score": 0.42,
+    "margin_B": 0.04,
+    "margin_C": 0.055,
+    "curvature_weight": 0.18,
+    "curvature_min_native_features": 9,
+    "minimum_dynamic_range": 6.0,
+    "candidate_min_fraction": 0.02,
+    "candidate_max_fraction": 0.65,
+    "max_signature_distance": 2.5
+  },
+  "scope": "Authorial numeric geometry and pre-supplied masks; no object/person recognition, no automatic segmentation or real image, no model or learned weights."
+}

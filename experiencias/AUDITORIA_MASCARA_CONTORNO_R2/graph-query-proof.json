@@ -1,0 +1,10 @@
+{
+  "schema": "mrc.mask-contour.graph-query/1",
+  "native_readonly_query": true,
+  "lessons": 1,
+  "evidence": 68,
+  "graph_sha256": "2f126cce4c86be679b31459ffa908b63879ab16e6f0cd1db2fb954304a24ec4c",
+  "experience_index_sha256": "e5bd059bccf1373b66b5b1963a0757d45b973c7a07cee6eeb454197b5dac7121",
+  "neural_training": false,
+  "database_imported": false
+}
