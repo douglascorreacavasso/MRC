@@ -1,0 +1,10 @@
+{
+  "schema": "mrc.texture-period-r3.graph-query/1",
+  "native_readonly_query": true,
+  "lessons": 1,
+  "evidence": 360,
+  "graph_sha256": "a525b4a7708bb659808a8f708c7b5b4545a2bed1e558752103d24151cee93d3c",
+  "experience_sha256": "416dc327fd2e02b2d645f5481d7a6266dc4898e1a61b501548c5c820f2f6c79b",
+  "neural_training": false,
+  "database_imported": false
+}

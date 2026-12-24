@@ -1,0 +1,7 @@
+# MRC – R3 período de textura: auditoria sintética
+
+Candidato rejeitado: 7/8 portões. A operação nativa acertou 300/300 períodos observáveis, mas aceitou como periódicos 20/60 sinais aperiódicos. Controle determinístico B e combinação C acertaram 300/300 e 0/60 falsos positivos; empate, nenhum ganho incremental atribuído ao MRC. Não promover nem inferir intenção de desenho, material, textura real ou aprendizagem neural. O caso de segunda frequência exata é avaliado pelo menor período observável, e não pelo período oculto do gerador.
+
+60 grupos novos × seis famílias, um único holdout. 360 chamadas nativas, 2.126 s CPU1, nenhum cálculo anterior repetido. Pré-registro lock congelado localmente antes da avaliação; publicação histórica após o resultado. Source snapshots intactos do mesmo repositório, commit ce4fd341542bab6da64bd7d338c7ef4d452856bb; dependência oficial OpenCV headless isolada, pin/sha em prereg.json. Não se inclui wheel ou imagens. ZIP privado original 139486 B SHA256 dee2e70e875d46441d0af3fd8180ecbb8cb2553cb72cd19b52e6809c95d87886, 71 entradas com CRC aprovado, 60 checkpoints; não publicar linhas por caso.
+
+Nenhuma integração a aplicativos, DB, instalações, ou treino. A consulta nativa do grafo portátil apenas leu uma lição e 360 evidências. O estudo não é uma homologação PLAYER. Para uma reprodução independente, não executar sobre checkpoints existentes; não é necessário reexecutar para transferir experiências.

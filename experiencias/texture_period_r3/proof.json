@@ -1,0 +1,277 @@
+{
+  "schema": "mrc.texture-period-r3.proof/1",
+  "decision": "rejected",
+  "gates": {
+    "clean>=51": true,
+    "harmonic>=51": true,
+    "illumination>=51": true,
+    "noise>=51": true,
+    "doubled_observed>=51": true,
+    "wrong<=3": true,
+    "aperiodic_zero": true,
+    "strict_B_gain": false
+  },
+  "total": {
+    "A": {
+      "valid": 300,
+      "accepted": 300,
+      "correct": 300,
+      "wrong": 0,
+      "abstained": 0,
+      "coverage": 1.0,
+      "precision": 1.0,
+      "aperiodic": 60,
+      "false_accept": 20
+    },
+    "B": {
+      "valid": 300,
+      "accepted": 300,
+      "correct": 300,
+      "wrong": 0,
+      "abstained": 0,
+      "coverage": 1.0,
+      "precision": 1.0,
+      "aperiodic": 60,
+      "false_accept": 0
+    },
+    "C": {
+      "valid": 300,
+      "accepted": 300,
+      "correct": 300,
+      "wrong": 0,
+      "abstained": 0,
+      "coverage": 1.0,
+      "precision": 1.0,
+      "aperiodic": 60,
+      "false_accept": 0
+    }
+  },
+  "groups": {
+    "clean": {
+      "A": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "B": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      }
+    },
+    "harmonic": {
+      "A": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "B": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      }
+    },
+    "illumination": {
+      "A": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "B": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      }
+    },
+    "noise": {
+      "A": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "B": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      }
+    },
+    "doubled_observed": {
+      "A": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "B": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 60,
+        "accepted": 60,
+        "correct": 60,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": 1.0,
+        "precision": 1.0,
+        "aperiodic": 0,
+        "false_accept": 0
+      }
+    },
+    "aperiodic": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": null,
+        "precision": null,
+        "aperiodic": 60,
+        "false_accept": 20
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": null,
+        "precision": null,
+        "aperiodic": 60,
+        "false_accept": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 0,
+        "coverage": null,
+        "precision": null,
+        "aperiodic": 60,
+        "false_accept": 0
+      }
+    }
+  },
+  "actual_native_calls_new": 360,
+  "seed_checkpoints": 60,
+  "elapsed_s": 2.1261560579999923,
+  "versions": {
+    "opencv": "4.13.0",
+    "numpy": "2.3.5"
+  },
+  "locks": {
+    "prereg.json": "5f76c4b4250fda02e6fef2937fa43dbe29b86d74f6f9e51fd24a43664916407d",
+    "fixtures.py": "187663b04cf8e266b5c7ca84f94f87b3986238225f4759e9fd268b8ff06392f7",
+    "selector.py": "8cc105ad413eab73b6c9c83f6e72c1fbe975c039f0aea19573080759a9164711",
+    "evaluate.py": "e452d71a8cbfa5618c07301fcaef3834e10e34642a80958e586164a32f325dad",
+    "native/padroes_textura.py": "e2812d2f484c42c371ca9210a3c09be14d68a2360b8e3270baf8cff23a68dd37",
+    "native/consultar_grafo_mimetismo.py": "7524ceb63582a86f45e4424ebed852996d1d739770fa5b540698fe5b044f0425"
+  },
+  "scope": "Authorial numeric 8-bit patches only; no texture quality/mining, no original design intent recovery, no model training or installed changes."
+}

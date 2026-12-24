@@ -1,0 +1,8 @@
+{
+  "prereg.json": "5f76c4b4250fda02e6fef2937fa43dbe29b86d74f6f9e51fd24a43664916407d",
+  "fixtures.py": "187663b04cf8e266b5c7ca84f94f87b3986238225f4759e9fd268b8ff06392f7",
+  "selector.py": "8cc105ad413eab73b6c9c83f6e72c1fbe975c039f0aea19573080759a9164711",
+  "evaluate.py": "e452d71a8cbfa5618c07301fcaef3834e10e34642a80958e586164a32f325dad",
+  "native/padroes_textura.py": "e2812d2f484c42c371ca9210a3c09be14d68a2360b8e3270baf8cff23a68dd37",
+  "native/consultar_grafo_mimetismo.py": "7524ceb63582a86f45e4424ebed852996d1d739770fa5b540698fe5b044f0425"
+}
