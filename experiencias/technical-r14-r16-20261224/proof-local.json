@@ -1,0 +1,148 @@
+{
+  "schema": "mrc-mrcf.technical-experience-candidate-proof/v1",
+  "import_checks": [
+    "interrupted-200 transaction rolls back records/graph",
+    "import 15200 exact observations",
+    "all original bytes and canonical payload verified",
+    "ids hashes pairs exact",
+    "idempotent byte-exact",
+    "conflict rejected and prior bytes preserved",
+    "restoration from empty backup then verified import",
+    "tampered package rejected no write"
+  ],
+  "native_checks": [
+    "MRC rejects missing token and request path",
+    "MRC native token API readback",
+    "MRCF native header API same physical DB readback",
+    "pages native HTTP 200",
+    "legacy V7 attach/detach 6112+360 stays distinct from new negative ledger",
+    "two native page real Edge reads all counts and graph, no JS errors",
+    "invalid SHA pin rejected by route",
+    "original DBs/ledgers exact; no new learned weights, no new native graph/queue"
+  ],
+  "summary": {
+    "schema": "mrc-mrcf.synthetic-negative-ledger/r14-r16-v1",
+    "mode": "read_only",
+    "storage_namespace": "synthetic-negative-technical-only",
+    "observations": 15200,
+    "distinct_ids": 15200,
+    "distinct_inputs": 15200,
+    "source_lines": 11744,
+    "paired_designs": 3456,
+    "partitions": [
+      {
+        "round": "R14",
+        "partition": "fit",
+        "count": 4672
+      },
+      {
+        "round": "R15",
+        "partition": "calibration",
+        "count": 640
+      },
+      {
+        "round": "R15",
+        "partition": "fit",
+        "count": 6912
+      },
+      {
+        "round": "R16",
+        "partition": "calibration",
+        "count": 640
+      },
+      {
+        "round": "R16",
+        "partition": "fit",
+        "count": 2336
+      }
+    ],
+    "reasons": {
+      "impulse_guard": 2438,
+      "missing": 864,
+      "valid": 11898
+    },
+    "truth": {
+      "0": 9504,
+      "1": 5696
+    },
+    "graph": {
+      "nodes": 18681,
+      "edges": 141987,
+      "node_types": {
+        "engine": 2,
+        "family": 4,
+        "noise": 4,
+        "observation": 15200,
+        "paired_design": 3456,
+        "partition": 2,
+        "policy": 1,
+        "reason": 3,
+        "rho": 4,
+        "round": 3,
+        "truth": 2
+      },
+      "edge_types": {
+        "alt": 3456,
+        "gated_by": 3,
+        "native_call_receipt": 28672,
+        "null": 3456,
+        "observed_family": 15200,
+        "observed_noise": 15200,
+        "observed_partition": 15200,
+        "observed_reason": 15200,
+        "observed_rho": 15200,
+        "observed_truth": 15200,
+        "part_of": 15200
+      }
+    },
+    "rounds": [
+      {
+        "round": "R14",
+        "stage": "fit_rejected",
+        "archive_sha": "ca09db3a32ceb59e92c57a9cb5298f92c7cae4777b203c00c79d5832f794394b",
+        "manifest_sha": "80ebbeb378f14a014e447f59068130fd51e67248b8449988f112a1a48471aec9",
+        "prereg_sha": "e888b1c60c61de1cc6c2f86adf490a804dad38be32e72e267f543cf6d965a933",
+        "reserve_opened": 0,
+        "dev_opened": 0,
+        "eligible_training": 0
+      },
+      {
+        "round": "R15",
+        "stage": "fit_identifiability_rejected",
+        "archive_sha": "41d465dc47e79e0ebd6e318d90f4a4ee2e75ed27fdf3c007c0d24db5c3be6ea8",
+        "manifest_sha": "64318b2d00ad5d24e51af94b45878ca9b0a43d5dab5f7b43afcaa81a28374e10",
+        "prereg_sha": "2860e5d0150513d71192ea2ee527ec686a7d03db9456916ea32f090abe2971e7",
+        "reserve_opened": 0,
+        "dev_opened": 0,
+        "eligible_training": 0
+      },
+      {
+        "round": "R16",
+        "stage": "fit_rejected",
+        "archive_sha": "a57edcb10d76659c939bb8398b749636f57801c97522f16b5c726fcd90c500c8",
+        "manifest_sha": "5f2d8d4972ebc70a9f48a349a095b1159ec91b4d68c3f46973592adaf1433671",
+        "prereg_sha": "228c29724d12933efc2f1eb1489f71efbebe5f65e484e7b07f315f07484ec56b",
+        "reserve_opened": 0,
+        "dev_opened": 0,
+        "eligible_training": 0
+      }
+    ],
+    "training": false,
+    "weights_changed": false,
+    "recomputed": false,
+    "operational_promotion": false,
+    "mega_predictions": false
+  },
+  "db_sha": "00aa7a05de82cbe7718d7ed0c7d05a1a88df139bc66b0dd41ff18b62eb6d733b",
+  "origins_unchanged": true,
+  "original_backups_count": 7,
+  "old_v7_records": 6112,
+  "old_v7_calibration": 360,
+  "mrc_code_pin": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+  "mrcf_code_pin": "a804a5cd8c215e02572d2754b3f3ceaf342c7ac3",
+  "external_requests_blocked": true,
+  "recomputed": false,
+  "training": false,
+  "stable_installation_changed": false,
+  "operational_promotion": false
+}

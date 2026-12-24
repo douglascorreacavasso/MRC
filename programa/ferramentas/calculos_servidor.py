@@ -197,6 +197,18 @@ class Handler(SimpleHTTPRequestHandler):
             elif u.path == "/api/cross-all-report":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(fila_cruzamento.report(engine,project,q["id"][0]))
+            elif u.path == "/api/technical-experience":
+                if q or self.headers.get("Origin") not in (None,ORIGIN):
+                    self.reply({"erro":"Consulta técnica somente leitura"},403)
+                    return
+                try:
+                    try:
+                        from .technical_experience import configured_summary
+                    except ImportError:
+                        from technical_experience import configured_summary
+                    self.reply(configured_summary())
+                except (ValueError,OSError,sqlite3.Error):
+                    self.reply({"erro":"Base técnica não configurada ou integridade recusada"},422)
             elif u.path == "/api/learning":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(engine.aprendizado.summary(engine,project))
