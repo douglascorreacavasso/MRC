@@ -1,0 +1,10 @@
+{
+  "schema": "mrc.symmetry.graph-query/1",
+  "native_readonly_query": true,
+  "lessons": 1,
+  "evidence": 68,
+  "graph_sha256": "16ed7c4f47e883744d664b869a20a0fd6c022946047fbe4fa86de1b1e7391209",
+  "experience_index_sha256": "91120799f5e8a3ecc3c86b4a9d9080df140b549d3d858144e11948c74c72aeb0",
+  "neural_training": false,
+  "database_imported": false
+}

@@ -1,0 +1,361 @@
+{
+  "schema": "mrc.spatial-symmetry.proof/1",
+  "decision": "rejected",
+  "checks": {
+    "ood_coverage_correct": false,
+    "no_wrong_valid": true,
+    "ambiguity_refusal": true,
+    "gain_over_strong_control": true,
+    "new_disjoint_scope": true,
+    "original_bytes_unchanged": true
+  },
+  "total": {
+    "A": {
+      "valid": 56,
+      "accepted": 49,
+      "correct": 28,
+      "wrong": 21,
+      "valid_abstain": 7,
+      "ambiguous": 12,
+      "ambiguous_accepted": 12,
+      "native_calls": 68
+    },
+    "B": {
+      "valid": 56,
+      "accepted": 52,
+      "correct": 49,
+      "wrong": 3,
+      "valid_abstain": 4,
+      "ambiguous": 12,
+      "ambiguous_accepted": 0,
+      "native_calls": 0
+    },
+    "C": {
+      "valid": 56,
+      "accepted": 47,
+      "correct": 47,
+      "wrong": 0,
+      "valid_abstain": 9,
+      "ambiguous": 12,
+      "ambiguous_accepted": 0,
+      "native_calls": 158
+    }
+  },
+  "ood": {
+    "A": {
+      "valid": 32,
+      "accepted": 27,
+      "correct": 15,
+      "wrong": 12,
+      "valid_abstain": 5,
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "native_calls": 32
+    },
+    "B": {
+      "valid": 32,
+      "accepted": 28,
+      "correct": 25,
+      "wrong": 3,
+      "valid_abstain": 4,
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "native_calls": 0
+    },
+    "C": {
+      "valid": 32,
+      "accepted": 23,
+      "correct": 23,
+      "wrong": 0,
+      "valid_abstain": 9,
+      "ambiguous": 0,
+      "ambiguous_accepted": 0,
+      "native_calls": 83
+    }
+  },
+  "groups": {
+    "id-rect": {
+      "A": {
+        "valid": 24,
+        "accepted": 22,
+        "correct": 13,
+        "wrong": 9,
+        "valid_abstain": 2,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 24
+      },
+      "B": {
+        "valid": 24,
+        "accepted": 24,
+        "correct": 24,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 24,
+        "accepted": 24,
+        "correct": 24,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 72
+      }
+    },
+    "ood-curved": {
+      "A": {
+        "valid": 8,
+        "accepted": 7,
+        "correct": 5,
+        "wrong": 2,
+        "valid_abstain": 1,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 8
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 24
+      }
+    },
+    "ood-stair": {
+      "A": {
+        "valid": 8,
+        "accepted": 7,
+        "correct": 3,
+        "wrong": 4,
+        "valid_abstain": 1,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 8
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 8,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 24
+      }
+    },
+    "ood-gradient": {
+      "A": {
+        "valid": 8,
+        "accepted": 6,
+        "correct": 4,
+        "wrong": 2,
+        "valid_abstain": 2,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 8
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 8,
+        "correct": 7,
+        "wrong": 1,
+        "valid_abstain": 0,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 6,
+        "correct": 6,
+        "wrong": 0,
+        "valid_abstain": 2,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 24
+      }
+    },
+    "ood-low": {
+      "A": {
+        "valid": 8,
+        "accepted": 7,
+        "correct": 3,
+        "wrong": 4,
+        "valid_abstain": 1,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 8
+      },
+      "B": {
+        "valid": 8,
+        "accepted": 4,
+        "correct": 2,
+        "wrong": 2,
+        "valid_abstain": 4,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 8,
+        "accepted": 1,
+        "correct": 1,
+        "wrong": 0,
+        "valid_abstain": 7,
+        "ambiguous": 0,
+        "ambiguous_accepted": 0,
+        "native_calls": 11
+      }
+    },
+    "clip": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 4,
+        "native_calls": 4
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      }
+    },
+    "double": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 4,
+        "native_calls": 4
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 3
+      }
+    },
+    "blank": {
+      "A": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 4,
+        "native_calls": 4
+      },
+      "B": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      },
+      "C": {
+        "valid": 0,
+        "accepted": 0,
+        "correct": 0,
+        "wrong": 0,
+        "valid_abstain": 0,
+        "ambiguous": 4,
+        "ambiguous_accepted": 0,
+        "native_calls": 0
+      }
+    }
+  },
+  "elapsed_seconds": 0.6160515110000233,
+  "policy": {
+    "raw_hi": 0.8,
+    "raw_lo": 0.55,
+    "iou_hi": 0.9,
+    "iou_lo": 0.78,
+    "native_roi_hi": 0.77,
+    "native_roi_lo": 0.68,
+    "threshold_factors": [
+      0.72,
+      1.0,
+      1.28
+    ],
+    "second_ratio": 0.25,
+    "bbox_agreement": 0.85,
+    "min_area": 120,
+    "max_pixels": 16384
+  },
+  "locks": {
+    "symmetry.py": "6d7c07066b044158959e590fcd5389d3e745cb79c9e035f27dfc36784b984e72",
+    "fixtures.py": "89a6830bdbcd524cbe365e77bfe59dbba5b9cc17021739e01eb3667ed8fe0526",
+    "evaluate.py": "20683e1ed6e5916dce188a91314a183a3e62c4d118b4e14a550c4d992cec8f22",
+    "prereg.json": "3ce3f4f750b00439954526cbc71c37c84673fb955e7bc01e38510a8fe32f9bea",
+    "native/geometria_imagem.py": "f90de76e2a4e88a4699ea3400324907b18a657bf8914149a644f7817db0e17fe",
+    "native/consultar_grafo_mimetismo.py": "7524ceb63582a86f45e4424ebed852996d1d739770fa5b540698fe5b044f0425"
+  },
+  "scope": "Synthetic numeric geometry, native mirror correlation FFT; no neural weight, data, real image or general classification."
+}
