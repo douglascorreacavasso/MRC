@@ -1,0 +1,144 @@
+{
+  "mrc-shell-r6.json": {
+    "dom": true,
+    "aria": true,
+    "round": true,
+    "frameless": true,
+    "resize": true,
+    "max": true,
+    "restore": true,
+    "min": true,
+    "dragBound": true,
+    "keyboard": true,
+    "workArea": true,
+    "scope": "shell fixture only, drag event binding not physical gesture"
+  },
+  "mrcf-shell-r6.json": {
+    "dom": true,
+    "aria": true,
+    "round": true,
+    "frameless": true,
+    "resize": true,
+    "max": true,
+    "restore": true,
+    "min": true,
+    "dragBound": true,
+    "keyboard": true,
+    "workArea": true,
+    "scope": "shell fixture only, drag event binding not physical gesture"
+  },
+  "mrcf-route-r6.json": {
+    "simpleParity": true,
+    "blocksParity": true,
+    "controls": true,
+    "profileIsolated": true,
+    "backendVersion": "1.2.0",
+    "scope": "read-only synthetic demo routes; no analysis, no report writes"
+  },
+  "mrc-installed-shell.json": {
+    "dom": true,
+    "aria": true,
+    "round": true,
+    "frameless": true,
+    "resize": true,
+    "max": true,
+    "restore": true,
+    "min": true,
+    "dragBound": true,
+    "keyboard": true,
+    "workArea": true,
+    "scope": "shell fixture only, drag event binding not physical gesture"
+  },
+  "mrcf-installed-shell.json": {
+    "dom": true,
+    "aria": true,
+    "round": true,
+    "frameless": true,
+    "resize": true,
+    "max": true,
+    "restore": true,
+    "min": true,
+    "dragBound": true,
+    "keyboard": true,
+    "workArea": true,
+    "scope": "shell fixture only, drag event binding not physical gesture"
+  },
+  "local-install.json": {
+    "old_program_fallback": "MRCF-Tecnico.exe",
+    "processes_idle": true,
+    "after": {
+      "mrc_dll": "77a77068826d8a7d2eeb27c4d403402ecf564c6b0fc6f4c7ff80cc214d3a03bb",
+      "mrc_exe": "a646fb34527d6a03d569c4996630fe0a9adadc40aed375710804c6e806d8b298",
+      "mrc_backend": "7be7ec2ea3a53916b1db054c308f2877c09d3d463970a3cc4275299f6402829a",
+      "mrcf_backend": "4fd6d2f1cde20e98fce878476991dc8ba82b82333f6a550d420025244662f438",
+      "mrcf_historical": "6dd97950cf1eadf4dc70d89879cfe9fde4bc54288f078e1783466cbc45172348",
+      "shortcut": "71d09feedcf0324f4a92fe09d1bef07a5e4a71cc31d4f2ed5048cf39832ca50a",
+      "version_mrc": "0.1.26",
+      "version_mrcf": "1.2.0"
+    },
+    "data_read_or_written": false,
+    "shortcut_updated": true,
+    "rollback_rehearsal": true,
+    "before": {
+      "mrc_dll": "a5d535d38a85b230cb11a4cdc871dc272f7797b261773a3a8a9aa3dfa9ce37b6",
+      "mrc_exe": "a646fb34527d6a03d569c4996630fe0a9adadc40aed375710804c6e806d8b298",
+      "mrc_backend": "7be7ec2ea3a53916b1db054c308f2877c09d3d463970a3cc4275299f6402829a",
+      "mrcf_backend": "4fd6d2f1cde20e98fce878476991dc8ba82b82333f6a550d420025244662f438",
+      "mrcf_historical": "6dd97950cf1eadf4dc70d89879cfe9fde4bc54288f078e1783466cbc45172348",
+      "shortcut": "3850c4672b59911943ea5ef94dbdae9b14c14509df47ca5543380df3e746073d",
+      "version_mrc": "0.1.26",
+      "version_mrcf": "1.2.0"
+    },
+    "sidecars": [
+      {
+        "name": "MRCF-Tecnico-Shell.exe",
+        "sha256": "4d35d7feadaafbdc1bcf175f2ac63d732d6dc3a09ac02f14f2deca482fccc761"
+      },
+      {
+        "name": "MRCF-Tecnico-Shell.dll",
+        "sha256": "8d3db6e77f6673aad1a16357a58b9f6607ae207427a808dbe060480319d7f2c4"
+      },
+      {
+        "name": "MRCF-Tecnico-Shell.deps.json",
+        "sha256": "6568fcd3204fe35d722d74545b2dc5f5e1ed14769914704cff5e436b5e3d9ad6"
+      },
+      {
+        "name": "MRCF-Tecnico-Shell.runtimeconfig.json",
+        "sha256": "96bc2946dff8790400d652ec7f8de7bb043e954980d59470c112788b68a1fbd3"
+      },
+      {
+        "name": "Microsoft.Web.WebView2.Core.dll",
+        "sha256": "88a3b62f45225a811cdb85df6dfd95c2bff9a0e43e3b04f813b125eaca56cc9f"
+      },
+      {
+        "name": "Microsoft.Web.WebView2.WinForms.dll",
+        "sha256": "b3a0e4513a9920bead16b5488586211f858ca9091298446e45e4dc8998891208"
+      },
+      {
+        "name": "Microsoft.Web.WebView2.Wpf.dll",
+        "sha256": "9367fe5dd7a8a1362544dd22cbf665215aed30abae6da780d5567b01e2d941a3"
+      },
+      {
+        "name": "runtimes\\win-arm64\\native\\WebView2Loader.dll",
+        "sha256": "cb561ae4537e39bba5dd8af1f648f189d9562b1003fd110a9e889ace527fb4e8"
+      },
+      {
+        "name": "runtimes\\win-x64\\native\\WebView2Loader.dll",
+        "sha256": "462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf"
+      },
+      {
+        "name": "runtimes\\win-x86\\native\\WebView2Loader.dll",
+        "sha256": "6f59ad578fde1f65c44b6935dab0901f014b5268e056b930fb34c0919f1bf4b9"
+      }
+    ],
+    "originals_byte_exact": true
+  },
+  "screenshots": {
+    "mrc-shell-r6.json.native.png": "4df03f3b846892c406d284478d3cfd6610a23c4660d34428a3f2d1c037c5cd60",
+    "mrcf-shell-r6.json.native.png": "f82cfde27a6e972a5e8637368b789f7e1d876566b0244be46bec00bc877ed738",
+    "mrcf-route-r6.json.simple.png": "1e5f1608d37e06f71159856e7e488a6ffcf9fdf2985824a9b80fd9b6103a4260",
+    "mrcf-route-r6.json.blocks.png": "2a5f4d1456a54426b5dba84c879d7706e8a47a9637c18fa4a261cabd2f524a97",
+    "mrc-installed-shell.json.native.png": "4df03f3b846892c406d284478d3cfd6610a23c4660d34428a3f2d1c037c5cd60",
+    "mrcf-installed-shell.json.native.png": "f82cfde27a6e972a5e8637368b789f7e1d876566b0244be46bec00bc877ed738"
+  }
+}
