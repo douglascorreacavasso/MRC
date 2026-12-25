@@ -1,0 +1,17 @@
+# MRC R3 – exact reuse de recibo verificado (25/12/2026)
+**24/25 gates: REPROVADO em desempenho contra cache nativo forte. Não promover / não marcar ✓.** 
+Fonte pública MRC ff9a00bf123bbd7daaca0b814eba1b348934c98f; 7 arquivos canônicos das 4 Fábricas revisão cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75 e adapter SHA256 af7d5a63b476509a1636ab8f601762bfd28ad2124d53fff95c2dec2b77080d45. Somente 24 novas séries artificiais genéricas, composição de dois passos, R1/R2 intactos. Nenhuma base real, lottery, aposta, treinamento, peso/experiência antiga, instalação ou GUI/EXE físico acessados.
+## Resultado
+- 24/24 cold native exatos, 24/24 warm reused=true/new_native_computation=false; mesmos recibos e saídas de SQLite nativo. Zero novo cálculo no warm, zero duplicação grafo/peso, reabertura por outro processo, idempotência por ID, 25 auditorias de reuse (inclui restart), 29 recibos nativos no total após cold+3 fallbacks+2 composição, 17 provas grafo/19 nós/17 arestas.
+- Fallback genuíno: contexto alterado, índice corrompido e recibo nativo alterado. Duas invalidações preservadas. Pin fonte adulterado rejeitado sem execução; restauração byte-exata + rehash. Objetivo/escopo inválidos e NaN rejeitados. Uma nova composição de duas operações nativas (frequência prefixo e padrão condicional mesma fonte) via recuperação ponderada de duas provas anteriores, quatro Fábricas reais e oracle; afirmações de metacog são de evidência estrutural, não inteligência geral.
+- Atalho vincula hash de fonte, escopo, objetivo, revisão Fábricas, manifesto, digest do adaptador, conteúdo do recibo nativo persistido e auditoria. Lê SQLite nativo modo ro na reutilização, sem fingir nova execução. Sem pesos ativos/modificados. Audit write separado; ameaça de alteração concorrente de disco fora do escopo de segurança desta bancada.
+## Benchmark comparador forte (mesmo native submit/process_core/status/readback, repetição idêntica já concluída)
+| Grupo | n | native cold p50/p95 ms | native own repeat p50/p95 | candidato cold p50/p95 | exact reuse p50/p95 |
+|---|---:|---|---|---|---|
+| Todos |24|25.20/31.16|2.09/5.11|54.96/64.75|5.78/11.02|
+| Limiar |12|25.98/33.20|2.16/5.11|45.17/57.13|6.46/16.36|
+| Condicional |12|24.38/28.16|1.96/9.75|62.37/65.75|5.39/8.94|
+Reuso 89.48% menor que cold do adaptador e sem recálculo, mas p50 176.28% MAIS LENTO que o próprio cache nativo, p95 115.72% mais lento. Baseline nativo também não recalculava. Intercalado por par AB/BA. Gate pré-registrado (>=10% p50 mais rápido e p95 sem regressão) reprovado. Não retunar critérios; MRC já possui reuso idempotente de job. Melhor direção arquitetural futura: instrumentar o mesmo ponto de cache nativo com proveniência em vez de sobrepor camada de SQLite, e correr testes novos somente mediante hipótese causal e prioridade autorizada.
+R1 25/26 e R2 32/33 falharam qualidade MLP. R3 não treinou de novo e não promoveu nenhuma. Registros rejeitados preservados; não importar pesos/grafos automaticamente para base de produção. Não generalizar desempenho nem capacidade de previsão. UI/Windows, integração estável e desempenho ainda não aprovados.
+## Reproduzir
+Python 3.12 NumPy/SciPy, fontes exatas em source-pins.json (o ZIP autorizado as inclui). Em pasta nova executar test_candidate.py com threads BLAS=1. Perfis apenas sob profiles, recusa sobrescrever evidência. JSONs registram resultados artificiais, recibos e proof. 

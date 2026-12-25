@@ -1,0 +1,182 @@
+{
+  "source_ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+  "factory_revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+  "sources": [
+    {
+      "name": "native/calculos_json.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/calculos_json.py",
+      "blob": "649efac22580901ec375ae7554be7a388ff104b6",
+      "sha256": "c0d1ee0fa8ccba2595990ea3c1634a180de7f763c63f1e1f790980675bb555a1"
+    },
+    {
+      "name": "native/aprendizado_local.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/aprendizado_local.py",
+      "blob": "4b774c07f6b365eec48d045f709113a90ba03b87",
+      "sha256": "5a86e6ae5cafd63681d0820edff849327ef8c00592b2e116b45ae3173bd30f33"
+    },
+    {
+      "name": "native/test_calculos_json.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "testes/test_calculos_json.py",
+      "blob": "7ea47330ab994c81a15e50a89bdd7f8821a9c71d",
+      "sha256": "27dfaeb9e08e9298bd2c9941c0bc64922b605775f88660bb74cc4401da19e993"
+    },
+    {
+      "name": "native/auditoria_temporal.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/auditoria_temporal.py",
+      "blob": "48c49ebf955fb344f3c8c163058d0388dfa08bc7",
+      "sha256": "4650c8c8d66d7e149b600d958be00c8c22c98002712c403fa634c9c8fb67ed63"
+    },
+    {
+      "name": "native/motor_condicional.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/motor_condicional.py",
+      "blob": "69d81c6ac6f6afcfb4ed308b81220bb96739d9ef",
+      "sha256": "4fa6a9647ad8b8b8d4558d37e84a4e2de4fe54ded4a9836b06b46086675b6cc5"
+    },
+    {
+      "name": "native/projetos_locais.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/projetos_locais.py",
+      "blob": "d1671e932091a6c5dd64eb00f01c5f5782da458b",
+      "sha256": "45a1ed7c4ac82f5fe8752e1e1824935f94e446974241d2264826f2e309bf9033"
+    },
+    {
+      "name": "native/autoquestionamento.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/autoquestionamento.py",
+      "blob": "b467d0aa4f1b501c8cfc9d7b5a0f568342401c41",
+      "sha256": "a7c4022ade7f119ae3734b7665da3d9df1fd19a5d7ea5f860cc21041049e8735"
+    },
+    {
+      "name": "native/protocolos_cientificos.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/protocolos_cientificos.py",
+      "blob": "9ef7142e1e88592c09b3ff0c132acf59416652ca",
+      "sha256": "205cabb94c20216209b00722001cb6a9fe777c3b819e9a5e6f9f1a42b51d721a"
+    },
+    {
+      "name": "native/midia_local.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/midia_local.py",
+      "blob": "4ceee680974dd3da6e9d88395029ca1ed849d29e",
+      "sha256": "e2128c1c5c70f646c5efd01863035348e145be5ffc47da001ce1089dfc28e21d"
+    },
+    {
+      "name": "native/pares_multimodais.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/pares_multimodais.py",
+      "blob": "93b66e950729efc5fa6226d315392288871e87eb",
+      "sha256": "d91aad06f2af680defce6fff4a8a8e0e72a083946067975b9e9e98353234a06c"
+    },
+    {
+      "name": "native/periodos_mega.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/periodos_mega.py",
+      "blob": "6b668b951ea06b5bd9e254422117911752e7f136",
+      "sha256": "e1a158d2ec5a45743d59a371a38208da8f8fbcd4d71ab4420795fb8a6ffa71a2"
+    },
+    {
+      "name": "factories/receita/mrc.py",
+      "repo": "F-brica-de-Receitas",
+      "ref": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "path": "src/mrc.py",
+      "blob": "0991e3f6179175ed43287fb804ab0f6d31cfc601",
+      "sha256": "e016ca5116dfc24a4fe328058577047995b610a55d482b01fa47a4d3c1162f82"
+    },
+    {
+      "name": "factories/receita/fabrica.py",
+      "repo": "F-brica-de-Receitas",
+      "ref": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "path": "src/fabrica.py",
+      "blob": "e89606399074161917cb4e71bf73d2c4e87ce1a4",
+      "sha256": "e308a7c86ccba3d489d02c5dca09ec651ea33c0e1c4f620bdd900c76404ff9f3"
+    },
+    {
+      "name": "factories/receita/receitas_v31.py",
+      "repo": "F-brica-de-Receitas",
+      "ref": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "path": "src/receitas_v31.py",
+      "blob": "82e860ed804c2548f43d6fcf02a8df4baf3341e4",
+      "sha256": "5ef278e21940576bdc4030a0a4eb40200be517527125f88699158ef4653e70ba"
+    },
+    {
+      "name": "factories/receita/receitas_v32.py",
+      "repo": "F-brica-de-Receitas",
+      "ref": "d25484713caf4b005b4d3e4d54b9ff20ecefd679",
+      "path": "src/receitas_v32.py",
+      "blob": "97f2a994cbfe3d5e65ddb0693595e75bc8673eb8",
+      "sha256": "6383cf8c3adf70a3f1edb1fb7df88fe37e9d81580ad84d12a94cb732dc82207f"
+    },
+    {
+      "name": "factories/formula/engine.py",
+      "repo": "FABRICA_DE_FORMULAS",
+      "ref": "7d87b83fe8417f2082770b63c8e1db1666167169",
+      "path": "fabrica/engine.py",
+      "blob": "c972e4a68b81b61a0411ea41e10ee847f2473eaf",
+      "sha256": "05c8acfa32a58e23a97f1a7c42c7a74b6b998ca8bf962c05cd37088cd48b23cf"
+    },
+    {
+      "name": "factories/regras/mre.py",
+      "repo": "F-brica-de-Regras",
+      "ref": "b9b7306b2802f5c8760441afac84e99c59fd7222",
+      "path": "PROGRAMA/mre.py",
+      "blob": "ec227fe9845f8582466d64b20f945a44c8ebc316",
+      "sha256": "af41e90b366a33609e2e8536e8ae7780c5a873f1556284bd64ddf8d0a8d3c19a"
+    },
+    {
+      "name": "factories/meta/evolucao.py",
+      "repo": "Fabrica_Metacognicao",
+      "ref": "48261bcbd8f00ad4f500304e235e4c2bb2090989",
+      "path": "app/evolucao.py",
+      "blob": "9b3a0aaea4d9559f078a528a6eb8e0b4826a1f08",
+      "sha256": "e8a0c00e86acc45813110b897a315ac635d48e7ae404a3df3e8fd332a87172da"
+    },
+    {
+      "name": "native/calculos_servidor.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/calculos_servidor.py",
+      "blob": "c5d50e322dd3043b1282867956672f6431454aa8",
+      "sha256": "380548497c5beec93c4acc7bbc3f578339c6881f7c4cfd221b69d64919b0c562"
+    },
+    {
+      "name": "native/catalogos_mrc.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/catalogos_mrc.py",
+      "blob": "722e7cee67d54f96ee16000511bab513718a083f",
+      "sha256": "a1a361d3be87a28be8c5cc16632af70ce9bf990160696b769a6eb5a29cf63f5c"
+    },
+    {
+      "name": "native/fila_cruzamento.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/fila_cruzamento.py",
+      "blob": "2321d5280a0a6b1c50a509c08b7b31262b73d1df",
+      "sha256": "d9bd9454061812732ac3606b681a6b3926ecb1369a7bc6098201d1d1edc96c6b"
+    },
+    {
+      "name": "native/cruzamento_total.py",
+      "repo": "MRC",
+      "ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+      "path": "programa/ferramentas/cruzamento_total.py",
+      "blob": "c3569a336811f295303b939a28e2547087b7692d",
+      "sha256": "7c17b1cdca714f9c01cfbf4300e7a14d6973e3c3589b6faaa06a56958a090b87"
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "schema": "mrc-portable-r3/1",
+  "source_ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+  "factory_revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+  "adapter_code_sha": "af7d5a63b476509a1636ab8f601762bfd28ad2124d53fff95c2dec2b77080d45",
+  "checks": {
+    "cold_native_24_exact": {
+      "pass": true
+    },
+    "cold_native_fresh_unique": {
+      "pass": true
+    },
+    "four_factories_native_trace": {
+      "pass": true
+    },
+    "holdouts_no_graph": {
+      "pass": true
+    },
+    "semantic_graph_weighted_retrieval": {
+      "pass": true
+    },
+    "native_own_repeat_same_receipts": {
+      "pass": true
+    },
+    "exact_reuse_no_new_native": {
+      "pass": true
+    },
+    "reuse_no_duplicate_graph_weight": {
+      "pass": true
+    },
+    "all_native_vs_reuse_parity": {
+      "pass": true
+    },
+    "unsupported_goal_no_write": {
+      "pass": true
+    },
+    "unknown_fact_no_write": {
+      "pass": true
+    },
+    "negative_scope_no_write": {
+      "pass": true
+    },
+    "negative_invalid_nan_no_write": {
+      "pass": true
+    },
+    "reuse_id_context_mismatch_rejected": {
+      "pass": true
+    },
+    "reuse_request_idempotent": {
+      "pass": true
+    },
+    "changed_context_fresh_native": {
+      "pass": true
+    },
+    "stale_index_native_fallback": {
+      "pass": true
+    },
+    "corrupt_receipt_native_fallback": {
+      "pass": true
+    },
+    "source_pin_change_fail_closed": {
+      "pass": true
+    },
+    "source_restore_full_hash": {
+      "pass": true
+    },
+    "restart_reuse_no_recalc": {
+      "pass": true
+    },
+    "native_two_step_composition": {
+      "pass": true
+    },
+    "composition_unsupported_goal_rejected": {
+      "pass": true
+    },
+    "no_neural_training_or_weight_writes": {
+      "pass": true
+    },
+    "performance_vs_strong_native_repeat": {
+      "pass": false
+    }
+  },
+  "benchmark": {
+    "all": {
+      "native_cold": {
+        "n": 24,
+        "p50_ms": 25.1982835,
+        "p95_ms": 31.163822
+      },
+      "native_own_repeat": {
+        "n": 24,
+        "p50_ms": 2.0934464999999998,
+        "p95_ms": 5.108665
+      },
+      "candidate_cold": {
+        "n": 24,
+        "p50_ms": 54.956082,
+        "p95_ms": 64.750313
+      },
+      "candidate_exact_reuse": {
+        "n": 24,
+        "p50_ms": 5.783764,
+        "p95_ms": 11.020653
+      },
+      "reuse_p50_gain_percent_vs_native_repeat": -176.27952278694488,
+      "reuse_p95_gain_percent_vs_native_repeat": -115.72471477382051
+    },
+    "threshold": {
+      "native_cold": {
+        "n": 12,
+        "p50_ms": 25.979708000000002,
+        "p95_ms": 33.198785
+      },
+      "native_own_repeat": {
+        "n": 12,
+        "p50_ms": 2.1606225,
+        "p95_ms": 5.108665
+      },
+      "candidate_cold": {
+        "n": 12,
+        "p50_ms": 45.1676195,
+        "p95_ms": 57.131487
+      },
+      "candidate_exact_reuse": {
+        "n": 12,
+        "p50_ms": 6.4553125,
+        "p95_ms": 16.357993
+      },
+      "reuse_p50_gain_percent_vs_native_repeat": -198.77095605548863,
+      "reuse_p95_gain_percent_vs_native_repeat": -220.20093312049232
+    },
+    "conditional": {
+      "native_cold": {
+        "n": 12,
+        "p50_ms": 24.384839,
+        "p95_ms": 28.164292
+      },
+      "native_own_repeat": {
+        "n": 12,
+        "p50_ms": 1.958548,
+        "p95_ms": 9.746769
+      },
+      "candidate_cold": {
+        "n": 12,
+        "p50_ms": 62.3671585,
+        "p95_ms": 65.746507
+      },
+      "candidate_exact_reuse": {
+        "n": 12,
+        "p50_ms": 5.394622,
+        "p95_ms": 8.935203
+      },
+      "reuse_p50_gain_percent_vs_native_repeat": -175.43986667674218,
+      "reuse_p95_gain_percent_vs_native_repeat": 8.32651312450311
+    }
+  },
+  "original_cases": 24,
+  "warm_reused": 24,
+  "native_new_warm": 0,
+  "graph": {
+    "preflight": 27,
+    "run": 29,
+    "audit": 29,
+    "graph_proof": 17,
+    "node": 19,
+    "edge": 17,
+    "mmc30_falhas": 0,
+    "mmc30_afirmacoes": 29,
+    "oracle_cache": 27,
+    "composition": 1,
+    "reuse_index": 25,
+    "reuse_audit": 25,
+    "reuse_invalidated": 2
+  },
+  "compose": {
+    "id": "14998927266fc38c46db7b41b84bce0cfb7799e91c5d18cf567be0f10260f81d",
+    "goal": "compare_conditioned_event_rate",
+    "plan": [
+      "identificar",
+      "isolamento",
+      "extrair_limitado",
+      "qualificar",
+      "executar_frequencia",
+      "executar_condicional",
+      "cruzar",
+      "revisar",
+      "exportar"
+    ],
+    "trace": [
+      "identificar",
+      "isolamento",
+      "extrair_limitado",
+      "qualificar",
+      "executar_frequencia",
+      "executar_condicional",
+      "cruzar",
+      "revisar",
+      "exportar"
+    ],
+    "result": {
+      "prefix_rate": 0.6666666666666666,
+      "test_gain_brier": 0.22820793846045323
+    },
+    "source_hash": "00e3bc76e81c71b57f2a3ee0d2a8e3b9f6e3c0cd6c609fa86551dc33003fb8f8",
+    "retrieval": [
+      {
+        "query_xyz": [
+          0.3707865168539326,
+          0.9182958340544896,
+          0.5777777777777778
+        ],
+        "selected": {
+          "id": "proof:a665e9354ff2533465ccd80deb3dc91c78cbe4b66a67750c710171b58ad61776",
+          "sourceProof": "a665e9354ff2533465ccd80deb3dc91c78cbe4b66a67750c710171b58ad61776",
+          "operation": "frequencia",
+          "distance": 0.4660184482464862,
+          "weight": 0.95,
+          "score": 0.4438270935680821,
+          "nativeJob": "2187e2011aa4b70f836b29ca190ddd1c567adbbe94d4ccdf77f71d777b5656be"
+        },
+        "ranked": [
+          {
+            "id": "proof:a665e9354ff2533465ccd80deb3dc91c78cbe4b66a67750c710171b58ad61776",
+            "sourceProof": "a665e9354ff2533465ccd80deb3dc91c78cbe4b66a67750c710171b58ad61776",
+            "operation": "frequencia",
+            "distance": 0.4660184482464862,
+            "weight": 0.95,
+            "score": 0.4438270935680821,
+            "nativeJob": "2187e2011aa4b70f836b29ca190ddd1c567adbbe94d4ccdf77f71d777b5656be"
+          },
+          {
+            "id": "proof:329aa7fb65d4ecb074e355246a0ede843373e020c7f51a8a5e5302972d531bb2",
+            "sourceProof": "329aa7fb65d4ecb074e355246a0ede843373e020c7f51a8a5e5302972d531bb2",
+            "operation": "frequencia",
+            "distance": 0.48475763392999965,
+            "weight": 0.95,
+            "score": 0.46167393707619014,
+            "nativeJob": "e2ebc589f62299ef4dfd90dac893e8aa384f8cd860b09f5a8aaa241e65e04472"
+          },
+          {
+            "id": "proof:bb804979dc4f3d3efd1126fa70eab083860ceb6c7a180216355cb4b991325b2c",
+            "sourceProof": "bb804979dc4f3d3efd1126fa70eab083860ceb6c7a180216355cb4b991325b2c",
+            "operation": "frequencia",
+            "distance": 0.4878529987516515,
+            "weight": 0.95,
+            "score": 0.4646219035730014,
+            "nativeJob": "f978a009101340c8becece87cb1d0036fbe4658d1477b3bad9eecc27f8641088"
+          }
+        ],
+        "fallback": false,
+        "scope": "verified train evidence only; advisory; typed native input unchanged"
+      },
+      {
+        "query_xyz": [
+          0.3707865168539326,
+          0.9182958340544896,
+          0.5777777777777778
+        ],
+        "selected": {
+          "id": "proof:c8fe7de703e442ba3fc35f9f329b46e43d6869add80bb3fa2ca955968ae6c82b",
+          "sourceProof": "c8fe7de703e442ba3fc35f9f329b46e43d6869add80bb3fa2ca955968ae6c82b",
+          "operation": "padrao_condicional",
+          "distance": 0.19923714795562739,
+          "weight": 0.99,
+          "score": 0.18278637427121777,
+          "nativeJob": "7cbbfb635052474431aefc8db3843c740345111699976bbf28772120d48b85c1"
+        },
+        "ranked": [
+          {
+            "id": "proof:c8fe7de703e442ba3fc35f9f329b46e43d6869add80bb3fa2ca955968ae6c82b",
+            "sourceProof": "c8fe7de703e442ba3fc35f9f329b46e43d6869add80bb3fa2ca955968ae6c82b",
+            "operation": "padrao_condicional",
+            "distance": 0.19923714795562739,
+            "weight": 0.99,
+            "score": 0.18278637427121777,
+            "nativeJob": "7cbbfb635052474431aefc8db3843c740345111699976bbf28772120d48b85c1"
+          },
+          {
+            "id": "proof:f6652c5c65c150cbcc784357da8b31912bad656c13d8614a0214997a41d08e0b",
+            "sourceProof": "f6652c5c65c150cbcc784357da8b31912bad656c13d8614a0214997a41d08e0b",
+            "operation": "padrao_condicional",
+            "distance": 0.4194472299291786,
+            "weight": 0.99,
+            "score": 0.3848139724120904,
+            "nativeJob": "46e2b06e8beb9535274d2a7cc696ea56e1745864472d9d6c1ad6596c1a49e13c"
+          },
+          {
+            "id": "proof:6aae21596eb4bbb8e2b8d231fff5bcd16ae8c37f4cbb63734689f6fc6c878cef",
+            "sourceProof": "6aae21596eb4bbb8e2b8d231fff5bcd16ae8c37f4cbb63734689f6fc6c878cef",
+            "operation": "padrao_condicional",
+            "distance": 0.471039458494895,
+            "weight": 0.99,
+            "score": 0.43214629219715134,
+            "nativeJob": "82bd001342e05eec6b16735d439ba5f1ea39b6ea59ca46c9129ab508a8fb991f"
+          }
+        ],
+        "fallback": false,
+        "scope": "verified train evidence only; advisory; typed native input unchanged"
+      }
+    ],
+    "prior_proofs": [
+      "a665e9354ff2533465ccd80deb3dc91c78cbe4b66a67750c710171b58ad61776",
+      "c8fe7de703e442ba3fc35f9f329b46e43d6869add80bb3fa2ca955968ae6c82b"
+    ],
+    "native_receipts": [
+      "ab5a695c5cf4fda990664616d9cc6617401df012ebe34ef7cd735ffb666b22e6",
+      "42ba18be25c75c8b7100a056577aca7a9a4b0e1376cd91abdb8aecd51c7f5341"
+    ],
+    "recipe": {
+      "tipo": "conformidade",
+      "versao": "31.0",
+      "evidencia_sha256": "1019c6fda606d888141bb0cef1048dc10bd987551a68599b7706c36e75b7d6b6",
+      "estado_publicacao": "candidato",
+      "politica": "somente_simulacao",
+      "distancia": 0,
+      "variante": [
+        "identificar",
+        "isolamento",
+        "extrair_limitado",
+        "qualificar",
+        "executar_frequencia",
+        "executar_condicional",
+        "cruzar",
+        "revisar",
+        "exportar"
+      ],
+      "edicoes": [
+        {
+          "op": "igual",
+          "de": "identificar",
+          "para": "identificar"
+        },
+        {
+          "op": "igual",
+          "de": "isolamento",
+          "para": "isolamento"
+        },
+        {
+          "op": "igual",
+          "de": "extrair_limitado",
+          "para": "extrair_limitado"
+        },
+        {
+          "op": "igual",
+          "de": "qualificar",
+          "para": "qualificar"
+        },
+        {
+          "op": "igual",
+          "de": "executar_frequencia",
+          "para": "executar_frequencia"
+        },
+        {
+          "op": "igual",
+          "de": "executar_condicional",
+          "para": "executar_condicional"
+        },
+        {
+          "op": "igual",
+          "de": "cruzar",
+          "para": "cruzar"
+        },
+        {
+          "op": "igual",
+          "de": "revisar",
+          "para": "revisar"
+        },
+        {
+          "op": "igual",
+          "de": "exportar",
+          "para": "exportar"
+        }
+      ],
+      "empates": 1,
+      "conforme": true,
+      "aviso": "Distância de edição de sequências finitas; não implica autorização de reparo, concorrência ou causalidade."
+    },
+    "meta": {
+      "escolhida": {
+        "passos": [
+          "identificar",
+          "isolamento",
+          "extrair_limitado",
+          "qualificar",
+          "cruzar",
+          "revisar",
+          "exportar"
+        ],
+        "valido": true,
+        "motivo": "validado_estrutural",
+        "custo": 7
+      },
+      "variacoes": [
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "limite_obrigatorio",
+          "custo": 6
+        },
+        {
+          "passos": [
+            "identificar",
+            "isolamento",
+            "extrair_limitado",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": true,
+          "motivo": "validado_estrutural",
+          "custo": 7
+        },
+        {
+          "passos": [
+            "exportar",
+            "revisar",
+            "cruzar",
+            "qualificar",
+            "extrair",
+            "identificar"
+          ],
+          "valido": false,
+          "motivo": "precondicao:exportar",
+          "custo": 6
+        },
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar"
+          ],
+          "valido": false,
+          "motivo": "objetivo_ausente",
+          "custo": 5
+        },
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "repeticao",
+          "custo": 7
+        },
+        {
+          "passos": [
+            "identificar",
+            "qualificar",
+            "extrair",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "precondicao:qualificar",
+          "custo": 6
+        }
+      ],
+      "escopo": "planejamento declarativo; execução e semântica não comprovadas"
+    },
+    "formula": {
+      "freq": "threshold-hit-ratio/1",
+      "conditional": "independent rolling oracle"
+    },
+    "approved": true,
+    "holdout": true,
+    "promoted": false
+  },
+  "neural": {
+    "trained": false,
+    "v1_quality": "rejected R1",
+    "v2_quality": "rejected R2",
+    "runtime": "consultive only / no weight activation"
+  },
+  "approved": false,
+  "promoted": false,
+  "scope": "synthetic generic series only; no stable data or GUI/EXE"
+}

@@ -1,0 +1,456 @@
+{
+  "schema": "mrc-portable-r4/1",
+  "source_ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+  "factory_revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+  "adapter_code_sha": "140234f1a007e05edcba81e03fba0bba13be7c8912e74bb9463b07c22bebbff7",
+  "source_pins": 22,
+  "checks": {
+    "new_admission_24_exact": {
+      "pass": true
+    },
+    "four_factories_new_only": {
+      "pass": true
+    },
+    "native_control_and_admission_distinct": {
+      "pass": true
+    },
+    "holdout_no_graph_write": {
+      "pass": true
+    },
+    "novel_evidence_and_weighted_retrieval": {
+      "pass": true
+    },
+    "ticket_exact_revalidate": {
+      "pass": true
+    },
+    "duplicate_admission_refuses_repeat_wrapper": {
+      "pass": true
+    },
+    "ticket_changed_context_refused": {
+      "pass": true
+    },
+    "ticket_changed_goal_refused": {
+      "pass": true
+    },
+    "ticket_modified_refused": {
+      "pass": true
+    },
+    "unknown_and_false_rule_refused": {
+      "pass": true
+    },
+    "source_change_new_admission_refusal": {
+      "pass": true
+    },
+    "source_restored_exact_rehash": {
+      "pass": true
+    },
+    "admission_goal_composition_real": {
+      "pass": true
+    },
+    "no_neural_training": {
+      "pass": true
+    },
+    "native_http_isolated_no_cognitive_import": {
+      "pass": true
+    },
+    "native_http_run_results_24_pairs_exact": {
+      "pass": true
+    },
+    "no_cognitive_db_write_or_profile_change": {
+      "pass": true
+    },
+    "native_results_unchanged": {
+      "pass": true
+    },
+    "native_http_nonregression": {
+      "pass": false
+    }
+  },
+  "benchmark": {
+    "all": {
+      "admission_native_http_repeat": {
+        "n": 24,
+        "p50_ms": 13.2423745,
+        "p95_ms": 33.517751
+      },
+      "control_native_http_repeat": {
+        "n": 24,
+        "p50_ms": 12.0371495,
+        "p95_ms": 22.783149
+      },
+      "p50_relative_percent": 10.01254491356114,
+      "p95_relative_percent": 47.116410466349464
+    },
+    "threshold": {
+      "admission_native_http_repeat": {
+        "n": 12,
+        "p50_ms": 13.300232000000001,
+        "p95_ms": 25.282473
+      },
+      "control_native_http_repeat": {
+        "n": 12,
+        "p50_ms": 13.111402,
+        "p95_ms": 22.783149
+      },
+      "p50_relative_percent": 1.4401968607171245,
+      "p95_relative_percent": 10.970055105200771
+    },
+    "conditional": {
+      "admission_native_http_repeat": {
+        "n": 12,
+        "p50_ms": 10.527169,
+        "p95_ms": 150.838677
+      },
+      "control_native_http_repeat": {
+        "n": 12,
+        "p50_ms": 10.159168000000001,
+        "p95_ms": 27.285228
+      },
+      "p50_relative_percent": 3.6223537203046607,
+      "p95_relative_percent": 452.8217576191777
+    }
+  },
+  "candidate_approved": false,
+  "promoted": false,
+  "native_http_repeat_pairs": 24,
+  "native_http_source": {
+    "handler_blob": "c5d50e322dd3043b1282867956672f6431454aa8",
+    "routes": [
+      "POST /api/run",
+      "GET /api/results"
+    ],
+    "port_ephemeral": true,
+    "no_candidate_import": true,
+    "no_admission_import": true,
+    "cognitive_db_sha_before_after": "881770a859be1fa4b74e724048e25be82a2274dbc9249d358994a08c0e38e558",
+    "no_new_jobs": true
+  },
+  "graph": {
+    "preflight": 26,
+    "run": 26,
+    "audit": 26,
+    "graph_proof": 16,
+    "node": 18,
+    "edge": 16,
+    "mmc30_falhas": 0,
+    "mmc30_afirmacoes": 26,
+    "oracle_cache": 26,
+    "composition": 1
+  },
+  "composition": {
+    "id": "d4098edbe973dc3c2d0f0164f8bc6cc7e998eacd2c054f7f0c75d8bce30407c1",
+    "goal": "compare_conditioned_event_rate",
+    "plan": [
+      "identificar",
+      "isolamento",
+      "extrair_limitado",
+      "qualificar",
+      "executar_frequencia",
+      "executar_condicional",
+      "cruzar",
+      "revisar",
+      "exportar"
+    ],
+    "trace": [
+      "identificar",
+      "isolamento",
+      "extrair_limitado",
+      "qualificar",
+      "executar_frequencia",
+      "executar_condicional",
+      "cruzar",
+      "revisar",
+      "exportar"
+    ],
+    "result": {
+      "prefix_rate": 0.5172413793103449,
+      "test_gain_brier": 0.17962077781328734
+    },
+    "source_hash": "7eec08361fe700daecff580db1178f96a4838fc861dbc1260c16d442607b1d01",
+    "retrieval": [
+      {
+        "query_xyz": [
+          0.26744186046511625,
+          0.9991421039919088,
+          0.7468287526427061
+        ],
+        "selected": {
+          "id": "proof:307c81d660a73e635e635589797e893ff5e3ab3a205e2c11a7e24f7500a5dbeb",
+          "sourceProof": "307c81d660a73e635e635589797e893ff5e3ab3a205e2c11a7e24f7500a5dbeb",
+          "operation": "frequencia",
+          "distance": 0.6302000662532028,
+          "weight": 0.95,
+          "score": 0.6001905392887645,
+          "nativeJob": "656a2c683a7c8951af1f51ab40c7584acb386562e13c03346df9adbcb3b07d66"
+        },
+        "ranked": [
+          {
+            "id": "proof:307c81d660a73e635e635589797e893ff5e3ab3a205e2c11a7e24f7500a5dbeb",
+            "sourceProof": "307c81d660a73e635e635589797e893ff5e3ab3a205e2c11a7e24f7500a5dbeb",
+            "operation": "frequencia",
+            "distance": 0.6302000662532028,
+            "weight": 0.95,
+            "score": 0.6001905392887645,
+            "nativeJob": "656a2c683a7c8951af1f51ab40c7584acb386562e13c03346df9adbcb3b07d66"
+          },
+          {
+            "id": "proof:1252cb1f4cd5558f6923b9f83ec7bcb57b4400e135558d2147b2ff3622fad25c",
+            "sourceProof": "1252cb1f4cd5558f6923b9f83ec7bcb57b4400e135558d2147b2ff3622fad25c",
+            "operation": "frequencia",
+            "distance": 0.6619455209859617,
+            "weight": 0.95,
+            "score": 0.6304243057009159,
+            "nativeJob": "0171cfbfed818b0fee5fc83a9d2aee7ff79d504a86aa2225d176c6158d71152c"
+          },
+          {
+            "id": "proof:013225cda02c3628d6dc1b255bcd33f5555cda67e3822f0e2170aa5fe6c0159c",
+            "sourceProof": "013225cda02c3628d6dc1b255bcd33f5555cda67e3822f0e2170aa5fe6c0159c",
+            "operation": "frequencia",
+            "distance": 0.6674514079581164,
+            "weight": 0.95,
+            "score": 0.6356680075791584,
+            "nativeJob": "4e6eed6d38e128351f3d1365f56feabd1abb54578115a587c15ea246addc7689"
+          }
+        ],
+        "fallback": false,
+        "scope": "verified train evidence only; advisory; typed native input unchanged"
+      },
+      {
+        "query_xyz": [
+          0.26744186046511625,
+          0.9991421039919088,
+          0.7468287526427061
+        ],
+        "selected": {
+          "id": "proof:37002236fb07e3a6e3f371cfd32dd316561e11032300aa920d2fb58608fec09e",
+          "sourceProof": "37002236fb07e3a6e3f371cfd32dd316561e11032300aa920d2fb58608fec09e",
+          "operation": "padrao_condicional",
+          "distance": 0.40090750421945986,
+          "weight": 0.99,
+          "score": 0.3678050497426237,
+          "nativeJob": "c9fa6194bbd4acb018780f8c93f060ab27da4c760499e1c56a8b71a0ffae7351"
+        },
+        "ranked": [
+          {
+            "id": "proof:37002236fb07e3a6e3f371cfd32dd316561e11032300aa920d2fb58608fec09e",
+            "sourceProof": "37002236fb07e3a6e3f371cfd32dd316561e11032300aa920d2fb58608fec09e",
+            "operation": "padrao_condicional",
+            "distance": 0.40090750421945986,
+            "weight": 0.99,
+            "score": 0.3678050497426237,
+            "nativeJob": "c9fa6194bbd4acb018780f8c93f060ab27da4c760499e1c56a8b71a0ffae7351"
+          },
+          {
+            "id": "proof:04671a6f0bc62b0fd5d470513f86523b6586be64ff98ec4ae63e90dfc5557798",
+            "sourceProof": "04671a6f0bc62b0fd5d470513f86523b6586be64ff98ec4ae63e90dfc5557798",
+            "operation": "padrao_condicional",
+            "distance": 0.4173173755960412,
+            "weight": 0.99,
+            "score": 0.38285997761104695,
+            "nativeJob": "3e71194b34e5049d0bbaee9e1cff6f50133ed0150953168f7732bc1a1f962199"
+          },
+          {
+            "id": "proof:aaead3ec69e25faa3a64576f5ab3689ea381486d2af677f721f87840001de6ac",
+            "sourceProof": "aaead3ec69e25faa3a64576f5ab3689ea381486d2af677f721f87840001de6ac",
+            "operation": "padrao_condicional",
+            "distance": 0.5359092678892979,
+            "weight": 0.99,
+            "score": 0.491659878797521,
+            "nativeJob": "509b9d0d6c7782fcb7deb00abd2621c7d4ac8ae1e7929f92e399deb6858cc82c"
+          }
+        ],
+        "fallback": false,
+        "scope": "verified train evidence only; advisory; typed native input unchanged"
+      }
+    ],
+    "prior_proofs": [
+      "307c81d660a73e635e635589797e893ff5e3ab3a205e2c11a7e24f7500a5dbeb",
+      "37002236fb07e3a6e3f371cfd32dd316561e11032300aa920d2fb58608fec09e"
+    ],
+    "native_receipts": [
+      "a5514f412d3e8294b8e7a735c03366e854faabeee4ec2775cbc6809354366113",
+      "cdf7061306a2af62a375c18d6f2224f02895dfe2b3a1831765288dcf8f5dab55"
+    ],
+    "recipe": {
+      "tipo": "conformidade",
+      "versao": "31.0",
+      "evidencia_sha256": "1019c6fda606d888141bb0cef1048dc10bd987551a68599b7706c36e75b7d6b6",
+      "estado_publicacao": "candidato",
+      "politica": "somente_simulacao",
+      "distancia": 0,
+      "variante": [
+        "identificar",
+        "isolamento",
+        "extrair_limitado",
+        "qualificar",
+        "executar_frequencia",
+        "executar_condicional",
+        "cruzar",
+        "revisar",
+        "exportar"
+      ],
+      "edicoes": [
+        {
+          "op": "igual",
+          "de": "identificar",
+          "para": "identificar"
+        },
+        {
+          "op": "igual",
+          "de": "isolamento",
+          "para": "isolamento"
+        },
+        {
+          "op": "igual",
+          "de": "extrair_limitado",
+          "para": "extrair_limitado"
+        },
+        {
+          "op": "igual",
+          "de": "qualificar",
+          "para": "qualificar"
+        },
+        {
+          "op": "igual",
+          "de": "executar_frequencia",
+          "para": "executar_frequencia"
+        },
+        {
+          "op": "igual",
+          "de": "executar_condicional",
+          "para": "executar_condicional"
+        },
+        {
+          "op": "igual",
+          "de": "cruzar",
+          "para": "cruzar"
+        },
+        {
+          "op": "igual",
+          "de": "revisar",
+          "para": "revisar"
+        },
+        {
+          "op": "igual",
+          "de": "exportar",
+          "para": "exportar"
+        }
+      ],
+      "empates": 1,
+      "conforme": true,
+      "aviso": "Distância de edição de sequências finitas; não implica autorização de reparo, concorrência ou causalidade."
+    },
+    "meta": {
+      "escolhida": {
+        "passos": [
+          "identificar",
+          "isolamento",
+          "extrair_limitado",
+          "qualificar",
+          "cruzar",
+          "revisar",
+          "exportar"
+        ],
+        "valido": true,
+        "motivo": "validado_estrutural",
+        "custo": 7
+      },
+      "variacoes": [
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "limite_obrigatorio",
+          "custo": 6
+        },
+        {
+          "passos": [
+            "identificar",
+            "isolamento",
+            "extrair_limitado",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": true,
+          "motivo": "validado_estrutural",
+          "custo": 7
+        },
+        {
+          "passos": [
+            "exportar",
+            "revisar",
+            "cruzar",
+            "qualificar",
+            "extrair",
+            "identificar"
+          ],
+          "valido": false,
+          "motivo": "precondicao:exportar",
+          "custo": 6
+        },
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar"
+          ],
+          "valido": false,
+          "motivo": "objetivo_ausente",
+          "custo": 5
+        },
+        {
+          "passos": [
+            "identificar",
+            "extrair",
+            "extrair",
+            "qualificar",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "repeticao",
+          "custo": 7
+        },
+        {
+          "passos": [
+            "identificar",
+            "qualificar",
+            "extrair",
+            "cruzar",
+            "revisar",
+            "exportar"
+          ],
+          "valido": false,
+          "motivo": "precondicao:qualificar",
+          "custo": 6
+        }
+      ],
+      "escopo": "planejamento declarativo; execução e semântica não comprovadas"
+    },
+    "formula": {
+      "freq": "threshold-hit-ratio/1",
+      "conditional": "independent rolling oracle"
+    },
+    "approved": true,
+    "holdout": true,
+    "promoted": false
+  },
+  "neural": {
+    "trained": false,
+    "R1": "rejected",
+    "R2": "rejected",
+    "runtime": "no neural weight activation"
+  },
+  "scope": "admission candidate + original MRC HTTP repeat; no desktop GUI/EXE/installed promotion or lottery"
+}

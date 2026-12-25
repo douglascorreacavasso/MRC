@@ -1,0 +1,165 @@
+{
+  "schema": "mrc-portable-r1/1",
+  "source_ref": "ff9a00bf123bbd7daaca0b814eba1b348934c98f",
+  "factory_revision": "cb92224c35e9826e7e1dcfdd786a24fbf6295ef5f63b4c767818cc0446bcca75",
+  "scope": "synthetic generic series; native queue entrypoint isolated; not production/GUI; no lottery",
+  "checks": {
+    "native_conditional_train": {
+      "pass": true
+    },
+    "native_conditional_holdout": {
+      "pass": true
+    },
+    "holdout_graph_unchanged": {
+      "pass": true
+    },
+    "native_threshold_train": {
+      "pass": true
+    },
+    "native_threshold_holdout": {
+      "pass": true
+    },
+    "holdout_threshold_graph_unchanged": {
+      "pass": true
+    },
+    "all_valid_native_and_exact": {
+      "pass": true
+    },
+    "all_receipts_unique": {
+      "pass": true
+    },
+    "counterevidence_separated": {
+      "pass": true
+    },
+    "four_factories_trace": {
+      "pass": true
+    },
+    "formula_registry": {
+      "pass": true
+    },
+    "rule_unknown_false": {
+      "pass": true
+    },
+    "invalid_scope_no_write": {
+      "pass": true
+    },
+    "invalid_nan_no_write": {
+      "pass": true
+    },
+    "split_mismatch_no_write": {
+      "pass": true
+    },
+    "stale_preflight_no_native_or_graph": {
+      "pass": true
+    },
+    "stale_preflight_restore": {
+      "pass": true
+    },
+    "warm_hits_fresh_results": {
+      "pass": true
+    },
+    "warm_idempotent_graph": {
+      "pass": true
+    },
+    "restart_audit_without_native_rerun": {
+      "pass": true
+    },
+    "restart_replay_idempotent": {
+      "pass": true
+    },
+    "tampered_native_receipt_no_graph": {
+      "pass": true
+    },
+    "receipt_restore_native_audit": {
+      "pass": true
+    },
+    "baseline_native_parity": {
+      "pass": true
+    },
+    "native_mlp_holdout_frozen": {
+      "pass": true
+    },
+    "mlp_quality_vs_strong_baseline": {
+      "pass": false
+    }
+  },
+  "native_valid": 82,
+  "labels": {
+    "verified_positive": 40,
+    "verified_counterevidence": 12,
+    "holdout": 30
+  },
+  "graph": {
+    "preflight": 82,
+    "run": 96,
+    "audit": 96,
+    "graph_proof": 40,
+    "node": 42,
+    "edge": 40,
+    "mmc30_falhas": 0,
+    "mmc30_afirmacoes": 96
+  },
+  "benchmark": {
+    "native_fresh": {
+      "n": 12,
+      "p50_ms": 29.5117065,
+      "p95_ms": 33.358563
+    },
+    "candidate_cold": {
+      "n": 12,
+      "p50_ms": 51.0934975,
+      "p95_ms": 92.335613
+    },
+    "candidate_warm_fresh_native": {
+      "n": 12,
+      "p50_ms": 41.5215485,
+      "p95_ms": 53.187287
+    },
+    "warm_relative_change_vs_native": 40.695179724696715,
+    "warm_change_vs_cold": -18.73418236831408,
+    "preflight_warm": {
+      "n": 12,
+      "p50_ms": 1.1038785,
+      "p95_ms": 1.552567
+    }
+  },
+  "neural": {
+    "train_rows": 40,
+    "test_rows": 24,
+    "epochs": 32,
+    "native_train_updates": 1280,
+    "native_holdouts": 24,
+    "weight_sha_before": "1d85d6b3cbda609485061f32ad6f7c6486dd45bf3751c6cb235342ca91bb0442",
+    "weight_sha_after": "1d85d6b3cbda609485061f32ad6f7c6486dd45bf3751c6cb235342ca91bb0442",
+    "metrics_mse": {
+      "mlp": 0.0025360873578719493,
+      "mean": 0.0026298471475793323,
+      "ridge": 0.002719286186964998,
+      "zero": 0.005335694371473454
+    },
+    "family_mse": {
+      "holdout-bursts": {
+        "mlp": 0.0016571170308142546,
+        "mean": 0.0019205181585553995,
+        "ridge": 0.0014885973225694754,
+        "zero": 0.0024342121344063834
+      },
+      "holdout-switch": {
+        "mlp": 0.001453826113452046,
+        "mean": 0.0014087055006772177,
+        "ridge": 0.0018661843957091617,
+        "zero": 0.005907800058109104
+      },
+      "holdout-xor": {
+        "mlp": 0.004497318929349547,
+        "mean": 0.00456031778350538,
+        "ridge": 0.004803076842616357,
+        "zero": 0.007665070921904872
+      }
+    },
+    "approved": false,
+    "promoted": false
+  },
+  "candidate_approved": false,
+  "promoted": false
+}
