@@ -1,0 +1,13 @@
+# Padronização da janela nativa — 25/12/2026
+
+Objetivo: remover a faixa superior do Windows, não apenas escurecê-la. WinForms/WebView2: sem WS_CAPTION; região arredondada no estado normal, região retangular ao maximizar dentro da área útil; controles minimizar, maximizar/restaurar e fechar inseridos no cabeçalho existente; área de arraste e hit-test de redimensionamento; Alt+Espaço abre menu acessível. Controles de origem mantidos. Sem alterar os motores, pesos, grafos, dados ou regras.
+
+**Prova final:** 11/11 verificações por shell candidato e 11/11 por entrypoint instalado com fixture sintética. Fechamento real resultou em exit 0. Captura Win32 sintética e, para MRCF, capturas da bancada real em perfil vazio. Drag foi validado pelo binding do evento, não por gesto de mouse físico; resize foi testado por hit-test do canto, não por arraste físico. Max dentro da área útil e restauração aprovados. Auditoria de compilação: 0 erros, um aviso de conflito WindowsBase do pacote WebView2. Ajuste de teclado corrigiu descarte prematuro do menu (R3/R4 negativos preservados); R5 passou, R6 realinhou controles do MRCF no título e repetiu testes. R1 de rota MRCF falhou por HttpClient descartado no harness, R2/R3/R6 passaram. Nenhum dado produzido pelo histórico foi reprocessado.
+
+**Backup:** original MRC.dll e atalho MRCF 1.2 com SHA conferido antes/depois e ensaio de restauração em cópia. Instalação com processos encerrados; nenhuma alteração de registro do Windows ou navegador padrão. Rollback somente com alvo fechado: restaurar bytes de MRC.dll original no diretório MRC, restaurar bytes do atalho MRCF 1.2; os sidecars podem permanecer inertes (não são chamados pelo atalho original). Não tocar nas bases. Artefatos QA/backup locais separados. Capturas e hashes no relatório, sem material privado.
+
+## MRC 0.1.26
+
+Somente MRC.dll foi substituída, preservando MRC.exe, MrcBackend.exe, diretórios de trabalho e versão instalada. Apphost e backend têm hashes antes/depois iguais. O código candidata está em instaladores/desktop/Program.cs e ChromeWindow.cs, com versão fonte local ff9a00b (VERSION de origem 0.1.27; DLL instalada 0.1.26 demonstrada idêntica ao build local antes do patch). Reproduzir build de escopo 0.1.26: copiar esses dois .cs e ícone para pasta candidata, usar MRC-shell-0.1.26.csproj como MRC.csproj e compilar dotnet build -c Release (dependências existentes). Não usar projeto de release para sobrescrever dados.
+
+Teste pelo MRC.exe instalado em modo explícito de fixture (MRC_WINDOW_QA); nenhum motor iniciado, nenhuma base de loteria consultada. Teste funcional do MRC com perfil real e validação estética pelo usuário pendentes. Não afirmar homologação funcional integral.
