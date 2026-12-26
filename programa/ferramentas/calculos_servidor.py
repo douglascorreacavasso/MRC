@@ -635,8 +635,9 @@ def main():
             from . import dados_legado_mega, orquestrador
         except ImportError:
             import dados_legado_mega, orquestrador
-        dados_legado_mega.garantir(engine.MEGA_DATA, engine.ROOT)
-        orquestrador.iniciar(engine, log=lambda m: print(m, flush=True))
+        if os.environ.get("MRC_DISABLE_AUTOMATIC") != "1":
+            dados_legado_mega.garantir(engine.MEGA_DATA, engine.ROOT)
+            orquestrador.iniciar(engine, log=lambda m: print(m, flush=True))
     except Exception as exc:  # não impede o programa de abrir
         print("Cruzamento automático não iniciado:", exc, flush=True)
     print(f"MRC local: {ORIGIN}/index.html | dados: {engine.HOME}",flush=True)

@@ -105,6 +105,7 @@ sealed class MainWindow : Form
         info.Environment["MRC_PROJECT_ROOT"]=root;
         info.Environment["MRC_PORT"]=port.ToString();
         info.Environment["MRC_INSTANCE"]=instance;
+        if(smoke)info.Environment["MRC_DISABLE_AUTOMATIC"]="1";
         backend=Process.Start(info)??throw new IOException("Motor não iniciou.");
         var address=$"http://127.0.0.1:{port}";
         using var http=new HttpClient(){Timeout=TimeSpan.FromSeconds(2)};
@@ -165,8 +166,17 @@ sealed class MainWindow : Form
                         ok=false;
                         for(var i=0;i<120;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__smoke==='ok' && !document.querySelector('#pj-detalhe #pj-instrucoes'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Mega, API ou importador ausente.");
-                        await core.ExecuteScriptAsync("window.MCR.irPara('varredura')");
-                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")!="true")throw new IOException("Botões de importação e cálculo ausentes na Varredura.");
+                        await core.ExecuteScriptAsync("window.MCR.irPara('hipoteses');window.__rr='pending';window.MRC_API('receitas-rastreio?project=mega').then(r=>window.__rr=r.recipes.some(x=>x.id==='mega-rastreio-integrado-r1')?'ok':'missing').catch(e=>window.__rr=e.message)");
+                        ok=false;
+                        for(var i=0;i<80;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(window.__rr==='ok' && document.querySelector('#rr-workspace .rr-item'))")=="true"){ok=true;break;}}
+                        if(!ok)throw new IOException("Receita ou bancada de hipoteses ausente.");
+                        await core.ExecuteScriptAsync("window.MCR.irPara('varredura');");
+                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#rr-workspace .rr-scan'))")!="true")throw new IOException("Bancada de varredura ausente.");
+                        await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=true;");
+                        ok=false;
+                        for(var i=0;i<40;i++){await Task.Delay(150);if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")=="true"){ok=true;break;}}
+                        if(!ok)throw new IOException("Ferramentas anteriores ausentes.");
+                        await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=false;");
                         var print=Environment.GetEnvironmentVariable("MRC_SMOKE_PRINT");
                         if(!string.IsNullOrEmpty(print)){await Task.Delay(500);using var stream=File.Create(print);await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);}
                         Environment.ExitCode=0;Close();
