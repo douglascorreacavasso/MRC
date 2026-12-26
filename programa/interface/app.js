@@ -616,11 +616,11 @@
     $$("[data-ico-app]").forEach(e => e.innerHTML = svgAppTag());
     const h = REAL.historico.slice(-6).reverse();
     $("#ini-recentes").innerHTML = h.map((x, i) => `<li data-rec="${REAL.historico.length - 1 - i}" data-dica="${esc(x.texto.slice(0, 220))}"><b>${esc(x.quando.slice(0, 22))}</b>${esc(x.texto.slice(0, 80))}…</li>`).join("");
-     $$("#ini-recentes li").forEach(li => li.onclick = () => { window.MRC_PROJECTS.openMega(); irPara("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
+     $$("#ini-recentes li").forEach(li => li.onclick = () => { window.MRC_PROJECTS.openMega(); mostrarApp("tempo"); const x = REAL.historico[+li.dataset.rec]; abrirGaveta(`<h3>${esc(x.quando)}</h3><p style="white-space:pre-wrap">${esc(x.texto)}</p>`); });
     $("#ini-cont-resumo").textContent = `última tela: ${(TELAS.find(t => t.id === telaAtual) || TELAS[0]).nome}`;
-    $("#bt-continuar").onclick = () => window.MRC_PROJECTS.openMega();
+    $("#bt-continuar").onclick = () => { window.MRC_PROJECTS.openMega(); mostrarApp(telaAtual==="projetos"?"painel":telaAtual); };
     $$("[data-modo]").forEach(b=>b.onclick=()=>{if(b.dataset.modo==="projetos")mostrarApp("projetos");else window.MRC_PROJECTS.createNew();});
-    $$("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();irPara(b.dataset.ir);});
+    $$("[data-ir]").forEach(b => b.onclick = () => {window.MRC_PROJECTS.openMega();mostrarApp(b.dataset.ir);});
     $("#bt-inicio-tour").onclick = iniciarTour;
     $("#bt-inicio-aula").onclick = () => { mostrarApp(); window.MCR_AULAS && window.MCR_AULAS.entrar(); };
   }
