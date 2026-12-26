@@ -17,7 +17,7 @@ static class Program
         Application.Run(new MainWindow(args.Contains("--smoke"), args.Contains("--vincular-projeto")));
     }
 }
-sealed class MainWindow : Form
+sealed class MainWindow : ChromeWindow
 {
     readonly WebView2 view = new() { Dock = DockStyle.Fill };
     readonly bool smoke, reselect;
@@ -36,24 +36,8 @@ sealed class MainWindow : Form
         BackColor=Color.FromArgb(0x16,0x1c,0x23);
         view.DefaultBackgroundColor=Color.FromArgb(0x16,0x1c,0x23);
         Controls.Add(view);
-        HandleCreated+=(_,_)=>BarraIntegrada(Color.FromArgb(0x16,0x1c,0x23),Color.FromArgb(0xdc,0xe6,0xf0),true);
-        Shown+=async (_,_)=>await Start();
+        Shown+=async (_,_)=>{var qa=Environment.GetEnvironmentVariable("MRC_WINDOW_QA");if(!string.IsNullOrEmpty(qa))await ShellQa(view,Path.Combine(Path.GetDirectoryName(qa)!,"profile-mrc"),qa);else await Start();};
         FormClosed+=(_,_)=>Stop();
-    }
-    // 0.1.15: barra de título na cor do próprio programa (sem faixa branca do Windows).
-    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size);
-    void BarraIntegrada(Color fundo,Color texto,bool escuro)
-    {
-        try
-        {
-            int on=escuro?1:0;
-            if(DwmSetWindowAttribute(Handle,20,ref on,4)!=0)DwmSetWindowAttribute(Handle,19,ref on,4); // modo escuro (Win10 1809+ / Win11)
-            int cor=fundo.R|(fundo.G<<8)|(fundo.B<<16), txt=texto.R|(texto.G<<8)|(texto.B<<16);
-            DwmSetWindowAttribute(Handle,35,ref cor,4);   // cor da barra (Win11)
-            DwmSetWindowAttribute(Handle,34,ref cor,4);   // cor da borda (Win11)
-            DwmSetWindowAttribute(Handle,36,ref txt,4);   // cor do título (Win11)
-        }
-        catch(Exception ex){Debug.WriteLine(ex);}
     }
     static string? MegaFolder(string root)
     {
@@ -133,6 +117,7 @@ sealed class MainWindow : Form
             var core=view.CoreWebView2;
             core.Settings.AreDevToolsEnabled=false;
             core.Settings.IsStatusBarEnabled=false;
+            await BindChrome(core,source=>source.StartsWith(origin+"/",StringComparison.Ordinal));
             core.NavigationStarting+=(_,e)=>{if(!e.Uri.StartsWith(origin+"/",StringComparison.Ordinal))e.Cancel=true;};
             core.NewWindowRequested+=(_,e)=>e.Handled=true;
             core.WebMessageReceived+=(_,e)=>{
@@ -142,7 +127,7 @@ sealed class MainWindow : Form
                     if(doc.RootElement.TryGetProperty("barra",out var b)&&doc.RootElement.TryGetProperty("texto",out var t))
                     {
                         var fundo=ColorTranslator.FromHtml(b.GetString()!);var tx=ColorTranslator.FromHtml(t.GetString()!);
-                        BarraIntegrada(fundo,tx,fundo.GetBrightness()<0.5f);BackColor=fundo;
+                        BackColor=fundo;view.DefaultBackgroundColor=fundo;
                     }
                 }
                 catch(Exception ex){Debug.WriteLine(ex);}
@@ -177,6 +162,7 @@ sealed class MainWindow : Form
                         for(var i=0;i<40;i++){await Task.Delay(150);if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Ferramentas anteriores ausentes.");
                         await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=false;");
+                        if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#topo > .mrc-shell-controls')?.getBoundingClientRect().width>0 && document.querySelectorAll('#topo > .mrc-shell-controls button').length===3)")!="true")throw new IOException("Controles integrados da janela ausentes.");
                         var print=Environment.GetEnvironmentVariable("MRC_SMOKE_PRINT");
                         if(!string.IsNullOrEmpty(print)){await Task.Delay(500);using var stream=File.Create(print);await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);}
                         Environment.ExitCode=0;Close();
