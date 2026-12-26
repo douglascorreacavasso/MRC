@@ -163,6 +163,9 @@ sealed class MainWindow : ChromeWindow
                         if(!ok)throw new IOException("Ferramentas anteriores ausentes.");
                         await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=false;");
                         if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#topo > .mrc-shell-controls')?.getBoundingClientRect().width>0 && document.querySelectorAll('#topo > .mrc-shell-controls button').length===3)")!="true")throw new IOException("Controles integrados da janela ausentes.");
+                        ok=false;
+                        for(var i=0;i<60;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#topo .rr-global-progress[data-state=idle]') && document.querySelector('#topo .rr-global-label')?.textContent.includes('Nenhum cálculo ativo'))")=="true"){ok=true;break;}}
+                        if(!ok)throw new IOException("Indicador global de progresso não confirmou o estado ocioso.");
                         var print=Environment.GetEnvironmentVariable("MRC_SMOKE_PRINT");
                         if(!string.IsNullOrEmpty(print)){await Task.Delay(500);using var stream=File.Create(print);await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);}
                         Environment.ExitCode=0;Close();

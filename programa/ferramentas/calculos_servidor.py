@@ -173,6 +173,17 @@ class Handler(SimpleHTTPRequestHandler):
             if u.path == "/api/receitas-rastreio":
                 import receitas_rastreio as receitas
                 self.reply(receitas.list_all(engine,q["project"][0])); return
+            if u.path == "/api/receitas-rastreio/progresso":
+                import receitas_rastreio as receitas
+                project=q.get("project",["mega"])[0]
+                self.reply({"runs":receitas.progress(engine,project)}); return
+            if u.path == "/api/progresso-global":
+                import receitas_rastreio as receitas
+                projects=projetos.list_projects(engine)
+                ids=[x["id"] for x in projects]
+                runs=[v for pid in ids for v in receitas.progress(engine,pid)]
+                jobs=[observed(x["id"]) for x in engine.jobs()]
+                self.reply({"runs":runs,"jobs":[{k:j.get(k) for k in ("id","filename","project","kind","state","total","finished","current_id","samples","updated")} for j in jobs]}); return
             if u.path == "/api/receitas-rastreio/status":
                 import receitas_rastreio as receitas
                 self.reply(receitas.status(engine,q["project"][0],q["id"][0])); return

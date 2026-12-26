@@ -7,3 +7,12 @@
 @media(max-width:650px){.rr-head{display:block}.rr-badge{display:inline-block;margin-top:6px}.rr-two,.rr-metrics{grid-template-columns:1fr}.rr-layout>.rr-box:first-child .rr-list{grid-template-columns:1fr}}
 
 .rr-sticky{position:sticky;top:0;z-index:4;background:var(--fundo2);border:1px solid var(--borda);border-radius:9px;padding:7px;margin:4px 0 8px}.rr-stage-details{margin-top:5px}.rr-stage-details>summary{font-size:12px;color:var(--sub);cursor:pointer;margin-left:39px}.rr-run-order{padding-left:0!important;list-style:none}.rr-run-order li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--borda)}.rr-run-order li span{flex:1}.rr-run-order li small{font-size:10px;white-space:nowrap}
+
+/* Compact indicator inside the existing header identity, no duplicate title bar. */
+.rr-global-progress{display:flex;align-items:center;gap:6px;max-width:min(48vw,460px);min-width:0;font-size:11px;line-height:1.25;color:var(--sub);margin-top:3px}
+.rr-global-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:11px!important}
+.rr-global-progress[data-state="running"] .rr-global-label{color:var(--gelo)}
+.rr-global-progress[data-state="blocked"] .rr-global-label{color:var(--cand)}
+.rr-global-progress progress{flex:0 0 65px;width:65px;height:6px;accent-color:var(--gelo)}
+.rr-global-progress progress[hidden]{display:none}
+.rr-progress-label{font-weight:650;color:var(--tx)!important;font-variant-numeric:tabular-nums}

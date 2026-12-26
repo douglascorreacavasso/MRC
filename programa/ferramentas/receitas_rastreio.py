@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 _LOCK=threading.RLock()
 _WORKERS={}
+_SUMMARY_CACHE={}
 OPERATORS={'inventario_historico','mapas_20h','cruzamento_descritivo','validacao','manual','calculo_declarativo'}
 HEX=re.compile(r'^[a-f0-9]{32}$')
 SOURCES={'formulas_ml3_chutes.csv':'compostas','formulas_ml3_lab_chutes.csv':'compostas',
@@ -139,6 +140,66 @@ def status(e,p,i):
         if r.get('state')=='running' and (str(q) not in _WORKERS or not _WORKERS[str(q)].is_alive()):
             r['state']='paused';r['error']='Processo anterior interrompido; retome do último recibo.';r['updated']=now();atomic(q,r)
         return r
+def _run_summary(r,progress_path):
+    stages=r.get('recipe_snapshot',{}).get('stages',[])
+    current=next((s for s in stages if s.get('id')==r.get('current_stage')),None)
+    done=r.get('completed_stages',0); total=r.get('total_stages',0)
+    selected=r.get('combination_ids',[])
+    p={'id':r['id'],'project':r['project'],'recipe_id':r['recipe_id'],
+       'recipe_name':r.get('recipe_snapshot',{}).get('name',r['recipe_id']),
+       'state':r['state'],'updated':r.get('updated'),'current_stage':r.get('current_stage'),
+       'current_stage_title':current.get('title') if current else None,
+       'completed_stages':done,'total_stages':total,
+       'stage_percent':100.*done/total if total and 0<=done<=total else None,
+       'receipt_count':len(r.get('receipts',[])),'pause_requested':r.get('pause_requested',False),
+       'error':r.get('error'),'current_calculations':None}
+    if current and current.get('operator')=='calculo_declarativo':
+        tasks=current.get('calculations',{})
+        if all(isinstance(tasks.get(k),list) for k in selected):
+            count=sum(len(tasks[k]) for k in selected)
+            if count:
+                completed=0
+                if progress_path.is_file() and (r['state']=='running' or any(rc.get('stage')==current['id'] and rc.get('status')=='complete' for rc in r.get('receipts',[]))):
+                    work=read(progress_path)
+                    if work.get('stage')==current['id'] and work.get('recipe_sha256')==r.get('recipe_sha256') and work.get('total')==count:
+                        completed=work.get('completed',0)
+                if not isinstance(completed,int) or not 0<=completed<=count:completed=0
+                p['current_calculations']={'completed':completed,'total':count,'percent':100.*completed/count}
+    declarative=[s for s in stages if s.get('operator')=='calculo_declarativo']
+    planned=sum(sum(len(s.get('calculations',{}).get(k,[])) for k in selected) for s in declarative)
+    actual=sum(rc.get('count',0) for rc in r.get('receipts',[]) if rc.get('operator')=='calculo_declarativo' and rc.get('status')=='complete')
+    live=p['current_calculations']
+    if live and not any(rc.get('stage')==r.get('current_stage') and rc.get('status')=='complete' for rc in r.get('receipts',[])):
+        actual+=live['completed']
+    p['declarative_calculations']={'completed':min(actual,planned),'total':planned,
+        'percent':100.*min(actual,planned)/planned if planned else None,
+        'all_stages_declarative':bool(stages) and len(declarative)==len(stages)}
+    return p
+
+def progress(e,p):
+    # Read snapshots only when file metadata changes. Work counters are separately
+    # journaled; the cache stores summaries, never heavy recipe snapshots.
+    with _LOCK:
+        b=root(e,p)
+        result=[]
+        paths=sorted((b/'runs').glob('*/run.json'))
+        valid={str(q) for q in paths}
+        for k in list(_SUMMARY_CACHE):
+            if k.startswith(str(b)+os.sep) and k not in valid:_SUMMARY_CACHE.pop(k,None)
+        for q in paths:
+            k=str(q); work=q.parent/'progress.json'
+            st=q.stat(); ws=work.stat().st_mtime_ns if work.is_file() else None
+            alive=bool(_WORKERS.get(k) and _WORKERS[k].is_alive())
+            key=(st.st_mtime_ns,st.st_size,ws,alive)
+            cached=_SUMMARY_CACHE.get(k)
+            if cached and cached[0]==key:result.append(cached[1]);continue
+            run=status(e,p,q.parent.name)
+            summary=_run_summary(run,work)
+            st=q.stat()
+            _SUMMARY_CACHE[k]=((st.st_mtime_ns,st.st_size,ws,alive),summary)
+            result.append(summary)
+        return sorted(result,key=lambda s:(s.get('updated') or '',s['id']),reverse=True)
+
 def start(e,p,rid,combo_ids):
     with _LOCK:
         ensure_default(e,p);r=read(root(e,p)/'recipes'/f'{ident(rid)}.json')
@@ -176,8 +237,14 @@ def _worker(e,p,i):
                 if r['pause_requested']:r.update(state='paused',updated=now());atomic(q,r);return
                 if n>=r['total_stages']:r.update(state='complete',current_stage=None,updated=now());atomic(q,r);return
                 stage=recipe['stages'][n];r.update(current_stage=stage['id'],updated=now());atomic(q,r)
+                if stage['operator']=='calculo_declarativo':
+                    count=sum(len(stage.get('calculations',{}).get(k,[])) for k in r['combination_ids'])
+                    atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':0,'total':count,'updated':now()})
             fn=EXEC.get(stage['operator'])
-            if stage['operator']=='calculo_declarativo':out=stage_declarative(e,stage,r['combination_ids'],q.parent,n)
+            if stage['operator']=='calculo_declarativo':
+                def confirmed(done,total):
+                    with _LOCK:atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':done,'total':total,'updated':now()})
+                out=stage_declarative(e,stage,r['combination_ids'],q.parent,n,confirmed)
             elif not fn or p!='mega':out={'status':'blocked','reason':'Etapa precisa de operador formalizado para este projeto.'}
             else:out=fn(e,recipe['config'],r['combination_ids'],q.parent)
             receipt={'stage':stage['id'],'operator':stage['operator'],'recipe_sha256':r['recipe_sha256'],'at':now(),**out}
@@ -193,16 +260,19 @@ def _worker(e,p,i):
     finally:
         _WORKERS.pop(str(q),None)
 
-def stage_declarative(e,stage,selected,out,n):
+def stage_declarative(e,stage,selected,out,n,confirmed=None):
     tasks=stage['calculations']
     missing=[k for k in selected if k not in tasks]
     if missing:return {'status':'blocked','reason':'Combinacoes sem calculos declarados: '+', '.join(missing)}
     results={}
+    total=sum(len(tasks[k]) for k in selected);done=0
     for k in selected:
         result=[]
         for task in tasks[k]:
             e.validate_task(task)
             result.append({'task_sha256':digest(task),'result':e.exact(task)})
+            done+=1
+            if confirmed:confirmed(done,total)
         results[k]=result
     path=out/f'calculations-{n+1:02d}.json'
     atomic(path,results)
