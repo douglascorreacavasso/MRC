@@ -6,3 +6,5 @@ pandas
 opencv-python-headless
 pyinstaller>=6.16
 astronomy-engine==2.1.19
+
+tzdata
