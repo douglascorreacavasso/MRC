@@ -14,7 +14,7 @@ python instaladores/testar_projetos_browser.py
 Check "Interface e execucao"
 dotnet publish instaladores/desktop/MRC.csproj -c Release -r win-x64 --self-contained true -o dist/publish
 Check "Desktop"
-python -m PyInstaller --noconfirm --clean --onedir --noconsole --name MrcBackend --hidden-import astro_mapas --hidden-import astronomy --paths programa/ferramentas --paths programa/motores --hidden-import MCR_V4.perfis_recorrentes --hidden-import fila_cruzamento --hidden-import cruzamento_total --hidden-import geometria_imagem --hidden-import seis_periodos --hidden-import mrc_duas_levas --distpath dist/backend --workpath dist/backend-work --specpath dist programa/ferramentas/mrc_backend.py
+python -m PyInstaller --noconfirm --clean --onedir --noconsole --name MrcBackend --hidden-import astro_mapas --hidden-import astronomy --hidden-import receitas_rastreio --collect-data tzdata --paths programa/ferramentas --paths programa/motores --hidden-import MCR_V4.perfis_recorrentes --hidden-import fila_cruzamento --hidden-import cruzamento_total --hidden-import geometria_imagem --hidden-import seis_periodos --hidden-import mrc_duas_levas --distpath dist/backend --workpath dist/backend-work --specpath dist programa/ferramentas/mrc_backend.py
 Check "Motor"
 New-Item -ItemType Directory -Force dist/publish/motor,dist/publish/seed | Out-Null
 Copy-Item dist/backend/MrcBackend/* dist/publish/motor -Recurse -Force
