@@ -1,0 +1,200 @@
+/* New project-scoped hypotheses / scans. Read-only until explicit backend commands. */
+(function(){
+"use strict";
+const NS="receitas-rastreio",cache=new Map(),clone=x=>JSON.parse(JSON.stringify(x));
+const E=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e};
+const safe=(v,n=300)=>String(v??"").slice(0,n);
+const uid=p=>p+"-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9));
+const btn=(text,fn,id,cls="bt")=>{const x=E("button",text,cls);x.type="button";x.onclick=fn;if(id)x.id=id;return x};
+const p=(text,cl="sub")=>E("p",text,cl);
+const box=(title,sub)=>{const x=E("section",undefined,"vidro painel rr-box");if(title)x.append(E("h3",title));if(sub)x.append(p(sub));return x};
+const grid=(n="rr-two")=>E("div",undefined,n);
+const operators={calculo_declarativo:"Cálculos declarativos por combinação",inventario_historico:"Inventário histórico",mapas_20h:"Mapas às 20h",cruzamento_descritivo:"Cruzamento descritivo",validacao:"Validação independente",manual:"Manual — formalização necessária"};
+const familyList={fechamentos:"Receitas históricas com fechamento",eco:"Ecos / repetições",pares:"Pares / coocorrências",trios:"Trios / multissucessos",temporais:"Períodos / microperíodos",transformacoes:"Transformações de valores",astronomia:"Dados astronômicos (hipótese)",massas_quantico:"Massas / analogias quânticas (hipótese)",perfis:"Perfis hipotéticos",generica:"Famílias próprias"};
+const stateLabels={queued:"Na fila",pending:"Pendente",running:"Em processamento",paused:"Pausado",blocked:"Bloqueado",completed:"Concluído",complete:"Concluído",failed:"Falhou",awaiting_inputs:"Aguardando entradas",cancelled:"Cancelado",interrupted:"Interrompido"};
+const stateLabel=s=>stateLabels[s]||safe(s||"Não informado",50);
+function req(suffix,project,body,extra){
+ const path=NS+suffix+(body===undefined?"?"+new URLSearchParams({project:String(project.id),...(extra||{})}).toString():"");
+ return window.MRC_API(path,body===undefined?undefined:{project:project.id,...body});
+}
+function defaults(project){
+ const m=project.id==="mega";
+ const stages=(m?[
+ ["inventario_historico","Receitas históricas com seis inclusões","Inventariar receitas com acertos retrospectivos e suas origens."],
+ ["mapas_20h","Mapas às 20h e períodos","Anexar contexto astronômico, período e microperíodo do acerto; local exato pendente."],
+ ["cruzamento_descritivo","Receitas multissucesso e semelhanças","Cruzar acertos repetidos, semelhanças e dias consecutivos."],
+ ["manual","Variáveis fantasmas e combinações","Formalizar variáveis isoladas/combinadas antes de executar."],
+ ["cruzamento_descritivo","Mapear todos os concursos históricos","Catalogar cobertura e diferenças em relação ao controle."],
+ ["validacao","Validação independente","Preservar dados futuros e reserva até protocolo aprovado."]]:
+ [["inventario_historico","Inventário histórico","Preservar origens e entradas."],["cruzamento_descritivo","Cruzamento descritivo","Comparar observações de forma descritiva."],["validacao","Validação independente","Definir controles e preservar a reserva."]]).map(([operator,title,description])=>({id:uid("etapa"),operator,title,description}));
+ return {name:m?"Rastreio histórico — Mega":"Nova hipótese",description:"Plano de pesquisa descritiva por projeto; sem previsão.",version:1,stages,combinations:m?[{id:"isoladas",title:"Variáveis isoladas",description:"Medir cada família separadamente."},{id:"combinadas",title:"Variáveis combinadas",description:"Comparar blocos de famílias e manter controle."},{id:"controle",title:"Controle nulo",description:"Referência descritiva."}]:[{id:"principal",title:"Combinação principal",description:"Plano inicial."}],config:{
+ families:m?["todas as fórmulas compostas disponíveis","variações de parâmetros","famílias recorrentes"]:[],
+ ghosts:{mode:"separadas_e_combinadas",variables:[],notes:""},astro:{natal_date:m?"1996-03-11":"",time:"20:00",city:m?"São Paulo":"",exact_location:m?"pendente; centro da cidade provisório":"",timezone:m?"America/Sao_Paulo":"",lat:m?-23.5505:null,lon:m?-46.6333:null,day:m,opposite:"rotacao_180",profiles:m?["direto","oposto","compatibilidade_simbolica","incompatibilidade_simbolica"]:[],orb_degrees:7,weights:{"0":1,"60":.7,"90":-.55,"120":1,"180":-.7},profile_notes:"",notes:""},
+ periods:{period:m?[60,120,240]:[],micro:m?[4,12,24]:[],notes:""},transform:{mode:m?"discretizacao_angular_diagnostica":"identidade",rules:""},
+ controls:{baseline:true,shuffle:true,multiple_tests:true,no_future:true,notes:""},
+ holdout:{discovery:m?[1,2019]:[],validation:m?[2020,2559]:[],reserve:m?[2560,3099]:[],future:m?3100:null,locked:true,notes:"Nunca selecionar ou recalibrar com dados futuros."},stage_hints:{}}};
+}
+function normalize(raw,project){
+ const d=defaults(project),r={...d,...clone(raw||{})},old=r.config||{};
+ r.config={...d.config,...old};
+ for(const k of ["ghosts","astro","periods","transform","controls","holdout","stage_hints"])r.config[k]={...d.config[k],...(old[k]||{})};
+
+ r.config.families=Array.isArray(old.families)?old.families.slice():d.config.families;
+ r.config.controls.no_future=true;r.config.holdout.locked=true;
+ r.stages=Array.isArray(r.stages)?r.stages:d.stages;r.combinations=Array.isArray(r.combinations)?r.combinations:d.combinations;
+ return r;
+}
+function field(parent,label,value,change,opts={}){
+ const l=E("label",undefined,"rr-field");l.append(E("span",label));
+ const i=opts.multiline?E("textarea"):E("input");if(!opts.multiline)i.type=opts.type||"text";else i.rows=opts.rows||2;
+ i.value=value??"";i.maxLength=opts.limit||2000;i.setAttribute("aria-label",label);if(opts.id)i.id=opts.id;if(opts.placeholder)i.placeholder=opts.placeholder;if(opts.readonly)i.readOnly=true;
+ i.oninput=()=>change(i.value);l.append(i);parent.append(l);return i;
+}
+function select(parent,label,value,options,change,id){
+ const l=E("label",undefined,"rr-field"),s=E("select");s.setAttribute("aria-label",label);if(id)s.id=id;l.append(E("span",label));
+ for(const [k,t] of Object.entries(options)){const o=E("option",t);o.value=k;s.append(o);}s.value=value;if(s.selectedIndex<0)s.selectedIndex=0;s.onchange=()=>change(s.value);l.append(s);parent.append(l);return s;
+}
+function check(parent,label,value,change,disabled=false){
+ const l=E("label",undefined,"rr-check"),i=E("input");i.type="checkbox";i.checked=!!value;i.disabled=disabled;i.onchange=()=>change(i.checked);l.append(i,E("span",label));parent.append(l);return i;
+}
+function header(host,project,title,sub){
+ const h=E("div",undefined,"rr-head"),a=E("div");a.append(E("span","LABORATÓRIO DE RASTREIO  /  "+safe(project.name,120),"rr-eyebrow"),E("h2",title),p(sub));h.append(a,E("span","Pesquisa descritiva • sem previsão","rr-badge"));host.append(h);
+}
+function section(parent,title){const h=E("div",undefined,"rr-inline");h.append(E("h4",title));parent.append(h);return h}
+function controlsRow(parent){const x=E("div",undefined,"rr-actions");parent.append(x);return x}
+function arrayField(parent,label,value,change,opts={}){
+ return field(parent,label,Array.isArray(value)?value.join(", "):"",v=>{
+  if(opts.text)change(v.split(/[,\n]/).map(s=>s.trim()).filter(Boolean));
+  else {const a=v.split(",").map(s=>s.trim()).filter(Boolean);change(a.map(s=>/^\d+$/.test(s)?Number(s):s))}
+ },opts)
+}
+function numberField(parent,label,value,change,opts={}){
+ return field(parent,label,value??"",v=>change(v.trim()===""?null:Number(v)),{...opts,type:"number"})
+}
+function validateRecipe(r,project){
+ const text=(v,max=2000)=>typeof v==="string"&&v.trim()&&v.length<=max;
+ if(!text(r.name,120)||!text(r.description))return "Nome e objetivo são obrigatórios (nome até 120 caracteres).";
+ for(const a of [r.stages,r.combinations])if(!Array.isArray(a)||a.length<1||a.length>32||a.some(x=>!text(x.title,120)||!text(x.description)||!/^[a-z0-9_-]{1,80}$/.test(x.id)))return "Informe entre 1 e 32 etapas/combinações, cada uma com título e descrição.";
+ const c=r.config;
+ for(const a of [c.periods.period,c.periods.micro])if(!Array.isArray(a)||a.some(x=>!Number.isInteger(x)||x<1))return "Períodos e microperíodos devem ser inteiros positivos separados por vírgulas.";
+ if(!Array.isArray(c.ghosts.variables)||!Array.isArray(c.astro.profiles))return "Variáveis e perfis devem ser listas.";
+ if(project.id==="mega"){
+  const h=c.holdout,parts=[h.discovery,h.validation,h.reserve];
+  if(!Number.isInteger(h.future)||h.future<3100||parts.some(a=>!Array.isArray(a)||a.length!==2||a.some(x=>!Number.isInteger(x))||a[0]<1||a[1]<a[0]||a[1]>=h.future)||parts[0][1]>=parts[1][0]||parts[1][1]>=parts[2][0])return "Partições inválidas: dois concursos inteiros por intervalo, cronologia sem sobreposição e futuro ≥ 3100.";
+  if(c.astro.lat!==null&&(!Number.isFinite(c.astro.lat)||Math.abs(c.astro.lat)>90))return "Latitude inválida.";
+  if(c.astro.lon!==null&&(!Number.isFinite(c.astro.lon)||Math.abs(c.astro.lon)>180))return "Longitude inválida.";
+ }
+ if(!Number.isFinite(c.astro.orb_degrees)||c.astro.orb_degrees<=0||c.astro.orb_degrees>180||Object.values(c.astro.weights||{}).some(v=>!Number.isFinite(v)))return "Orbe ou pesos angulares inválidos.";
+ return null;
+}
+function renderConfig(host,project,nav){
+ header(host,project,"Configuração de hipóteses","Defina uma receita por projeto. Etapas, famílias, contexto, combinações e controles ficam juntos.");
+ const layout=grid("rr-layout"),left=box("Receitas do projeto","Cada projeto possui seu próprio conjunto."),right=box();layout.append(left,right);host.append(layout);
+ const status=p("Consultando receitas…","rr-notice"),list=E("div",undefined,"rr-list");status.setAttribute("role","status");left.append(btn("+ Nova receita",newRecipe,"rr-nova","bt prim"),status,list);
+ let recipes=[],ready=false,saving=false,draft=null,chosen=null,dirty=false,tab="structure",saveBtn,badge,note;
+ const mem=cache.get(project.id);if(mem){draft=normalize(mem.draft,project);chosen=mem.chosen;dirty=mem.dirty;}
+ function remember(){if(draft)cache.set(project.id,{draft:clone(draft),chosen,dirty})}
+ function changed(){dirty=true;remember();if(badge){badge.textContent="Rascunho não salvo";badge.dataset.dirty="true"}}
+ function replace(r){if(dirty&&!confirm("Descartar as alterações não salvas?"))return;draft=normalize(r,project);chosen=r.id||null;dirty=!chosen;remember();draw()}
+ function newRecipe(){replace(defaults(project))}
+ function drawList(){list.replaceChildren();if(!recipes.length)list.append(p(ready?"Nenhuma receita registrada.":"Aguardando motor."));for(const r of recipes){const b=btn(safe(r.name,120),()=>replace(r),undefined,"rr-item"+(r.id===chosen?" active":""));b.append(E("small","Versão "+safe(r.version||1,20)+" • "+(r.stages||[]).length+" etapas"));list.append(b)}}
+ async function load(){try{const res=await req("",project);if(!host.isConnected)return;if(!Array.isArray(res.recipes))throw Error("Lista de receitas inválida.");recipes=res.recipes.filter(r=>String(r.project??project.id)===String(project.id));ready=true;status.textContent=recipes.length+" receita(s) registrada(s).";if(!draft&&recipes.length){draft=normalize(recipes[0],project);chosen=recipes[0].id;dirty=false;remember()}draw()}catch(e){if(host.isConnected){ready=false;status.textContent="Motor indisponível: "+safe(e.message)+". Rascunhos não são salvos.";draw()}}}
+ async function save(){
+  if(!ready||saving||!draft)return;
+  const invalid=validateRecipe(draft,project);if(invalid){note.textContent=invalid;return}
+  saving=true;saveBtn.disabled=true;note.textContent="Salvando no motor…";
+  const recipe={name:draft.name.trim(),description:draft.description,stages:clone(draft.stages),combinations:clone(draft.combinations),config:clone(draft.config),version:1};if(chosen)recipe.id=chosen;
+  try{const res=await req("/save",project,{recipe});if(!host.isConnected)return;if(!res?.recipe?.id||String(res.recipe.project??project.id)!==String(project.id))throw Error("Salvamento não confirmado.");
+   chosen=res.recipe.id;draft=normalize(res.recipe,project);dirty=false;recipes=[...recipes.filter(r=>r.id!==chosen),res.recipe];remember();saving=false;draw();note.textContent="Receita registrada no motor. Nenhuma execução iniciada.";
+  }catch(e){if(host.isConnected){saving=false;saveBtn.disabled=!ready;note.textContent="Não salvo: "+safe(e.message)}}
+ }
+ function draw(){
+  drawList();right.replaceChildren();
+  if(!draft){right.append(E("h3","Crie uma hipótese de investigação"),p("Descreva o plano e suas condições antes de executar."),btn("Criar receita",newRecipe));return}
+  const h=E("div",undefined,"rr-inline");h.append(E("h3",chosen?"Editar hipótese":"Nova hipótese"));badge=E("span",dirty?"Rascunho não salvo":"Receita registrada","rr-state");badge.dataset.dirty=String(dirty);h.append(badge);right.append(h);
+  const actionTop=controlsRow(right);actionTop.classList.add("rr-sticky");saveBtn=btn("Salvar receita",save,"rr-salvar","bt prim");saveBtn.disabled=!ready||saving;actionTop.append(saveBtn,btn("Abrir Varredura",()=>{remember();nav("varredura")},"rr-ir-varredura"));note=p("Configurar uma receita não comprova hipótese.","rr-notice");note.setAttribute("role","status");right.append(note);const g=grid();field(g,"Nome da hipótese",draft.name,v=>{draft.name=v;changed()},{id:"rr-nome",limit:120});field(g,"Projeto vinculado",project.name,()=>{},{readonly:true,id:"rr-projeto"});right.append(g);
+  field(right,"Objetivo e descrição",draft.description,v=>{draft.description=v;changed()},{multiline:true,id:"rr-descricao"});
+  const tabs=E("div",undefined,"rr-tabs"),body=E("div",undefined,"rr-editor");for(const [id,t] of [["structure","01  Etapas e combinações"],["variables","02  Variáveis e contexto"],["controls","03  Transformações e controles"]])tabs.append(btn(t,()=>{tab=id;drawBody()},"rr-tab-"+id,"rr-tab"));
+  right.append(tabs,body);
+  drawBody();
+  function drawBody(){body.replaceChildren();for(const b of tabs.children){const on=b.id==="rr-tab-"+tab;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}if(tab==="structure")structure(body);else if(tab==="variables")variables(body);else protocol(body)}
+  function move(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];changed();drawBody()}
+  function structure(b){
+   const h=section(b,"Etapas ordenadas");h.append(btn("+ Etapa",()=>{draft.stages.push({id:uid("etapa"),title:"Nova etapa",description:"Descrever as entradas e o objetivo da etapa.",operator:"manual"});changed();drawBody()},"rr-add-stage"));
+   draft.stages.forEach((s,i)=>{const row=E("article",undefined,"rr-step"),head=E("div",undefined,"rr-stephead");head.append(E("span",String(i+1).padStart(2,"0"),"rr-number"));field(head,"Título da etapa "+(i+1),s.title,v=>{s.title=v;changed()},{limit:160});
+    const a=E("div",undefined,"rr-mini");const up=btn("↑",()=>move(draft.stages,i,-1),undefined,"bt rr-small"),down=btn("↓",()=>move(draft.stages,i,1),undefined,"bt rr-small");up.disabled=i===0;down.disabled=i===draft.stages.length-1;up.setAttribute("aria-label","Mover etapa "+(i+1)+" para cima");down.setAttribute("aria-label","Mover etapa "+(i+1)+" para baixo");
+    const remove=btn("Remover",()=>{draft.stages.splice(i,1);delete draft.config.stage_hints[s.id];changed();drawBody()},undefined,"bt rr-small");remove.setAttribute("aria-label","Remover etapa "+(i+1));a.append(up,down,remove);head.append(a);row.append(head);
+    const more=E("details",undefined,"rr-stage-details");const label=E("summary",(operators[s.operator]||"Manual")+" • descrição e dicas");more.append(label);select(more,"Operador da etapa "+(i+1),s.operator,operators,v=>{s.operator=v;calcs.hidden=v!=="calculo_declarativo";label.textContent=(operators[v]||"Manual")+" • descrição e dicas";changed()});
+    field(more,"Descrição da etapa "+(i+1),s.description,v=>{s.description=v;changed()},{multiline:true});field(more,"Dicas da etapa "+(i+1),s.hint||draft.config.stage_hints[s.id]||"",v=>{s.hint=v;draft.config.stage_hints[s.id]=v;changed()},{multiline:true,placeholder:"Campos, fontes, condições e ressalvas"});const calcs=E("div");calcs.hidden=s.operator!=="calculo_declarativo";more.append(calcs);
+    calcs.append(p("Operações nativas: formula, binomial, hipergeometrica, frequencia. Informe um objeto JSON com os IDs das combinações como chaves. Até 32 cálculos por etapa. Sem execução de código."));
+    calcs.append(p("IDs disponíveis: "+draft.combinations.map(c=>c.id).join(" · ")));
+    const input=field(calcs,"Cálculos por combinação",typeof s.calculations==="string"?s.calculations:JSON.stringify(s.calculations||{},null,2),v=>{try{s.calculations=JSON.parse(v);input.setCustomValidity("")}catch(e){s.calculations=v;input.setCustomValidity("JSON inválido")}changed()},{multiline:true,rows:6,limit:120000,placeholder:'{"principal":[{"operacao":"frequencia","valores":[1,2,3],"limiar":2}]}'});
+    row.append(more);b.append(row);
+   });
+   const c=section(b,"Combinações a investigar");c.append(btn("+ Combinação",()=>{draft.combinations.push({id:uid("comb"),title:"Nova combinação",description:"Descrever as famílias e o escopo da combinação."});changed();drawBody()},"rr-add-combo"));
+   draft.combinations.forEach((s,i)=>{const row=E("article",undefined,"rr-step"),h=E("div",undefined,"rr-stephead");field(h,"Combinação "+(i+1),s.title,v=>{s.title=v;changed()},{limit:160});h.append(btn("Remover",()=>{draft.combinations.splice(i,1);changed();drawBody()},undefined,"bt rr-small"));row.append(h);field(row,"Famílias e escopo da combinação "+(i+1),s.description,v=>{s.description=v;changed()},{multiline:true});b.append(row)});
+  }
+  function variables(b){
+   const c=draft.config,f=box("Famílias de fórmulas");const ck=grid();const families={...familyList};for(const k of c.families)if(!(k in families))families[k]=safe(k,120);
+   for(const [k,t] of Object.entries(families))check(ck,t,c.families.includes(k),v=>{c.families=v?[...new Set([...c.families,k])]:c.families.filter(x=>x!==k);changed()});
+   f.append(ck);const add=controlsRow(f);let newFamily="";field(add,"Família própria",newFamily,v=>{newFamily=v},{limit:120});add.append(btn("Adicionar",()=>{const k=newFamily.trim();if(k&&!c.families.includes(k)){c.families.push(k);changed();drawBody()}}));b.append(f);
+   const gh=box("Variáveis fantasmas");select(gh,"Modo",c.ghosts.mode,{separadas:"Separadas",combinadas:"Combinadas",separadas_e_combinadas:"Separadas e combinadas"},v=>{c.ghosts.mode=v;changed()},"rr-ghost-mode");
+   arrayField(gh,"Variáveis fantasmas e parâmetros",c.ghosts.variables,v=>{c.ghosts.variables=v;changed()},{text:true,multiline:true,rows:3,placeholder:"Separe por vírgula; informe unidade e fonte nas dicas."});field(gh,"Dicas sobre variáveis",c.ghosts.notes,v=>{c.ghosts.notes=v;changed()},{multiline:true});b.append(gh);
+   const a=box("Contexto astronômico e perfis","São hipóteses de contexto. Coordenadas provisórias não confirmam o local exato.");const n=grid();
+   for(const [k,t,o] of [["natal_date","Data natal",{type:"date",id:"rr-natal-data"}],["time","Horário natal / referência",{type:"time",id:"rr-natal-hora"}],["city","Cidade natal",{id:"rr-natal-cidade"}],["exact_location","Local exato / confirmação",{id:"rr-natal-local",placeholder:"Pendente de confirmação"}],["timezone","Fuso horário",{id:"rr-natal-fuso"}]])field(n,t,c.astro[k],v=>{c.astro[k]=v;changed()},o);
+   numberField(n,"Latitude (confirme a origem)",c.astro.lat,v=>{c.astro.lat=v;changed()},{id:"rr-lat"});numberField(n,"Longitude (confirme a origem)",c.astro.lon,v=>{c.astro.lon=v;changed()},{id:"rr-lon"});numberField(n,"Orbe em graus",c.astro.orb_degrees,v=>{c.astro.orb_degrees=v;changed()},{id:"rr-orbe"});a.append(n);
+   check(a,"Mapa do dia de cada evento histórico",c.astro.day??true,v=>{c.astro.day=v;changed()});select(a,"Mapa oposto",c.astro.opposite,{rotacao_180:"Rotação de 180 graus",manual:"Hipótese manual"},v=>{c.astro.opposite=v;changed()},"rr-oposto");
+   a.append(E("h4","Perfis de sorte / azar hipotéticos — variáveis de contexto"));const profiles={direto:"Direto",oposto:"Oposto",compatibilidade_simbolica:"Compatibilidade simbólica (sorte)",incompatibilidade_simbolica:"Incompatibilidade simbólica (azar)"};
+   for(const k of c.astro.profiles)if(!(k in profiles))profiles[k]=safe(k,120);const pr=grid();for(const [k,t] of Object.entries(profiles))check(pr,t,c.astro.profiles.includes(k),v=>{c.astro.profiles=v?[...new Set([...c.astro.profiles,k])]:c.astro.profiles.filter(x=>x!==k);changed()});a.append(pr);
+   a.append(E("h4","Pesos dos aspectos angulares"));const wg=grid();for(const k of Object.keys(c.astro.weights||{}))numberField(wg,k+"°",c.astro.weights[k],v=>{c.astro.weights[k]=v;changed()});a.append(wg);
+   field(a,"Definição dos perfis hipotéticos",c.astro.profile_notes,v=>{c.astro.profile_notes=v;changed()},{multiline:true});field(a,"Fonte do mapa e observações",c.astro.notes,v=>{c.astro.notes=v;changed()},{multiline:true});b.append(a);
+   const per=box("Períodos e microperíodos"),g2=grid();arrayField(g2,"Períodos (inteiros separados por vírgulas)",c.periods.period,v=>{c.periods.period=v;changed()},{id:"rr-periodos"});arrayField(g2,"Microperíodos (inteiros separados por vírgulas)",c.periods.micro,v=>{c.periods.micro=v;changed()},{id:"rr-microperiodos"});per.append(g2);field(per,"Repetições e dias consecutivos",c.periods.notes,v=>{c.periods.notes=v;changed()},{multiline:true});b.append(per);
+  }
+  function protocol(b){
+   const c=draft.config,t=box("Esquema de transformação dos valores");select(t,"Transformação",c.transform.mode,{discretizacao_angular_diagnostica:"Discretização angular diagnóstica",identidade:"Identidade",aritmetica:"Aritmética declarada",normalizacao:"Normalização",temporal:"Posição temporal / defasagem",manual:"Manual, exige formalização"},v=>{c.transform.mode=v;changed()},"rr-transform-mode");
+   field(t,"Regras de transformação, unidades e fontes",c.transform.rules,v=>{c.transform.rules=v;changed()},{multiline:true,rows:4});b.append(t);
+   const x=box("Controles e referência");check(x,"Baseline de referência",c.controls.baseline,v=>{c.controls.baseline=v;changed()});check(x,"Controle nulo embaralhado / adequado",c.controls.shuffle,v=>{c.controls.shuffle=v;changed()});check(x,"Correção de comparações múltiplas",c.controls.multiple_tests,v=>{c.controls.multiple_tests=v;changed()});check(x,"Não usar informação futura na descoberta",true,()=>{},true);field(x,"Critério de rejeição",c.controls.notes,v=>{c.controls.notes=v;changed()},{multiline:true});b.append(x);
+   const h=box("Separação temporal e holdout","A reserva permanece fechada até protocolo validado."),g=grid();
+   for(const [k,t] of [["discovery","Descoberta"],["validation","Validação"],["reserve","Reserva independente"]])arrayField(g,t+" (início, fim)",c.holdout[k],v=>{c.holdout[k]=v;changed()},{id:"rr-holdout-"+k,limit:180});numberField(g,"Primeiro concurso futuro (bloqueado)",c.holdout.future,v=>{c.holdout.future=v;changed()},{id:"rr-holdout-future"});h.append(g);check(h,"Bloquear reserva e futuro durante definição",true,()=>{},true);field(h,"Requisitos para avançar",c.holdout.notes,v=>{c.holdout.notes=v;changed()},{multiline:true});b.append(h);
+  }
+ }
+ draw();load();
+}
+function renderScan(host,project,nav){
+ header(host,project,"Varredura","Selecione receita e combinações. O motor informa cada etapa, bloqueio e checkpoint; nada começa sozinho.");
+ const layout=grid("rr-scan"),left=box("Preparar execução"),right=box("Execução e recebimentos");layout.append(left,right);host.append(layout);
+ let recipes=[],runs=[],run=null,ready=false,busy=false;
+ const choose=select(left,"Hipótese registrada","",{"":"Selecione a hipótese"},drawComb,"rr-hipotese-run"),comb=E("div"),info=p("Consultando receitas…","rr-notice");info.setAttribute("role","status");left.append(comb,info);
+ const a=controlsRow(left),start=btn("Iniciar varredura",begin,"rr-iniciar","bt prim");a.append(start,btn("Configurar hipótese",()=>nav("hipoteses"),"rr-ir-config"));
+ const notice=p("Nenhuma execução confirmada.","rr-notice");notice.setAttribute("role","status");const metrics=grid("rr-metrics"),ctrl=E("div",undefined,"rr-actions"),stages=E("div"),receipts=E("div"),history=E("div",undefined,"rr-list");
+ const pause=btn("Pausar",()=>command("pause"),"rr-pausar"),resume=btn("Retomar",()=>command("resume"),"rr-retomar"),refresh=btn("Atualizar estado",getStatus,"rr-atualizar");ctrl.append(pause,resume,refresh);right.append(notice,metrics,ctrl,E("h4","Progresso por etapa"),stages,E("h4","Recibos e checkpoints"),receipts,E("h4","Histórico de execuções"),history);
+ const selected=()=>recipes.find(r=>r.id===choose.value),selectedIds=()=>[...comb.querySelectorAll("input:checked")].map(q=>q.value);
+ const isActive=r=>r&&["queued","pending","running","pausing","resuming"].includes(r.state);const active=()=>isActive(run);
+ function buttons(){start.disabled=!ready||busy||!selected()||!selectedIds().length||runs.some(isActive)||run?.state==="paused";pause.disabled=busy||!["running","queued"].includes(run?.state)||run?.pause_requested===true;resume.disabled=busy||run?.state!=="paused";refresh.disabled=busy||!run}
+ function drawComb(){comb.replaceChildren();const r=selected();if(!r){comb.append(p("Nenhuma hipótese selecionada."));buttons();return}comb.append(E("h4","Combinações"));for(const x of r.combinations||[]){const l=E("label",undefined,"rr-combo"),q=E("input");q.type="checkbox";q.value=x.id;q.onchange=buttons;l.append(q,E("b",safe(x.title,160)),E("small",safe(x.description),"sub"));comb.append(l)}comb.append(p("Selecione uma ou mais combinações. Nenhuma começa por padrão."));buttons()}
+ function metric(k,v){const x=E("div",undefined,"rr-metric");x.append(E("small",k),E("strong",v));return x}
+ function drawHistory(){history.replaceChildren();if(!runs.length){history.append(p("Sem execuções neste projeto."));return}for(const r of [...runs].reverse()){const b=btn(safe(r.id,30)+" • "+stateLabel(r.state),()=>{run=r;progress();getStatus()},undefined,"rr-item"+(run?.id===r.id?" active":""));b.append(E("small","Receita: "+safe(r.recipe_id,40)));history.append(b)}}
+ function progress(){
+  metrics.replaceChildren();stages.replaceChildren();receipts.replaceChildren();
+  if(!run){metrics.append(metric("Estado","Não iniciado"),metric("Etapas","—"),metric("Recibos","0"));stages.append(p("O progresso será exibido somente após confirmação."));receipts.append(p("Sem checkpoint confirmado."));buttons();return}
+  const total=Number.isInteger(run.total_stages)?run.total_stages:null,done=Number.isInteger(run.completed_stages)?run.completed_stages:Array.isArray(run.completed_stages)?run.completed_stages.length:null,rs=Array.isArray(run.receipts)?run.receipts:[];
+  metrics.append(metric("Estado",stateLabel(run.state)),metric("Etapas confirmadas",done===null||total===null?"—":done+" / "+total),metric("Recibos",String(rs.length)));
+  if(total>0&&done!==null&&done>=0&&done<=total){const v=E("progress");v.max=total;v.value=done;v.setAttribute("aria-label","Progresso confirmado");stages.append(v)}
+  stages.append(p("Etapa atual: "+safe(typeof run.current_stage==="object"?run.current_stage?.title??run.current_stage?.id:run.current_stage??"—",100)));
+  if(run.recipe_sha256)stages.append(p("Snapshot da receita: "+safe(run.recipe_sha256,64),"mono rr-sha"));
+  const recipe=run.recipe_snapshot||recipes.find(r=>r.id===run.recipe_id);if(recipe?.stages?.length){const ol=E("ol",undefined,"rr-run-order");for(const s of recipe.stages){const li=E("li"),receipt=[...rs].reverse().find(x=>x&&typeof x==="object"&&(x.stage===s.id||x.stage_id===s.id));const status=receipt?(receipt.status==="done"||receipt.status==="complete"?"Recibo confirmado":receipt.status==="blocked"?"Bloqueada":safe(receipt.status||"Recibo recebido",40)):(run.current_stage===s.id?stateLabel(run.state):"Não confirmada");li.append(E("span",safe(s.title,160)),E("small",status,"rr-state"));ol.append(li)}stages.append(p("Ordem do snapshot do run, quando fornecido; demais informações são plano cadastrado."),ol)}
+  if(!rs.length)receipts.append(p("Nenhum recibo confirmado."));
+  for(const r of rs){const c=E("article",undefined,"rr-step");if(typeof r==="string")c.append(p(safe(r,200),"mono rr-sha"));else if(r&&typeof r==="object"){c.append(E("b",safe(r.title??r.stage??r.stage_id??r.operator??"Recibo",160)),p(safe(r.status??r.state??"Metadado recebido",100)));const sha=r.receipt_sha256??r.sha256;if(typeof sha==="string")c.append(p("SHA do recibo: "+safe(sha,64),"mono rr-sha"));if(typeof r.file==="string")c.append(p("Artefato: "+safe(r.file,120),"mono rr-sha"));if(typeof r.file_sha256==="string")c.append(p("SHA do artefato: "+safe(r.file_sha256,64),"mono rr-sha"));for(const [k,t] of [["rows","Observações"],["maps","Mapas"],["six","Acertos históricos de seis"],["coverage","Cobertura registrada"],["mapped_success_rows","Registros mapeados"]])if(Number.isFinite(r[k]))c.append(p(t+": "+r[k]));for(const v of [r.scope,r.note,r.reason,r.message])if(typeof v==="string")c.append(p(safe(v,400)))}receipts.append(c)}
+  notice.textContent=run.error?"Motor: "+safe(typeof run.error==="string"?run.error:run.error.message??"Execução bloqueada."):stateLabel(run.state)+" • atualizado: "+safe(run.updated||"não informado",80);buttons();drawHistory();
+ }
+ function record(r){if(!r||typeof r.id!=="string"||typeof r.state!=="string")throw Error("Execução não confirmada pelo motor.");if(r.project&&String(r.project)!==String(project.id))throw Error("Resposta de outro projeto recusada.");run=r;runs=[...runs.filter(x=>x.id!==r.id),r];progress()}
+ function error(e){notice.textContent="Motor: "+safe(e.message)+" • nenhuma confirmação nova."}
+ async function load(){try{const x=await req("",project);if(!host.isConnected)return;if(!Array.isArray(x.recipes)||!Array.isArray(x.runs))throw Error("Lista inválida.");recipes=x.recipes.filter(r=>String(r.project??project.id)===String(project.id));runs=x.runs.filter(r=>!r.project||String(r.project)===String(project.id));ready=true;for(const r of recipes){const o=E("option",safe(r.name,160));o.value=r.id;choose.append(o)}info.textContent=recipes.length+" hipótese(s) disponível(is).";if(runs.length)run=runs[runs.length-1];drawComb();progress();drawHistory()}catch(e){if(host.isConnected){info.textContent="Motor indisponível: "+safe(e.message);ready=false;buttons()}}}
+ async function begin(){const r=selected(),ids=selectedIds();if(start.disabled||!r||!ids.length)return;busy=true;buttons();notice.textContent="Solicitação enviada…";try{const x=await req("/start",project,{recipe_id:r.id,combination_ids:ids});if(host.isConnected)record(x.run)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
+ async function command(kind){if(!run||busy)return;busy=true;buttons();try{const x=await req("/"+kind,project,{id:run.id});if(host.isConnected)record(x.run)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
+ async function getStatus(){if(!run||busy||!host.isConnected)return;busy=true;buttons();const id=run.id;try{const x=await req("/status",project,undefined,{id});if(host.isConnected&&run?.id===id)record(x)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
+ function tick(){if(!host.isConnected)return;if(active())getStatus();setTimeout(tick,2500)}
+ buttons();progress();drawHistory();load();tick();
+}
+window.MRC_RECEITAS={config:renderConfig,scan:renderScan};
+})();

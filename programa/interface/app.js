@@ -141,7 +141,7 @@
     { id: "painel", nome: "Painel", ico: "painel", dica: "Resumo do estudo: o que foi medido e o que sobrou" },
     { id: "fontes", nome: "Fontes", ico: "fontes", dica: "De onde vêm os dados (só leitura) e o que cada fonte tem" },
     { id: "cinza", nome: "Tons de cinza", ico: "cinza", dica: "511 combinações de grupos × 2, 3, 4, 5 e 6 dentro, com a chance exata" },
-    { id: "hipoteses", nome: "Hipóteses", ico: "hipoteses", dica: "Todas as hipóteses ao mesmo tempo, nenhuma esquecida, com o veredito medido" },
+    { id: "hipoteses", nome: "Configuração de hipóteses", ico: "hipoteses", dica: "Receita de investigação por projeto; hipóteses anteriores continuam disponíveis" },
     { id: "mesa", nome: "Mesa de atacantes", ico: "mesa", dica: "100 mil ciclos: 20 atacantes tentam enganar cada técnica" },
     { id: "acaso", nome: "Prova do acaso", ico: "acaso", dica: "Higher Criticism e treino → teste: o real contra o acaso do mesmo tamanho" },
     { id: "fantasmas", nome: "Fantasmas", ico: "fantasmas", dica: "Variáveis fantasma nos números que os grupos não pegaram" },
@@ -445,6 +445,22 @@
     R.fontes=c=>{const p=projetoAtual();if(!emAula&&p){if(local(p)){cabecalho(c,"Fontes · "+esc(p.name),"Arquivos deste projeto. Os originais nunca são alterados.");window.MRC_PROJECT_SOURCES(c,p);return;}base.fontes(c);const h=document.createElement("div");c.append(h);window.MRC_PROJECT_SOURCES(h,p);return;}base.fontes(c);};
     R.hipoteses=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Hipóteses · "+esc(p.name),"Hipóteses refutáveis e autoquestionamento deste projeto.");const s=document.createElement("section");s.className="vidro painel";c.append(s);window.MRC_RESEARCH(s,p.id,p.types);return;}base.hipoteses(c);};
     R.grafo=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Grafo · "+esc(p.name),"Aprendizado e evidências medidas neste projeto.");window.MRC_PROJECT_KNOWLEDGE(c,p,true);return;}base.grafo(c);if(!emAula&&p){const h=document.createElement("div");c.append(h);window.MRC_PROJECT_KNOWLEDGE(h,p,false);}};
+  }
+  // Project-based dashboards, without auto-start. Mode Aula retains original renderers.
+  {
+    const original={hipoteses:R.hipoteses,varredura:R.varredura};
+    for(const id of ["hipoteses","varredura"]){
+      R[id]=c=>{
+        const project=projetoAtual();
+        if(emAula||!project||!window.MRC_RECEITAS)return original[id](c);
+        const host=document.createElement("section");host.id="rr-workspace";c.append(host);
+        window.MRC_RECEITAS[id==="hipoteses"?"config":"scan"](host,project,irPara);
+        const legacy=document.createElement("details");legacy.className="rr-legacy";
+        const summary=document.createElement("summary");summary.textContent=id==="hipoteses"?"Consultar hipóteses e evidências anteriores":"Abrir importação de arquivos e varredura anterior";legacy.append(summary);
+        const oldHost=document.createElement("div");legacy.append(oldHost);c.append(legacy);
+        let mounted=false;legacy.addEventListener("toggle",()=>{if(legacy.open&&!mounted){mounted=true;original[id](oldHost);}});
+      };
+    }
   }
   function iniciarGrafo(cv, g) {
     const ctx = cv.getContext("2d"); let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);

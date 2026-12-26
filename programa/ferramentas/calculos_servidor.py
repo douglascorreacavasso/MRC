@@ -170,6 +170,12 @@ class Handler(SimpleHTTPRequestHandler):
                 authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
             if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
+            if u.path == "/api/receitas-rastreio":
+                import receitas_rastreio as receitas
+                self.reply(receitas.list_all(engine,q["project"][0])); return
+            if u.path == "/api/receitas-rastreio/status":
+                import receitas_rastreio as receitas
+                self.reply(receitas.status(engine,q["project"][0],q["id"][0])); return
             if u.path == "/api/tutorial":
                 self.reply({"seen":tour_seen()})
             elif u.path == "/api/jobs":
@@ -385,6 +391,15 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
+            if self.path.startswith("/api/receitas-rastreio/"):
+                import receitas_rastreio as receitas
+                action=self.path.rsplit("/",1)[-1]
+                project=obj.get("project")
+                if action=="save":self.reply({"recipe":receitas.save(engine,project,obj.get("recipe"))}); return
+                if action=="start":self.reply({"run":receitas.start(engine,project,obj.get("recipe_id"),obj.get("combination_ids"))}); return
+                if action=="pause":self.reply({"run":receitas.pause(engine,project,obj.get("id"))}); return
+                if action=="resume":self.reply({"run":receitas.resume(engine,project,obj.get("id"))}); return
+                self.reply({"erro":"Operação de receita desconhecida"},404); return
             if self.path == "/api/tutorial":
                 self.reply(mark_tour_seen())
             elif self.path == "/api/create-project":
