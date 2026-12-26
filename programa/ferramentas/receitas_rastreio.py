@@ -211,6 +211,10 @@ def start(e,p,rid,combo_ids):
                 return status(e,p,x['id'])
         i=uuid.uuid4().hex;q=run_path(e,p,i)
         run={'id':i,'project':p,'recipe_id':rid,'recipe_sha256':r['sha256'],'recipe_snapshot':r,'combination_ids':sorted(combo_ids),'state':'queued','current_stage':None,'completed_stages':0,'total_stages':len(r['stages']),'receipts':[],'error':None,'pause_requested':False,'updated':now()}
+        import cognicao_mrc as cog
+        try:plan=cog.prepare(e,root(e,p),run)
+        except Exception as ex:cog.issue(root(e,p),'preflight',ex);raise
+        atomic(q.parent/"cognitive-plan.json",plan)
         atomic(q,run);_launch(e,p,i);return read(q)
 def pause(e,p,i):
     with _LOCK:
@@ -240,15 +244,31 @@ def _worker(e,p,i):
                 if stage['operator']=='calculo_declarativo':
                     count=sum(len(stage.get('calculations',{}).get(k,[])) for k in r['combination_ids'])
                     atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':0,'total':count,'updated':now()})
-            fn=EXEC.get(stage['operator'])
-            if stage['operator']=='calculo_declarativo':
-                def confirmed(done,total):
-                    with _LOCK:atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':done,'total':total,'updated':now()})
-                out=stage_declarative(e,stage,r['combination_ids'],q.parent,n,confirmed)
-            elif not fn or p!='mega':out={'status':'blocked','reason':'Etapa precisa de operador formalizado para este projeto.'}
-            else:out=fn(e,recipe['config'],r['combination_ids'],q.parent)
-            receipt={'stage':stage['id'],'operator':stage['operator'],'recipe_sha256':r['recipe_sha256'],'at':now(),**out}
-            rp=q.parent/f"receipt-{n+1:02d}.json";atomic(rp,receipt);receipt['receipt_sha256']=sha(rp)
+            import cognicao_mrc as cog
+            directory=root(e,p);planfile=q.parent/'cognitive-plan.json'
+            plan=read(planfile) if planfile.exists() else cog.prepare(e,directory,r)
+            if not planfile.exists():atomic(planfile,plan)
+            routes=cog.stage_routes(directory,r,stage,plan,e)
+            rp=q.parent/f"receipt-{n+1:02d}.json"
+            if rp.exists():
+                previous=read(rp)
+                if previous.get('stage')!=stage['id'] or previous.get('recipe_sha256')!=r['recipe_sha256'] or previous.get('operator')!=stage['operator'] or previous.get('cognitive',{}).get('revision')!=plan['revision']:raise ValueError('Recibo de recuperação divergente')
+                verified=cog.final(e,r,stage,previous,plan,routes,q.parent,n)
+                if verified['cognitive']['approved']!=previous['cognitive']['approved'] or verified['status']!=previous['status']:raise ValueError('Contraprova de recuperação reprovada')
+                receipt={**previous,'receipt_sha256':sha(rp)}
+            else:
+                fn=EXEC.get(stage['operator'])
+                if stage['operator']=='calculo_declarativo':
+                    def confirmed(done,total):
+                        with _LOCK:atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':done,'total':total,'updated':now()})
+                    out=stage_declarative(e,stage,r['combination_ids'],q.parent,n,confirmed,routes)
+                elif not fn or p!='mega':out={'status':'blocked','reason':'Etapa precisa de operador formalizado para este projeto.'}
+                else:out=fn(e,recipe['config'],r['combination_ids'],q.parent)
+                out=cog.final(e,r,stage,out,plan,routes,q.parent,n)
+                receipt={'stage':stage['id'],'operator':stage['operator'],'recipe_sha256':r['recipe_sha256'],'at':now(),**out}
+                rp=q.parent/f"receipt-{n+1:02d}.json";atomic(rp,receipt);receipt['receipt_sha256']=sha(rp)
+            try:cog.record(directory,r,stage,receipt,rp)
+            except Exception as ex:cog.issue(directory,'persistência cognitiva',ex)
             with _LOCK:
                 r=read(q);r['receipts'].append(receipt);r['updated']=now()
                 if receipt['status']=='blocked':
@@ -260,17 +280,21 @@ def _worker(e,p,i):
     finally:
         _WORKERS.pop(str(q),None)
 
-def stage_declarative(e,stage,selected,out,n,confirmed=None):
+def stage_declarative(e,stage,selected,out,n,confirmed=None,routes=None):
     tasks=stage['calculations']
     missing=[k for k in selected if k not in tasks]
     if missing:return {'status':'blocked','reason':'Combinacoes sem calculos declarados: '+', '.join(missing)}
     from atalhos_exatos import execute
     results={};shortcut_stats={'calculated':0,'reused_memory':0,'reused_disk':0,'elapsed_ns':0}
     total=sum(len(tasks[k]) for k in selected);done=0
+    route_index=0
     for k in selected:
         result=[]
         for task in tasks[k]:
             e.validate_task(task)
+            if routes is not None and task["operacao"] in ("binomial","hipergeometrica","frequencia"):
+                import cognicao_mrc as cog
+                task=cog.instantiate(e,task,routes[route_index]);route_index+=1
             value,shortcut=execute(e,task,out.parent.parent)
             shortcut_stats[shortcut['kind']]+=1;shortcut_stats['elapsed_ns']+=shortcut['elapsed_ns']
             result.append({'task_sha256':digest(task),'result':value,'shortcut':shortcut})

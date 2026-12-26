@@ -19,3 +19,4 @@
 *.docx binary
 *.xlsx binary
 # --- fim do bloco ---
+/programa/ferramentas/factory_sources/** -text

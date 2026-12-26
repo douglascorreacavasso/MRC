@@ -217,6 +217,9 @@ class Handler(SimpleHTTPRequestHandler):
             elif u.path == "/api/learning":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(engine.aprendizado.summary(engine,project))
+            elif u.path == "/api/cognicao":
+                import cognicao_mrc as cog, receitas_rastreio as rr
+                self.reply(cog.summary(rr.root(engine,q["project"][0])))
             elif u.path == "/api/knowledge-recipes":
                 import grafo_receitas
                 self.reply(grafo_receitas.project_graph(engine,q["project"][0]))
@@ -414,6 +417,11 @@ class Handler(SimpleHTTPRequestHandler):
                 if action=="pause":self.reply({"run":receitas.pause(engine,project,obj.get("id"))}); return
                 if action=="resume":self.reply({"run":receitas.resume(engine,project,obj.get("id"))}); return
                 self.reply({"erro":"Operação de receita desconhecida"},404); return
+            if self.path == "/api/cognicao/reconciliar":
+                import cognicao_mrc as cog, receitas_rastreio as rr
+                project=obj.get("project");directory=rr.root(engine,project)
+                if any(x.get("state") in ("running","queued") for x in rr.progress(engine,project)):raise ValueError("Aguarde a varredura ativa")
+                self.reply(cog.reconcile(engine,directory));return
             if self.path == "/api/tutorial":
                 self.reply(mark_tour_seen())
             elif self.path == "/api/create-project":

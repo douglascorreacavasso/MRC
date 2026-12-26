@@ -3,6 +3,15 @@
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 
+## MRC 0.1.32 — adaptação cognitiva de domínio
+
+- Quatro fábricas canônicas fixadas nas revisões do contrato PLAYER R4.6.1: Regras, Fórmulas, Receitas e Metacognição. O adaptador verifica os sete arquivos por SHA-256/Git blob, gera DAG/decisão antes de fila e verifica a conformidade e os resultados nativos antes de registrar memória.
+- Pulsos 1–10 correspondem a eventos reais de identificação, plano, regra, registro de fórmula, DAG, recibo, conformidade, contraprova, reflexão e persistência. Escopos live/reconciliação diferenciados. Dados históricos protegidos, reserva, futuro e pesos do PLAYER/NERAEL não são copiados.
+- Memória semântica operacional: seis características de custo das operações puras, PCA 3D, peso empírico de recibos, re-instanciação por contrato tipado e cache exato versionado. Parâmetros novos sempre passam pela execução e contraprova; não há geração irrestrita nem promessa de ganho para todo caso.
+- Nova rede incremental 6→8→1, 65 parâmetros por operador, aprende latência de cálculos nativos verificados e medidos. Holdout por assinatura nunca treina, referências média/ridge e gate de ganho; autoridade permanece no motor nativo. Rede anterior preservada. Nenhum modelo prevê resultados de loteria.
+- Grafo > Bancada cognitiva: quatro fábricas, pulsos, memórias 3D, rede e estado real. Reconciliação de recibos antigos apenas comprova evidência; não recria latência nem treino não realizado.
+
+
 ## MRC 0.1.31 — catálogo e grafo vivo de receitas
 
 - Varredura e Configuração de hipóteses exibem o catálogo único, com progresso da versão vigente e todas as combinações, separado de execuções anteriores. Uma receita a 100% não significa conclusão do catálogo.
