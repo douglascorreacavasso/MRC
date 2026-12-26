@@ -103,8 +103,8 @@ try:
         page.wait_for_function("document.querySelector('#conteudo')?.innerText.includes('Etapas 2 / 2 (100%)')",timeout=12000);shot(page,'06-concluido-100.png')
         run2=call('/start',{'project':'mega','recipe_id':'fixture-blocked','combination_ids':['one']})['run'];rid2=run2['id']
         blocked=await_state(rid2,'blocked');ck('manual blocked no fabricated work',blocked['stage_percent']==0 and blocked['declarative_calculations']['completed']==0 and blocked['current_calculations'] is None)
-        page.get_by_role('button',name='QA bloqueio honesto · Bloqueado',exact=False).wait_for(timeout=12000)
-        page.get_by_role('button',name='QA bloqueio honesto · Bloqueado',exact=False).click()
+        page.locator('.rr-catalog-list [data-recipe-id="fixture-blocked"]').wait_for(timeout=12000)
+        page.locator('.rr-catalog-list [data-recipe-id="fixture-blocked"]').click()
         page.wait_for_function("document.querySelector('#conteudo')?.innerText.includes('Etapas 0 / 1 (0%)')",timeout=12000)
         page.wait_for_function("document.querySelector('#topo .rr-global-label')?.textContent.includes('Nenhum cálculo ativo')",timeout=12000)
         ck('blocked visible and global no false animation',page.locator('#topo .rr-global-progress progress').is_hidden() and page.locator('#rr-retomar').is_disabled())

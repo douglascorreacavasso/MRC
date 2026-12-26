@@ -157,11 +157,11 @@ sealed class MainWindow : ChromeWindow
                         if(!ok)throw new IOException("Receita ou bancada de hipoteses ausente.");
                         await core.ExecuteScriptAsync("window.MCR.irPara('varredura');");
                         if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#rr-workspace .rr-scan')?.getBoundingClientRect().width>0)")!="true")throw new IOException("Bancada de varredura ausente.");
-                        await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=true;");
+                        await core.ExecuteScriptAsync("document.querySelector('#rr-workspace + details.rr-legacy').open=true;");
                         ok=false;
                         for(var i=0;i<40;i++){await Task.Delay(150);if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#vr-padroes-painel #pj-importar-padroes') && document.querySelector('#vr-padroes-painel #pj-calcular-lote') && document.querySelector('#vr-padroes-painel #pj-baixar-todos'))")=="true"){ok=true;break;}}
                         if(!ok)throw new IOException("Ferramentas anteriores ausentes.");
-                        await core.ExecuteScriptAsync("document.querySelector('details.rr-legacy').open=false;");
+                        await core.ExecuteScriptAsync("document.querySelector('#rr-workspace + details.rr-legacy').open=false;");
                         if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#topo > .mrc-shell-controls')?.getBoundingClientRect().width>0 && document.querySelectorAll('#topo > .mrc-shell-controls button').length===3)")!="true")throw new IOException("Controles integrados da janela ausentes.");
                         ok=false;
                         for(var i=0;i<60;i++){await Task.Delay(200);if(await core.ExecuteScriptAsync("Boolean(document.querySelector('#topo .rr-global-progress[data-state=idle]') && document.querySelector('#topo .rr-global-label')?.textContent.includes('Nenhum cálculo ativo'))")=="true"){ok=true;break;}}

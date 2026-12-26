@@ -264,19 +264,22 @@ def stage_declarative(e,stage,selected,out,n,confirmed=None):
     tasks=stage['calculations']
     missing=[k for k in selected if k not in tasks]
     if missing:return {'status':'blocked','reason':'Combinacoes sem calculos declarados: '+', '.join(missing)}
-    results={}
+    from atalhos_exatos import execute
+    results={};shortcut_stats={'calculated':0,'reused_memory':0,'reused_disk':0,'elapsed_ns':0}
     total=sum(len(tasks[k]) for k in selected);done=0
     for k in selected:
         result=[]
         for task in tasks[k]:
             e.validate_task(task)
-            result.append({'task_sha256':digest(task),'result':e.exact(task)})
+            value,shortcut=execute(e,task,out.parent.parent)
+            shortcut_stats[shortcut['kind']]+=1;shortcut_stats['elapsed_ns']+=shortcut['elapsed_ns']
+            result.append({'task_sha256':digest(task),'result':value,'shortcut':shortcut})
             done+=1
             if confirmed:confirmed(done,total)
         results[k]=result
     path=out/f'calculations-{n+1:02d}.json'
     atomic(path,results)
-    return {'status':'complete','count':sum(map(len,results.values())),'result_file':path.name,'result_sha256':sha(path),'results':results}
+    return {'status':'complete','count':sum(map(len,results.values())),'result_file':path.name,'result_sha256':sha(path),'results':results,'shortcut_stats':shortcut_stats}
 
 def rows(p):
     with p.open(encoding='utf-8-sig',newline='') as f:yield from csv.DictReader(f,delimiter=';')

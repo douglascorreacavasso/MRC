@@ -16,3 +16,23 @@
 .rr-global-progress progress{flex:0 0 65px;width:65px;height:6px;accent-color:var(--gelo)}
 .rr-global-progress progress[hidden]{display:none}
 .rr-progress-label{font-weight:650;color:var(--tx)!important;font-variant-numeric:tabular-nums}
+
+/* Explicit current-version catalog, separate from execution history. */
+.rr-catalog-summary{display:grid;gap:6px;margin:8px 0 12px}
+.rr-catalog-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:var(--tx)}
+.rr-catalog-pct{color:var(--gelo);font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rr-catalog-counts{display:flex;gap:6px;flex-wrap:wrap}
+.rr-catalog-counts span{padding:4px 8px;border:1px solid var(--borda);border-radius:12px;font-size:11px;color:var(--sub)}
+.rr-catalog-counts [data-state=running]{color:var(--gelo)}
+.rr-catalog-counts [data-state=blocked],.rr-catalog-counts [data-state=failed]{color:var(--cand)}
+.rr-catalog-list{grid-template-columns:repeat(auto-fit,minmax(215px,1fr));max-height:310px;overflow:auto;align-content:start;padding:2px 5px 2px 2px}
+.rr-catalog-item{white-space:normal;min-width:0}
+.rr-catalog-item[data-state=complete] .rr-catalog-status{color:var(--ok);font-weight:700}
+.rr-catalog-item[data-state=blocked] .rr-catalog-status,.rr-catalog-reason{color:var(--cand)!important}
+.rr-catalog-item[data-state=running] .rr-catalog-status{color:var(--gelo);font-weight:700}
+.rr-catalog-item progress{margin:1px 0;height:6px}
+.rr-selected-title{font-size:15px!important;color:var(--tx);overflow-wrap:anywhere}
+@media(max-width:650px){.rr-catalog-list{grid-template-columns:1fr}}
+
+.rr-layout>.rr-box:first-child .rr-list{max-height:70vh;overflow:auto;align-content:start;padding:2px 5px 2px 2px}
+.rr-catalog-list~.bt{margin:0 8px 0 0}

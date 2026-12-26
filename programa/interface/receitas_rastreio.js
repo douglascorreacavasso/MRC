@@ -1,7 +1,7 @@
 /* New project-scoped hypotheses / scans. Read-only until explicit backend commands. */
 (function(){
 "use strict";
-const NS="receitas-rastreio",cache=new Map(),clone=x=>JSON.parse(JSON.stringify(x));
+const NS="receitas-rastreio",cache=new Map(),projectCounts=new Map(),routeChoice=new Map(),clone=x=>JSON.parse(JSON.stringify(x));
 const E=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e};
 const safe=(v,n=300)=>String(v??"").slice(0,n);
 const uid=p=>p+"-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9));
@@ -87,18 +87,67 @@ function validateRecipe(r,project){
  if(!Number.isFinite(c.astro.orb_degrees)||c.astro.orb_degrees<=0||c.astro.orb_degrees>180||Object.values(c.astro.weights||{}).some(v=>!Number.isFinite(v)))return "Orbe ou pesos angulares inválidos.";
  return null;
 }
+/* A recipe is complete only for the current immutable SHA and all configured combinations.
+   Old snapshots remain history; never assume a lightweight progress row belongs to the current version. */
+function catalogRows(recipes,runs,summaries=[]){
+ const unique=new Map(),live=new Map(summaries.map(x=>[x.id,x]));
+ for(const r of recipes){const old=unique.get(r.id);if(!old||Number(r.version)>Number(old.version))unique.set(r.id,r)}
+ const sorted=a=>[...a].sort((x,y)=>String(y.updated||"").localeCompare(String(x.updated||""))||String(y.id).localeCompare(String(x.id)));
+ const active=x=>["running","queued","pending","pausing","resuming"].includes(x.state);
+ return [...unique.values()].map((recipe)=>{
+   const same=runs.filter(x=>x.recipe_id===recipe.id);
+   const current=same.filter(x=>Boolean(recipe.sha256)&&x.recipe_sha256===recipe.sha256).map(x=>({...x,...live.get(x.id)}));
+   const allIds=(recipe.combinations||[]).map(x=>x.id);
+   const full=x=>allIds.length>0&&allIds.every(id=>(x.combination_ids||[]).includes(id));
+   const total=(recipe.stages||[]).length;
+   const isComplete=x=>["complete","completed"].includes(x.state)&&total>0&&x.completed_stages===total&&x.total_stages===total&&full(x);
+   const latest=sorted(current);
+   const run=latest.find(active)||latest.find(isComplete)||latest[0]||null;
+   const completed=Boolean(run&&isComplete(run));
+   const partial=run&&["complete","completed"].includes(run.state)&&!completed;
+   const status=completed?"complete":partial?"partial":run?run.state:"not_started";
+   const done=run&&run.total_stages===total&&Number.isInteger(run.completed_stages)&&run.completed_stages>=0&&run.completed_stages<=total?run.completed_stages:0;
+   return {recipe,run,status,done,total,completed,oldRuns:same.length-current.length,combinationCount:run?(run.combination_ids||[]).filter(id=>allIds.includes(id)).length:0,combinationTotal:allIds.length};
+ });
+}
+function catalogStatus(row){return row.status==="partial"?"Combinações parciais":row.status==="not_started"?"Não iniciada nesta versão":stateLabel(row.status)}
+function catalogCounts(rows){
+ const count={total:rows.length,complete:0,running:0,blocked:0,paused:0,pending:0,failed:0};
+ for(const r of rows){if(r.completed)count.complete++;else if(["running","queued","pending","pausing","resuming"].includes(r.status))count.running++;else if(r.status==="blocked")count.blocked++;else if(r.status==="paused")count.paused++;else if(["failed","interrupted","cancelled"].includes(r.status))count.failed++;else count.pending++}
+ return count;
+}
+function catalogSummary(host,rows,project){
+ const c=catalogCounts(rows);projectCounts.set(String(project.id),{...c,at:Date.now()});
+ host.replaceChildren();host.classList.add("rr-catalog-summary");host.setAttribute("role","status");
+ const h=E("div",undefined,"rr-catalog-title");h.append(E("strong",c.complete+" / "+c.total+" receitas concluídas"),E("b",percent(c.complete,c.total),"rr-catalog-pct"));host.append(h);
+ if(c.total){const bar=E("progress");bar.max=c.total;bar.value=c.complete;bar.setAttribute("aria-label","Receitas únicas concluídas (versão atual e todas as combinações)");host.append(bar)}
+ const states=E("div",undefined,"rr-catalog-counts");
+ for(const [k,label] of [["running","Em andamento"],["blocked","Bloqueadas"],["paused","Pausadas"],["pending","Pendentes / parciais"],["failed","Interrompidas / falhas"]]){const b=E("span",c[k]+" "+label);b.dataset.state=k;states.append(b)}
+ host.append(states,p("Total por receita única, versão atual e todas as combinações. Execuções anteriores ficam no histórico."));
+}
+function catalogItem(row,onClick,selected=false){
+ const r=row.recipe,b=btn(safe(r.name,160),onClick,undefined,"rr-item rr-catalog-item"+(selected?" active":""));b.dataset.recipeId=r.id;b.dataset.state=row.status;
+ b.append(E("small","Versão "+safe(r.version,20)+" • "+catalogStatus(row),"rr-catalog-status"));
+ const label=row.run?"Etapas desta execução: "+row.done+" / "+row.total+" ("+percent(row.done,row.total)+")":"Etapas previstas: "+row.total+" • nenhuma execução atual";
+ b.append(E("small",label));if(row.run){const v=E("progress");v.max=Math.max(1,row.total);v.value=row.done;v.setAttribute("aria-label","Etapas desta execução, não do catálogo");b.append(v);b.append(E("small","Combinações selecionadas: "+row.combinationCount+" / "+row.combinationTotal));if(row.run.error)b.append(E("small","Motivo: "+safe(typeof row.run.error==="string"?row.run.error:row.run.error.message||"Consulte a execução",220),"rr-catalog-reason"));else if(row.run.current_stage_title)b.append(E("small","Etapa: "+safe(row.run.current_stage_title,100)))}
+ if(row.oldRuns)b.append(E("small",row.oldRuns+" execução(ões) de versão anterior no histórico"));
+ return b;
+}
+window.MRC_RECEITA_CATALOG={catalogRows,catalogCounts};
 function renderConfig(host,project,nav){
  header(host,project,"Configuração de hipóteses","Defina uma receita por projeto. Etapas, famílias, contexto, combinações e controles ficam juntos.");
+ const overview=box("Panorama das receitas","Acompanhe o estado de todas, sem confundir com o progresso de uma varredura.");const summary=E("div");overview.append(summary,btn("Abrir varredura →",()=>{if(chosen)routeChoice.set(project.id,chosen);nav("varredura")},"rr-config-scan","bt prim"));host.append(overview);
  const layout=grid("rr-layout"),left=box("Receitas do projeto","Cada projeto possui seu próprio conjunto."),right=box();layout.append(left,right);host.append(layout);
  const status=p("Consultando receitas…","rr-notice"),list=E("div",undefined,"rr-list");status.setAttribute("role","status");left.append(btn("+ Nova receita",newRecipe,"rr-nova","bt prim"),status,list);
- let recipes=[],ready=false,saving=false,draft=null,chosen=null,dirty=false,tab="structure",saveBtn,badge,note;
+ let recipes=[],runs=[],summaries=[],ready=false,saving=false,draft=null,chosen=null,dirty=false,tab="structure",saveBtn,badge,note,lastCatalog=0;
  const mem=cache.get(project.id);if(mem){draft=normalize(mem.draft,project);chosen=mem.chosen;dirty=mem.dirty;}
  function remember(){if(draft)cache.set(project.id,{draft:clone(draft),chosen,dirty})}
  function changed(){dirty=true;remember();if(badge){badge.textContent="Rascunho não salvo";badge.dataset.dirty="true"}}
  function replace(r){if(dirty&&!confirm("Descartar as alterações não salvas?"))return;draft=normalize(r,project);chosen=r.id||null;dirty=!chosen;remember();draw()}
  function newRecipe(){replace(defaults(project))}
- function drawList(){list.replaceChildren();if(!recipes.length)list.append(p(ready?"Nenhuma receita registrada.":"Aguardando motor."));for(const r of recipes){const b=btn(safe(r.name,120),()=>replace(r),undefined,"rr-item"+(r.id===chosen?" active":""));b.append(E("small","Versão "+safe(r.version||1,20)+" • "+(r.stages||[]).length+" etapas"));list.append(b)}}
- async function load(){try{const res=await req("",project);if(!host.isConnected)return;if(!Array.isArray(res.recipes))throw Error("Lista de receitas inválida.");recipes=res.recipes.filter(r=>String(r.project??project.id)===String(project.id));ready=true;status.textContent=recipes.length+" receita(s) registrada(s).";if(!draft&&recipes.length){draft=normalize(recipes[0],project);chosen=recipes[0].id;dirty=false;remember()}draw()}catch(e){if(host.isConnected){ready=false;status.textContent="Motor indisponível: "+safe(e.message)+". Rascunhos não são salvos.";draw()}}}
+ function drawList(){list.replaceChildren();if(!recipes.length)list.append(p(ready?"Nenhuma receita registrada.":"Aguardando motor."));if(!ready)return;const rows=catalogRows(recipes,runs,summaries);catalogSummary(summary,rows,project);for(const row of rows)list.append(catalogItem(row,()=>replace(row.recipe),row.recipe.id===chosen))}
+ async function load(){try{const res=await req("",project);if(!host.isConnected)return;if(!Array.isArray(res.recipes)||!Array.isArray(res.runs))throw Error("Lista de receitas inválida.");recipes=res.recipes.filter(r=>String(r.project??project.id)===String(project.id));runs=res.runs;summaries=[];lastCatalog=Date.now();ready=true;status.textContent=recipes.length+" receita(s) registrada(s).";const target=routeChoice.get(project.id);routeChoice.delete(project.id);if(target&&!dirty){const item=recipes.find(x=>x.id===target);if(item){draft=normalize(item,project);chosen=item.id;remember()}}if(!draft&&recipes.length){draft=normalize(recipes[0],project);chosen=recipes[0].id;dirty=false;remember()}draw()}catch(e){if(host.isConnected){ready=false;status.textContent="Motor indisponível: "+safe(e.message)+". Rascunhos não são salvos.";summary.textContent="Contagem indisponível.";projectCounts.delete(String(project.id));draw()}}}
+ async function refreshCatalog(){if(!host.isConnected)return;try{if(ready&&!saving){const x=await req("/progresso",project);if(!host.isConnected)return;if(Date.now()-lastCatalog>30000||(x.runs||[]).some(r=>!runs.some(q=>q.id===r.id))){const raw=await req("",project);if(!host.isConnected)return;recipes=raw.recipes;runs=raw.runs;lastCatalog=Date.now()}summaries=x.runs||[];drawList()}}catch(e){summary.textContent="Estado atual indisponível; nenhuma conclusão nova confirmada.";projectCounts.delete(String(project.id))}finally{if(host.isConnected)setTimeout(refreshCatalog,4000)}}
  async function save(){
   if(!ready||saving||!draft)return;
   const invalid=validateRecipe(draft,project);if(invalid){note.textContent=invalid;return}
@@ -158,7 +207,7 @@ function renderConfig(host,project,nav){
    for(const [k,t] of [["discovery","Descoberta"],["validation","Validação"],["reserve","Reserva independente"]])arrayField(g,t+" (início, fim)",c.holdout[k],v=>{c.holdout[k]=v;changed()},{id:"rr-holdout-"+k,limit:180});numberField(g,"Primeiro concurso futuro (bloqueado)",c.holdout.future,v=>{c.holdout.future=v;changed()},{id:"rr-holdout-future"});h.append(g);check(h,"Bloquear reserva e futuro durante definição",true,()=>{},true);field(h,"Requisitos para avançar",c.holdout.notes,v=>{c.holdout.notes=v;changed()},{multiline:true});b.append(h);
   }
  }
- draw();load();
+ draw();load();setTimeout(refreshCatalog,4000);
 }
 
 function percent(done,total){return Number.isFinite(done)&&Number.isFinite(total)&&total>0&&done>=0&&done<=total?((100*done/total).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%"):"sem total"}
@@ -166,32 +215,35 @@ function runStageLabel(r){const done=r.completed_stages,total=r.total_stages;ret
 function globalIndicator(){
  const anchors=[document.querySelector(".inicio-topo > div:not(.topo-acoes)"),document.querySelector("#topo .titulo-estudo")].filter(Boolean);
  const controls=anchors.map(a=>{const panel=E("div",undefined,"rr-global-progress");const msg=E("span","Consultando motor…","rr-global-label"),bar=E("progress");bar.max=100;bar.hidden=true;bar.setAttribute("aria-label","Progresso confirmado pelo motor");panel.setAttribute("role","status");panel.append(msg,bar);a.append(panel);return {panel,msg,bar}});
- const paint=(label,detail,value,state)=>{for(const {panel,msg,bar} of controls){msg.textContent=label;panel.title=detail||label;panel.dataset.state=state;bar.hidden=value===null;if(value!==null)bar.value=value}};
+ const paint=(label,detail,value,state)=>{const project=window.MRC_PROJECTS?.current?.();const c=project&&projectCounts.get(String(project.id));const prefix=c&&Date.now()-c.at<12000?c.complete+"/"+c.total+" receitas concluídas · ":"";for(const {panel,msg,bar} of controls){msg.textContent=prefix+label;panel.title=prefix+(detail||label);panel.dataset.state=state;bar.hidden=value===null;if(value!==null)bar.value=value}};
  const active=r=>["queued","pending","running","pausing","resuming"].includes(r.state),activeJob=j=>["executando","iniciando"].includes(j.state);
  async function poll(){try{const d=await window.MRC_API("progresso-global");const runs=Array.isArray(d.runs)?d.runs:[],jobs=Array.isArray(d.jobs)?d.jobs:[];const running=runs.filter(active).sort((a,b)=>String(b.updated).localeCompare(String(a.updated))),working=jobs.filter(activeJob);const n=running.length+working.length;
- if(running.length){const a=running[0],w=a.current_calculations;const tasks=w?" · cálculos da etapa "+w.completed+"/"+w.total+" ("+percent(w.completed,w.total)+")":"";paint(stateLabel(a.state)+" · "+(w?"Cálculos da etapa "+w.completed+"/"+w.total+" ("+percent(w.completed,w.total)+")":runStageLabel(a))+" · "+safe(a.current_stage_title||a.recipe_name,60)+(n>1?" · +"+(n-1)+" ativos":""),safe(a.recipe_name,120)+" — "+safe(a.current_stage_title||"Aguardando etapa",120)+" — "+runStageLabel(a)+tasks+(a.pause_requested?" · pausa solicitada":""),w?w.percent:a.stage_percent??null,"running")}
+ if(running.length){const a=running[0],w=a.current_calculations;const tasks=w?" · cálculos da etapa "+w.completed+"/"+w.total+" ("+percent(w.completed,w.total)+")":"";paint(stateLabel(a.state)+" · "+(w?"Cálculos da etapa "+w.completed+"/"+w.total+" ("+percent(w.completed,w.total)+")":runStageLabel(a))+" · "+safe(a.recipe_name,60)+" / "+safe(a.current_stage_title||"Etapa",50)+(n>1?" · +"+(n-1)+" ativos":""),safe(a.recipe_name,120)+" — "+safe(a.current_stage_title||"Aguardando etapa",120)+" — "+runStageLabel(a)+tasks+(a.pause_requested?" · pausa solicitada":""),w?w.percent:a.stage_percent??null,"running")}
  else if(working.length){const a=working[0],valid=Number.isFinite(a.finished)&&Number.isFinite(a.total)&&a.total>0&&a.finished>=0&&a.finished<=a.total;paint((a.state==="iniciando"?"Iniciando":"Calculando")+" · "+(valid?a.finished+"/"+a.total+" ("+percent(a.finished,a.total)+")":"total não informado")+" · "+safe(a.filename||a.kind||"tarefa",45)+(working.length>1?" · +"+(working.length-1)+" ativos":""),"Item atual: "+safe(a.current_id??"-",80),valid?100*a.finished/a.total:null,"running")}
- else{const blocked=runs.filter(r=>r.state==="blocked").length,paused=runs.filter(r=>r.state==="paused").length+jobs.filter(j=>["pausado","pause_requested","interrompido"].includes(j.state)).length;const pending=jobs.filter(j=>["pronto","aguardando","aguarda_formalizacao"].includes(j.state)).length;paint("Nenhum cálculo ativo"+(blocked?" · "+blocked+" bloqueadas":"")+(paused?" · "+paused+" pausados":"")+(pending?" · "+pending+" pendentes":""),"Sem execução confirmada em andamento.",null,blocked?"blocked":"idle")}
+ else{const blocked=runs.filter(r=>r.state==="blocked").length,paused=runs.filter(r=>r.state==="paused").length+jobs.filter(j=>["pausado","pause_requested","interrompido"].includes(j.state)).length;const pending=jobs.filter(j=>["pronto","aguardando","aguarda_formalizacao"].includes(j.state)).length;paint("Nenhum cálculo ativo"+(blocked?" · "+blocked+" execuções bloqueadas (histórico)":"")+(paused?" · "+paused+" pausados":"")+(pending?" · "+pending+" pendentes":""),"Sem execução confirmada em andamento.",null,blocked?"blocked":"idle")}
  }catch(e){paint("Motor indisponível · progresso não confirmado",safe(e.message||"Sem resposta",180),null,"unavailable")}finally{setTimeout(poll,4000)}}
  poll();
 }
 globalIndicator();
 function renderScan(host,project,nav){
  header(host,project,"Varredura","Selecione receita e combinações. O motor informa cada etapa, bloqueio e checkpoint; nada começa sozinho.");
- const layout=grid("rr-scan"),left=box("Preparar execução"),right=box("Execução e recebimentos");layout.append(left,right);host.append(layout);
- let recipes=[],runs=[],summaries=[],run=null,ready=false,busy=false,lastAutoActive=null,polling=false;
+ const overview=box("Acompanhamento de todas as receitas","Uma linha por receita cadastrada, incluindo as ainda não iniciadas. Clique para preparar a execução ou consultar o resultado.");const overviewSummary=E("div"),catalogList=E("div",undefined,"rr-list rr-catalog-list");overview.append(overviewSummary,catalogList,btn("Configurar receitas →",()=>{if(choose.value)routeChoice.set(project.id,choose.value);nav("hipoteses")},"rr-scan-config","bt prim"),btn("Preparar execução ↓",()=>left.scrollIntoView({block:"start",behavior:"auto"}),"rr-scan-prep"));host.append(overview);
+ const layout=grid("rr-scan"),left=box("Preparar execução"),right=box("Execução selecionada e recebimentos");layout.append(left,right);host.append(layout);
+ let recipes=[],runs=[],summaries=[],run=null,ready=false,busy=false,lastAutoActive=null,polling=false,lastCatalog=0;
  const choose=select(left,"Hipótese registrada","",{"":"Selecione a hipótese"},drawComb,"rr-hipotese-run"),comb=E("div"),info=p("Consultando receitas…","rr-notice");info.setAttribute("role","status");left.append(comb,info);
- const a=controlsRow(left),start=btn("Iniciar varredura",begin,"rr-iniciar","bt prim");a.append(start,btn("Configurar hipótese",()=>nav("hipoteses"),"rr-ir-config"));
+ const a=controlsRow(left),start=btn("Iniciar varredura",begin,"rr-iniciar","bt prim");a.append(start,btn("Configurar hipótese",()=>{if(choose.value)routeChoice.set(project.id,choose.value);nav("hipoteses")},"rr-ir-config"));
  const notice=p("Nenhuma execução confirmada.","rr-notice");notice.setAttribute("role","status");const metrics=grid("rr-metrics"),ctrl=E("div",undefined,"rr-actions"),stages=E("div"),receipts=E("div"),history=E("div",undefined,"rr-list");
- const pause=btn("Pausar",()=>command("pause"),"rr-pausar"),resume=btn("Retomar",()=>command("resume"),"rr-retomar"),refresh=btn("Atualizar estado",getStatus,"rr-atualizar");ctrl.append(pause,resume,refresh);right.append(notice,metrics,ctrl,E("h4","Progresso por etapa"),stages,E("h4","Recibos e checkpoints"),receipts,E("h4","Histórico de execuções"),history);
+ const pause=btn("Pausar",()=>command("pause"),"rr-pausar"),resume=btn("Retomar",()=>command("resume"),"rr-retomar"),refresh=btn("Atualizar estado",getStatus,"rr-atualizar");ctrl.append(pause,resume,refresh);const selectedTitle=E("h4","Nenhuma execução selecionada","rr-selected-title");const old=E("details",undefined,"rr-legacy");old.append(E("summary","Histórico de execuções (inclui versões anteriores)"),history);right.append(selectedTitle,notice,metrics,ctrl,E("h4","Progresso por etapa"),stages,E("h4","Recibos e checkpoints"),receipts,old);
  const selected=()=>recipes.find(r=>r.id===choose.value),selectedIds=()=>[...comb.querySelectorAll("input:checked")].map(q=>q.value);
  const isActive=r=>r&&["queued","pending","running","pausing","resuming"].includes(r.state);const active=()=>isActive(run);
  function buttons(){start.disabled=!ready||busy||!selected()||!selectedIds().length||(summaries.length?summaries.some(isActive):runs.some(isActive))||run?.state==="paused";pause.disabled=busy||!["running","queued"].includes(run?.state)||run?.pause_requested===true;resume.disabled=busy||run?.state!=="paused";refresh.disabled=busy||!run}
  function drawComb(){comb.replaceChildren();const r=selected();if(!r){comb.append(p("Nenhuma hipótese selecionada."));buttons();return}comb.append(E("h4","Combinações"));for(const x of r.combinations||[]){const l=E("label",undefined,"rr-combo"),q=E("input");q.type="checkbox";q.value=x.id;q.onchange=buttons;l.append(q,E("b",safe(x.title,160)),E("small",safe(x.description),"sub"));comb.append(l)}comb.append(p("Selecione uma ou mais combinações. Nenhuma começa por padrão."));buttons()}
  function metric(k,v){const x=E("div",undefined,"rr-metric");x.append(E("small",k),E("strong",v));return x}
- function drawHistory(){history.replaceChildren();const rows=summaries.length?summaries:[...runs].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));if(!rows.length){history.append(p("Sem execuções neste projeto."));return}for(const r of rows){const name=r.recipe_name||r.recipe_snapshot?.name||recipes.find(x=>x.id===r.recipe_id)?.name||r.recipe_id;const b=btn(safe(name,110)+" · "+stateLabel(r.state),()=>{run=runs.find(x=>x.id===r.id)||r;progress();getStatus()},undefined,"rr-item"+(run?.id===r.id?" active":""));b.append(E("small",runStageLabel(r)));if(r.current_stage_title)b.append(E("small","Etapa: "+safe(r.current_stage_title,80)));history.append(b)}}
+ function drawHistory(){history.replaceChildren();const rows=summaries.length?summaries:[...runs].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));if(!rows.length){history.append(p("Sem execuções neste projeto."));return}for(const r of rows){const name=r.recipe_name||r.recipe_snapshot?.name||recipes.find(x=>x.id===r.recipe_id)?.name||r.recipe_id;const b=btn(safe(name,110)+" · "+stateLabel(r.state),()=>{run=runs.find(x=>x.id===r.id)||r;progress();getStatus()},undefined,"rr-item"+(run?.id===r.id?" active":""));const full=runs.find(x=>x.id===r.id)||r;b.append(E("small","Versão "+safe(full.recipe_snapshot?.version??"não informada",20)+" · "+runStageLabel(r)));if(r.current_stage_title)b.append(E("small","Etapa: "+safe(r.current_stage_title,80)));history.append(b)}}
+ function drawCatalog(){if(!ready)return;const rows=catalogRows(recipes,runs,summaries);catalogSummary(overviewSummary,rows,project);const scroll=catalogList.scrollTop,focused=catalogList.contains(document.activeElement)?document.activeElement.dataset.recipeId:null;catalogList.replaceChildren();for(const row of rows)catalogList.append(catalogItem(row,()=>{choose.value=row.recipe.id;drawComb();run=row.run?(runs.find(x=>x.id===row.run.id)||row.run):null;progress();if(run)getStatus();right.scrollIntoView({block:"start",behavior:"auto"})},row.recipe.id===choose.value));catalogList.scrollTop=scroll;if(focused)[...catalogList.children].find(x=>x.dataset.recipeId===focused)?.focus({preventScroll:true});}
  function progress(){
-  metrics.replaceChildren();stages.replaceChildren();receipts.replaceChildren();
+  drawCatalog();metrics.replaceChildren();stages.replaceChildren();receipts.replaceChildren();
+  selectedTitle.textContent=run?"Execução: "+safe(run.recipe_snapshot?.name||run.recipe_name||recipes.find(x=>x.id===run.recipe_id)?.name||run.recipe_id,120)+(run.recipe_snapshot?.version?" · versão "+run.recipe_snapshot.version:""):"Nenhuma execução selecionada";
   if(!run){metrics.append(metric("Estado","Não iniciado"),metric("Etapas","—"),metric("Recibos","0"));stages.append(p("O progresso será exibido somente após confirmação."));receipts.append(p("Sem checkpoint confirmado."));buttons();return}
   const m=summaries.find(x=>x.id===run.id)||run,total=Number.isInteger(m.total_stages)?m.total_stages:null,done=Number.isInteger(m.completed_stages)?m.completed_stages:null,rs=Array.isArray(run.receipts)?run.receipts:[];
   metrics.append(metric("Estado",stateLabel(m.state)),metric("Etapas confirmadas",done===null||total===null?"—":done+" / "+total),metric("Recibos",String(m.receipt_count??rs.length)));
@@ -204,21 +256,22 @@ function renderScan(host,project,nav){
   if(run.recipe_sha256)stages.append(p("Snapshot da receita: "+safe(run.recipe_sha256,64),"mono rr-sha"));
   const recipe=run.recipe_snapshot||recipes.find(r=>r.id===run.recipe_id);if(recipe?.stages?.length){const ol=E("ol",undefined,"rr-run-order");for(const s of recipe.stages){const li=E("li"),receipt=[...rs].reverse().find(x=>x&&typeof x==="object"&&(x.stage===s.id||x.stage_id===s.id));const status=receipt?(receipt.status==="done"||receipt.status==="complete"?"Recibo confirmado":receipt.status==="blocked"?"Bloqueada":safe(receipt.status||"Recibo recebido",40)):(m.current_stage===s.id?stateLabel(m.state):"Não confirmada");li.append(E("span",safe(s.title,160)),E("small",status,"rr-state"));ol.append(li)}stages.append(p("Ordem do snapshot do run, quando fornecido; demais informações são plano cadastrado."),ol)}
   if(!rs.length)receipts.append(p("Nenhum recibo confirmado."));
-  for(const r of rs){const c=E("article",undefined,"rr-step");if(typeof r==="string")c.append(p(safe(r,200),"mono rr-sha"));else if(r&&typeof r==="object"){c.append(E("b",safe(r.title??r.stage??r.stage_id??r.operator??"Recibo",160)),p(safe(r.status??r.state??"Metadado recebido",100)));const sha=r.receipt_sha256??r.sha256;if(typeof sha==="string")c.append(p("SHA do recibo: "+safe(sha,64),"mono rr-sha"));if(typeof r.file==="string")c.append(p("Artefato: "+safe(r.file,120),"mono rr-sha"));if(typeof r.file_sha256==="string")c.append(p("SHA do artefato: "+safe(r.file_sha256,64),"mono rr-sha"));for(const [k,t] of [["rows","Observações"],["maps","Mapas"],["six","Acertos históricos de seis"],["coverage","Cobertura registrada"],["mapped_success_rows","Registros mapeados"]])if(Number.isFinite(r[k]))c.append(p(t+": "+r[k]));for(const v of [r.scope,r.note,r.reason,r.message])if(typeof v==="string")c.append(p(safe(v,400)))}receipts.append(c)}
+  for(const r of rs){const c=E("article",undefined,"rr-step");if(typeof r==="string")c.append(p(safe(r,200),"mono rr-sha"));else if(r&&typeof r==="object"){c.append(E("b",safe(r.title??r.stage??r.stage_id??r.operator??"Recibo",160)),p(safe(r.status??r.state??"Metadado recebido",100)));const sha=r.receipt_sha256??r.sha256;if(typeof sha==="string")c.append(p("SHA do recibo: "+safe(sha,64),"mono rr-sha"));if(typeof r.file==="string")c.append(p("Artefato: "+safe(r.file,120),"mono rr-sha"));if(typeof r.file_sha256==="string")c.append(p("SHA do artefato: "+safe(r.file_sha256,64),"mono rr-sha"));for(const [k,t] of [["rows","Observações"],["maps","Mapas"],["six","Acertos históricos de seis"],["coverage","Cobertura registrada"],["mapped_success_rows","Registros mapeados"]])if(Number.isFinite(r[k]))c.append(p(t+": "+r[k]));if(r.shortcut_stats){const a=r.shortcut_stats;c.append(p("Cálculos novos: "+a.calculated+" · atalhos em memória: "+a.reused_memory+" · atalhos persistentes: "+a.reused_disk));}for(const v of [r.scope,r.note,r.reason,r.message])if(typeof v==="string")c.append(p(safe(v,400)))}receipts.append(c)}
   notice.textContent=m.error?"Motor: "+safe(typeof m.error==="string"?m.error:m.error.message??"Execução bloqueada."):stateLabel(m.state)+" · atualizado: "+safe(m.updated||"não informado",80);buttons();drawHistory();
  }
  function record(r){if(!r||typeof r.id!=="string"||typeof r.state!=="string")throw Error("Execução não confirmada pelo motor.");if(r.project&&String(r.project)!==String(project.id))throw Error("Resposta de outro projeto recusada.");run=r;runs=[...runs.filter(x=>x.id!==r.id),r];summaries=summaries.filter(x=>x.id!==r.id||x.updated===r.updated);progress()}
  function error(e){notice.textContent="Motor: "+safe(e.message)+" • nenhuma confirmação nova."}
- async function load(){try{const x=await req("",project);if(!host.isConnected)return;if(!Array.isArray(x.recipes)||!Array.isArray(x.runs))throw Error("Lista inválida.");recipes=x.recipes.filter(r=>String(r.project??project.id)===String(project.id));runs=x.runs.filter(r=>!r.project||String(r.project)===String(project.id));ready=true;for(const r of recipes){const o=E("option",safe(r.name,160));o.value=r.id;choose.append(o)}info.textContent=recipes.length+" hipótese(s) disponível(is).";if(runs.length)run=runs.find(isActive)||[...runs].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0];drawComb();progress();drawHistory()}catch(e){if(host.isConnected){info.textContent="Motor indisponível: "+safe(e.message);ready=false;buttons()}}}
+ function applyCatalog(x){recipes=x.recipes.filter(r=>String(r.project??project.id)===String(project.id));runs=x.runs.filter(r=>!r.project||String(r.project)===String(project.id));lastCatalog=Date.now();ready=true;const previous=choose.value||routeChoice.get(project.id);routeChoice.delete(project.id);const checked=selectedIds();choose.replaceChildren(E("option","Selecione a hipótese"));choose.options[0].value="";for(const r of recipes){const o=E("option",safe(r.name,160));o.value=r.id;choose.append(o)}if(previous&&recipes.some(r=>r.id===previous))choose.value=previous;info.textContent=recipes.length+" hipótese(s) disponíveis.";drawComb();for(const q of comb.querySelectorAll("input"))q.checked=checked.includes(q.value);buttons()}
+ async function load(){try{const x=await req("",project);if(!host.isConnected)return;if(!Array.isArray(x.recipes)||!Array.isArray(x.runs))throw Error("Lista inválida.");applyCatalog(x);if(runs.length)run=runs.find(r=>r.recipe_id===choose.value&&r.recipe_sha256===selected()?.sha256)||runs.find(isActive)||[...runs].sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0];progress();drawHistory()}catch(e){if(host.isConnected){info.textContent="Motor indisponível: "+safe(e.message);overviewSummary.textContent="Contagem indisponível.";ready=false;buttons()}}}
  async function begin(){const r=selected(),ids=selectedIds();if(start.disabled||!r||!ids.length)return;busy=true;buttons();notice.textContent="Solicitação enviada…";try{const x=await req("/start",project,{recipe_id:r.id,combination_ids:ids});if(host.isConnected)record(x.run)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
  async function command(kind){if(!run||busy)return;busy=true;buttons();try{const x=await req("/"+kind,project,{id:run.id});if(host.isConnected)record(x.run)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
  async function getStatus(){if(!run||busy||!host.isConnected)return;busy=true;buttons();const id=run.id;try{const x=await req("/status",project,undefined,{id});if(host.isConnected&&run?.id===id)record(x)}catch(e){if(host.isConnected)error(e)}finally{busy=false;buttons()}}
- async function tick(){if(!host.isConnected)return;if(!polling&&!busy&&ready){polling=true;try{const x=await req("/progresso",project);if(!host.isConnected)return;summaries=Array.isArray(x.runs)?x.runs:[];const live=summaries.find(isActive);
+ async function tick(){if(!host.isConnected)return;if(!polling&&!busy&&ready){polling=true;try{const x=await req("/progresso",project);if(!host.isConnected)return;summaries=Array.isArray(x.runs)?x.runs:[];if(Date.now()-lastCatalog>30000||summaries.some(r=>!runs.some(q=>q.id===r.id))){const raw=await req("",project);if(!host.isConnected)return;applyCatalog(raw)}const live=summaries.find(isActive);
   if(live&&lastAutoActive!==live.id){lastAutoActive=live.id;run=runs.find(r=>r.id===live.id)||live;await getStatus()}
   else if(!run&&summaries.length){run=summaries[0];await getStatus()}
   else if(run){const m=summaries.find(r=>r.id===run.id);if(m&&(m.updated!==run.updated||!run.recipe_snapshot))await getStatus();else progress()}
   else progress();
- }catch(e){notice.textContent="Progresso indisponível; nenhum avanço confirmado."}finally{polling=false}}setTimeout(tick,2000)}
+ }catch(e){notice.textContent="Progresso indisponível; nenhum avanço confirmado.";overviewSummary.textContent="Contagem atual indisponível; nenhuma conclusão nova confirmada.";projectCounts.delete(String(project.id))}finally{polling=false}}setTimeout(tick,2000)}
  buttons();progress();drawHistory();load();tick();
 }
 window.MRC_RECEITAS={config:renderConfig,scan:renderScan};

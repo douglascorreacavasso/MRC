@@ -3,6 +3,15 @@
 O núcleo reutilizável está em `programa/motores/MCR_V4` e `programa/motores/MCR_V6`. O projeto Mega é uma bancada de pesquisa com resultados oficiais, fórmulas, grupos, cruzamentos e auditorias. Os estudos de cobertura ficam em `programa/pesquisas/SIGNO_SORTE_HOLDOUT10_06DEZ`.
 
 
+## MRC 0.1.31 — catálogo e grafo vivo de receitas
+
+- Varredura e Configuração de hipóteses exibem o catálogo único, com progresso da versão vigente e todas as combinações, separado de execuções anteriores. Uma receita a 100% não significa conclusão do catálogo.
+- Grafo de receitas: versões, etapas, combinações, operadores, execuções e recibos verificados por SHA/corpo; filtros, rotação 3D, pesos explícitos de relações (organização, operador comum, recibo) e pulsos de eventos reais. O grafo histórico e a rede local anterior são preservados. Cadastro não é evidência, evento não é pulso cognitivo neural, e peso visual não é probabilidade.
+- Atalhos matemáticos persistentes por projeto: binomial/hipergeométrica elegíveis com parâmetros idênticos, mesmo motor e versão Python; rótulo não muda a matemática. Recibos distinguem cálculo novo de reutilização. Operações de dependência externa não são reutilizadas. Não é treino neural nem generalização aproximada.
+- O motor neural incremental anterior fica identificado com métricas reais, sem promoção automática. A ligação neural das novas receitas, pulsos cognitivos Nerael e generalização ampliada permanecem etapas distintas de pesquisa.
+- Nenhum resultado sintético estabelece vantagem preditiva. Reserva e futuro preservados.
+
+
 ## MRC 0.1.27 — rastreador automático de padrões e download da leva (23/12/2026)
 
 - `rastreador.py`: o programa cria as próprias hipóteses, testa milhões por rodada e refina as melhores. Tipos novos: eco transformado de sorteios antigos (somado, multiplicado, espelhado), pares e trios que puxam outra dezena, ciclos por posição, soma e diferença entre dois sorteios, sinais e dezenas que só valeriam em certas situações (céu, dinheiro, calendário, desenho do último sorteio) e fórmulas que evoluem.

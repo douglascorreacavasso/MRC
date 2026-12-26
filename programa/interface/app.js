@@ -424,7 +424,9 @@
   let grafoFoco = null, tiposOff = new Set(ler("grafo_off", ["gep"]));
   R.grafo = c => {
     const g=window.MRC_GRAPH.audit(D().grafo,emAula?null:D().leva?.ciclos);grafoAuditoria=g;
-    cabecalho(c, "Grafo do projeto", `${nf(g.nos.length)} nós e ${nf(g.arestas.length)} ligações: o que o MCR lê, as famílias que abre, as ferramentas, os atacantes que testaram cada técnica, as hipóteses com o veredito, os concursos que explicam cada uma e a ordem dos experimentos. Arraste para mover, roda do mouse para aproximar, clique num nó para o detalhe.`);
+    cabecalho(c, "Grafo do projeto", emAula ? "Aula: mapa histórico e conexões demonstradas." : "Receitas e recibos registrados em tempo real; grafo histórico preservado abaixo.");
+    if(!emAula){const live=document.createElement("section");live.className="vidro painel";c.append(live);window.MRC_PROJECT_GRAPH(live,"mega");}
+    if(!emAula){const hist=document.createElement("h3");hist.textContent="Grafo histórico — "+nf(g.nos.length)+" nós e "+nf(g.arestas.length)+" relações";c.append(hist);}
     const tipos = [...new Set(g.nos.map(n => n.tipo))];
     c.insertAdjacentHTML("beforeend", `<div class="grafo-filtros">${tipos.map(t => `<button class="chip ${tiposOff.has(t) ? "off" : ""}" data-tp="${t}" data-dica="Mostrar ou esconder: ${esc(NOME_TIPO[t] || t)}"><i style="background:${CORES_TIPO[t] || "#999"}"></i>${esc(NOME_TIPO[t] || t)} (${g.nos.filter(n => n.tipo === t).length})</button>`).join("")}
       <input type="search" id="gr-busca" placeholder="procurar nó…" data-dica="Destaca os nós com este texto"><button class="bt" id="gr-centro" data-dica="Recentraliza e ajusta o zoom">Recentrar</button><button class="bt" id="gr-organizar">Organizar por componentes</button><button class="bt" id="gr-isolados">Mostrar isolados</button></div>
@@ -435,7 +437,7 @@
     const check=document.createElement("button");check.className="bt";check.textContent="Revarrer e autocruzar evidências";check.onclick=()=>irPara("grafo");diag.append(document.createElement("br"),check);
     const orphan=document.createElement("details");const title=document.createElement("summary");title.textContent="Nós ainda sem ligação comprovada";orphan.append(title);for(const id of d.isolados){const b=document.createElement("button");b.className="bt";b.textContent=g.nos.find(n=>n.id===id).rot;b.onclick=()=>detalheNo(id);orphan.append(b);}diag.append(orphan);c.insertBefore(diag,$("#grafo-caixa"));
     iniciarGrafo($("#grafo-canvas"), g);
-    if(!emAula){const live=document.createElement("section");live.className="vidro painel";c.append(live);window.MRC_PROJECT_GRAPH(live,"mega");}
+
   };
   // 0.1.14: blocos do projeto aberto dentro das próprias abas (sem os "1 · 2 · 3" na tela Projetos).
   {

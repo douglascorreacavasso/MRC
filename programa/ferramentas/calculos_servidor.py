@@ -217,6 +217,9 @@ class Handler(SimpleHTTPRequestHandler):
             elif u.path == "/api/learning":
                 project=q["project"][0];projetos.require(engine,project)
                 self.reply(engine.aprendizado.summary(engine,project))
+            elif u.path == "/api/knowledge-recipes":
+                import grafo_receitas
+                self.reply(grafo_receitas.project_graph(engine,q["project"][0]))
             elif u.path == "/api/knowledge":
                 self.reply(projetos.evidence(engine,q["project"][0]))
             elif u.path == "/api/ideas":
