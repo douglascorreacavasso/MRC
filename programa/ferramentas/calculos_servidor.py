@@ -236,7 +236,12 @@ class Handler(SimpleHTTPRequestHandler):
                 import cognicao_mrc as cog, receitas_rastreio as rr
                 from auditoria_externa import registered
                 project=q["project"][0]
-                self.reply({**cog.summary(rr.root(engine,project)),"external_audits":registered(engine,project)})
+                from calibracao_auditoria import registered as calibration_registered
+                self.reply({**cog.summary(rr.root(engine,project)),"external_audits":registered(engine,project),"scientific_calibration":calibration_registered(engine,project)})
+            elif u.path == "/api/scientific-calibration":
+                import calibracao_auditoria
+                project=q["project"][0];projetos.require(engine,project)
+                self.reply(calibracao_auditoria.registered(engine,project))
             elif u.path == "/api/external-audits":
                 import auditoria_externa as audit
                 project=q["project"][0];projetos.require(engine,project)

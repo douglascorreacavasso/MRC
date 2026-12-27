@@ -67,8 +67,7 @@ def sources(e,pid):
 
 def ordinary_sources(e,pid):
     # Documentary external audit sources are never input to generic numeric/text/media processing.
-    from auditoria_externa import PREFIX
-    return [x for x in sources(e,pid) if not x["name"].startswith(PREFIX)]
+    return [x for x in sources(e,pid) if not x["name"].startswith("MRC-External-Audit-")]
 
 def add_source(e,pid,name,path):
     require(e,pid)
