@@ -17,6 +17,7 @@ def project_graph(e, pid):
     base = rr.root(e, pid)
     nodes, edges = {}, {}
     events, issues = [], []
+    native_results = {}
     def node(key, kind, name, **meta):
         nodes.setdefault(key, dict(id=key, tipo=kind, nome=name, **meta))
         return key
@@ -83,14 +84,34 @@ def project_graph(e, pid):
                             meta["atalhos"]=rc["shortcut_stats"]
                     if not complete: meta["motivo"]=str(rc.get("reason",""))[:300]
                     node(key,kind,stage["title"],**meta); link(rid,key,"registrou",3); link(ver+":stage:"+stage["id"],key,"recebimento",3)
+                    # Link external findings only to a native artifact whose physical SHA is verified.
+                    if complete and stage["operator"]=="pesquisa_retrospectiva":
+                        name=rc.get("result_file","")
+                        artifact=path.parent/name if isinstance(name,str) and Path(name).name==name else None
+                        if artifact is not None and name.startswith("retrospective-") and artifact.is_file() and rr.sha(artifact)==rc.get("result_sha256"):
+                            native_results.setdefault(rc["result_sha256"],[]).append(key)
                     events.append(dict(id=key,at=rc.get("at",""),estado=state,receita=snapshot["name"],etapa=stage["title"],run=r["id"]))
                 except Exception as ex:
                     issues.append(dict(tipo="recibo não demonstrado",execucao=r["id"],etapa=rc.get("stage"),erro=type(ex).__name__))
         except Exception as ex:
             issues.append(dict(tipo="execução não demonstrada",arquivo=path.parent.name,erro=type(ex).__name__))
+    # External scientific audits are a separate graph category, never native execution/receipt.
+    from auditoria_externa import registered
+    external=registered(e,pid)
+    issues.extend(external["issues"])
+    for audit in external["audits"]:
+        a=node("external-audit:"+audit["audit_id"],"auditoria_externa","R36/R36B · contraprova retrospectiva externa",estado="externa verificada, não promovida",source_sha256=audit["source_sha256"],audit_id=audit["audit_id"],conclusoes=audit["conclusions"],escopo=audit["source_scope"],verificacao=audit["verification"])
+        link(p,a,"documentou auditoria externa",1)
+        for f in audit["findings"]:
+            key=node(a+":finding:"+f["protocol"],"contraprova_externa",f["title"],estado=f["state"],protocol=f["protocol"],promovido=False,escopo=f["scope"],comparacoes=f["comparisons"],orientacao=f["advice"])
+            link(a,key,"contraprova documental",3)
+            recipe="recipe:"+f["native_recipe_id"]
+            if recipe in nodes:link(key,recipe,"audita hipótese existente",2)
+            for result_sha in f["native_r35_result_sha256"]:
+                for rid in native_results.get(result_sha,[]):link(key,rid,"referencia artefato nativo verificado",3)
     count=Counter(n["tipo"] for n in nodes.values())
     unique_events={x["id"]:x for x in events}
     return dict(nos=list(nodes.values()),arestas=list(edges.values()),categorias=dict(count),eventos=sorted(unique_events.values(),key=lambda x:x["at"] or "",reverse=True),issues=issues,
                 modelo="Grafo de proveniência vivo; sem alteração de pesos neurais ou previsão.",
                 pesos="Pesos semânticos de relação explícita: 1 organização, 2 operador compartilhado, 3 recebimento verificável. Não são probabilidades nem aprendizagem neural.",
-                limites="Não abre arquivos de dados, reserva ou futuro; comprova arquivo e corpo do recibo, não conteúdo do artefato nem validade científica.")
+                limites="Não abre dados de origem, reserva ou futuro. Recibos nativos e auditorias externas verificadas são categorias separadas; não equivalem à validação científica, aprendizagem neuronal ou promoção.")

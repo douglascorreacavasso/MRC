@@ -65,6 +65,11 @@ def sources(e,pid):
     with contextlib.closing(connect(e)) as db:
         return [dict(r) for r in db.execute("SELECT digest,name,ext,size FROM sources WHERE project=? ORDER BY rowid",(pid,))]
 
+def ordinary_sources(e,pid):
+    # Documentary external audit sources are never input to generic numeric/text/media processing.
+    from auditoria_externa import PREFIX
+    return [x for x in sources(e,pid) if not x["name"].startswith(PREFIX)]
+
 def add_source(e,pid,name,path):
     require(e,pid)
     if not isinstance(name,str) or not 1<=len(name)<=240 or "/" in name or "\\" in name: raise ValueError("Nome de arquivo inválido")
@@ -87,8 +92,8 @@ def add_source(e,pid,name,path):
 
 def prepare(e,pid):
     project=require(e,pid)
-    items=sources(e,pid)
-    if not items: raise ValueError("Adicione arquivos de dados primeiro")
+    items=ordinary_sources(e,pid)
+    if not items: raise ValueError("Adicione fontes de cálculo; auditorias externas são consulta documental, não entrada de treinamento.")
     tasks=[{"operacao":"analise_fonte","projeto":pid,"digest":x["digest"],"ext":x["ext"],"tipos":project["types"]} for x in items]
     return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":tasks})
 
@@ -140,7 +145,7 @@ def analyze(e,t):
     project=require(e,pid)
     if set(t["tipos"])!=set(project["types"]): raise ValueError("Tipos não correspondem ao projeto")
     ext=t["ext"]; digest=t["digest"]
-    records=[x for x in sources(e,pid) if x["digest"]==digest and x["ext"]==ext]
+    records=[x for x in ordinary_sources(e,pid) if x["digest"]==digest and x["ext"]==ext]
     if not records: raise ValueError("Fonte não pertence ao projeto")
     path=e.HOME/"fontes"/pid/(digest+"."+ext)
     raw=path.read_bytes()
@@ -256,7 +261,7 @@ def prepare_cross(e,pid,key):
     pr=require(e,pid)
     if "valores" not in pr["types"]: raise ValueError("Projeto não selecionou valores")
     if not isinstance(key,str) or not 1<=len(key.strip())<=120: raise ValueError("Informe o nome exato da coluna chave em comum")
-    files=[{"digest":s["digest"],"ext":s["ext"]} for s in sources(e,pid) if s["ext"] in {"csv","tsv","txt","xlsx","xlsm","json"}]
+    files=[{"digest":s["digest"],"ext":s["ext"]} for s in ordinary_sources(e,pid) if s["ext"] in {"csv","tsv","txt","xlsx","xlsm","json"}]
     if len(files)<2: raise ValueError("Vincule pelo menos duas fontes tabulares")
     if len(files)>20: raise ValueError("Cruzamento limitado a 20 fontes por execução")
     return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":[{"operacao":"cruzar_fontes","projeto":pid,"chave":key.strip(),"fontes":files}]})
@@ -327,7 +332,7 @@ def cross(e,t):
     from scipy.stats import pearsonr
     validate_cross(t);pid=t["projeto"]
     if "valores" not in require(e,pid)["types"]: raise ValueError("Projeto não numérico")
-    records={(s["digest"],s["ext"]):s for s in sources(e,pid)}
+    records={(s["digest"],s["ext"]):s for s in ordinary_sources(e,pid)}
     tables=[]; issues=[]; budget=2_000_000; cells=0
     for f in t["fontes"]:
         ident=(f["digest"],f["ext"]);rec=records.get(ident)
@@ -391,7 +396,7 @@ def prepare_media_cross(e,pid,audio,video,offset):
 def _media_records(e,t):
     pid=t["projeto"];pr=require(e,pid)
     if not {"audios","videos"}<=set(pr["types"]):raise ValueError("Selecione áudio e vídeo no projeto")
-    records={(x["digest"],x["ext"]):x for x in sources(e,pid)}
+    records={(x["digest"],x["ext"]):x for x in ordinary_sources(e,pid)}
     for kind in ("audio","video"):
         f=t[kind]
         if (f["digest"],f["ext"]) not in records:raise ValueError("Fonte não pertence ao projeto")
@@ -423,14 +428,14 @@ def validate_paired(t):
 def prepare_paired(e,pid,manifest,a,b):
     t=validate_paired({"operacao":"cruzar_entidades","projeto":pid,"manifesto":manifest,"lado_a":a,"lado_b":b})
     require(e,pid)
-    if not any(s["digest"]==manifest and s["ext"]=="json" for s in sources(e,pid)):raise ValueError("Vincule o manifesto JSON ao projeto")
+    if not any(s["digest"]==manifest and s["ext"]=="json" for s in ordinary_sources(e,pid)):raise ValueError("Vincule o manifesto JSON ao projeto")
     return e.submit(pid,{"versao":1,"recursos":"cpu","calculos":[t]})
 
 def cross_paired(e,t):
     validate_paired(t);pid=t["projeto"];pr=require(e,pid)
     kinds={"imagem":"imagens","texto":"textos","audio":"audios","video":"videos"}
     if any(kinds[t[k]["tipo"]] not in pr["types"] for k in ("lado_a","lado_b")):raise ValueError("Selecione ambas as modalidades no projeto")
-    records=sources(e,pid)
+    records=ordinary_sources(e,pid)
     manifest=next((s for s in records if s["digest"]==t["manifesto"] and s["ext"]=="json"),None)
     if not manifest or manifest["size"]>1024**2:raise ValueError("Manifesto ausente ou acima de 1 MiB")
     raw=(e.HOME/"fontes"/pid/(manifest["digest"]+".json")).read_bytes()

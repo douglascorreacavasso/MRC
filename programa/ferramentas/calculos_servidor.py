@@ -234,7 +234,14 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply(engine.aprendizado.summary(engine,project))
             elif u.path == "/api/cognicao":
                 import cognicao_mrc as cog, receitas_rastreio as rr
-                self.reply(cog.summary(rr.root(engine,q["project"][0])))
+                from auditoria_externa import registered
+                project=q["project"][0]
+                self.reply({**cog.summary(rr.root(engine,project)),"external_audits":registered(engine,project)})
+            elif u.path == "/api/external-audits":
+                import auditoria_externa as audit
+                project=q["project"][0];projetos.require(engine,project)
+                if q.get("repeat_key"):self.reply(audit.advisory(engine,project,q["repeat_key"][0]))
+                else:self.reply(audit.registered(engine,project))
             elif u.path == "/api/knowledge-recipes":
                 import grafo_receitas
                 self.reply(grafo_receitas.project_graph(engine,q["project"][0]))
