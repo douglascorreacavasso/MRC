@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 _LOCK=threading.RLock()
 _WORKERS={}
 _SUMMARY_CACHE={}
-OPERATORS={'inventario_historico','mapas_20h','cruzamento_descritivo','validacao','manual','calculo_declarativo'}
+OPERATORS={'inventario_historico','mapas_20h','cruzamento_descritivo','validacao','manual','calculo_declarativo','pesquisa_retrospectiva'}
 HEX=re.compile(r'^[a-f0-9]{32}$')
 SOURCES={'formulas_ml3_chutes.csv':'compostas','formulas_ml3_lab_chutes.csv':'compostas',
          'tecnicas_chutes.csv':'compostas','quantico_chutes.csv':'compostas',
@@ -98,6 +98,10 @@ def normalize(e,project,obj):
                             e.validate_task(task)
                     if total>32:raise ValueError('Limite de 32 calculos por etapa')
                     v['calculations']=tasks
+                elif op=='pesquisa_retrospectiva':
+                    from pesquisa_retrospectiva import descriptor
+                    if project!='mega' or combo_names!={'retrospectiva'}:raise ValueError('Pesquisa retrospectiva exige o projeto e a combinação cadastrados')
+                    v['research']=descriptor(i.get('research'))
                 elif 'formalization' in i:
                     if not isinstance(i['formalization'],(dict,list)) or len(dumps(i['formalization']))>32768:raise ValueError('Formalização estruturada inválida')
                     v['formalization']=i['formalization']
@@ -114,10 +118,17 @@ def normalize(e,project,obj):
         parts=[hold.get(n) for n in ('discovery','validation','reserve')]
         if not all(isinstance(x,list) and len(x)==2 and all(type(z)==int for z in x) and 1<=x[0]<=x[1]<hold['future'] for x in parts):raise ValueError('Partições cronológicas inválidas')
         if not (parts[0][1]<parts[1][0] and parts[1][1]<parts[2][0]):raise ValueError('Partições sobrepostas')
+    if any(s['operator']=='pesquisa_retrospectiva' for s in recipe['stages']):
+        from pesquisa_retrospectiva import config_check,PHASES
+        config_check(cfg)
+        if len(recipe['stages'])!=3 or any(s['operator']!='pesquisa_retrospectiva' for s in recipe['stages']):raise ValueError('Sequência retrospectiva requer as três etapas tipadas')
+        descriptors=[s['research'] for s in recipe['stages']]
+        if tuple(d['phase'] for d in descriptors)!=PHASES or len({d['protocol'] for d in descriptors})!=1:raise ValueError('Etapas retrospectivas incompatíveis')
     return recipe
 def save(e,project,obj):
     with _LOCK:
         r=normalize(e,project,obj);p=root(e,project)/'recipes'/f"{r['id']}.json"
+        if r['id'] in archive_entries(e,project):raise ValueError('Receita arquivada para consulta; use uma alternativa ativa')
         old=read(p) if p.exists() else None
         if old:
             r['version']=old['version']+1
@@ -129,10 +140,15 @@ def ensure_default(e,project):
     if project=='mega':
         p=root(e,project)/'recipes'/f"{DEFAULT['id']}.json"
         if not p.exists():save(e,project,DEFAULT)
+def archive_entries(e,project):
+    q=root(e,project)/'archived_recipes.json'
+    return read(q).get('entries',{}) if q.is_file() else {}
 def list_all(e,project):
     with _LOCK:
-        ensure_default(e,project);b=root(e,project)
-        return {'recipes':[read(p) for p in sorted((b/'recipes').glob('*.json'))],
+        ensure_default(e,project);b=root(e,project);archived=archive_entries(e,project)
+        recipes=[read(p) for p in sorted((b/'recipes').glob('*.json'))]
+        return {'recipes':[r for r in recipes if r['id'] not in archived],
+                'archived':[{'recipe':r,**archived[r['id']]} for r in recipes if r['id'] in archived],
                 'runs':[status(e,project,p.parent.name) for p in sorted((b/'runs').glob('*/run.json'))]}
 def run_path(e,p,i):return root(e,p)/'runs'/ident(i)/'run.json'
 def status(e,p,i):
@@ -151,6 +167,7 @@ def _run_summary(r,progress_path):
     selected=r.get('combination_ids',[])
     p={'id':r['id'],'project':r['project'],'recipe_id':r['recipe_id'],
        'recipe_name':r.get('recipe_snapshot',{}).get('name',r['recipe_id']),
+       'recipe_sha256':r['recipe_sha256'],
        'state':r['state'],'updated':r.get('updated'),'current_stage':r.get('current_stage'),
        'current_stage_title':current.get('title') if current else None,
        'completed_stages':done,'total_stages':total,'skipped_stages':skipped,'processed_stages':r.get('processed_stages',done),'eligible_stages':eligible,
@@ -213,6 +230,7 @@ def progress(e,p):
 def start(e,p,rid,combo_ids):
     with _LOCK:
         ensure_default(e,p);r=read(root(e,p)/'recipes'/f'{ident(rid)}.json')
+        if rid in archive_entries(e,p):raise ValueError('Receita arquivada; execução indisponível')
         if not isinstance(combo_ids,list) or not all(isinstance(x,str) for x in combo_ids) or len(combo_ids)!=len(set(combo_ids)) or not combo_ids or not set(combo_ids)<={x['id'] for x in r['combinations']}:raise ValueError('Escolha combinações distintas da receita')
         existing=list_all(e,p)['runs']
         if any(x.get('state')=='running' and str(run_path(e,p,x['id'])) in _WORKERS and _WORKERS[str(run_path(e,p,x['id']))].is_alive() for x in existing):raise ValueError('Já existe varredura ativa')
@@ -235,6 +253,7 @@ def pause(e,p,i):
 def resume(e,p,i):
     with _LOCK:
         r=status(e,p,i)
+        if r['recipe_id'] in archive_entries(e,p):raise ValueError('Receita arquivada; execução indisponível')
         if r['state'] not in ('paused','failed','blocked','interrupted','queued'):raise ValueError('Execução já ativa ou concluída')
         q=run_path(e,p,i)
         if any(k!=str(q) and t.is_alive() for k,t in _WORKERS.items()):raise ValueError('Outra varredura em andamento; aguarde ou pause-a.')
@@ -279,6 +298,9 @@ def _worker(e,p,i):
                     def confirmed(done,total):
                         with _LOCK:atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':done,'total':total,'updated':now()})
                     out=stage_declarative(e,stage,r['combination_ids'],q.parent,n,confirmed,routes)
+                elif stage['operator']=='pesquisa_retrospectiva' and p=='mega':
+                    from pesquisa_retrospectiva import execute
+                    out=execute(e,recipe['config'],stage,r['combination_ids'],q.parent,n)
                 elif not fn or p!='mega':out={'status':'blocked','reason':'Etapa precisa de operador formalizado para este projeto.'}
                 else:out=fn(e,recipe['config'],r['combination_ids'],q.parent)
                 if out.get('status')=='blocked':

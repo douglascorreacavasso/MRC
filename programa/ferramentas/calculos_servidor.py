@@ -184,9 +184,21 @@ class Handler(SimpleHTTPRequestHandler):
                 import receitas_rastreio as receitas
                 projects=projetos.list_projects(engine)
                 ids=[x["id"] for x in projects]
-                runs=[v for pid in ids for v in receitas.progress(engine,pid)]
+                runs=[];history_count=0;queues=[]
+                for pid in ids:
+                    archived=receitas.archive_entries(engine,pid);current={}
+                    def current_sha(rid):
+                        if rid not in current:
+                            f=receitas.root(engine,pid)/"recipes"/(receitas.ident(rid)+".json")
+                            current[rid]=receitas.read(f).get("sha256") if f.is_file() and rid not in archived else None
+                        return current[rid]
+                    for v in receitas.progress(engine,pid):
+                        if current_sha(v["recipe_id"])==v.get("recipe_sha256"):runs.append(v)
+                        else:history_count+=1
+                    queue=receitas.queue_status(engine,pid)
+                    if queue.get("state")!="idle":queues.append({**{k:queue.get(k) for k in ("state","total_recipes","finished_recipes","planned_stages","eligible_stages","completed_stages","skipped_stages","percent","scope_percent")},"project":pid})
                 jobs=[observed(x["id"]) for x in engine.jobs()]
-                self.reply({"runs":runs,"jobs":[{k:j.get(k) for k in ("id","filename","project","kind","state","total","finished","current_id","samples","updated")} for j in jobs]}); return
+                self.reply({"runs":runs,"history_count":history_count,"queues":queues,"jobs":[{k:j.get(k) for k in ("id","filename","project","kind","state","total","finished","current_id","samples","updated")} for j in jobs]}); return
             if u.path == "/api/receitas-rastreio/status":
                 import receitas_rastreio as receitas
                 self.reply(receitas.status(engine,q["project"][0],q["id"][0])); return
@@ -415,6 +427,10 @@ class Handler(SimpleHTTPRequestHandler):
                 import receitas_rastreio as receitas
                 action=self.path.rsplit("/",1)[-1]
                 project=obj.get("project")
+                if action=="review-alternatives":
+                    import revisao_receitas_035 as review
+                    if obj.get("confirm_revision")!="035-aggregate-r1":raise ValueError("Confirme a revisão explícita")
+                    self.reply(review.install(engine,project));return
                 if action=="queue-start":self.reply(receitas.queue_start(engine,project));return
                 if action=="queue-pause":self.reply(receitas.queue_pause(engine,project));return
                 if action=="queue-resume":self.reply(receitas.queue_resume(engine,project));return

@@ -149,6 +149,12 @@ def final(e,run,stage,out,plan,routes,folder,index,scope='live'):
    match=f['v31'].conformidade({'variantes':[[x['operator'] for x in pure]],'observado':trace}) if pure else {'conforme':True}
    if i!=len(pure) or not match['conforme'] or not all(x['verified'] for x in checks):raise ValueError('Trace ou contraprova independente reprovado')
   except Exception as ex:reason=str(ex)[:200]
+ if native and stage['operator']=='pesquisa_retrospectiva':
+  try:
+   path=folder/f'retrospective-{index+1:02d}.json'
+   if out.get('result_file')!=path.name or rr.sha(path)!=out.get('result_sha256') or rr.read(path)!=out.get('research'):raise ValueError('Artefato retrospectivo divergente')
+   if out['research']['descriptor']!=stage['research'] or out['research'].get('reserve_locked') is not True or out['research'].get('forecast') is not False:raise ValueError('Escopo retrospectivo divergente')
+  except Exception as ex:reason=str(ex)[:200]
  meta=f['meta'].validate(plan['meta']);good=bool(pure) and native and reason is None and len(checks)==len(pure)
  rule=gate(f,{'native_verified':bool(good),'source_current':plan['revision']==f['revision'],'bounded_local':True},'learning')
  approved=bool(good and meta[0] and rule['approved'])
