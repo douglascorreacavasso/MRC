@@ -13,7 +13,7 @@ internal abstract class ChromeWindow : Form {
   [DllImport("gdi32.dll")] static extern IntPtr CreateRoundRectRgn(int x1,int y1,int x2,int y2,int w,int h);
   [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr h);
   protected ChromeWindow(){
-    FormBorderStyle=FormBorderStyle.None; Padding=new Padding(7); KeyPreview=true;
+    FormBorderStyle=FormBorderStyle.None; Padding=new Padding(3); KeyPreview=true;
     Resize+=(_,_)=>ApplyShape();
     HandleCreated+=(_,_)=>ApplyShape();
   }
@@ -23,7 +23,7 @@ internal abstract class ChromeWindow : Form {
     var old=Region;
     if(WindowState==FormWindowState.Maximized){Region=null;Padding=new Padding(0);}
     else if(WindowState==FormWindowState.Normal){
-      Padding=new Padding(7);
+      Padding=new Padding(3);
       int w=Width,h=Height,r=Math.Min(18,Math.Min(w/2,h/2)),d=r*2;
       if(r>0){
         using var shape=new GraphicsPath();
@@ -36,10 +36,13 @@ internal abstract class ChromeWindow : Form {
     if(old!=Region)old?.Dispose();
   }
   protected override void WndProc(ref Message m){
+    // A moldura é desenhada pelo cliente. Evitar a faixa clara de ativação do Windows 10.
+    if(m.Msg==0x85 || m.Msg==0xAE || m.Msg==0xAF){m.Result=IntPtr.Zero;return;}
+    if(m.Msg==0x86){m.Result=(IntPtr)1;return;}
     if(m.Msg==0x83){m.Result=IntPtr.Zero;return;}
     if(m.Msg==WM_NCHITTEST&&WindowState==FormWindowState.Normal){
       long v=m.LParam.ToInt64();var p=PointToClient(new Point((short)(v&0xffff),(short)((v>>16)&0xffff)));
-      bool l=p.X<7,r=p.X>=ClientSize.Width-7,t=p.Y<7,b=p.Y>=ClientSize.Height-7;
+      bool l=p.X<3,r=p.X>=ClientSize.Width-3,t=p.Y<3,b=p.Y>=ClientSize.Height-3;
       int hit=t?(l?13:r?14:12):b?(l?16:r?17:15):l?10:r?11:0;
       if(hit!=0){m.Result=(IntPtr)hit;return;}
     }
