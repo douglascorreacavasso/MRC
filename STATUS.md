@@ -25,3 +25,6 @@ Complementaridade só funciona se o Nerael souber quando confiar no generalista 
 
 ---
 Plano mestre: `DOCUMENTA-O-BASE/PLANO-MELHORIAS-2026-12.md`
+
+## Atualização 0.1.34 — 27/12/2026
+Formalização adaptativa, rede de ordenação e fila serial com etapas puladas explicitamente. Testes 17/17 motor e 7/7 interface candidata, ver [documentação](documentos/FORMALIZACAO-ADAPTATIVA-0.1.34.md). A homologação do instalador e a atualização local são registradas separadamente.

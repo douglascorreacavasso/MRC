@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-cognition-test-') as p:
   a=rr.start(e,pid,x['id'],['a'])
   for _ in range(2000):
    a=rr.status(e,pid,a['id'])
-   if a['state'] in ('complete','blocked'):return a,(time.perf_counter()-start)*1000
+   if a['state'] in ('complete','failed','complete_with_skips'):return a,(time.perf_counter()-start)*1000
    time.sleep(.02)
   raise TimeoutError(a)
  def bin(n,k,p=.3,name='synthetic'):return dict(operacao='binomial',n=n,minimo=k,p=p,nome=name)
@@ -27,14 +27,14 @@ with tempfile.TemporaryDirectory(prefix='mrc-cognition-test-') as p:
  assert c.summary(base)['routes']['typed_instantiations']>=1
  assert c.summary(base)['routes']['exact_reuses']==1
  # Recover a persisted receipt after a simulated interruption between receipt and run checkpoint.
- proof_id=b['receipts'][0]['receipt_sha256'];bstate=copy.deepcopy(b);bstate.update(state='paused',completed_stages=0,receipts=[],pause_requested=False)
+ proof_id=b['receipts'][0]['receipt_sha256'];bstate=copy.deepcopy(b);bstate.update(state='paused',completed_stages=0,processed_stages=0,receipts=[],pause_requested=False)
  rr.atomic(rr.run_path(e,pid,b['id']),bstate);original=rr.stage_declarative
  def forbidden(*a,**kw):raise AssertionError('native operator repeated during recovery')
  rr.stage_declarative=forbidden
  rr.resume(e,pid,b['id'])
  for _ in range(300):
   recovered=rr.status(e,pid,b['id'])
-  if recovered['state'] in ('complete','blocked'):break
+  if recovered['state'] in ('complete','failed','complete_with_skips'):break
   time.sleep(.02)
  rr.stage_declarative=original
  assert recovered['state']=='complete' and recovered['receipts'][0]['receipt_sha256']==proof_id,recovered.get('error')
@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-cognition-test-') as p:
  e.exact=wrong
  bad,tbad=run(recipe('negative',[[bin(80,10)]]))
  e.exact=exact
- assert bad['state']=='blocked' and bad['completed_stages']==0,bad
+ assert bad['state']=='failed' and bad['completed_stages']==0,bad
  assert not bad['receipts'][0]['cognitive']['approved']
  zn=c.summary(base);assert len(zn['memory'])==3 and zn['routes']['blocked']>=1
  # Genuine measured synthetic task computations; no real data and no training on holdout.

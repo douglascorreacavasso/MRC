@@ -194,14 +194,14 @@ def reconcile(e,directory):
    run=rr.read(path)
    if run['state'] in ('running','queued','paused'):continue
    for i,receipt in enumerate(run['receipts']):
-    stage=run['recipe_snapshot']['stages'][i]
+    si,stage=next((j,st) for j,st in enumerate(run['recipe_snapshot']['stages']) if st['id']==receipt['stage'])
     if stage['operator']!='calculo_declarativo' or receipt['status']!='complete':continue
     stats['checked']+=1;rid=receipt['receipt_sha256'];file=path.parent/f'receipt-{i+1:02d}.json'
     with LOCK,closing(connect(directory)) as db:
      if db.execute('SELECT 1 FROM proof WHERE id=?',(rid,)).fetchone():stats['skipped']+=1;continue
     if rr.sha(file)!=rid or rr.read(file)!={k:v for k,v in receipt.items() if k!='receipt_sha256'}:raise ValueError('Recibo antigo divergente')
     plan=prepare(e,directory,run,'reconciliacao');routes=stage_routes(directory,run,stage,plan,e)
-    out=final(e,run,stage,receipt,plan,routes,path.parent,i,'reconciliacao')
+    out=final(e,run,stage,receipt,plan,routes,path.parent,si,'reconciliacao')
     if record(directory,run,stage,receipt,file,out['cognitive'],'reconciliacao'):stats['imported']+=int(out['cognitive']['approved'])
   except Exception as ex:stats['issues']+=1;issue(directory,'reconciliation',ex)
  return stats

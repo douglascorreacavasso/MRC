@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-recipe-qa-') as profile:
     def terminal(run):
         for _ in range(200):
             res=rr.status(e,p,run['id'])
-            if res['state'] in {'complete','blocked'}:return res
+            if res['state'] in {'complete','failed','complete_with_skips'}:return res
             time.sleep(.025)
         raise TimeoutError()
     def bad(obj):
@@ -33,5 +33,5 @@ with tempfile.TemporaryDirectory(prefix='mrc-recipe-qa-') as profile:
     q=copy.deepcopy(base);q['stages'][0]['calculations']['c']=q['stages'][0]['calculations']['a'];assert bad(q)
     q=copy.deepcopy(base);del q['stages'][0]['calculations']['b'];q=rr.save(e,p,q)
     blocked=terminal(rr.start(e,p,q['id'],['b']))
-    assert blocked['state']=='blocked' and blocked['completed_stages']==0
+    assert blocked['state']=='complete_with_skips' and blocked['completed_stages']==0 and blocked['skipped_stages']==1
     print('7/7: native calculations, combination isolation, hash, scope, explicit block.')

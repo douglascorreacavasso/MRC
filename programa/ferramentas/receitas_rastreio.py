@@ -98,6 +98,9 @@ def normalize(e,project,obj):
                             e.validate_task(task)
                     if total>32:raise ValueError('Limite de 32 calculos por etapa')
                     v['calculations']=tasks
+                elif 'formalization' in i:
+                    if not isinstance(i['formalization'],(dict,list)) or len(dumps(i['formalization']))>32768:raise ValueError('Formalização estruturada inválida')
+                    v['formalization']=i['formalization']
             if i.get('hint'):v['hint']=text(i['hint'])
             out.append(v)
         return out
@@ -138,19 +141,20 @@ def status(e,p,i):
         if not q.is_file():raise ValueError('Varredura não encontrada')
         r=read(q)
         if r.get('state')=='running' and (str(q) not in _WORKERS or not _WORKERS[str(q)].is_alive()):
-            r['state']='paused';r['error']='Processo anterior interrompido; retome do último recibo.';r['updated']=now();atomic(q,r)
+            r['state']='paused' if r.get('pause_requested') else 'failed';r['error']='Processo anterior interrompido; retome do último recibo.';r['updated']=now();atomic(q,r)
+        if r.get('state')=='blocked':r={**r,'legacy_state':'blocked','state':'failed'}
         return r
 def _run_summary(r,progress_path):
     stages=r.get('recipe_snapshot',{}).get('stages',[])
     current=next((s for s in stages if s.get('id')==r.get('current_stage')),None)
-    done=r.get('completed_stages',0); total=r.get('total_stages',0)
+    done=r.get('completed_stages',0); total=r.get('total_stages',0); skipped=r.get('skipped_stages',0); eligible=max(0,total-skipped)
     selected=r.get('combination_ids',[])
     p={'id':r['id'],'project':r['project'],'recipe_id':r['recipe_id'],
        'recipe_name':r.get('recipe_snapshot',{}).get('name',r['recipe_id']),
        'state':r['state'],'updated':r.get('updated'),'current_stage':r.get('current_stage'),
        'current_stage_title':current.get('title') if current else None,
-       'completed_stages':done,'total_stages':total,
-       'stage_percent':100.*done/total if total and 0<=done<=total else None,
+       'completed_stages':done,'total_stages':total,'skipped_stages':skipped,'processed_stages':r.get('processed_stages',done),'eligible_stages':eligible,
+       'stage_percent':100.*done/eligible if eligible and 0<=done<=eligible else None,'scope_percent':100.*done/total if total else None,
        'receipt_count':len(r.get('receipts',[])),'pause_requested':r.get('pause_requested',False),
        'error':r.get('error'),'current_calculations':None}
     if current and current.get('operator')=='calculo_declarativo':
@@ -165,12 +169,18 @@ def _run_summary(r,progress_path):
                         completed=work.get('completed',0)
                 if not isinstance(completed,int) or not 0<=completed<=count:completed=0
                 p['current_calculations']={'completed':completed,'total':count,'percent':100.*completed/count}
+    if current and current.get('operator')=='manual' and r['state']=='running' and progress_path.is_file():
+        work=read(progress_path)
+        if work.get('mode')=='adapted' and work.get('stage')==current['id'] and work.get('recipe_sha256')==r.get('recipe_sha256'):
+            t=work.get('total');d=work.get('completed')
+            if type(t) is int and type(d) is int and 0<=d<=t and t>0:p['current_calculations']={'completed':d,'total':t,'percent':100*d/t}
     declarative=[s for s in stages if s.get('operator')=='calculo_declarativo']
-    planned=sum(sum(len(s.get('calculations',{}).get(k,[])) for k in selected) for s in declarative)
-    actual=sum(rc.get('count',0) for rc in r.get('receipts',[]) if rc.get('operator')=='calculo_declarativo' and rc.get('status')=='complete')
+    planned=sum(sum(len(s.get('calculations',{}).get(k,[])) for k in selected) for s in declarative if not any(rc.get('stage')==s['id'] and rc.get('status')=='skipped' for rc in r.get('receipts',[]))) + sum(rc.get('adapted_task_count',0) for rc in r.get('receipts',[]) if rc.get('status')=='complete')
+    actual=sum(rc.get('count',0) for rc in r.get('receipts',[]) if (rc.get('operator')=='calculo_declarativo' or rc.get('adapted_operator')=='calculo_declarativo') and rc.get('status')=='complete')
     live=p['current_calculations']
     if live and not any(rc.get('stage')==r.get('current_stage') and rc.get('status')=='complete' for rc in r.get('receipts',[])):
         actual+=live['completed']
+        if current and current.get('operator')=='manual':planned+=live['total']
     p['declarative_calculations']={'completed':min(actual,planned),'total':planned,
         'percent':100.*min(actual,planned)/planned if planned else None,
         'all_stages_declarative':bool(stages) and len(declarative)==len(stages)}
@@ -207,7 +217,8 @@ def start(e,p,rid,combo_ids):
         existing=list_all(e,p)['runs']
         if any(x.get('state')=='running' and str(run_path(e,p,x['id'])) in _WORKERS and _WORKERS[str(run_path(e,p,x['id']))].is_alive() for x in existing):raise ValueError('Já existe varredura ativa')
         for x in existing:
-            if x['recipe_sha256']==r['sha256'] and sorted(x['combination_ids'])==sorted(combo_ids) and x['state'] in ('running','paused','complete','blocked'):
+            if x['recipe_sha256']==r['sha256'] and sorted(x['combination_ids'])==sorted(combo_ids) and x['state'] in ('running','paused','complete','complete_with_skips','failed','blocked'):
+                if x['state'] in ('failed','blocked'):return resume(e,p,x['id'])
                 return status(e,p,x['id'])
         i=uuid.uuid4().hex;q=run_path(e,p,i)
         run={'id':i,'project':p,'recipe_id':rid,'recipe_sha256':r['sha256'],'recipe_snapshot':r,'combination_ids':sorted(combo_ids),'state':'queued','current_stage':None,'completed_stages':0,'total_stages':len(r['stages']),'receipts':[],'error':None,'pause_requested':False,'updated':now()}
@@ -224,8 +235,13 @@ def pause(e,p,i):
 def resume(e,p,i):
     with _LOCK:
         r=status(e,p,i)
-        if r['state']!='paused':raise ValueError('Somente varredura pausada pode retomar; bloqueio requer evidência ou nova revisão')
-        r['pause_requested']=False;r['error']=None;atomic(run_path(e,p,i),r);_launch(e,p,i);return read(run_path(e,p,i))
+        if r['state'] not in ('paused','failed','blocked','interrupted','queued'):raise ValueError('Execução já ativa ou concluída')
+        q=run_path(e,p,i)
+        if any(k!=str(q) and t.is_alive() for k,t in _WORKERS.items()):raise ValueError('Outra varredura em andamento; aguarde ou pause-a.')
+        if r.get('error'):r.setdefault('attempt_errors',[]).append({'at':now(),'stage':r.get('current_stage'),'error':r['error'],'completed_stages':r['completed_stages']})
+        r['retry_count']=r.get('retry_count',0)+1
+        r['pause_requested']=False;r['error']=None;r['state']='queued';r['updated']=now()
+        atomic(q,r);_launch(e,p,i);return read(q)
 def _launch(e,p,i):
     q=run_path(e,p,i)
     if str(q) in _WORKERS and _WORKERS[str(q)].is_alive():return
@@ -236,10 +252,10 @@ def _worker(e,p,i):
     try:
         while True:
             with _LOCK:
-                r=read(q);recipe=r['recipe_snapshot'];n=r['completed_stages']
+                r=read(q);recipe=r['recipe_snapshot'];n=r.get('processed_stages',r['completed_stages'])
                 if digest({k:v for k,v in recipe.items() if k!='sha256'})!=r['recipe_sha256']:raise ValueError('Receita congelada não corresponde ao SHA')
                 if r['pause_requested']:r.update(state='paused',updated=now());atomic(q,r);return
-                if n>=r['total_stages']:r.update(state='complete',current_stage=None,updated=now());atomic(q,r);return
+                if n>=r['total_stages']:r.update(state='complete_with_skips' if r.get('skipped_stages',0) else 'complete',current_stage=None,updated=now());atomic(q,r);return
                 stage=recipe['stages'][n];r.update(current_stage=stage['id'],updated=now());atomic(q,r)
                 if stage['operator']=='calculo_declarativo':
                     count=sum(len(stage.get('calculations',{}).get(k,[])) for k in r['combination_ids'])
@@ -249,7 +265,8 @@ def _worker(e,p,i):
             plan=read(planfile) if planfile.exists() else cog.prepare(e,directory,r)
             if not planfile.exists():atomic(planfile,plan)
             routes=cog.stage_routes(directory,r,stage,plan,e)
-            rp=q.parent/f"receipt-{n+1:02d}.json"
+            # Each attempt retains its receipt; completed stages are counted independently.
+            rp=q.parent/f"receipt-{len(r['receipts'])+1:02d}.json"
             if rp.exists():
                 previous=read(rp)
                 if previous.get('stage')!=stage['id'] or previous.get('recipe_sha256')!=r['recipe_sha256'] or previous.get('operator')!=stage['operator'] or previous.get('cognitive',{}).get('revision')!=plan['revision']:raise ValueError('Recibo de recuperação divergente')
@@ -264,19 +281,40 @@ def _worker(e,p,i):
                     out=stage_declarative(e,stage,r['combination_ids'],q.parent,n,confirmed,routes)
                 elif not fn or p!='mega':out={'status':'blocked','reason':'Etapa precisa de operador formalizado para este projeto.'}
                 else:out=fn(e,recipe['config'],r['combination_ids'],q.parent)
+                if out.get('status')=='blocked':
+                    from formalizacao_adaptativa import attempt
+                    previous_error=out.get('reason','Operador indisponível')
+                    adapted,formalization=attempt(e,stage,r['combination_ids'],directory)
+                    if adapted is not None and stage['operator']=='manual':
+                        # Only mathematically explicit, exact tasks are adapted. Independent countercheck is required.
+                        synthetic={**stage,'operator':'calculo_declarativo','calculations':adapted}
+                        def adapted_progress(done,total):
+                            with _LOCK:atomic(q.parent/'progress.json',{'recipe_sha256':r['recipe_sha256'],'stage':stage['id'],'completed':done,'total':total,'mode':'adapted','updated':now()})
+                        native=stage_declarative(e,synthetic,r['combination_ids'],q.parent,n,adapted_progress,None)
+                        valid=native['status']=='complete' and all(cog.independent(cog.factories(),t,q0['result']) and digest(t)==q0['task_sha256'] for k in r['combination_ids'] for t,q0 in zip(adapted[k],native['results'][k]))
+                        if valid:
+                            out={**native,'adaptation':formalization,'adapted_operator':'calculo_declarativo','adapted_task_count':native['count'],'independent_adapted_checks':True,'original_error':previous_error}
+                        else:out={'status':'skipped','reason':'Contraprova da formalização reprovada','adaptation':formalization,'original_error':previous_error}
+                    else:
+                        out={'status':'skipped','reason':'Formalização automática esgotada; etapa sem cálculo verificável','adaptation':formalization,'original_error':previous_error}
                 out=cog.final(e,r,stage,out,plan,routes,q.parent,n)
                 receipt={'stage':stage['id'],'operator':stage['operator'],'recipe_sha256':r['recipe_sha256'],'at':now(),**out}
-                rp=q.parent/f"receipt-{n+1:02d}.json";atomic(rp,receipt);receipt['receipt_sha256']=sha(rp)
+                atomic(rp,receipt);receipt['receipt_sha256']=sha(rp)
             try:cog.record(directory,r,stage,receipt,rp)
             except Exception as ex:cog.issue(directory,'persistência cognitiva',ex)
             with _LOCK:
                 r=read(q);r['receipts'].append(receipt);r['updated']=now()
                 if receipt['status']=='blocked':
-                    r.update(state='blocked',error=receipt.get('reason'));atomic(q,r);return
-                r['completed_stages']+=1;atomic(q,r)
+                    r.update(state='failed',error=receipt.get('reason'));atomic(q,r);return
+                if receipt['status']=='skipped':
+                    r['skipped_stages']=r.get('skipped_stages',0)+1
+                elif receipt['status'] in ('complete','done'):
+                    r['completed_stages']+=1
+                else:raise ValueError('Estado de recibo desconhecido')
+                r['processed_stages']=n+1;atomic(q,r)
     except Exception as exc:
         with _LOCK:
-            r=read(q);r.update(state='blocked',error=f'{type(exc).__name__}: {str(exc)[:500]}',updated=now());atomic(q,r)
+            r=read(q);r.update(state='failed',error=f'{type(exc).__name__}: {str(exc)[:500]}',updated=now());atomic(q,r)
     finally:
         _WORKERS.pop(str(q),None)
 
@@ -441,3 +479,84 @@ def stage_cross(e,cfg,selected,out):
 def stage_validate(e,cfg,selected,out):
     return {'status':'blocked','reason':'O catálogo integral de fórmulas e das trilhas fantasmas não tem recibos completos; local natal exato não confirmado; faltam comparação de todos os concursos com controles e correção de múltiplos testes. Reserva/futuro não abertos. Próxima etapa: formalizar domínios, operadores e evidências antes de prosseguir.'}
 EXEC={'inventario_historico':stage_inventory,'mapas_20h':stage_maps,'cruzamento_descritivo':stage_cross,'validacao':stage_validate}
+
+
+# Explicitly requested serial queue. No background auto-start of a new queue.
+_QUEUE_WORKERS={}
+def queue_path(e,p):return root(e,p)/'automatic_queue.json'
+def queue_status(e,p):
+    with _LOCK:
+        q=queue_path(e,p)
+        if not q.is_file():return {'state':'idle','total_recipes':0,'finished_recipes':0,'eligible_stages':0,'completed_stages':0,'skipped_stages':0,'percent':None}
+        v=read(q);worker=_QUEUE_WORKERS.get(str(q))
+        if v['state']=='running' and (not worker or not worker.is_alive()):
+            v['state']='paused' if v.get('pause_requested') else 'failed'
+            v['error']='Processo da fila anterior interrompido; retome do checkpoint.';atomic(q,v)
+        entries=v['entries'];progressed=sum(x.get('completed_stages',0) for x in entries);skipped=sum(x.get('skipped_stages',0) for x in entries)
+        if v.get('current_run') and v['index']<len(entries):
+            try:
+                active=status(e,p,v['current_run']);progressed+=active.get('completed_stages',0);skipped+=active.get('skipped_stages',0)
+            except (OSError,ValueError,KeyError):pass
+        planned=sum(x['total_stages'] for x in entries);eligible=max(0,planned-skipped)
+        return {**v,'total_recipes':len(entries),'finished_recipes':v['index'],'planned_stages':planned,'eligible_stages':eligible,'completed_stages':progressed,'skipped_stages':skipped,'percent':100*progressed/eligible if eligible else None,'scope_percent':100*progressed/planned if planned else None}
+def queue_start(e,p):
+    with _LOCK:
+        q=queue_path(e,p);old=queue_status(e,p)
+        if old['state'] in ('running','paused','failed'):return old
+        if any(t.is_alive() for t in _WORKERS.values()):raise ValueError('Outra execução ativa; aguarde ou pause-a.')
+        recipes=list_all(e,p)['recipes'];entries=[{'recipe_id':r['id'],'sha':r['sha256'],'total_stages':len(r['stages']),'combinations':[c['id'] for c in r['combinations']],'state':'pending'} for r in recipes]
+        if not entries:raise ValueError('Nenhuma receita cadastrada')
+        v={'id':uuid.uuid4().hex,'state':'running','index':0,'entries':entries,'current_run':None,'pause_requested':False,'error':None,'updated':now()}
+        if q.exists():atomic(q.parent/'queue-history'/f"{old['id']}.json",read(q))
+        atomic(q,v);_queue_launch(e,p);return queue_status(e,p)
+def queue_pause(e,p):
+    with _LOCK:
+        q=queue_path(e,p);v=queue_status(e,p)
+        if v['state']=='running':
+            raw=read(q);raw['pause_requested']=True;atomic(q,raw)
+            if raw.get('current_run'):pause(e,p,raw['current_run'])
+        return queue_status(e,p)
+def queue_resume(e,p):
+    with _LOCK:
+        q=queue_path(e,p);v=queue_status(e,p)
+        if v['state'] not in ('paused','failed'):raise ValueError('Fila não está pausada ou com erro')
+        raw=read(q);raw['pause_requested']=False;raw['error']=None;raw['state']='running';atomic(q,raw);_queue_launch(e,p);return queue_status(e,p)
+def _queue_launch(e,p):
+    q=queue_path(e,p);old=_QUEUE_WORKERS.get(str(q))
+    if old and old.is_alive():return
+    worker=threading.Thread(target=_queue_worker,args=(e,p),daemon=True);_QUEUE_WORKERS[str(q)]=worker;worker.start()
+def _queue_worker(e,p):
+    q=queue_path(e,p)
+    try:
+        while True:
+            with _LOCK:
+                v=read(q)
+                if v.get('pause_requested'):
+                    if v.get('current_run'):
+                        active=status(e,p,v['current_run'])
+                        if active['state'] in ('running','queued'):
+                            pause(e,p,active['id'])
+                        else:v['state']='paused';atomic(q,v);return
+                    else:v['state']='paused';atomic(q,v);return
+                elif v['index']>=len(v['entries']):
+                    v['state']='complete_with_skips' if any(x['state']!='complete' for x in v['entries']) else 'complete';v['current_run']=None;atomic(q,v);return
+                else:
+                    entry=v['entries'][v['index']]
+                    if not v.get('current_run'):
+                        r=read(root(e,p)/'recipes'/f"{entry['recipe_id']}.json")
+                        if r['sha256']!=entry['sha']:
+                            entry.update(state='skipped',reason='Receita mudou; inicie nova fila para a revisão atual',completed_stages=0,skipped_stages=entry['total_stages'])
+                            v['index']+=1;atomic(q,v);continue
+                        run=start(e,p,entry['recipe_id'],entry['combinations']);v['current_run']=run['id'];atomic(q,v)
+                    else:
+                        run=status(e,p,v['current_run'])
+                        if run['state']=='paused':run=resume(e,p,run['id'])
+                    if run['state'] in ('complete','complete_with_skips','failed','blocked','interrupted'):
+                        entry.update(state=run['state'],run_id=run['id'],completed_stages=run['completed_stages'],skipped_stages=run.get('skipped_stages',0),reason=run.get('error'))
+                        # A technical/integrity error remains an error, not a completed or skipped stage.
+                        v['index']+=1;v['current_run']=None;v['updated']=now();atomic(q,v)
+            time.sleep(.2)
+    except Exception as ex:
+        with _LOCK:
+            v=read(q);v['state']='failed';v['error']=f'{type(ex).__name__}: {str(ex)[:400]}';atomic(q,v)
+    finally:_QUEUE_WORKERS.pop(str(q),None)

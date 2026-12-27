@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-atalhos-qa-') as p:
     def terminal(r):
         for _ in range(200):
             q=rr.status(e,pid,r['id'])
-            if q['state'] in ('complete','blocked'):return q
+            if q['state'] in ('complete','failed','complete_with_skips'):return q
             time.sleep(.025)
         raise TimeoutError()
     def go(spec):

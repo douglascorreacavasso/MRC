@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-neural-qa-',dir=root) as tmp:
         run=rr.start(e,pid,recipe['id'],['a'])
         for _ in range(1200):
             run=rr.status(e,pid,run['id'])
-            if run['state'] in ('complete','blocked'):break
+            if run['state'] in ('complete','failed','complete_with_skips'):break
             time.sleep(.01)
         assert run['state']=='complete',run
         q=rr.run_path(e,pid,run['id']).parent

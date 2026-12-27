@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-grafo-fixture-') as p:
     run=rr.start(e,pid,x['id'],['a'])
     for _ in range(200):
         run=rr.status(e,pid,run['id'])
-        if run['state'] in ('complete','blocked'):break
+        if run['state'] in ('complete','failed','complete_with_skips'):break
         time.sleep(.025)
     assert run['state']=='complete'
     second=g.project_graph(e,pid)

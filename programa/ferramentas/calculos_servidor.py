@@ -173,6 +173,9 @@ class Handler(SimpleHTTPRequestHandler):
             if u.path == "/api/receitas-rastreio":
                 import receitas_rastreio as receitas
                 self.reply(receitas.list_all(engine,q["project"][0])); return
+            if u.path == "/api/receitas-rastreio/queue-status":
+                import receitas_rastreio as receitas
+                self.reply(receitas.queue_status(engine,q["project"][0]));return
             if u.path == "/api/receitas-rastreio/progresso":
                 import receitas_rastreio as receitas
                 project=q.get("project",["mega"])[0]
@@ -412,6 +415,9 @@ class Handler(SimpleHTTPRequestHandler):
                 import receitas_rastreio as receitas
                 action=self.path.rsplit("/",1)[-1]
                 project=obj.get("project")
+                if action=="queue-start":self.reply(receitas.queue_start(engine,project));return
+                if action=="queue-pause":self.reply(receitas.queue_pause(engine,project));return
+                if action=="queue-resume":self.reply(receitas.queue_resume(engine,project));return
                 if action=="save":self.reply({"recipe":receitas.save(engine,project,obj.get("recipe"))}); return
                 if action=="start":self.reply({"run":receitas.start(engine,project,obj.get("recipe_id"),obj.get("combination_ids"))}); return
                 if action=="pause":self.reply({"run":receitas.pause(engine,project,obj.get("id"))}); return
