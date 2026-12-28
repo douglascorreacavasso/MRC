@@ -9,6 +9,8 @@ on:
       - 'instaladores/**'
       - 'testes/**'
       - '.github/workflows/projetos-candidato.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
