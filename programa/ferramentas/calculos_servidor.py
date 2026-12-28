@@ -170,6 +170,9 @@ class Handler(SimpleHTTPRequestHandler):
                 authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
             if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
+            if u.path == "/api/cain-explore":
+                import explorar_cain
+                self.reply(explorar_cain.status(engine,q["project"][0]));return
             if u.path == "/api/receitas-rastreio":
                 import receitas_rastreio as receitas
                 self.reply(receitas.list_all(engine,q["project"][0])); return
@@ -435,6 +438,13 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("arquivo acima do limite de 32 MiB ou vazio")
             obj = json.loads(self.rfile.read(n))
             if not isinstance(obj,dict): raise ValueError("corpo JSON deve ser objeto")
+            if u.path.startswith("/api/cain-explore/"):
+                import explorar_cain
+                if set(obj)!={"project"} or n>4096:raise ValueError("Contrato Explorar inválido")
+                action=u.path.rsplit("/",1)[-1]
+                actions={"start":explorar_cain.start,"pause":explorar_cain.pause,"resume":explorar_cain.resume}
+                if action not in actions:raise ValueError("Ação Explorar não suportada")
+                self.reply(actions[action](engine,obj["project"]));return
             if self.path.startswith("/api/receitas-rastreio/"):
                 import receitas_rastreio as receitas
                 action=self.path.rsplit("/",1)[-1]
