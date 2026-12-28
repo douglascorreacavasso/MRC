@@ -171,8 +171,13 @@ class Handler(SimpleHTTPRequestHandler):
             if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
             if u.path == "/api/cain-explore":
-                import explorar_cain
-                self.reply(explorar_cain.status(engine,q["project"][0]));return
+                import explorar_continuo
+                c=explorar_continuo.visible(engine,q["project"][0]);lane=c["lane"]
+                if not c["manual_allowed"]:lane.update(enabled=False,can_pause=False,can_resume=False,reason=c["reason"])
+                self.reply({**lane,"continuous":{k:v for k,v in c.items() if k!="lane"}});return
+            if u.path == "/api/cain-continuous":
+                import explorar_continuo
+                self.reply(explorar_continuo.visible(engine,q["project"][0]));return
             if u.path == "/api/receitas-rastreio":
                 import receitas_rastreio as receitas
                 self.reply(receitas.list_all(engine,q["project"][0])); return
@@ -444,6 +449,18 @@ class Handler(SimpleHTTPRequestHandler):
                 action=u.path.rsplit("/",1)[-1]
                 actions={"start":explorar_cain.start,"pause":explorar_cain.pause,"resume":explorar_cain.resume}
                 if action not in actions:raise ValueError("Ação Explorar não suportada")
+                import explorar_continuo
+                explorar_continuo.manual_permitted(engine,obj["project"])
+                self.reply(actions[action](engine,obj["project"]));return
+            if u.path.startswith("/api/cain-continuous/"):
+                import explorar_continuo
+                action=u.path.rsplit("/",1)[-1]
+                if n>4096:raise ValueError("Contrato contínuo acima do limite")
+                if action=="start":
+                    if set(obj)!={"project","cycles"}:raise ValueError("Contrato contínuo inválido")
+                    self.reply(explorar_continuo.start(engine,obj["project"],obj["cycles"]));return
+                actions={"pause":explorar_continuo.pause,"resume":explorar_continuo.resume,"stop":explorar_continuo.stop}
+                if set(obj)!={"project"} or action not in actions:raise ValueError("Ação contínua inválida")
                 self.reply(actions[action](engine,obj["project"]));return
             if self.path.startswith("/api/receitas-rastreio/"):
                 import receitas_rastreio as receitas

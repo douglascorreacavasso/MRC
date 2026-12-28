@@ -135,7 +135,7 @@ def current(folder):
 def visible(s):
  if s is None:return None
  records=s['records'];done=sum(z['state']=='complete' for z in records);skip=sum(z['state'] in ('skipped','error') for z in records);processed=done+skip;eligible=len(records)-skip
- return {k:s[k] for k in ('round','state','scope','id','updated','pause_requested','native_calls','max_native_calls','budget','message','prior_rounds','proposal_count') if k in s}|{'total':len(records),'completed':done,'skipped_or_error':skip,'processed':processed,'percent':100*processed/max(1,len(records)),'eligible_percent':100*done/max(1,eligible),'records':[{k:z[k] for k in ('id','state','form','family','transformation','parent','parents','error','receipt','summary','phase','controls_completed') if k in z} for z in records],'promoted':False,'scientific_policy':'Exploratory only, no forecast, no promotion, corrected against family and round alpha spending','separate_memory':True}
+ return {k:s[k] for k in ('round','state','scope','id','updated','pause_requested','native_calls','max_native_calls','budget','message','prior_rounds','proposal_count','campaign_id','deadline_at','pause_reason') if k in s}|{'total':len(records),'completed':done,'skipped_or_error':skip,'processed':processed,'cancelled_count':sum(z['state']=='cancelled' for z in records),'percent':100*processed/max(1,len(records)),'eligible_percent':100*done/max(1,eligible),'records':[{k:z[k] for k in ('id','state','form','family','transformation','parent','parents','error','receipt','summary','phase','controls_completed') if k in z} for z in records],'promoted':False,'scientific_policy':'Exploratory only, no forecast, no promotion, corrected against family and round alpha spending','separate_memory':True}
 
 def status(e,p):
  folder=lane(e,p)
@@ -170,7 +170,7 @@ def validate_form(f,scope):
  elif not 4<=param<=n//2 or param>120:raise ValueError('Janela inválida')
  return f
 
-def start(e,p):
+def start(e,p,campaign_id=None,expected_scope=None,cycle_seconds=None):
  folder=lane(e,p)
  with LOCK:
   s=current(folder)
@@ -178,7 +178,10 @@ def start(e,p):
   if any(t.is_alive() for t in ACTIVE.values()):raise ValueError('Outra exploração CAIN em andamento')
   ram,cpu=resources()
   if ram<10.5 or cpu>=55:raise ValueError('Recursos insuficientes; nenhum cálculo iniciado')
-  scope,parts=scope_for(e,p);folder.mkdir(parents=True,exist_ok=True);ledger=read(folder/'ledger.json') if (folder/'ledger.json').is_file() else {'entries':[],'history':[]};roundno=len(ledger['history'])+1
+  scope,parts=scope_for(e,p)
+  if expected_scope is not None and scope['scope_sha256']!=expected_scope:raise ValueError('Escopo mudou; não iniciar rodada automática')
+  if campaign_id is not None and (not re.fullmatch(r'[a-f0-9]{32}',campaign_id) or type(cycle_seconds) is not int or not 1<=cycle_seconds<=300):raise ValueError('Contrato de campanha inválido')
+  folder.mkdir(parents=True,exist_ok=True);ledger=read(folder/'ledger.json') if (folder/'ledger.json').is_file() else {'entries':[],'history':[]};roundno=len(ledger['history'])+1
   if roundno>MAX_ROUNDS:raise ValueError('Limite de rodadas')
   memory=read(folder/'memory.json') if (folder/'memory.json').is_file() else {}
   priors=[{'id':k,'form':{n:list(v[n]) if n=='features' else v[n] for n in ('method','features','param','null')}} for k,v in sorted(M.SPECS.items())]
@@ -203,7 +206,7 @@ def start(e,p):
    if g['rows']!=rows or not all(ast_eval(g['ast'],[bool(z['row']&(1<<j)) for j in range(3)])==bool(z['value']) for z in rows):raise ValueError('Contraprova lógica falhou')
    records.append({**g,'state':'pending','controls_completed':0,'phase':'pending','transformation':'composição CAIN R19 validada'})
   if not records:raise ValueError('Nenhuma proposta nova elegível neste escopo; altere a direção ou acrescente dados reais')
-  job=uuid.uuid4().hex;s={'version':1,'id':job,'round':roundno,'state':'running','scope':scope,'request':req,'proposal':proposal,'records':records,'native_calls':0,'max_native_calls':MAX_CALLS,'budget':{'replicates_per_phase':REPS,'max_primitive_calls':MAX_CALLS,'family_alpha':.05/(roundno*(roundno+1)),'family_size':len(records)},'pause_requested':False,'message':'Rodada CAIN iniciada','updated':time.time(),'prior_rounds':roundno-1,'proposal_count':len(records),'memory_before_sha256':digest(memory),'data_scope_sha256':scope['scope_sha256']}
+  job=uuid.uuid4().hex;s={'version':1,'id':job,'round':roundno,'state':'running','scope':scope,'request':req,'proposal':proposal,'records':records,'native_calls':0,'max_native_calls':MAX_CALLS,'budget':{'replicates_per_phase':REPS,'max_primitive_calls':MAX_CALLS,'family_alpha':.05/(roundno*(roundno+1)),'family_size':len(records)},'pause_requested':False,'message':'Rodada CAIN iniciada','updated':time.time(),'prior_rounds':roundno-1,'proposal_count':len(records),'memory_before_sha256':digest(memory),'data_scope_sha256':scope['scope_sha256'],'campaign_id':campaign_id,'cycle_seconds':cycle_seconds,'deadline_at':time.time()+cycle_seconds if campaign_id else None,'pause_reason':None}
   ledger['history'].append({'round':roundno,'id':job,'source':scope['scope_sha256']});ledger['entries'] += [{'key':r['key'],'family':r['family'],'source':scope['scope_sha256'],'round':roundno,'outcome':'admitted'} for r in records];atomic(folder/'ledger.json',ledger);atomic(folder/'state.json',s);_launch(e,p,folder,scope,parts);return visible(s)
 
 def ast_eval(a,b,d=0):
@@ -231,7 +234,21 @@ def resume(e,p):
   if any(t.is_alive() for t in ACTIVE.values()):raise ValueError('Aguarde o worker atual')
   scope,parts=scope_for(e,p)
   if scope['scope_sha256']!=s['data_scope_sha256']:raise ValueError('Fonte mudou; checkpoint anterior preservado. Não retomar sobre dados diferentes.')
-  s.update(state='running',pause_requested=False,message='Retomado do checkpoint',updated=time.time());atomic(folder/'state.json',s);_launch(e,p,folder,scope,parts);return visible(s)
+  s.update(state='running',pause_requested=False,message='Retomado do checkpoint',updated=time.time(),pause_reason=None,deadline_at=time.time()+s['cycle_seconds'] if s.get('campaign_id') else None);atomic(folder/'state.json',s);_launch(e,p,folder,scope,parts);return visible(s)
+
+def cancel_checkpoint(e,p,campaign_id):
+ folder=lane(e,p)
+ with LOCK:
+  s=current(folder);worker=ACTIVE.get(str(folder))
+  if not s or s.get('campaign_id')!=campaign_id or s['state'] not in ('paused','interrupted') or (worker and worker.is_alive()):raise ValueError('Aguarde o checkpoint de pausa da campanha')
+  for z in s['records']:
+   if z['state'] not in ('complete','skipped','error'):
+    z.update(state='cancelled',phase='não executado; checkpoint preservado',error='Cancelamento solicitado pelo usuário')
+  ledger=read(folder/'ledger.json');outcome={z['key']:z['state'] for z in s['records']}
+  for item in ledger['entries']:
+   if item['round']==s['round']:item['outcome']=outcome.get(item['key'],'unknown')
+  atomic(folder/'ledger.json',ledger);s.update(state='cancelled',message='Campanha cancelada; recibos e checkpoint preservados',pause_requested=False,pause_reason='cancelled',updated=time.time());atomic(folder/'state.json',s)
+  run=folder/'rounds'/s['id'];run.mkdir(parents=True,exist_ok=True);atomic(run/'round-proof.json',visible(s));return visible(s)
 
 def worker(e,p,folder,scope,parts):
  # Keep native backend priority unchanged; lower priority/affinity for this worker thread only on Windows.
@@ -250,7 +267,9 @@ def worker(e,p,folder,scope,parts):
    with LOCK:
     s=current(folder)
     if s.get('pause_requested'):
-     sync(lambda x:x.update(state='paused',message='Pausado no checkpoint'));return False
+     sync(lambda x:x.update(state='paused',message='Pausado no checkpoint',pause_reason='user'));return False
+    if s.get('deadline_at') and time.time()>=s['deadline_at']:
+     sync(lambda x:x.update(state='paused',message='Limite temporal do ciclo; checkpoint preservado',pause_reason='cycle_deadline'));return False
    ram,cpu=resources()
    if ram>=10.5 and cpu<55:
     if s['state']=='waiting_resources':sync(lambda x:x.update(state='running',message='Recursos disponíveis; retomado'))

@@ -200,3 +200,7 @@ Para scripts que esperam as antigas pastas irmãs, prepare uma cópia de trabalh
 ## MRC 0.1.38 — Explorar com CAIN
 
 Candidato de exploração retrospectiva, por projeto, com pré-processamento confirmado, fila própria e memória CAIN separada. Consulte [arquitetura, limites e provas](documentos/MRC_0_1_38_EXPLORAR_CAIN.md).
+
+## MRC 0.1.39 — Campanha contínua CAIN
+
+Extensão cumulativa do Explorar 0.1.38, com supervisor finito, pausa/retoma/cancelamento, e novidades sem repetir assinaturas. [Documentação e limites](documentos/MRC_0_1_39_CONTINUA_CAIN.md).
