@@ -9,6 +9,8 @@ on:
       - 'instaladores/**'
       - 'testes/**'
       - '.github/workflows/projetos-candidato.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +27,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Regressao, compilacao e upgrade real
         shell: pwsh
         run: ./instaladores/build_projetos.ps1
