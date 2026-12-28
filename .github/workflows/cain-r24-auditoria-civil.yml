@@ -1,0 +1,29 @@
+name: MRC CAIN R24 - auditoria civil sintetica isolada
+on:
+  push:
+    branches: ['candidate/mrc-cain-r24-auditoria-civil-20261228']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  abstract_civil:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            programa/ferramentas/cain_r24_auditoria_civil/
+            testes/test_cain_auditoria_civil.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: pwsh
+        run: |
+          python -B -X utf8 -m unittest discover -s testes -p test_cain_auditoria_civil.py -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
