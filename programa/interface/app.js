@@ -147,6 +147,7 @@
     { id: "fantasmas", nome: "Fantasmas", ico: "fantasmas", dica: "Variáveis fantasma nos números que os grupos não pegaram" },
     { id: "varredura", nome: "Varredura", ico: "varredura", dica: "749 colunas de 6 fontes cruzadas; vazamento do futuro marcado" },
     { id: "garantia", nome: "Garantia t se m", ico: "garantia", dica: "Quantas linhas de 6 garantem t acertos se m caírem na união" },
+    { id: "criativo", nome: "Modo Criativo do MRC", ico: "grafo", dica: "Formas matemáticas, expressão e resultado em um laboratório somente leitura" },
     { id: "grafo", nome: "Grafo", ico: "grafo", dica: "Grafo de aprendizado: fontes, famílias, técnicas, atacantes, hipóteses e experimentos" },
     { id: "tempo", nome: "Linha do tempo", ico: "tempo", dica: "Cada experimento, na ordem em que foi feito" },
     { id: "dobro", nome: "Técnicas × acaso", ico: "dobro", dica: "O dobro de técnicas, fórmulas e receitas contra o acaso, e calculadoras ao vivo: conferir sorteio, melhor de N, último faltante" },
@@ -159,7 +160,7 @@
   const projetoAtual=()=>(window.MRC_PROJECTS&&window.MRC_PROJECTS.current&&window.MRC_PROJECTS.current())||null;
   const projetoAberto=()=>!!projetoAtual();
   const TELAS_DO_PROJETO=new Set(["painel","fontes","hipoteses","varredura","grafo"]);
-  const telaPermitida=id=>emAula||megaScope||!MEGA_TELAS.has(id)||(TELAS_DO_PROJETO.has(id)&&projetoAberto());
+  const telaPermitida=id=>id==="criativo"?projetoAberto()&&!emAula:emAula||megaScope||!MEGA_TELAS.has(id)||(TELAS_DO_PROJETO.has(id)&&projetoAberto());
   const visibleTabs=()=>TELAS.filter(t=>telaPermitida(t.id));
   let telaAtual = "projetos";
   const R = {};   // render de cada tela
@@ -448,6 +449,7 @@
     R.hipoteses=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Hipóteses · "+esc(p.name),"Hipóteses refutáveis e autoquestionamento deste projeto.");const s=document.createElement("section");s.className="vidro painel";c.append(s);window.MRC_RESEARCH(s,p.id,p.types);return;}base.hipoteses(c);};
     R.grafo=c=>{const p=projetoAtual();if(!emAula&&local(p)){cabecalho(c,"Grafo · "+esc(p.name),"Aprendizado e evidências medidas neste projeto.");window.MRC_PROJECT_KNOWLEDGE(c,p,true);return;}base.grafo(c);if(!emAula&&p){const h=document.createElement("div");c.append(h);window.MRC_PROJECT_KNOWLEDGE(h,p,false);}};
   }
+  R.criativo=c=>{const p=projetoAtual();if(!p||emAula)return;window.MRC_MODO_CRIATIVO.mount(c,p);};
   // Project-based dashboards, without auto-start. Mode Aula retains original renderers.
   {
     const original={hipoteses:R.hipoteses,varredura:R.varredura};

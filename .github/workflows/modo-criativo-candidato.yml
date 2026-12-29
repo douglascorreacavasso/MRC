@@ -1,0 +1,26 @@
+name: MRC - Modo Criativo candidate fixtures
+on:
+  push:
+    branches: ['candidato/modo-criativo-r3']
+    paths:
+      - 'programa/interface/modo_criativo*'
+      - 'testes/test_modo_criativo_contracts.cjs'
+      - '.github/workflows/modo-criativo-candidato.yml'
+  pull_request:
+    paths:
+      - 'programa/interface/modo_criativo*'
+      - 'testes/test_modo_criativo_contracts.cjs'
+      - '.github/workflows/modo-criativo-candidato.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  math-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test testes/test_modo_criativo_contracts.cjs
