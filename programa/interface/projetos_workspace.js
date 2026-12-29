@@ -40,7 +40,7 @@ window.MCR_TELA_PROJETOS=function(c,H){
       const b=button(p.name,()=>open(p),p.id==="mega"?"pj-mega":undefined);b.className="cartao"+(isOpen?" on":"");
       b.append(E("span",p.types.join(" · ")+" · "+(p.id==="mega"?"Histórico preservado":"Projeto local")+(isOpen?" · aberto":"")));list.append(b);
     }
-    for(const old of (window.MCR_PROJETOS?.projetos||[]).filter(x=>x.id!=="mega")){const b=button(old.nome,()=>{current=null;legacy.replaceChildren();window.MCR.setProjectScope(false,old.nome);const d=block("Histórico de "+old.nome);d.append(E("p","Registro legado preservado (somente consulta). Para novas pesquisas, crie um projeto local."));legacy.append(d);window.MRC_HISTORICO_LEGADO(legacy,H,old.id);});b.className="cartao";b.append(E("span","Histórico legado"));list.append(b);}
+    for(const old of (window.MCR_PROJETOS?.projetos||[]).filter(x=>x.id!=="mega")){const b=button(old.nome,()=>{current=null;legacy.replaceChildren();window.MCR.setProjectScope(false,old.nome);const d=block("Histórico de "+old.nome);d.append(E("p","Registro legado preservado (somente consulta). Para novas pesquisas, crie um projeto local."));const creativeHost=E("div");d.append(button("Modo Criativo do MRC",()=>{creativeHost.replaceChildren();window.MRC_MODO_CRIATIVO.mount(creativeHost,{id:"legado:"+old.id,name:old.nome});}));legacy.append(d,creativeHost);window.MRC_HISTORICO_LEGADO(legacy,H,old.id);});b.className="cartao";b.append(E("span","Histórico legado"));list.append(b);}
   }
   async function reload(){renderList([mega]);try{const rows=await api("projects");if(!c.contains(top))return;renderList(rows);}catch(e){status.textContent="Modo histórico: "+e.message;}}
   reload();
@@ -53,7 +53,7 @@ window.MRC_PROJECT_PANEL=function(host,p,H){
   const head=block(p.name);head.append(E("p",p.objective||"Projeto de pesquisa"),E("p","Tipos de dado: "+(p.types.join(" · ")||"—")));
   const info=E("p");info.setAttribute("role","status");head.append(info);
   const go=E("div");go.className="controles";
-  for(const [id,label] of [["fontes","Fontes"],["varredura","Varredura (importar e calcular padrões)"],["hipoteses","Hipóteses"],["grafo","Grafo"]])go.append(button(label,()=>H.irPara(id)));
+  for(const [id,label] of [["fontes","Fontes"],["varredura","Varredura (importar e calcular padrões)"],["hipoteses","Hipóteses"],["grafo","Grafo"],["criativo","Modo Criativo do MRC"]])go.append(button(label,()=>H.irPara(id)));
   head.append(go);host.append(head);
   api("sources?project="+encodeURIComponent(p.id)).then(rows=>{info.textContent=rows.length+" fonte(s) vinculada(s).";}).catch(e=>{info.textContent=e.message;});
 };
