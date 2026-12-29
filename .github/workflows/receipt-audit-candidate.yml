@@ -1,0 +1,35 @@
+name: MRC - auditoria de recibos candidata
+on:
+  push:
+    branches: [candidate/mrc-varredura-controle-geral-20261229]
+    paths:
+      - 'programa/ferramentas/auditoria_recibos.py'
+      - 'programa/ferramentas/calculos_servidor.py'
+      - 'programa/interface/receitas_rastreio.js'
+      - 'programa/testes/test_auditoria_recibos.py'
+      - 'programa/ferramentas/contraprovas_metodologicas.py'
+      - 'programa/testes/test_contraprovas_metodologicas.py'
+      - '.github/workflows/receipt-audit-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only-contract:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Synthetic receipt tests only
+        run: python -B -m unittest discover -s programa/testes -p test_auditoria_recibos.py -v
+      - name: Synthetic checkpoint fixture
+        run: python -B -m unittest discover -s programa/testes -p test_contraprovas_metodologicas.py -v
+      - name: Verified candidate syntax
+        run: |
+          node --check programa/interface/receitas_rastreio.js
+          python -B -c "import ast,pathlib; ast.parse(pathlib.Path('programa/ferramentas/calculos_servidor.py').read_text(encoding='utf-8'))"

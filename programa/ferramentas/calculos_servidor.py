@@ -181,6 +181,17 @@ class Handler(SimpleHTTPRequestHandler):
             if u.path == "/api/receitas-rastreio":
                 import receitas_rastreio as receitas
                 self.reply(receitas.list_all(engine,q["project"][0])); return
+            if u.path == "/api/receitas-rastreio/receipt-audit":
+                import receitas_rastreio as receitas
+                import auditoria_recibos
+                # Mesmo controle de sessão da API; consulta explícita, sem executar operadores.
+                project_root=receitas.root(engine,q["project"][0])
+                if not project_root.is_dir():
+                    self.reply({"erro":"Projeto sem catálogo de recibos"},404);return
+                import auditoria_evidencia_externa
+                native=auditoria_recibos.audit_project(project_root,project_root)
+                report=auditoria_evidencia_externa.attach_external(native,project_root,engine.HOME/".auditoria"/"originais",engine.HOME)
+                self.reply(report);return
             if u.path == "/api/receitas-rastreio/queue-status":
                 import receitas_rastreio as receitas
                 self.reply(receitas.queue_status(engine,q["project"][0]));return
