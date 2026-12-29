@@ -17,7 +17,9 @@ def safe(base,rel):
 def attach_external(audit,project_dir,external_root,allowed_root):
  project_dir=Path(project_dir).resolve(strict=True);ar=Path(allowed_root).resolve(strict=True);ex=Path(external_root)
  if not ex.is_absolute():ex=ar/ex
- try:ex=safe(ar,ex.relative_to(ar))
+ try:
+  if any(x.is_symlink() or (hasattr(x,'is_junction') and x.is_junction()) for x in (ex,*ex.parents)):raise ValueError('redirected_root')
+  resolved=ex.resolve(strict=False);ex=safe(ar,resolved.relative_to(ar))
  except (ValueError,OSError):return {**audit,'external_evidence':{'state':'unsafe_root','verified_candidate_stages':0}}
  counts={'state':'read_only','verified_candidate_stages':0,'originals_with_evidence':0,'rejected_proofs':0,'pending_without_external':0,'native_completion_claim':False};result={**audit,'records':[dict(x) for x in audit.get('records',[])],'external_evidence':counts}
  for rec in result['records']:
