@@ -12,7 +12,9 @@ class AuditTest(unittest.TestCase):
  def full(self):self.receipt(1,'a','sum');self.receipt(2,'b','count')
  def audit(self):return audit_run(self.run,self.root,self.recipe)
  def test_complete(self):self.full();self.assertEqual(self.audit()['verified'],2);self.assertFalse(self.audit()['scientific_validation_claim'])
- def test_missing_receipt(self):self.receipt(1,'a','sum');self.assertEqual(self.audit()['counts']['missing_receipt'],1)
+ def test_nonterminal_run_not_complete(self):
+  self.full();self.write(self.run/'run.json',{'id':'run-a','recipe_id':'original','recipe_sha256':'a'*64,'state':'running','updated':'2026-01-01'});self.assertEqual(self.audit()['state'],'original_incomplete')
+ def test_missing_receipt(self):self.receipt(1,'a','sum');self.assertEqual(self.audit()['counts']['missing_receipt'],1);self.assertEqual(self.audit()['stages'][1]['recovery_action'],'seek_existing_verifiable_evidence')
  def test_missing_output(self):self.full();self.art.unlink();self.assertEqual(self.audit()['counts']['missing_artifact'],2)
  def test_hash_tamper(self):self.full();self.art.write_text('changed');self.assertEqual(self.audit()['counts']['checksum_mismatch'],2)
  def test_contract_mismatch(self):self.receipt(1,'a','wrong-op');self.assertEqual(self.audit()['counts']['receipt_contract_mismatch'],1)
