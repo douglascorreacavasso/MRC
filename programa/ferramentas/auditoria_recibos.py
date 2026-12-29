@@ -10,6 +10,13 @@ SUCCESS = {'complete', 'completed', 'done'}
 HEX = re.compile(r'^[0-9a-f]{64}$', re.I)
 RECEIPT_NAME = re.compile(r'^receipt-(\d+)\.json$')
 
+def recovery_action(state):
+    if state=='verified': return 'preserve_verified_artifact'
+    if state in ('missing_receipt','missing_artifact','checksum_mismatch','unreadable_artifact','missing_artifact_proof'): return 'seek_existing_verifiable_evidence'
+    if state in ('receipt_contract_mismatch','recipe_revision_mismatch'): return 'reconcile_original_contract'
+    if state=='unsafe_artifact_path': return 'isolate_artifact_and_review_provenance'
+    return 'resolve_original_prerequisites'
+
 def load_json(path):
     with path.open(encoding='utf-8-sig') as f:
         return json.load(f)
@@ -71,9 +78,9 @@ def audit_run(run_dir, allowed_root, expected_recipe):
             if r.get('recipe_sha256')!=sha or r.get('operator')!=stage.get('operator'): state='receipt_contract_mismatch'
             elif terminal not in SUCCESS:state='blocked_or_skipped' if terminal in ('blocked','skipped','failed','error','awaiting_inputs') else 'not_completed'
             else:state=artifact_state(r,allowed_root,run_dir)
-        items.append({'id':sid,'state':state,'receipt_status':terminal})
+        items.append({'id':sid,'state':state,'receipt_status':terminal,'recovery_action':recovery_action(state)})
     counts=Counter(x['state'] for x in items); verified=counts['verified']
-    state='all_artifacts_verified' if verified==len(ids) and not anomalies else 'original_incomplete'
+    state='all_artifacts_verified' if verified==len(ids) and not anomalies and run.get('state') in SUCCESS else 'original_incomplete'
     return {'recipe_id':rid,'state':state,'source_run':run.get('id'),'reported_run_state':run.get('state'),'total':len(ids),'verified':verified,'counts':dict(counts),'anomalies':dict(anomalies),'stages':items,'scientific_validation_claim':False}
 
 def audit_project(project_dir, allowed_root):
@@ -91,7 +98,7 @@ def audit_project(project_dir, allowed_root):
     audits=[]
     for rid,recipe in sorted(recipes.items()):
         if rid in latest:x=audit_run(latest[rid][1],allowed_root,recipe)
-        else:x={'recipe_id':rid,'state':'no_current_run','total':len(recipe.get('stages',[])),'verified':0,'stages':[],'scientific_validation_claim':False}
+        else:x={'recipe_id':rid,'state':'no_current_run','total':len(recipe.get('stages',[])),'verified':0,'stages':[{'id':s.get('id'),'state':'no_current_run','recovery_action':'resolve_original_prerequisites'} for s in recipe.get('stages',[])],'scientific_validation_claim':False}
         x['archived']=rid in archived
         x['alternatives_do_not_replace_original']=bool(x['archived'])
         audits.append(x)
