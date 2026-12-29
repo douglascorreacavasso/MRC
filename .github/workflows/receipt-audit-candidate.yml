@@ -7,6 +7,8 @@ on:
       - 'programa/ferramentas/calculos_servidor.py'
       - 'programa/interface/receitas_rastreio.js'
       - 'programa/testes/test_auditoria_recibos.py'
+      - 'programa/ferramentas/contraprovas_metodologicas.py'
+      - 'programa/testes/test_contraprovas_metodologicas.py'
       - '.github/workflows/receipt-audit-candidate.yml'
   workflow_dispatch:
 permissions:
@@ -25,6 +27,8 @@ jobs:
           node-version: '24'
       - name: Synthetic receipt tests only
         run: python -B -m unittest discover -s programa/testes -p test_auditoria_recibos.py -v
+      - name: Synthetic checkpoint fixture
+        run: python -B -m unittest discover -s programa/testes -p test_contraprovas_metodologicas.py -v
       - name: Verified candidate syntax
         run: |
           node --check programa/interface/receitas_rastreio.js
