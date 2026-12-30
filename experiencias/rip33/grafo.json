@@ -1,0 +1,36 @@
+{
+  "schema": "mimicry-experience-graph/1",
+  "id": "rip33-mrc",
+  "role": "MRC",
+  "source": "https://github.com/douglascorreacavasso/RIP-STUDIO-Planejamento-da-arquitetura-unificada/tree/f5a5988da04d212d997956895cd90f07ea8dc624",
+  "nodes": [
+    {
+      "id": "lesson",
+      "type": "lesson",
+      "label": "Usar nove anéis com a última amostra de cada anel repetindo a primeira para fechar o contorno da cúpula.",
+      "tags": [
+        "rip33",
+        "MRC"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "cupula",
+      "type": "evidence",
+      "label": "MRC / cupula",
+      "source": "amostras.json#/0",
+      "status": "observed",
+      "tags": [
+        "evidence"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "cupula",
+      "to": "lesson",
+      "type": "supports"
+    }
+  ],
+  "neural_training": false
+}
