@@ -1,0 +1,23 @@
+name: MRC - regressao isolada candidata
+on:
+  push:
+    branches: ['candidate/auditoria-integridade-recibos-20261231']
+  pull_request:
+    branches: ['candidate/mrc-varredura-controle-geral-20261229']
+    paths:
+      - 'testes/test_integridade_recibos_externos.py'
+      - 'programa/ferramentas/auditoria_recibos.py'
+      - 'programa/ferramentas/auditoria_evidencia_externa.py'
+      - '.github/workflows/cloud-regressao-recibos.yml'
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python testes/test_integridade_recibos_externos.py -v
