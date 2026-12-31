@@ -21,6 +21,20 @@ def load_json(path):
     with path.open(encoding='utf-8-sig') as f:
         return json.load(f)
 
+def recipe_integrity(recipe):
+    """Same canonical digest used when the native receipt recipe is frozen."""
+    try:
+        sha=recipe['sha256']
+        body={k:v for k,v in recipe.items() if k!='sha256'}
+        raw=json.dumps(body,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+        ids=[s['id'] for s in recipe['stages']]
+        return (isinstance(sha,str) and HEX.fullmatch(sha) is not None
+                and hashlib.sha256(raw).hexdigest()==sha.lower()
+                and bool(ids) and all(isinstance(i,str) and i for i in ids)
+                and len(set(ids))==len(ids))
+    except (KeyError,ValueError,TypeError,AttributeError):
+        return False
+
 def safe_inside(root, path):
     root = root.resolve(strict=True)
     raw = path if path.is_absolute() else root / path
@@ -60,6 +74,8 @@ def audit_run(run_dir, allowed_root, expected_recipe):
     ids = [stage.get('id') for stage in stages]
     if not isinstance(sha,str) or not HEX.fullmatch(sha) or not ids or any(not isinstance(i,str) for i in ids) or len(set(ids)) != len(ids):
         raise ValueError('invalid_stage_contract')
+    if not recipe_integrity(expected_recipe):
+        return {'recipe_id':rid,'recipe_sha256':sha,'state':'invalid_recipe_contract','total':len(ids),'verified':0,'stages':[{'id':i,'state':'invalid_recipe_contract'} for i in ids],'scientific_validation_claim':False}
     if run.get('recipe_id') != rid or run.get('recipe_sha256') != sha:
         return {'recipe_id':rid,'state':'recipe_revision_mismatch','total':len(ids),'verified':0,'stages':[{ 'id':i,'state':'recipe_revision_mismatch'} for i in ids], 'scientific_validation_claim':False}
     latest={}; anomalies=Counter()
@@ -97,8 +113,11 @@ def audit_project(project_dir, allowed_root):
         if rid not in latest or key>latest[rid][0]:latest[rid]=(key,p.parent)
     audits=[]
     for rid,recipe in sorted(recipes.items()):
-        if rid in latest:x=audit_run(latest[rid][1],allowed_root,recipe)
+        if not recipe_integrity(recipe):
+            x={'recipe_id':rid,'state':'invalid_recipe_contract','total':len(recipe.get('stages',[])),'verified':0,'stages':[{'id':s.get('id'),'state':'invalid_recipe_contract','recovery_action':'reconcile_original_contract'} for s in recipe.get('stages',[])],'scientific_validation_claim':False}
+        elif rid in latest:x=audit_run(latest[rid][1],allowed_root,recipe)
         else:x={'recipe_id':rid,'state':'no_current_run','total':len(recipe.get('stages',[])),'verified':0,'stages':[{'id':s.get('id'),'state':'no_current_run','recovery_action':'resolve_original_prerequisites'} for s in recipe.get('stages',[])],'scientific_validation_claim':False}
+        x['recipe_sha256']=recipe.get('sha256')
         x['archived']=rid in archived
         x['alternatives_do_not_replace_original']=bool(x['archived'])
         audits.append(x)
