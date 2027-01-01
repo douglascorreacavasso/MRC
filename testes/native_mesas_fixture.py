@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
  (web/'index.html').write_text('<!doctype html><meta charset="utf-8"><style>body{font:16px Arial;background:#0d1d2d;color:#eee}section{padding:8px;border:1px solid #557e97;margin:10px}button{margin:3px}progress{width:70%}</style><main id="work"></main><script src="calculos.js"></script><script src="receitas_rastreio.js"></script><script>window.view=(v,p="mega")=>{const h=document.getElementById("work");h.replaceChildren();if(v==="scan")MRC_RECEITAS.scan(h,{id:p,name:p},()=>{});else MRC_CALCULOS(h,p)};view("scan")</script>')
  os.environ['MRC_INTERFACE_DIR']=str(web);os.environ['MRC_CAMPAIGN_DESCRIPTOR']=str(d)
  stub('calculos_json',ROOT=p,HOME=p,jobs=lambda *a:[],queue_rows=lambda *a:[],engine_status=lambda:{})
- stub('catalogos_mrc');stub('projetos_locais',list_projects=lambda *a:[],require=lambda *a:None);stub('fila_cruzamento')
+ stub('catalogos_mrc');stub('projetos_locais',list_projects=lambda *a:[],require=lambda *a:None);stub('fila_cruzamento',status=lambda *a:{},report=lambda *a:{})
  stub('receitas_rastreio',list_all=lambda *a:{"recipes":[],"runs":[]},queue_status=lambda *a:{"state":"idle"},progress=lambda *a:[])
  m=load('calculos_servidor_candidate',BASE/'programa/ferramentas/calculos_servidor.py')
  with serve(m.Handler) as port:
@@ -85,11 +85,17 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
   if os.environ.get('RUN_REAL_BROWSER')=='1':
    with sync_playwright() as pw:
     b=pw.chromium.launch(args=['--no-sandbox']); page=b.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('console',lambda m:print('BROWSER_CONSOLE',m.type,m.text) if m.type=='error' else None)
+    page.on('response',lambda r:print('CAMPAIGN_HTTP',r.status,r.json()) if 'campaign-observation' in r.url else None)
     page.goto(f'http://127.0.0.1:{port}/index.html')
-    panel=page.locator('[data-native-campaign-view]');panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
+    panel=page.locator('[data-native-campaign-view]')
+    try:panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
+    except Exception:
+     print('PANEL_HTML',panel.all_text_contents(),'ERRORS',errors);page.screenshot(path=str(BASE/'testes'/'mrc-varredura-fixture.png'));raise
     ck('MRC-native-scan-shows-state',panel.get_by_text('Todos os checkpoints presentes',exact=False).count()==1)
     ck('MRC-native-scan-no-controls',panel.locator('button').count()==1)
     ck('MRC-native-scan-existing-controls',page.locator('#rr-iniciar').count()==1)
+    ck('MRC-native-scan-calcular-tudo-preserved',page.locator('#rr-calcular-tudo').count()==1)
     page.screenshot(path=str(BASE/'testes'/'mrc-varredura-fixture.png'))
     page.evaluate('view("calc")');panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
     ck('MRC-native-calculos-shows-checkpoints',panel.locator('progress').get_attribute('value')=='3')
