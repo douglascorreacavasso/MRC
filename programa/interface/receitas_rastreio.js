@@ -227,6 +227,7 @@ function globalIndicator(){
 }
 globalIndicator();
 function renderScan(host,project,nav){
+ if(project.id==="mega"&&window.MRC_CAMPANHA_VIEW)window.MRC_CAMPANHA_VIEW(host);
  header(host,project,"Varredura","Selecione receita e combinações. O motor informa cada etapa, erro e checkpoint; nada começa sozinho.");
  const overview=box("Acompanhamento de todas as receitas","Uma linha por receita cadastrada, incluindo as ainda não iniciadas. Clique para preparar a execução ou consultar o resultado.");const overviewSummary=E("div"),catalogList=E("div",undefined,"rr-list rr-catalog-list");overview.append(overviewSummary,catalogList,btn("Configurar receitas →",()=>{if(choose.value)routeChoice.set(project.id,choose.value);nav("hipoteses")},"rr-scan-config","bt prim"),btn("Preparar execução ↓",()=>left.scrollIntoView({block:"start",behavior:"auto"}),"rr-scan-prep"));host.append(overview);
  const layout=grid("rr-scan"),left=box("Preparar execução"),right=box("Execução selecionada e recebimentos");layout.append(left,right);host.append(layout);
