@@ -28,6 +28,12 @@ try:
 except ImportError:
     import fila_cruzamento
 
+try:
+    from .campaign_observer import Observer
+except ImportError:
+    from campaign_observer import Observer
+CAMPAIGNS = Observer(os.environ.get("MRC_CAMPAIGN_DESCRIPTOR"))
+
 APP = Path(os.environ.get("MRC_INTERFACE_DIR",str(engine.ROOT/"interface"))).resolve()
 PORT = int(os.environ.get("MRC_PORT","8765"))
 ORIGIN = f"http://127.0.0.1:{PORT}"
@@ -170,6 +176,10 @@ class Handler(SimpleHTTPRequestHandler):
                 authorized=bool(ticket and ticket[0]==q.get("id",[""])[0] and ticket[1]>=time.monotonic())
             if not authorized:
                 self.reply({"erro":"Sessão inválida"},403); return
+            if u.path == "/api/campaign-observation":
+                if q != {"project":["mega"]}:
+                    self.reply({"erro":"Projeto não autorizado"},403);return
+                self.reply(CAMPAIGNS.status("MRC"));return
             if u.path == "/api/cain-explore":
                 import explorar_continuo
                 c=explorar_continuo.visible(engine,q["project"][0]);lane=c["lane"]
