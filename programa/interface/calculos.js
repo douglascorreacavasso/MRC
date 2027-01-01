@@ -50,7 +50,6 @@ function campaignView(host,request,style="MRC") {
   };
   window.MRC_CALCULOS=function(host,project,options={}){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
-    if((project||"mega")==="mega")window.MRC_CAMPANHA_VIEW(panel);
     panel.id="pj-instrucoes";const heading=E("h3","Importar e calcular padrões");const intro=E("p","Procure um ou mais arquivos JSON ou TXT. A lista mostra só o que foi importado desde que o MRC foi aberto: ao fechar e abrir de novo, ela começa vazia. Resultados e progresso ficam salvos; reimportar o mesmo arquivo retoma de onde parou.");intro.className="sub";panel.append(heading,intro);
     const actions=E("div");actions.className="controles";panel.append(actions);
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);label.hidden=true;panel.append(label);
@@ -213,6 +212,7 @@ function campaignView(host,request,style="MRC") {
     const runActions=E("div");runActions.className="controles";runActions.append(batchBtn,pauseAll,downloadAll,clear);
     panel.replaceChildren(heading,intro,actions,label,file,notice,motorBar,list,runActions,batchInfo,batchProgress,currentInfo,summary,auto,advanced,history);   // 0.1.26: o painel automático ficava de fora
     host.append(panel);
+    if((project||"mega")==="mega"){window.MRC_CAMPANHA_VIEW(panel);const observed=panel.querySelector(":scope > [data-native-campaign-view]");if(observed)panel.prepend(observed);}
     let busy=false,refreshing=false,batchActive=false,visibleRows=[],downloading=false;const learned=new Set();let learnedInit=false;
     async function download(j,ordem){const base=String(j.filename||"").replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9_-]+/g,"_").slice(0,60);const filename="MRC-"+(ordem?String(ordem).padStart(2,"0")+"-":"")+"resultado-"+((j.kind==="perfis"||j.kind==="cobertura")?"leva"+j.leva+"-"+j.total:(base?base+"-":"")+j.id.slice(0,12))+".jsonl.gz";if(j.kind==="ideias"){const blob=new Blob([JSON.stringify({arquivo:j.filename,hipoteses:j.total,estado:j.state,observacao:"Registro de importação; não é cálculo concluído."},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=E("a");a.href=url;a.download="registro-"+j.id.slice(0,12)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);return;}const t=await api("export-ticket",{id:j.id});const a=E("a");a.href="/api/results?id="+encodeURIComponent(j.id)+"&ticket="+encodeURIComponent(t.ticket)+"&gzip=1";a.download=filename;document.body.append(a);a.click();a.remove();}
     function showCross(r){
