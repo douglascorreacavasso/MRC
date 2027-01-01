@@ -67,8 +67,11 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
  bad=p/'bad.json';bad.write_text('{"schema":"campanha-observada/1","schema":"campanha-observada/1","campaigns":[]}');ck('duplicate-fields',not o.Observer(bad).status('MRC')['configured'])
  # Native MRC Handler, with only unrelated libraries stubbed on isolated fixture.
  web=p/'mrc-web';web.mkdir()
- for n in ['calculos.js','receitas_rastreio.js']:shutil.copyfile(BASE/'programa/interface'/n,web/n)
- (web/'index.html').write_text('<!doctype html><meta charset="utf-8"><style>body{font:16px Arial;background:#0d1d2d;color:#eee}section{padding:8px;border:1px solid #557e97;margin:10px}button{margin:3px}progress{width:70%}</style><main id="work"></main><script src="calculos.js"></script><script src="receitas_rastreio.js"></script><script>window.view=(v,p="mega")=>{const h=document.getElementById("work");h.replaceChildren();if(v==="scan")MRC_RECEITAS.scan(h,{id:p,name:p},()=>{});else MRC_CALCULOS(h,p)};view("scan")</script>')
+ for n in ['calculos.js','receitas_rastreio.js','app.css','receitas_rastreio.css']:shutil.copyfile(BASE/'programa/interface'/n,web/n)
+ native=(BASE/'programa/interface/index.html').read_text(encoding='utf8')
+ header=native.split('<header id="topo"',1)[1].split('</header>',1)[0]
+ fixture='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="receitas_rastreio.css"><body><div id="app"><header id="topo"'+header+'</header><nav id="abas"><button class="bt" onclick="view(\'scan\')">Varredura</button><button class="bt" onclick="view(\'calc\')">Cálculos</button></nav><main id="conteudo"></main><footer id="estado">Fixture sintética de CI · nenhum cálculo real</footer></div><script src="calculos.js"></script><script src="receitas_rastreio.js"></script><script>window.view=(v,p="mega")=>{const h=document.getElementById("conteudo");h.replaceChildren();h.scrollTop=0;if(v==="scan")MRC_RECEITAS.scan(h,{id:p,name:p},()=>{});else MRC_CALCULOS(h,p)};view("scan")</script></body></html>'
+ (web/'index.html').write_text(fixture,encoding='utf8')
  os.environ['MRC_INTERFACE_DIR']=str(web);os.environ['MRC_CAMPAIGN_DESCRIPTOR']=str(d)
  stub('calculos_json',ROOT=p,HOME=p,jobs=lambda *a:[],queue_rows=lambda *a:[],engine_status=lambda:{})
  stub('catalogos_mrc');stub('projetos_locais',list_projects=lambda *a:[],require=lambda *a:None);stub('fila_cruzamento',status=lambda *a:{},report=lambda *a:{})
@@ -88,8 +91,9 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
     page.on('console',lambda m:print('BROWSER_CONSOLE',m.type,m.text) if m.type=='error' else None)
     page.on('response',lambda r:print('CAMPAIGN_HTTP',r.status,r.json()) if 'campaign-observation' in r.url else None)
     # Unrelated statistical/legacy dashboards get inert fixture payloads, while the native observer and queue use the actual HTTP Handler.
+    def response_for(data):return lambda route:route.fulfill(json=data)
     for endpoint,payload in {'automatico':{'rodando_agora':False,'etapas':{}},'previsao':{},'massas-quantico':{},'juncao-total':{},'ideias-500mil':{},'ideias-110':{'calculadas':0,'vereditos':{},'ideias':[]},'rastreador':{'rodadas':0}}.items():
-     page.route('**/api/'+endpoint,lambda route,data=payload:route.fulfill(json=data))
+     page.route('**/api/'+endpoint,response_for(payload))
     page.goto(f'http://127.0.0.1:{port}/index.html')
     panel=page.locator('[data-native-campaign-view]')
     try:panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
