@@ -1,0 +1,46 @@
+name: Windows frozen native desks candidate (no release)
+on:
+  push:
+    branches:
+      - 'codex/mesas-nativas-r2-20270101'
+    paths:
+      - '.github/workflows/windows-native-desks-frozen.yml'
+      - 'instaladores/**'
+      - 'testes/frozen_campaign_fixture.py'
+      - 'programa/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-native-desks-frozen-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: '1'
+      MRC_DISABLE_AUTOMATIC: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Existing native installer build and isolated upgrade smoke
+        shell: pwsh
+        run: ./instaladores/build_projetos.ps1
+      - name: Frozen campaign endpoint (isolated profile, no actual workers)
+        run: python -B testes/frozen_campaign_fixture.py
+      - name: Upload installer verification evidence only (no release)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-native-desks-verification
+          path: evidencias-installer/*
+          if-no-files-found: warn
