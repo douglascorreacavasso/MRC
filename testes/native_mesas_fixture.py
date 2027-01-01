@@ -87,6 +87,9 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
     b=pw.chromium.launch(args=['--no-sandbox']); page=b.new_page(viewport={'width':1280,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda m:print('BROWSER_CONSOLE',m.type,m.text) if m.type=='error' else None)
     page.on('response',lambda r:print('CAMPAIGN_HTTP',r.status,r.json()) if 'campaign-observation' in r.url else None)
+    # Unrelated statistical/legacy dashboards get inert fixture payloads, while the native observer and queue use the actual HTTP Handler.
+    for endpoint,payload in {'automatico':{'rodando_agora':False,'etapas':{}},'previsao':{},'massas-quantico':{},'juncao-total':{},'ideias-500mil':{},'ideias-110':{'calculadas':0,'vereditos':{},'ideias':[]},'rastreador':{'rodadas':0}}.items():
+     page.route('**/api/'+endpoint,lambda route,data=payload:route.fulfill(json=data))
     page.goto(f'http://127.0.0.1:{port}/index.html')
     panel=page.locator('[data-native-campaign-view]')
     try:panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
@@ -97,9 +100,13 @@ with tempfile.TemporaryDirectory(prefix='mrc-native-fixture-',dir=BASE/'testes')
     ck('MRC-native-scan-existing-controls',page.locator('#rr-iniciar').count()==1)
     ck('MRC-native-scan-calcular-tudo-preserved',page.locator('#rr-calcular-tudo').count()==1)
     page.screenshot(path=str(BASE/'testes'/'mrc-varredura-fixture.png'))
-    page.evaluate('view("calc")');panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
+    page.evaluate('view("calc")')
+    try:panel.get_by_text('Fixture-A · MRC').wait_for(timeout=10000)
+    except Exception:
+     print('CALC_PANEL',panel.all_text_contents(),'ERRORS',errors);page.screenshot(path=str(BASE/'testes'/'mrc-calculos-fixture.png'));raise
     ck('MRC-native-calculos-shows-checkpoints',panel.locator('progress').get_attribute('value')=='3')
     ck('MRC-native-calculos-existing-controls',page.locator('#pj-importar-padroes').count()==1)
+    page.screenshot(path=str(BASE/'testes'/'mrc-calculos-fixture.png'))
     page.evaluate('view("calc","civil")');ck('MRC-native-other-project-no-campaign',panel.count()==0)
     ck('MRC-browser-no-page-errors',not errors);b.close()
 
