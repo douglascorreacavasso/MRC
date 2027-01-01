@@ -10,6 +10,37 @@
     if(!r.ok){let a=await r.json();if(r.status===403)session=null;throw Error(a.erro||r.statusText);}
     return r.json();
   }
+// Embed read-only campaign observation in an existing native panel.
+function campaignView(host,request,style="MRC") {
+ if(host.querySelector(":scope > [data-native-campaign-view]"))return;
+ const p=document.createElement("section");p.dataset.nativeCampaignView="1";p.className=style==="MRC"?"vidro painel":"caixa";
+ const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+ const header=el("h3","Campanhas em acompanhamento · somente leitura");
+ const description=el("p","Lotes externos: os trabalhadores existentes continuam independentes. Checkpoints não comprovam resultado ou treino.");description.className="sub";
+ const refresh=el("button","Atualizar observação"),status=el("p"),rows=el("div");refresh.className="bt sec";status.setAttribute("role","status");p.append(header,description,refresh,status,rows);host.append(p);
+ const labels={manifest_or_path_hold:"Retido: manifesto ou caminho",directory_hold:"Pasta indisponível",checkpoint_conflict:"Checkpoints inválidos ou regressão",checkpoints_complete:"Todos os checkpoints presentes · validação final pendente",pause_requested:"Pausa solicitada · não confirma parada",progress_observed:"Avanço observado",recent_checkpoint:"Checkpoint recente · processo não comprovado",no_recent_progress:"Sem avanço recente",awaiting_checkpoint:"Aguardando primeiro checkpoint"};
+ let busy=false,timer;
+ async function poll(){
+  if(busy||!p.isConnected)return;clearTimeout(timer);if(document.visibilityState==="hidden"){timer=setTimeout(poll,15000);return;}busy=true;refresh.disabled=true;
+  try{
+   const d=await request();if(d.schema!=="campanha-observada/1"||!Array.isArray(d.rows))throw Error("Resposta incompatível");
+   rows.replaceChildren();
+   status.textContent=d.configured?"Observação em "+new Date(d.observed_at*1000).toLocaleString("pt-BR"):"Sem descritor autorizado ou descritor inválido · nada iniciado";
+   for(const r of d.rows){
+    const box=el("div");box.className="caixa";const progress=el("progress");progress.max=r.total_lots;progress.setAttribute("aria-label",r.id+" "+r.engine);
+    if(Number.isInteger(r.accepted_lots))progress.value=r.accepted_lots;else progress.hidden=true;
+    box.append(el("h4",r.id+" · "+r.engine),el("p",labels[r.status]||"Estado desconhecido"),progress,
+     el("p",(r.accepted_lots===null?"—":r.accepted_lots.toLocaleString("pt-BR"))+" / "+r.total_lots.toLocaleString("pt-BR")+" lotes; "+(r.accepted_evaluations===null?"—":r.accepted_evaluations.toLocaleString("pt-BR"))+" / "+r.total_evaluations.toLocaleString("pt-BR")+" avaliações de lotes. Rejeitados: "+(r.rejected_files??"—")));
+    rows.append(box);
+   }
+  }catch(e){rows.replaceChildren();status.textContent="Observação indisponível; progresso não confirmado.";}
+  finally{busy=false;refresh.disabled=false;if(p.isConnected)timer=setTimeout(poll,15000);}
+ }
+ refresh.onclick=poll; // first request occurs after host mounting, no worker control.
+ requestAnimationFrame(poll);
+}
+
+  window.MRC_CAMPANHA_VIEW=host=>campaignView(host,()=>api("campaign-observation?project=mega"));
   window.MRC_API=api;
   window.MRC_UPLOAD_SOURCE=async function(project,file){
     if((location.protocol!=="http:"||location.hostname!=="127.0.0.1"))throw Error("Abra o aplicativo local.");
@@ -19,6 +50,7 @@
   };
   window.MRC_CALCULOS=function(host,project,options={}){
     const panel=E("section");panel.className="vidro painel";panel.dataset.calculos="1";
+    if((project||"mega")==="mega")window.MRC_CAMPANHA_VIEW(panel);
     panel.id="pj-instrucoes";const heading=E("h3","Importar e calcular padrões");const intro=E("p","Procure um ou mais arquivos JSON ou TXT. A lista mostra só o que foi importado desde que o MRC foi aberto: ao fechar e abrir de novo, ela começa vazia. Resultados e progresso ficam salvos; reimportar o mesmo arquivo retoma de onde parou.");intro.className="sub";panel.append(heading,intro);
     const actions=E("div");actions.className="controles";panel.append(actions);
     const label=E("label","Projeto: ");const input=E("input");input.value=project||"mega";input.maxLength=160;input.readOnly=!!project;label.append(input);label.hidden=true;panel.append(label);
